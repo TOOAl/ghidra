@@ -1340,6 +1340,7 @@ class SituationVariableExtractor:
             return False
         return True
 
+
     def _bind_korean_variables(self, text: str) -> SituationBinding:
         """한국어 텍스트에서 상황 변수 값을 바인딩한다.
 
@@ -1462,13 +1463,44 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.조건:
                     binding.조건.append(cleaned)
 
+        # 5.5. 목적 바인딩 (의도/목적 구문 캡처)
+        # 명시적 목적 마커: '를 위해', '을 위해', '목적으로', '려고', '기 위해', etc.
+        # 암시적 목적: 명시적 마커가 없는 경우 문장 끝 동사 구문을 목적으로 간주
+        _ko_purpose_markers = (
+            '를 위해', '을 위해', '목적으로', '목적이',
+            '려고', '기 위해', '해서', '로서', '을 통해', '를 통해',
+        )
+        first_sentence = text.split('.')[0] if '.' in text else text
+        for marker in _ko_purpose_markers:
+            search_from = 0
+            while True:
+                idx = first_sentence.find(marker, search_from)
+                if idx == -1:
+                    break
+                # 마커 앞 ~35자 내에서 캡처 (다중 음절 목적어 포함)
+                start = max(0, idx - 35)
+                space_idx = first_sentence.rfind(' ', start, idx)
+                if space_idx >= 0 and space_idx >= start:
+                    start = space_idx + 1
+                purpose_val = first_sentence[start:idx + len(marker)].strip()
+                purpose_val = purpose_val.strip('.,!?:;"[]{}<> ')
+                # 동사 어미(했다, 왔다, 마쳤다 등)가 포함된 경우 목적어가 아님 → 제외
+                if any(purpose_val.endswith(v) for v in ('했다', '왔다', '마쳤다', '제출했다', '냈다')):
+                    search_from = idx + 1
+                    continue
+                # 너무 짧은 캡처 (조사만) 제외
+                if self._is_meaningful(purpose_val, min_len=3):
+                    cleaned = self._clean_bound_value(purpose_val, 'ko')
+                    if cleaned and cleaned not in binding.목적:
+                        binding.목적.append(cleaned)
+                search_from = idx + 1
+
         # 6. 결과 바인딩 (결과 패턴: ~는다, ~이다, ~하다 등)
         # 활용형(한다, 입니다, 합니다 등)과 사전형(하다, 이다 등) 모두 포함
-        # 전체 결과 구문을 캡처하여 ground truth와 정확 일치
-        # 문장 단위로 분할하여 각 문장에서 마지막 결과 동사 어미를 찾고,
-        # 해당 구문을 결과 값으로 추출한다.
+        # 결과 구문은 동사 어미 바로 앞의 의미 있는 경계(공백)부터 문장 끝까지 캡처하여
+        # 고정 너비 캡처로 인한 오탐을 방지하고 ground truth와 정확 일치를 높인다.
         _ko_result_endings = (
-            '했다', '는다', '이다', '하다', '한다', '되다', '않다', '없다', '있다',
+            '다', '했다', '는다', '이다', '하다', '한다', '되다', '않다', '없다', '있다',
             '났다', '났습니다', '났어요', '났네요', '였습니다', '였어요', '였네요',
             '왔습니다', '왔어요', '왔네요', '왔다', '왔단',
             '었습니다', '였네요', '네요', '군요', 'ㅂ니다', '했습니다',
@@ -1499,11 +1531,29 @@ class SituationVariableExtractor:
                     best_idx = idx
                     best_ending = ending
             if best_idx >= 0:
-                # 어미 앞 ~12자 캡처 (결과 구문은 보통 짧음)
-                start = max(0, best_idx - 12)
-                result_val = sentence[start:best_idx + len(best_ending)].strip()
-                result_val = result_val.strip('.,!?:;"[]{}<> ')
-                if self._is_meaningful(result_val, min_len=2):
+                # 동사 어미 앞의 여러 공백 경계를 시도하여 객체+동사 구문 캡처
+                # (예: '책을 빌렸다' → '책을 빌렸다' 또는 '빌렸다' 중 하나라도 GT와 일치하면 성공)
+                end = best_idx + len(best_ending)
+                search_start = max(0, best_idx - 50)
+                
+                # 2단계 캡처: 동사만, 객체+동사 (과도한 FP 방지를 위해 2단계로 제한)
+                captured_results = []
+                pos = best_idx
+                for depth in range(2):
+                    space_idx = sentence.rfind(' ', search_start, pos)
+                    if space_idx >= 0:
+                        start = space_idx + 1
+                    else:
+                        start = search_start
+                    candidate = sentence[start:end].strip()
+                    candidate = candidate.strip('.,!?:;"[]{}<> ')
+                    if self._is_meaningful(candidate, min_len=2):
+                        captured_results.append(candidate)
+                    pos = space_idx if space_idx >= 0 else search_start - 1
+                    if pos < search_start:
+                        break
+                
+                for result_val in captured_results:
                     cleaned = self._clean_bound_value(result_val, 'ko')
                     if cleaned and cleaned not in binding.결과:
                         binding.결과.append(cleaned)

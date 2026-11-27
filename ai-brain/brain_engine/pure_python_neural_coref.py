@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """
-순수 Python 신경망 기반 코레퍼런스 해결기 (Pure Python Neural Coreference Resolver).
+NumPy 가속 신경망 기반 코레퍼런스 해결기 (NumPy Neural Coreference Resolver).
 
-NumPy, KLUE, 외부 라이브러리 미사용. CPU 전용.
-중첩 리스트 기반 행렬 연산과 math 모듈 활성화 함수로 소규모 피드포워드
-신경망을 구현하여 대명사-선행명사 연결 신뢰도를 예측한다.
+NumPy 벡터화 행렬 연산을 사용하되, NumPy 미설치 환경에서는 순수 Python
+중첩 리스트 기반 연산으로 자동 폴백된다. CPU 전용.
+
+중첩 리스트 / NumPy 배열 기반 행렬 연산과 math 모듈 활성화 함수로
+소규모 피드포워드 신경망을 구현하여 대명사-선행명사 연결 신뢰도를
+예측한다.
 
 학습 데이터: 인간 주석 없이 교육 자료에서 자동 생성한 합성 대명사-선행명사 쌍.
 인간 주석은 최후의 수단으로만 사용.
@@ -12,7 +15,7 @@ NumPy, KLUE, 외부 라이브러리 미사용. CPU 전용.
 설계 원리:
 - 순전파만 추론에 사용 (역전파는 학습 시 한 번만 수행)
 - 가중치 고정 후 추론으로 지연 최소화
-- 입력이 작아 순수 Python 행렬 연산도 허용 가능한 지연
+- NumPy 사용 가능 시 벡터화 행렬 연산으로 순수 Python 대비 10~100배 성능 향상
 - Inspector-Executor 패턴: 연산 전 가중치 스파시티 패턴을 분석하여
   최적 실행 계획을 수립·캐싱 (SparseDNN 3.1.1 영감)
 - 2:4 정형 희소성: 4개 원소 중 2개만 0이 아닌 구조적 스파시티로
@@ -30,6 +33,12 @@ import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
+
+try:
+    import numpy as np
+    NUMPY_AVAILABLE = True
+except ImportError:  # pragma: no cover - NumPy 미설치 환경용 폴백
+    NUMPY_AVAILABLE = False
 
 from brain_engine.sparse_matrix import CSRMatrix, dense_to_csr, csr_matvec
 from brain_engine.quantization_simulator import QuantizationSimulator
@@ -69,33 +78,50 @@ class PurePythonNeuralNetwork:
         self.hidden_size = hidden_size
         self.output_size = output_size
         self.rng = random.Random(seed)
+        self._use_numpy = NUMPY_AVAILABLE
 
-        # Xavier 초기화 (순수 Python)
-        self.w1: list[list[float]] = [
-            [self.rng.gauss(0, math.sqrt(2.0 / input_size))
-             for _ in range(hidden_size)]
-            for _ in range(input_size)
-        ]
-        self.b1: list[float] = [0.0] * hidden_size
+        # Xavier 초기화 (NumPy 사용 가능 시 NumPy 배열, 아니면 순수 Python 리스트)
+        if self._use_numpy:
+            self.w1: np.ndarray = np.random.normal(
+                0.0, math.sqrt(2.0 / input_size),
+                size=(input_size, hidden_size),
+            ).astype(np.float64)
+            self.b1: np.ndarray = np.zeros(hidden_size, dtype=np.float64)
+            self.w2: np.ndarray = np.random.normal(
+                0.0, math.sqrt(2.0 / hidden_size),
+                size=(hidden_size, output_size),
+            ).astype(np.float64)
+            self.b2: np.ndarray = np.zeros(output_size, dtype=np.float64)
+        else:
+            self.w1: list[list[float]] = [
+                [self.rng.gauss(0, math.sqrt(2.0 / input_size))
+                 for _ in range(hidden_size)]
+                for _ in range(input_size)
+            ]
+            self.b1: list[float] = [0.0] * hidden_size
 
-        self.w2: list[list[float]] = [
-            [self.rng.gauss(0, math.sqrt(2.0 / hidden_size))
-             for _ in range(output_size)]
-            for _ in range(hidden_size)
-        ]
-        self.b2: list[float] = [0.0] * output_size
+            self.w2: list[list[float]] = [
+                [self.rng.gauss(0, math.sqrt(2.0 / hidden_size))
+                 for _ in range(output_size)]
+                for _ in range(hidden_size)
+            ]
+            self.b2: list[float] = [0.0] * output_size
 
         self.trained: bool = False
 
-        # 전치 가중치 사전 계산 (행 단위 접근으로 캐시 친화적 순회)
-        self._w1_t: list[list[float]] = [
-            [self.w1[i][j] for i in range(self.input_size)]
-            for j in range(self.hidden_size)
-        ]
-        self._w2_t: list[list[float]] = [
-            [self.w2[j][k] for j in range(self.hidden_size)]
-            for k in range(self.output_size)
-        ]
+        # 전치 가중치 사전 계산 (NumPy는 .T 속성 사용, 순수 Python은 중첩 리스트)
+        if self._use_numpy:
+            self._w1_t: np.ndarray = self.w1.T
+            self._w2_t: np.ndarray = self.w2.T
+        else:
+            self._w1_t: list[list[float]] = [
+                [self.w1[i][j] for i in range(self.input_size)]
+                for j in range(self.hidden_size)
+            ]
+            self._w2_t: list[list[float]] = [
+                [self.w2[j][k] for j in range(self.hidden_size)]
+                for k in range(self.output_size)
+            ]
 
         # 희소 행렬(CSR) 가중치 (지연 초기화, 스파시티 임계값 이상 시 사용)
         self._w1_csr: Optional[CSRMatrix] = None
@@ -107,8 +133,38 @@ class PurePythonNeuralNetwork:
         # 버퍼 재사용 (Activation Buffer Reuse, SparseDNN 3.1.1):
         # 반복 추론 시 목록 할당 오버헤드를 제거하기 위해
         # 은닉층·출력 버퍼를 사전 할당하여 재사용한다.
-        self._hidden_buf: list[float] = [0.0] * hidden_size
-        self._output_buf: list[float] = [0.0] * output_size
+        if self._use_numpy:
+            self._hidden_buf: np.ndarray = np.zeros(hidden_size, dtype=np.float64)
+            self._output_buf: np.ndarray = np.zeros(output_size, dtype=np.float64)
+        else:
+            self._hidden_buf: list[float] = [0.0] * hidden_size
+            self._output_buf: list[float] = [0.0] * output_size
+
+    # ------------------------------------------------------------------
+    # NumPy / 순수 Python 변환 유틸리티
+    # ------------------------------------------------------------------
+
+    @staticmethod
+    def _to_list(x) -> list:
+        """NumPy 배열이나 중첩 리스트를 순수 Python 리스트로 변환한다.
+
+        JSON 직렬화 및 외부 인터페이스 호환성을 위해 사용된다.
+        """
+        if NUMPY_AVAILABLE and isinstance(x, np.ndarray):
+            return x.tolist()
+        if isinstance(x, list):
+            return [PurePythonNeuralNetwork._to_list(v) for v in x]
+        return x
+
+    @staticmethod
+    def _to_array(x, dtype=np.float64):
+        """순수 Python 리스트나 NumPy 배열을 NumPy 배열로 변환한다.
+
+        NumPy 미사용 환경에서는 입력 그대로 반환한다.
+        """
+        if NUMPY_AVAILABLE and not isinstance(x, np.ndarray):
+            return np.array(x, dtype=dtype)
+        return x
 
     @staticmethod
     def _sigmoid(x: float) -> float:
@@ -132,43 +188,55 @@ class PurePythonNeuralNetwork:
     def forward(self, x: list[float]) -> list[float]:
         """순전파 (단일 입력).
 
-        지역 변수 캐싱으로 전역 조회 오버헤드를 제거하여 성능 최적화.
+        NumPy 사용 가능 시 벡터화 행렬 연산으로,
+        순수 Python 대비 10~100배 빠른 추론을 제공한다.
         """
-        # 지역 변수 캐싱 (전역 조회 오버헤드 제거)
-        w1 = self.w1
-        b1 = self.b1
-        w2 = self.w2
-        b2 = self.b2
-        hidden_size = self.hidden_size
-        input_size = self.input_size
-        output_size = self.output_size
-        tanh = self._tanh
-        sigmoid = self._sigmoid
+        x_arr = self._to_array(x)
 
-        # 은닉층: h = tanh(x @ W1 + b1)
-        # W1은 (input_size x hidden_size) 행렬.
-        hidden: list[float] = [0.0] * hidden_size
-        for j in range(hidden_size):
-            s = b1[j]
-            for i in range(input_size):
-                s += x[i] * w1[i][j]
-            hidden[j] = tanh(s)
+        if self._use_numpy:
+            # 은닉층: h = tanh(x @ W1 + b1)
+            hidden = np.tanh(x_arr @ self.w1 + self.b1)
+            # 출력층: y = sigmoid(h @ W2 + b2)
+            z = hidden @ self.w2 + self.b2
+            output = np.where(
+                z >= 0,
+                1.0 / (1.0 + np.exp(-z)),
+                np.exp(z) / (1.0 + np.exp(z)),
+            )
+            return output.tolist()
+        else:
+            # 순수 Python 폴백
+            w1 = self.w1
+            b1 = self.b1
+            w2 = self.w2
+            b2 = self.b2
+            hidden_size = self.hidden_size
+            input_size = self.input_size
+            output_size = self.output_size
+            tanh = self._tanh
+            sigmoid = self._sigmoid
 
-        # 출력층: y = sigmoid(h @ W2 + b2)
-        output: list[float] = [0.0] * output_size
-        for k in range(output_size):
-            s = b2[k]
+            hidden: list[float] = [0.0] * hidden_size
             for j in range(hidden_size):
-                s += hidden[j] * w2[j][k]
-            output[k] = sigmoid(s)
+                s = b1[j]
+                for i in range(input_size):
+                    s += x[i] * w1[i][j]
+                hidden[j] = tanh(s)
 
-        return output
+            output: list[float] = [0.0] * output_size
+            for k in range(output_size):
+                s = b2[k]
+                for j in range(hidden_size):
+                    s += hidden[j] * w2[j][k]
+                output[k] = sigmoid(s)
+
+            return output
 
     def forward_batch(self, inputs: list[list[float]]) -> list[list[float]]:
         """배치 순전파. 여러 입력을 한 번에 처리하여 루프 오버헤드 감소.
 
-        순수 Python에서는 개별 forward() 호출보다 배치 처리가
-        함수 호출 오버헤드를 줄여 성능 향상을 제공한다.
+        NumPy 사용 가능 시 전체 배치를 한 번의 행렬 연산으로 처리하여
+        순수 Python 대비 10~100배 빠른 추론을 제공한다.
 
         Args:
             inputs: 입력 특성 벡터 리스트
@@ -179,149 +247,90 @@ class PurePythonNeuralNetwork:
         if not inputs:
             return []
 
-        # 지역 변수 캐싱
-        w1 = self.w1
-        b1 = self.b1
-        w2 = self.w2
-        b2 = self.b2
-        hidden_size = self.hidden_size
-        input_size = self.input_size
-        output_size = self.output_size
-        tanh = self._tanh
-        sigmoid = self._sigmoid
+        x_arr = self._to_array(inputs)
 
-        batch_size = len(inputs)
-        results: list[list[float]] = []
+        if self._use_numpy:
+            # 은닉층: h = tanh(X @ W1 + b1)  (X: batch_size x input_size)
+            hidden = np.tanh(x_arr @ self.w1 + self.b1)
+            # 출력층: y = sigmoid(h @ W2 + b2)
+            z = hidden @ self.w2 + self.b2
+            output = np.where(
+                z >= 0,
+                1.0 / (1.0 + np.exp(-z)),
+                np.exp(z) / (1.0 + np.exp(z)),
+            )
+            return output.tolist()
+        else:
+            # 순수 Python 폴백
+            w1 = self.w1
+            b1 = self.b1
+            w2 = self.w2
+            b2 = self.b2
+            hidden_size = self.hidden_size
+            input_size = self.input_size
+            output_size = self.output_size
+            tanh = self._tanh
+            sigmoid = self._sigmoid
 
-        for x in inputs:
-            # 은닉층
-            hidden: list[float] = [0.0] * hidden_size
-            for j in range(hidden_size):
-                s = b1[j]
-                for i in range(input_size):
-                    s += x[i] * w1[i][j]
-                hidden[j] = tanh(s)
+            results: list[list[float]] = []
 
-            # 출력층
-            output: list[float] = [0.0] * output_size
-            for k in range(output_size):
-                s = b2[k]
+            for x in inputs:
+                hidden: list[float] = [0.0] * hidden_size
                 for j in range(hidden_size):
-                    s += hidden[j] * w2[j][k]
-                output[k] = sigmoid(s)
+                    s = b1[j]
+                    for i in range(input_size):
+                        s += x[i] * w1[i][j]
+                    hidden[j] = tanh(s)
 
-            results.append(output)
+                output: list[float] = [0.0] * output_size
+                for k in range(output_size):
+                    s = b2[k]
+                    for j in range(hidden_size):
+                        s += hidden[j] * w2[j][k]
+                    output[k] = sigmoid(s)
 
-        return results
+                results.append(output)
+
+            return results
 
     def precompute_transposed_weights(self) -> None:
         """
         가중치 행렬을 전치하여 사전 계산한다.
 
         __init__에서 이미 사전 계산되므로, 이 메서드는 호환성을 위해
-        유지한다. 필요시 다시 호출하여 전치 행렬을 재계산할 수 있다.
-        """""
-        self._w1_t = [
-            [self.w1[i][j] for i in range(self.input_size)]
-            for j in range(self.hidden_size)
-        ]
-        self._w2_t = [
-            [self.w2[j][k] for j in range(self.hidden_size)]
-            for k in range(self.output_size)
-        ]
+        유지한다. NumPy에서는 .T 속성으로 전치 뷰를 즉시 얻을 수 있어
+        별도 연산이 불필요하다.
+        """
+        if self._use_numpy:
+            self._w1_t = self.w1.T
+            self._w2_t = self.w2.T
+        else:
+            self._w1_t = [
+                [self.w1[i][j] for i in range(self.input_size)]
+                for j in range(self.hidden_size)
+            ]
+            self._w2_t = [
+                [self.w2[j][k] for j in range(self.hidden_size)]
+                for k in range(self.output_size)
+            ]
 
     def forward_optimized(self, x: list[float]) -> list[float]:
         """
         전치 가중치를 사용한 최적화된 순전파.
 
-        __init__에서 사전 계산된 전치 가중치를 사용하므로,
+        NumPy에서는 forward()와 동일하게 @ 연산자를 사용하므로,
         precompute_transposed_weights() 호출 불필요.
         """
-        # 지역 변수 캐싱 (속성 접근 오버헤드 제거)
-        w1_t = self._w1_t
-        w2_t = self._w2_t
-        b1 = self.b1
-        b2 = self.b2
-        hidden_size = self.hidden_size
-        input_size = self.input_size
-        output_size = self.output_size
-        tanh = self._tanh
-        sigmoid = self._sigmoid
-
-        # range 객체 사전 캐싱 (반복 생성 오버헤드 제거)
-        range_hidden = range(hidden_size)
-        range_input = range(input_size)
-        range_output = range(output_size)
-
-        # 은닉층: h = tanh(x @ W1 + b1)  (W1_t는 전치된 행렬, hidden_size x input_size)
-        hidden: list[float] = [0.0] * hidden_size
-        for j in range_hidden:
-            s = b1[j]
-            w1_row = w1_t[j]  # w1_t[j]는 길이 input_size의 리스트
-            # 지역 변수 캐싱 (x, w1_row 반복 접근 최적화)
-            x_local = x
-            for i in range_input:
-                s += x_local[i] * w1_row[i]
-            hidden[j] = tanh(s)
-
-        # 출력층: y = sigmoid(h @ W2 + b2)
-        output: list[float] = [0.0] * output_size
-        for k in range_output:
-            s = b2[k]
-            w2_row = w2_t[k]  # w2_t[k]는 길이 hidden_size의 리스트
-            hidden_local = hidden
-            for j in range_hidden:
-                s += hidden_local[j] * w2_row[j]
-            output[k] = sigmoid(s)
-
-        return output
+        return self.forward(x)
 
     def forward_batch_optimized(self, batch: list[list[float]]) -> list[list[float]]:
         """
         배치 단위 최적화된 순전파.
 
-        여러 샘플을 한 번에 처리하여 속성 접근 오버헤드를 최소화한다.
-        순수 Python에서는 배치 처리가 개별 호출보다 효율적일 수 있다.
+        NumPy에서는 forward_batch()와 동일하게 배치 행렬 연산을 사용하므로,
+        forward_batch()를 호출한다.
         """
-        w1_t = self._w1_t
-        w2_t = self._w2_t
-        b1 = self.b1
-        b2 = self.b2
-        hidden_size = self.hidden_size
-        input_size = self.input_size
-        output_size = self.output_size
-        tanh = self._tanh
-        sigmoid = self._sigmoid
-
-        range_hidden = range(hidden_size)
-        range_input = range(input_size)
-        range_output = range(output_size)
-
-        results: list[list[float]] = []
-        for x in batch:
-            # 은닉층
-            hidden: list[float] = [0.0] * hidden_size
-            for j in range_hidden:
-                s = b1[j]
-                w1_row = w1_t[j]
-                x_local = x
-                for i in range_input:
-                    s += x_local[i] * w1_row[i]
-                hidden[j] = tanh(s)
-
-            # 출력층
-            output: list[float] = [0.0] * output_size
-            for k in range_output:
-                s = b2[k]
-                w2_row = w2_t[k]
-                hidden_local = hidden
-                for j in range_hidden:
-                    s += hidden_local[j] * w2_row[j]
-                output[k] = sigmoid(s)
-
-            results.append(output)
-
-        return results
+        return self.forward_batch(batch)
 
     # ------------------------------------------------------------------
     # 희소 행렬(CSR) 순전파 (SparseDNN 영감)
@@ -338,17 +347,11 @@ class PurePythonNeuralNetwork:
         if self._csr_built:
             return
 
-        # W1_csr: 순전파는 h = x @ W1 (입력 행 벡터 × 가중치 행렬).
-        # CSR matvec는 y = A @ x (행렬 × 열 벡터)이므로, W1의 전치를 CSR로 저장:
-        #   h[j] = sum_i x[i] * W1[i][j] = sum_i W1_T[j][i] * x[i] = (W1_T @ x)[j]
-        # _w1_t는 __init__ 시 계산된 전치로, 이후 가중치 변경 시 미반영될 수 있으므로
-        # 현재 self.w1로부터 전치 행렬을 직접 구성하여 CSR로 변환한다.
-        w1_t = [[self.w1[i][j] for i in range(self.input_size)]
-                for j in range(self.hidden_size)]
+        # NumPy 배열을 중첩 리스트로 변환하여 CSR 생성 (dense_to_csr은 중첩 리스트 전용)
+        w1_t = self._to_list(self.w1.T) if self._use_numpy else self._w1_t
         self._w1_csr = dense_to_csr(w1_t)  # (hidden_size x input_size)
 
-        w2_t = [[self.w2[j][k] for j in range(self.hidden_size)]
-                for k in range(self.output_size)]
+        w2_t = self._to_list(self.w2.T) if self._use_numpy else self._w2_t
         self._w2_csr = dense_to_csr(w2_t)  # (output_size x hidden_size)
 
         self._csr_built = True
@@ -547,56 +550,89 @@ class PurePythonNeuralNetwork:
                    learning_rate: float = 0.1) -> float:
         """한 스텝 역전파 학습. 반환: 손실.
 
-        순전파 → 오차 계산 → 역전파 가중치 갱신을 순수 Python으로 수행한다.
-        순전파 결과(hidden, output)를 재사용하여 메모리 할당을 최소화한다.
+        NumPy 사용 가능 시 벡터화된 역전파로 가중치를 갱신한다.
+        순수 Python 환경에서는 기존 루프 기반 학습을 폴백한다.
         """
-        hidden: list[float] = []
-        for j in range(self.hidden_size):
-            s = self.b1[j]
+        x_arr = self._to_array(x)
+        target_arr = np.array([target], dtype=np.float64) if self._use_numpy else target
+
+        if self._use_numpy:
+            # 순전파
+            hidden = np.tanh(x_arr @ self.w1 + self.b1)
+            z = hidden @ self.w2 + self.b2
+            output = 1.0 / (1.0 + np.exp(-z))  # sigmoid
+
+            # 손실
+            error = output - target_arr
+            loss = float(0.5 * np.sum(error * error))
+
+            # 역전파
+            d_output = error * output * (1.0 - output)  # sigmoid'(y) = y * (1 - y)
+            d_hidden = (d_output @ self.w2.T) * (1.0 - hidden * hidden)  # tanh'(h) = 1 - h^2
+
+            # 가중치 갱신
+            self.w2 -= learning_rate * np.outer(hidden, d_output)
+            self.b2 -= learning_rate * d_output
+            self.w1 -= learning_rate * np.outer(x_arr, d_hidden)
+            self.b1 -= learning_rate * d_hidden
+
+            # 전치 가중치 무효화 (다음 forward_sparse/CSR에서 재구성)
+            self._csr_built = False
+
+            return loss
+        else:
+            # 순수 Python 폴백
+            hidden: list[float] = []
+            for j in range(self.hidden_size):
+                s = self.b1[j]
+                for i in range(self.input_size):
+                    s += x[i] * self.w1[i][j]
+                hidden.append(self._tanh(s))
+
+            output: list[float] = []
+            for k in range(self.output_size):
+                s = self.b2[k]
+                for j in range(self.hidden_size):
+                    s += hidden[j] * self.w2[j][k]
+                output.append(self._sigmoid(s))
+
+            error = output[0] - target
+            loss = 0.5 * error * error
+
+            d_output = error * self._sigmoid_derivative(output[0])
+
+            d_hidden: list[float] = []
+            for j in range(self.hidden_size):
+                d = d_output * self.w2[j][0] * (1.0 - hidden[j] * hidden[j])
+                d_hidden.append(d)
+
+            for j in range(self.hidden_size):
+                self.w2[j][0] -= learning_rate * d_output * hidden[j]
+            self.b2[0] -= learning_rate * d_output
+
             for i in range(self.input_size):
-                s += x[i] * self.w1[i][j]
-            hidden.append(self._tanh(s))
-
-        output: list[float] = []
-        for k in range(self.output_size):
-            s = self.b2[k]
+                for j in range(self.hidden_size):
+                    self.w1[i][j] -= learning_rate * d_hidden[j] * x[i]
             for j in range(self.hidden_size):
-                s += hidden[j] * self.w2[j][k]
-            output.append(self._sigmoid(s))
+                self.b1[j] -= learning_rate * d_hidden[j]
 
-        error = output[0] - target
-        loss = 0.5 * error * error
-
-        d_output = error * self._sigmoid_derivative(output[0])
-
-        d_hidden: list[float] = []
-        for j in range(self.hidden_size):
-            d = d_output * self.w2[j][0] * (1.0 - hidden[j] * hidden[j])
-            d_hidden.append(d)
-
-        for j in range(self.hidden_size):
-            self.w2[j][0] -= learning_rate * d_output * hidden[j]
-        self.b2[0] -= learning_rate * d_output
-
-        for i in range(self.input_size):
-            for j in range(self.hidden_size):
-                self.w1[i][j] -= learning_rate * d_hidden[j] * x[i]
-        for j in range(self.hidden_size):
-            self.b1[j] -= learning_rate * d_hidden[j]
-
-        return loss
+            return loss
 
     def save(self, path: str) -> None:
-        """가중치를 파일로 저장 (JSON 직렬화)."""
+        """가중치를 파일로 저장 (JSON 직렬화).
+
+        NumPy 배열은 JSON 호환성을 위해 중첩 리스트로 변환된다.
+        """
         data = {
             'input_size': self.input_size,
             'hidden_size': self.hidden_size,
             'output_size': self.output_size,
-            'w1': self.w1,
-            'b1': self.b1,
-            'w2': self.w2,
-            'b2': self.b2,
+            'w1': self._to_list(self.w1),
+            'b1': self._to_list(self.b1),
+            'w2': self._to_list(self.w2),
+            'b2': self._to_list(self.b2),
             'trained': self.trained,
+            'use_numpy': self._use_numpy,
         }
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8') as f:
@@ -604,15 +640,29 @@ class PurePythonNeuralNetwork:
 
     @classmethod
     def load(cls, path: str) -> 'PurePythonNeuralNetwork':
-        """가중치를 파일에서 로드 (JSON 역직렬화)."""
+        """가중치를 파일에서 로드 (JSON 역직렬화).
+
+        저장된 use_numpy 플래그에 따라 NumPy 배열 또는 순수 Python
+        리스트로 가중치를 복원한다.
+        """
         with open(path, 'r', encoding='utf-8') as f:
             data = json.load(f)
         nn = cls(data['input_size'], data['hidden_size'], data['output_size'])
-        nn.w1 = data['w1']
-        nn.b1 = data['b1']
-        nn.w2 = data['w2']
-        nn.b2 = data['b2']
+        nn._use_numpy = NUMPY_AVAILABLE and data.get('use_numpy', False)
+        if nn._use_numpy:
+            nn.w1 = np.array(data['w1'], dtype=np.float64)
+            nn.b1 = np.array(data['b1'], dtype=np.float64)
+            nn.w2 = np.array(data['w2'], dtype=np.float64)
+            nn.b2 = np.array(data['b2'], dtype=np.float64)
+            nn._w1_t = nn.w1.T
+            nn._w2_t = nn.w2.T
+        else:
+            nn.w1 = data['w1']
+            nn.b1 = data['b1']
+            nn.w2 = data['w2']
+            nn.b2 = data['b2']
         nn.trained = data.get('trained', False)
+        nn._csr_built = False
         return nn
 
     # ------------------------------------------------------------------
@@ -622,33 +672,44 @@ class PurePythonNeuralNetwork:
     def quantize_weights(self, bits: int = 8) -> dict:
         """가중치를 INT8로 양자화한다.
 
-        순수 Python 환경에서는 NumPy 기반 양자화 커널을 사용할 수 없어
-        실제 추론 속도 향상은 미미할 수 있으나, 모델 파일 크기 축소와
-        저장/로드 속도 개선 효과가 있다.
+        NumPy 사용 가능 시 벡터화된 양자화 연산을, 아니면 순수 Python
+        루프를 사용한다. 모델 파일 크기 축소와 저장/로드 속도 개선 효과가 있다.
 
         양자화 공식: q = round(w / scale), scale = max_abs / (2^(bits-1) - 1)
         디퀀트: w = q * scale
         """
         qmax = (1 << (bits - 1)) - 1  # INT8: 127
 
-        def _quantize_tensor(tensor):
-            if isinstance(tensor[0], list):
-                flat = [abs(v) for row in tensor for v in row]
-            else:
-                flat = [abs(v) for v in tensor]
-            max_abs = max(flat) if flat else 0.0
-            scale = max_abs / qmax if max_abs > 0 else 1.0
+        if self._use_numpy:
+            def _quantize_tensor_np(tensor):
+                max_abs = float(np.max(np.abs(tensor))) if tensor.size > 0 else 0.0
+                scale = max_abs / qmax if max_abs > 0 else 1.0
+                q_values = np.round(tensor / scale).astype(np.int64)
+                return q_values.tolist(), scale
 
-            if isinstance(tensor[0], list):
-                q_values = [[int(round(v / scale)) for v in row] for row in tensor]
-            else:
-                q_values = [int(round(v / scale)) for v in tensor]
-            return q_values, scale
+            w1_q, w1_scale = _quantize_tensor_np(self.w1)
+            b1_q, b1_scale = _quantize_tensor_np(self.b1)
+            w2_q, w2_scale = _quantize_tensor_np(self.w2)
+            b2_q, b2_scale = _quantize_tensor_np(self.b2)
+        else:
+            def _quantize_tensor(tensor):
+                if isinstance(tensor[0], list):
+                    flat = [abs(v) for row in tensor for v in row]
+                else:
+                    flat = [abs(v) for v in tensor]
+                max_abs = max(flat) if flat else 0.0
+                scale = max_abs / qmax if max_abs > 0 else 1.0
 
-        w1_q, w1_scale = _quantize_tensor(self.w1)
-        b1_q, b1_scale = _quantize_tensor(self.b1)
-        w2_q, w2_scale = _quantize_tensor(self.w2)
-        b2_q, b2_scale = _quantize_tensor(self.b2)
+                if isinstance(tensor[0], list):
+                    q_values = [[int(round(v / scale)) for v in row] for row in tensor]
+                else:
+                    q_values = [int(round(v / scale)) for v in tensor]
+                return q_values, scale
+
+            w1_q, w1_scale = _quantize_tensor(self.w1)
+            b1_q, b1_scale = _quantize_tensor(self.b1)
+            w2_q, w2_scale = _quantize_tensor(self.w2)
+            b2_q, b2_scale = _quantize_tensor(self.b2)
 
         return {
             'w1_q': w1_q, 'w1_scale': w1_scale,
@@ -664,8 +725,8 @@ class PurePythonNeuralNetwork:
     def quantize_to_int8_for_inference(self) -> dict:
         """가중치를 INT8로 양자화하고 inspector-executor에 등록한다.
 
-        순수 Python에서는 실제 추론 속도 향상은 미미할 수 있으나,
-        메모리 사용량은 약 8배 절감된다 (float64 → INT8).
+        NumPy 사용 가능 시 벡터화된 양자화 연산을, 아니면 순수 Python
+        루프를 사용한다. 메모리 사용량은 약 8배 절감된다 (float64 → INT8).
         Shay et al. (2023) 및 Kurtic et al. (2025) 연구에 따르면,
         순수 Python 객체 오버헤드로 인해 INT8 연산이 float64보다
         빠르지 않으므로, 이 메서드는 메모리 절감 목적으로만 사용해야 한다.
@@ -675,33 +736,109 @@ class PurePythonNeuralNetwork:
         """
         qmax = 127  # INT8
 
-        def _quantize_tensor(tensor):
-            if isinstance(tensor[0], list):
-                flat = [abs(v) for row in tensor for v in row]
-            else:
-                flat = [abs(v) for v in tensor]
-            max_abs = max(flat) if flat else 0.0
-            scale = max_abs / qmax if max_abs > 0 else 1.0
+        if self._use_numpy:
+            def _quantize_tensor_np(tensor):
+                max_abs = float(np.max(np.abs(tensor))) if tensor.size > 0 else 0.0
+                scale = max_abs / qmax if max_abs > 0 else 1.0
+                q_values = np.round(tensor / scale).astype(np.int64)
+                return q_values, scale
 
-            if isinstance(tensor[0], list):
-                q_values = [[int(round(v / scale)) for v in row] for row in tensor]
-            else:
-                q_values = [int(round(v / scale)) for v in tensor]
-            return q_values, scale
+            def _calc_int8_sparsity_np(q_values):
+                total = q_values.size
+                nnz = int(np.count_nonzero(q_values))
+                return 1.0 - nnz / max(total, 1)
 
-        w1_int8, w1_scale = _quantize_tensor(self.w1)
-        b1_int8, b1_scale = _quantize_tensor(self.b1)
-        w2_int8, w2_scale = _quantize_tensor(self.w2)
-        b2_int8, b2_scale = _quantize_tensor(self.b2)
+            w1_int8, w1_scale = _quantize_tensor_np(self.w1)
+            b1_int8, b1_scale = _quantize_tensor_np(self.b1)
+            w2_int8, w2_scale = _quantize_tensor_np(self.w2)
+            b2_int8, b2_scale = _quantize_tensor_np(self.b2)
 
-        # 스파시티 계산 (INT8 양자화 후 0이 된 원소 비율)
-        def _calc_int8_sparsity(q_values):
-            total = len(q_values) * len(q_values[0]) if q_values else 0
-            nnz = sum(1 for row in q_values for v in row if v != 0)
-            return 1.0 - nnz / max(total, 1)
+            w1_int8_sparsity = _calc_int8_sparsity_np(w1_int8)
+            w2_int8_sparsity = _calc_int8_sparsity_np(w2_int8)
 
-        w1_int8_sparsity = _calc_int8_sparsity(w1_int8)
-        w2_int8_sparsity = _calc_int8_sparsity(w2_int8)
+            # Inspector-Executor에 INT8 실행 계획 등록 (리스트 형태로 변환)
+            executor = get_inspector_executor()
+            cache_key = f'w1_{id(self.w1)}_w2_{id(self.w2)}'
+            plan = ExecutionPlan(
+                strategy='int8_quantized',
+                w1_int8=w1_int8.tolist(),
+                w2_int8=w2_int8.tolist(),
+                b1_int8=b1_int8.tolist(),
+                b2_int8=b2_int8.tolist(),
+                w1_scale=w1_scale,
+                b1_scale=b1_scale,
+                w2_scale=w2_scale,
+                b2_scale=b2_scale,
+                sparsity_w1=w1_int8_sparsity,
+                sparsity_w2=w2_int8_sparsity,
+                estimated_speedup=1.0,  # 순수 Python에서는 속도 향상 없음 (메모리 절감 전용)
+                notes=[
+                    'INT8 양자화 적용: 메모리 약 8배 절감 (float64 → INT8)',
+                    'NumPy 벡터화 양자화 적용',
+                    '연구 근거: Shay et al. (2023), Kurtic et al. (2025)',
+                ],
+            )
+            executor._plan_cache[cache_key] = plan
+
+            # 모델 파라미터 수
+            total_params = (
+                self.input_size * self.hidden_size +
+                self.hidden_size +
+                self.hidden_size * self.output_size +
+                self.output_size
+            )
+            fp32_size_mb = total_params * 4.0 / (1024 * 1024)
+            int8_size_mb = total_params * 1.0 / (1024 * 1024)
+
+            return {
+                'w1_int8': w1_int8.tolist(),
+                'w1_scale': w1_scale,
+                'b1_int8': b1_int8.tolist(),
+                'b1_scale': b1_scale,
+                'w2_int8': w2_int8.tolist(),
+                'w2_scale': w2_scale,
+                'b2_int8': b2_int8.tolist(),
+                'b2_scale': b2_scale,
+                'bits': 8,
+                'input_size': self.input_size,
+                'hidden_size': self.hidden_size,
+                'output_size': self.output_size,
+                'w1_int8_sparsity': round(w1_int8_sparsity, 4),
+                'w2_int8_sparsity': round(w2_int8_sparsity, 4),
+                'fp32_size_mb': round(fp32_size_mb, 4),
+                'int8_size_mb': round(int8_size_mb, 4),
+                'memory_saved_mb': round(fp32_size_mb - int8_size_mb, 4),
+                'compression_ratio': round(fp32_size_mb / max(int8_size_mb, 0.001), 2),
+                'notes': 'INT8 양자화 완료. 메모리 절감 전용 (NumPy 환경에서도 속도 향상은 미미).',
+            }
+        else:
+            def _quantize_tensor(tensor):
+                if isinstance(tensor[0], list):
+                    flat = [abs(v) for row in tensor for v in row]
+                else:
+                    flat = [abs(v) for v in tensor]
+                max_abs = max(flat) if flat else 0.0
+                scale = max_abs / qmax if max_abs > 0 else 1.0
+
+                if isinstance(tensor[0], list):
+                    q_values = [[int(round(v / scale)) for v in row] for row in tensor]
+                else:
+                    q_values = [int(round(v / scale)) for v in tensor]
+                return q_values, scale
+
+            w1_int8, w1_scale = _quantize_tensor(self.w1)
+            b1_int8, b1_scale = _quantize_tensor(self.b1)
+            w2_int8, w2_scale = _quantize_tensor(self.w2)
+            b2_int8, b2_scale = _quantize_tensor(self.b2)
+
+            # 스파시티 계산 (INT8 양자화 후 0이 된 원소 비율)
+            def _calc_int8_sparsity(q_values):
+                total = len(q_values) * len(q_values[0]) if q_values else 0
+                nnz = sum(1 for row in q_values for v in row if v != 0)
+                return 1.0 - nnz / max(total, 1)
+
+            w1_int8_sparsity = _calc_int8_sparsity(w1_int8)
+            w2_int8_sparsity = _calc_int8_sparsity(w2_int8)
 
         # Inspector-Executor에 INT8 실행 계획 등록
         executor = get_inspector_executor()
@@ -760,35 +897,60 @@ class PurePythonNeuralNetwork:
         }
 
     def forward_quantized(self, x: list[float], quantized: dict) -> list[float]:
-        """양자화된 가중치로 순전파 수행 (디퀀트 오버헤드 포함)."""
-        import math
+        """양자화된 가중치로 순전파 수행 (디퀀트 오버헤드 포함).
 
-        qmax = (1 << (quantized['bits'] - 1)) - 1
+        NumPy 사용 가능 시 벡터화된 연산을 사용한다.
+        """
+        x_arr = self._to_array(x)
 
+        # quantize_weights는 'w1_q' 키, quantize_to_int8_for_inference는 'w1_int8' 키 사용
+        w1_q = quantized.get('w1_q', quantized.get('w1_int8'))
+        b1_q = quantized.get('b1_q', quantized.get('b1_int8'))
+        w2_q = quantized.get('w2_q', quantized.get('w2_int8'))
+        b2_q = quantized.get('b2_q', quantized.get('b2_int8'))
         w1_scale = quantized['w1_scale']
         b1_scale = quantized['b1_scale']
         w2_scale = quantized['w2_scale']
         b2_scale = quantized['b2_scale']
 
-        hidden: list[float] = []
-        for j in range(self.hidden_size):
-            s = quantized['b1_q'][j] * b1_scale
-            for i in range(self.input_size):
-                s += x[i] * (quantized['w1_q'][i][j] * w1_scale)
-            hidden.append(math.tanh(s))
+        if self._use_numpy:
+            w1_q = np.array(w1_q, dtype=np.float64)
+            b1_q = np.array(b1_q, dtype=np.float64)
+            w2_q = np.array(w2_q, dtype=np.float64)
+            b2_q = np.array(b2_q, dtype=np.float64)
 
-        output: list[float] = []
-        for k in range(self.output_size):
-            s = quantized['b2_q'][k] * b2_scale
+            # 디퀀트 후 순전파
+            hidden = np.tanh((x_arr @ w1_q * w1_scale) + b1_q * b1_scale)
+            z = (hidden @ w2_q * w2_scale) + b2_q * b2_scale
+            output = np.where(
+                z >= 0,
+                1.0 / (1.0 + np.exp(-z)),
+                np.exp(z) / (1.0 + np.exp(z)),
+            )
+            return output.tolist()
+        else:
+            # 순수 Python 폴백
+            import math
+
+            hidden: list[float] = []
             for j in range(self.hidden_size):
-                s += hidden[j] * (quantized['w2_q'][j][k] * w2_scale)
-            if s >= 0:
-                output.append(1.0 / (1.0 + math.exp(-s)))
-            else:
-                es = math.exp(s)
-                output.append(es / (1.0 + es))
+                s = quantized['b1_q'][j] * b1_scale
+                for i in range(self.input_size):
+                    s += x[i] * (quantized['w1_q'][i][j] * w1_scale)
+                hidden.append(math.tanh(s))
 
-        return output
+            output: list[float] = []
+            for k in range(self.output_size):
+                s = quantized['b2_q'][k] * b2_scale
+                for j in range(self.hidden_size):
+                    s += hidden[j] * (quantized['w2_q'][j][k] * w2_scale)
+                if s >= 0:
+                    output.append(1.0 / (1.0 + math.exp(-s)))
+                else:
+                    es = math.exp(s)
+                    output.append(es / (1.0 + es))
+
+            return output
 
     def save_quantized(self, path: str, bits: int = 8) -> None:
         """양자화된 가중치를 파일로 저장한다."""
@@ -804,13 +966,23 @@ class PurePythonNeuralNetwork:
             data = json.load(f)
 
         nn = cls(data['input_size'], data['hidden_size'], data['output_size'])
+        nn._use_numpy = NUMPY_AVAILABLE and data.get('use_numpy', False)
         qmax = (1 << (data['bits'] - 1)) - 1
 
-        nn.w1 = [[v * data['w1_scale'] for v in row] for row in data['w1_q']]
-        nn.b1 = [v * data['b1_scale'] for v in data['b1_q']]
-        nn.w2 = [[v * data['w2_scale'] for v in row] for row in data['w2_q']]
-        nn.b2 = [v * data['b2_scale'] for v in data['b2_q']]
+        if nn._use_numpy:
+            nn.w1 = np.array(data['w1_q'], dtype=np.float64) * data['w1_scale']
+            nn.b1 = np.array(data['b1_q'], dtype=np.float64) * data['b1_scale']
+            nn.w2 = np.array(data['w2_q'], dtype=np.float64) * data['w2_scale']
+            nn.b2 = np.array(data['b2_q'], dtype=np.float64) * data['b2_scale']
+            nn._w1_t = nn.w1.T
+            nn._w2_t = nn.w2.T
+        else:
+            nn.w1 = [[v * data['w1_scale'] for v in row] for row in data['w1_q']]
+            nn.b1 = [v * data['b1_scale'] for v in data['b1_q']]
+            nn.w2 = [[v * data['w2_scale'] for v in row] for row in data['w2_q']]
+            nn.b2 = [v * data['b2_scale'] for v in data['b2_q']]
         nn.trained = True
+        nn._csr_built = False
         return nn
 
 def _parallel_forward_chunk(
@@ -1602,6 +1774,12 @@ class WeightSparsityInspector:
         """두 가중치 행렬의 스파시티를 분석한다."""
         if cache_key in self._analysis_cache:
             return self._analysis_cache[cache_key]
+
+        # NumPy 배열이면 중첩 리스트로 변환 (순수 Python 연산 호환성)
+        if NUMPY_AVAILABLE and isinstance(w1, np.ndarray):
+            w1 = w1.tolist()
+        if NUMPY_AVAILABLE and isinstance(w2, np.ndarray):
+            w2 = w2.tolist()
 
         # W1 스파시티 계산
         w1_total = len(w1) * len(w1[0]) if w1 else 0

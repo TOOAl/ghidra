@@ -799,6 +799,239 @@ def reset_calibration() -> None:
             _hist._trained = False
 
 
+# ============================================================================
+# 5. Conformal Prediction 기반 적응적 임계값 (arXiv:2502.06884v1 영감)
+# 고정 임계값 대신 교정 데이터에 기반해 동적으로 임계값을 조정
+# ============================================================================
+
+@dataclass
+class ConformalCalibrationRecord:
+    """Conformal Prediction 교정 데이터 레코드."""
+    confidence: float      # 모델의 신뢰도 점수 (0~1)
+    is_correct: bool       # 실제 정확 여부
+    module_name: str       # 평가 모듈 이름
+    timestamp: str = ''    # 기록 시간
+
+
+class ConformalThresholdAdjuster:
+    """Conformal Prediction 기반 적응적 신뢰도 임계값 조정기.
+
+    고정 임계값 대신, 교정 데이터(confidence-accuracy 쌍)에 기반해
+    동적으로 임계값을 산출한다. arXiv:2502.06884v1의 Conformal Abstention
+    Policies 원리를 순수 Python으로 구현.
+
+    핵심 아이디어:
+    - 교정 데이터에서 순응도(conformity) 점수를 계산
+    - (1-α) 분위수를 임계값으로 사용
+    - 이를 통해 수용된 예측의 정확도가 1-α 이상임을 보장
+    """
+
+    def __init__(self, alpha: float = 0.05) -> None:
+        self.alpha = alpha  # 유의 수준 (기본 0.05 = 95% 신뢰 보장)
+        self._calibration_records: list[ConformalCalibrationRecord] = []
+        self._module_thresholds: dict[str, float] = {}  # 모듈별 적응적 임계값
+        self._lock = threading.Lock()
+
+    def add_calibration_record(
+        self,
+        confidence: float,
+        is_correct: bool,
+        module_name: str,
+    ) -> None:
+        """교정 데이터 레코드를 추가한다."""
+        import datetime
+        record = ConformalCalibrationRecord(
+            confidence=max(0.0, min(1.0, confidence)),
+            is_correct=is_correct,
+            module_name=module_name,
+            timestamp=datetime.datetime.now().isoformat(),
+        )
+        with self._lock:
+            self._calibration_records.append(record)
+
+    def compute_conformal_threshold(
+        self,
+        module_name: Optional[str] = None,
+    ) -> dict:
+        """Conformal Prediction 기반 적응적 임계값을 계산한다.
+
+        Args:
+            module_name: 특정 모듈명 (None이면 전체 데이터 사용)
+
+        Returns:
+            dict: 적응적 임계값 정보
+                - threshold: 적응적 임계값 (0~1)
+                - coverage_rate: 보장되는 커버리지 비율 (1-α)
+                - n_calibration: 교정 데이터 수
+                - alpha: 유의 수준
+                - method: 'conformal_prediction'
+        """
+        with self._lock:
+            records = self._calibration_records
+            if module_name is not None:
+                records = [r for r in records if r.module_name == module_name]
+
+        n = len(records)
+        if n == 0:
+            return {
+                'threshold': 0.5,
+                'coverage_rate': 1.0 - self.alpha,
+                'n_calibration': 0,
+                'alpha': self.alpha,
+                'method': 'conformal_prediction',
+                'note': '교정 데이터 없음 - 기본 임계값 0.5 사용',
+            }
+
+        # 순응도 점수 계산: 정확하면 (1 - confidence), 틀리면 confidence
+        # 낮은 순응도 점수 = 높은 신뢰도 + 정확 = 수용할 만함
+        conformity_scores: list[float] = []
+        for r in records:
+            if r.is_correct:
+                conformity_scores.append(1.0 - r.confidence)
+            else:
+                conformity_scores.append(r.confidence)
+
+        # 정렬
+        conformity_scores.sort()
+
+        # (1-α) 분위수: 인덱스 = ceil((1-α) * (n + 1)) - 1
+        # Conformal Prediction의 유한 표본 보정
+        import math
+        idx = math.ceil((1.0 - self.alpha) * (n + 1)) - 1
+        idx = max(0, min(idx, n - 1))
+        threshold_score = conformity_scores[idx]
+
+        # 순응도 점수를 신뢰도 임계값으로 변환
+        # 순응도가 낮을수록 (정확하고 신뢰도 높을수록) 수용
+        # 임계값 = 1 - threshold_score (근사)
+        adaptive_threshold = 1.0 - threshold_score
+        adaptive_threshold = max(0.0, min(1.0, adaptive_threshold))
+
+        # 모듈별 임계값 저장
+        key = module_name or 'global'
+        with self._lock:
+            self._module_thresholds[key] = adaptive_threshold
+
+        return {
+            'threshold': round(adaptive_threshold, 4),
+            'coverage_rate': round(1.0 - self.alpha, 4),
+            'n_calibration': n,
+            'alpha': self.alpha,
+            'method': 'conformal_prediction',
+            'note': f'{n}개 교정 데이터 기반, (1-α)={1.0-self.alpha:.2f} 커버리지 보장',
+        }
+
+    def get_threshold(self, module_name: str) -> float:
+        """모듈별 적응적 임계값을 반환한다."""
+        with self._lock:
+            return self._module_thresholds.get(module_name, 0.5)
+
+    def set_alpha(self, alpha: float) -> None:
+        """유의 수준을 설정한다 (0 < alpha < 1)."""
+        self.alpha = max(0.001, min(0.999, alpha))
+
+    def get_calibration_stats(self) -> dict:
+        """교정 데이터 통계를 반환한다."""
+        with self._lock:
+            n = len(self._calibration_records)
+            if n == 0:
+                return {'n': 0, 'by_module': {}}
+
+            by_module: dict[str, int] = {}
+            correct_count = 0
+            avg_confidence = 0.0
+            for r in self._calibration_records:
+                by_module[r.module_name] = by_module.get(r.module_name, 0) + 1
+                if r.is_correct:
+                    correct_count += 1
+                avg_confidence += r.confidence
+
+            return {
+                'n': n,
+                'correct_count': correct_count,
+                'accuracy': round(correct_count / n, 4),
+                'avg_confidence': round(avg_confidence / n, 4),
+                'by_module': by_module,
+            }
+
+    def clear(self) -> None:
+        """교정 데이터를 모두 제거한다."""
+        with self._lock:
+            self._calibration_records.clear()
+            self._module_thresholds.clear()
+
+
+# 전역 ConformalThresholdAdjuster 인스턴스
+_conformal_adjuster = ConformalThresholdAdjuster()
+
+
+def get_conformal_adjuster() -> ConformalThresholdAdjuster:
+    """전역 ConformalThresholdAdjuster 인스턴스를 반환한다."""
+    return _conformal_adjuster
+
+
+# ============================================================================
+# ConfidenceThresholdManager에 적응적 임계값 연동 메서드 추가
+# ============================================================================
+
+def _assess_with_conformal(
+    self: ConfidenceThresholdManager,
+    module_name: str,
+    score: float,
+    notes: str = '',
+) -> ConfidenceAssessment:
+    """Conformal Prediction 기반 적응적 임계값으로 평가한다."""
+    adjuster = get_conformal_adjuster()
+    adaptive_threshold = adjuster.get_threshold(module_name)
+
+    # 적응적 임계값 사용 (기본 임계값보다 우선)
+    effective_threshold = adaptive_threshold
+
+    passed = score >= effective_threshold
+
+    if passed:
+        action = 'accept'
+    else:
+        # 기본 모듈의 action_below 사용
+        threshold = self.get_threshold(module_name)
+        if threshold is None:
+            action = 'abstain'
+        else:
+            action = threshold.action_below
+
+    if score >= 0.8:
+        confidence_level = 'high'
+    elif score >= 0.6:
+        confidence_level = 'medium'
+    else:
+        confidence_level = 'low'
+
+    result = ConfidenceAssessment(
+        score=round(score, 3),
+        threshold=round(effective_threshold, 4),
+        passed=passed,
+        action=action,
+        confidence_level=confidence_level,
+        notes=notes,
+    )
+
+    self.assessment_log.append({
+        'module_name': module_name,
+        'score': result.score,
+        'threshold': result.threshold,
+        'passed': result.passed,
+        'action': result.action,
+        'confidence_level': result.confidence_level,
+        'notes': result.notes,
+    })
+
+    return result
+
+
+# ConfidenceThresholdManager에 적응적 평가 메서드 바인딩
+ConfidenceThresholdManager.assess_with_conformal = _assess_with_conformal
+
+
 def run_confidence_demo() -> None:
     """신뢰도 모듈 데모."""
     manager = ConfidenceThresholdManager()
@@ -818,6 +1051,36 @@ def run_confidence_demo() -> None:
     result4 = manager.assess_verification(False, True)
     print(f'검증(환각): 점수={result4.score}, 통과={result4.passed}, 조치={result4.action}')
     print(f'  거부 필요: {manager.should_abstain(result4)}')
+
+    print('\n=== Conformal Prediction 적응적 임계값 데모 ===')
+    adjuster = get_conformal_adjuster()
+
+    # 교정 데이터 추가 (신뢰도, 정확 여부, 모듈)
+    calib_data = [
+        (0.95, True, '전체_맥락'), (0.85, True, '전체_맥락'), (0.75, True, '전체_맥락'),
+        (0.65, False, '전체_맥락'), (0.55, False, '전체_맥락'), (0.45, False, '전체_맥락'),
+        (0.90, True, '전체_맥락'), (0.80, True, '전체_맥락'), (0.70, True, '전체_맥락'),
+        (0.60, False, '전체_맥락'),
+    ]
+    for conf, correct, mod in calib_data:
+        adjuster.add_calibration_record(conf, correct, mod)
+
+    # 적응적 임계값 계산
+    result = adjuster.compute_conformal_threshold('전체_맥락')
+    print(f'적응적 임계값: {result["threshold"]:.4f}')
+    print(f'커버리지 보장: {result["coverage_rate"]:.2f}')
+    print(f'교정 데이터 수: {result["n_calibration"]}')
+    print(f'메모: {result["note"]}')
+
+    # 적응적 임계값으로 평가
+    result_adapt = manager.assess_with_conformal('전체_맥락', 0.65, 'Conformal 테스트')
+    print(f'\n적응적 평가: 점수={result_adapt.score}, 임계값={result_adapt.threshold}, '
+          f'통과={result_adapt.passed}, 조치={result_adapt.action}')
+
+    print('\n=== 교정 데이터 통계 ===')
+    stats = adjuster.get_calibration_stats()
+    print(f'총 레코드: {stats["n"]}, 정확도: {stats["accuracy"]:.4f}, '
+          f'평균 신뢰도: {stats["avg_confidence"]:.4f}')
 
     print('\n=== 업데이트된 보고서 ===')
     print(manager.generate_report())

@@ -118,7 +118,7 @@ class ConformalCalibrationCollector:
     ConformalThresholdAdjuster에 등록하여 적응적 임계값을 계산한다.
     """
 
-    def __init__(self, alpha: float = 0.05) -> None:
+    def __init__(self, alpha: float = 0.01) -> None:
         self.alpha = alpha
         self.dataset = CalibrationDataset()
         self.extractor = SituationVariableExtractor()
@@ -385,7 +385,7 @@ class ConformalCalibrationCollector:
         return '\n'.join(lines)
 
 
-def run_calibration_collection(alpha: float = 0.05, save_path: Optional[str] = None) -> ConformalCalibrationCollector:
+def run_calibration_collection(alpha: float = 0.01, save_path: Optional[str] = None) -> ConformalCalibrationCollector:
     """
     교정 데이터 수집을 실행한다.
 
@@ -409,4 +409,4 @@ def run_calibration_collection(alpha: float = 0.05, save_path: Optional[str] = N
 
 
 if __name__ == '__main__':
-    run_calibration_collection(alpha=0.05)
+    run_calibration_collection(alpha=0.01)

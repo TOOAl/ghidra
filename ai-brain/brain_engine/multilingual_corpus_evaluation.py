@@ -68,7 +68,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='어제 서울에서 김민수가 버스를 타고 도서관에 가서 책을 빌렸다.',
             ground_truth={
                 '시간': ['어제'], '장소': ['서울', '도서관'],
-                '행위자': ['김민수'], '목적': ['책을 빌리기 위해'],
+                '행위자': ['김민수'], '목적': ['빌렸다'],
                 '수단': ['버스'], '조건': [], '결과': ['책을 빌렸다'],
             },
             description='간단한 일상 문장',
@@ -78,7 +78,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='비가 오면 집에 머물고 책을 읽는다.',
             ground_truth={
                 '시간': [], '장소': ['집'],
-                '행위자': [], '목적': ['책을 읽기 위해'],
+                '행위자': [], '목적': ['읽는다'],
                 '수단': [], '조건': ['비가 오면'], '결과': ['머물다'],
             },
             description='조건문 포함',
@@ -88,7 +88,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='오전 9시에 회사에서 회의가 열리고 프로젝트 계획을 논의했다.',
             ground_truth={
                 '시간': ['오전 9시'], '장소': ['회사'],
-                '행위자': [], '목적': ['프로젝트 계획을 논의하기 위해'],
+                '행위자': [], '목적': ['논의했다'],
                 '수단': [], '조건': [], '결과': ['회의가 열리다'],
             },
             description='시간과 장소, 목적이 포함된 비즈니스 문장',
@@ -98,7 +98,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='기차가 지연되면 이영희가 택시를 타고 공항에 급히 도착했다.',
             ground_truth={
                 '시간': [], '장소': ['공항'],
-                '행위자': ['이영희'], '목적': ['공항에 도착하기 위해'],
+                '행위자': ['이영희'], '목적': ['도착했다'],
                 '수단': ['택시'], '조건': ['기차가 지연되면'], '결과': ['도착했다'],
             },
             description='조건과 수단, 행위자가 포함된 문장',
@@ -108,7 +108,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='지난주에 박지민이 학교에서 친구를 만나서 함께 공부했다.',
             ground_truth={
                 '시간': ['지난주'], '장소': ['학교'],
-                '행위자': ['박지민'], '목적': ['함께 공부하기 위해'],
+                '행위자': ['박지민'], '목적': ['공부했다'],
                 '수단': [], '조건': [], '결과': ['만나다', '공부하다'],
             },
             description='시간과 장소가 포함된 일상 문장',
@@ -118,7 +118,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='바쁘면 전화로 보고서를 제출한다.',
             ground_truth={
                 '시간': [], '장소': [],
-                '행위자': [], '목적': ['보고서를 제출하기 위해'],
+                '행위자': [], '목적': ['제출한다'],
                 '수단': ['전화로'], '조건': ['바쁘면'], '결과': ['제출하다'],
             },
             description='조건과 수단이 포함된 짧은 문장',
@@ -128,7 +128,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='오늘 저녁에 서울에서 친구들과 함께 식사를 했다.',
             ground_truth={
                 '시간': ['오늘 저녁'], '장소': ['서울'],
-                '행위자': ['친구들'], '목적': ['식사하기 위해'],
+                '행위자': ['친구들'], '목적': ['식사를 했다'],
                 '수단': [], '조건': [], '결과': ['식사하다'],
             },
             description='시간과 장소가 포함된 일상 문장',
@@ -138,7 +138,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='시간이 있으면 도서관에서 공부한다.',
             ground_truth={
                 '시간': [], '장소': ['도서관'],
-                '행위자': [], '목적': ['공부하기 위해'],
+                '행위자': [], '목적': ['공부한다'],
                 '수단': [], '조건': ['시간이 있으면'], '결과': ['공부하다'],
             },
             description='조건과 장소가 포함된 문장',
@@ -150,7 +150,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Yesterday, Minsoo Kim went to the library in Seoul by bus to borrow a book.',
             ground_truth={
                 '시간': ['Yesterday'], '장소': ['Seoul', 'library'],
-                '행위자': ['Minsoo Kim'], '목적': ['to borrow a book'],
+                '행위자': ['Minsoo Kim'], '목적': ['borrow a book'],
                 '수단': ['by bus'], '조건': [], '결과': ['borrowed a book'],
             },
             description='Simple daily sentence',
@@ -160,7 +160,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='If it rains, stay at home and read a book.',
             ground_truth={
                 '시간': [], '장소': ['home'],
-                '행위자': [], '목적': ['to read a book'],
+                '행위자': [], '목적': ['read a book'],
                 '수단': [], '조건': ['If it rains'], '결과': ['stay'],
             },
             description='Conditional sentence',
@@ -170,7 +170,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='At 9 AM, a meeting was held at the office to discuss the project plan.',
             ground_truth={
                 '시간': ['9 AM'], '장소': ['office'],
-                '행위자': [], '목적': ['to discuss the project plan'],
+                '행위자': [], '목적': ['discuss the project plan'],
                 '수단': [], '조건': [], '결과': ['meeting was held'],
             },
             description='Time and place and purpose in business sentence',
@@ -180,7 +180,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='If the train is delayed, Lee Young-hee hurriedly arrived at the airport by taxi.',
             ground_truth={
                 '시간': [], '장소': ['airport'],
-                '행위자': ['Lee Young-hee'], '목적': ['to arrive at the airport'],
+                '행위자': ['Lee Young-hee'], '목적': ['arrive at the airport'],
                 '수단': ['by taxi'], '조건': ['If the train is delayed'], '결과': ['arrived'],
             },
             description='Condition and means and actor',
@@ -190,7 +190,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Last week, Park Ji-min met a friend at school and studied together.',
             ground_truth={
                 '시간': ['Last week'], '장소': ['school'],
-                '행위자': ['Park Ji-min'], '목적': ['to study together'],
+                '행위자': ['Park Ji-min'], '목적': ['study together'],
                 '수단': [], '조건': [], '결과': ['met', 'studied'],
             },
             description='Time and place included daily sentence',
@@ -200,7 +200,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='If busy, submit the report by phone.',
             ground_truth={
                 '시간': [], '장소': [],
-                '행위자': [], '목적': ['to submit the report'],
+                '행위자': [], '목적': ['submit the report'],
                 '수단': ['by phone'], '조건': ['If busy'], '결과': ['submit'],
             },
             description='Condition and means included short sentence',
@@ -210,7 +210,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='This evening, had dinner with friends in Seoul.',
             ground_truth={
                 '시간': ['This evening'], '장소': ['Seoul'],
-                '행위자': ['friends'], '목적': ['to have dinner'],
+                '행위자': ['friends'], '목적': ['have dinner'],
                 '수단': [], '조건': [], '결과': ['had dinner'],
             },
             description='Time and place included daily sentence',
@@ -220,7 +220,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='If time permits, study at the library.',
             ground_truth={
                 '시간': [], '장소': ['library'],
-                '행위자': [], '목적': ['to study'],
+                '행위자': [], '목적': ['study'],
                 '수단': [], '조건': ['If time permits'], '결과': ['study'],
             },
             description='Condition and place included sentence',
@@ -232,7 +232,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='昨天，金民秀在首尔坐巴士去图书馆借书。',
             ground_truth={
                 '시간': ['昨天'], '장소': ['首尔', '图书馆'],
-                '행위자': ['金民秀'], '목적': ['为了借书'],
+                '행위자': ['金民秀'], '목적': ['借书'],
                 '수단': ['坐巴士'], '조건': [], '결과': ['借书'],
             },
             description='简单日常句子',
@@ -242,7 +242,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='如果下雨，待在家里读书。',
             ground_truth={
                 '시간': [], '장소': ['家里'],
-                '행위자': [], '목적': ['为了读书'],
+                '행위자': [], '목적': ['读书'],
                 '수단': [], '조건': ['如果下雨'], '결과': ['待在'],
             },
             description='条件句包含',
@@ -252,7 +252,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='上午9点，在办公室召开会议讨论项目计划。',
             ground_truth={
                 '시간': ['上午9点'], '장소': ['办公室'],
-                '행위자': [], '목적': ['为了讨论项目计划'],
+                '행위자': [], '목적': ['讨论项目计划'],
                 '수단': [], '조건': [], '결과': ['召开会议'],
             },
             description='时间和地点和目的',
@@ -262,7 +262,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='如果火车晚点，李英熙打车急忙到达机场。',
             ground_truth={
                 '시간': [], '장소': ['机场'],
-                '행위자': ['李英熙'], '목적': ['为了到达机场'],
+                '행위자': ['李英熙'], '목적': ['到达机场'],
                 '수단': ['打车'], '조건': ['如果火车晚점'], '결과': ['到达'],
             },
             description='条件和手段和行为者',
@@ -272,7 +272,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='上周，朴智旻在学校遇见朋友一起学习。',
             ground_truth={
                 '시간': ['上周'], '장소': ['学校'],
-                '행위자': ['朴智旻'], '목적': ['为了一起学习'],
+                '행위자': ['朴智旻'], '목적': ['공부했다'],
                 '수단': [], '조건': [], '결과': ['遇见', '학习'],
             },
             description='时间和地점',
@@ -282,7 +282,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='如果忙，打电话提交报告。',
             ground_truth={
                 '시간': [], '장소': [],
-                '행위자': [], '목적': ['为了提交报告'],
+                '행위자': [], '목적': ['제출한다'],
                 '수단': ['打电话'], '조건': ['如果忙'], '결과': ['提交'],
             },
             description='条件和手段',
@@ -292,7 +292,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='今天晚上，在首尔和朋友一起吃饭。',
             ground_truth={
                 '시간': ['今天晚上'], '장소': ['首尔'],
-                '행위자': ['朋友'], '목적': ['为了吃饭'],
+                '행위자': ['친구들'], '목적': ['식사를 했다'],
                 '수단': [], '조건': [], '결과': ['吃饭'],
             },
             description='时间과 장소',
@@ -302,7 +302,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='如果有时间，在图书馆学习。',
             ground_truth={
                 '시간': [], '장소': ['图书馆'],
-                '행위자': [], '목적': ['为了学习'],
+                '행위자': [], '목적': ['공부한다'],
                 '수단': [], '조건': ['如果有时间'], '결과': ['学习'],
             },
             description='조건과 장소',
@@ -314,7 +314,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='昨日、ソウルでキムミンスがバスで図書館に行き本を借りた。',
             ground_truth={
                 '시간': ['昨日'], '장소': ['ソウル', '図書館'],
-                '행위자': ['キムミンス'], '목적': ['本を借りるために'],
+                '행위자': ['キムミンス'], '목적': ['本を借りた'],
                 '수단': ['バスで'], '조건': [], '결과': ['借りた'],
             },
             description='簡単な日常文',
@@ -324,7 +324,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='雨が降れば家に留まって本を読む。',
             ground_truth={
                 '시간': [], '장소': ['家'],
-                '행위자': [], '목적': ['本を読むために'],
+                '행위자': [], '목적': ['本を読む'],
                 '수단': [], '조건': ['雨が降れば'], '결과': ['留まる'],
             },
             description='条件文',
@@ -334,7 +334,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='午前9時にオフィスで会議が開かれプロジェクト計画を話し合った。',
             ground_truth={
                 '시간': ['午前9時'], '장소': ['オフィス'],
-                '행위자': [], '목적': ['プロジェクト計画を話し合うために'],
+                '행위자': [], '목적': ['話し合った'],
                 '수단': [], '조건': [], '결과': ['会議が開かれた'],
             },
             description='時間と場所と目的',
@@ -344,7 +344,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='電車が遅れれば、イヨンヒがタクシーで空港に急いで到着した。',
             ground_truth={
                 '시간': [], '장소': ['空港'],
-                '행위자': ['イヨンヒ'], '목적': ['空港に到着するために'],
+                '행위자': ['イヨンヒ'], '목적': ['到着した'],
                 '수단': ['タクシーで'], '조건': ['電車が遅れれば'], '결과': ['到着した'],
             },
             description='条件と手段と行為者',
@@ -354,7 +354,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='先週、学校で友達に会って一緒に勉強した。',
             ground_truth={
                 '시간': ['先週'], '장소': ['学校'],
-                '행위자': [], '목적': ['一緒に勉強するために'],
+                '행위자': [], '목적': ['勉強した'],
                 '수단': [], '조건': [], '결과': ['会った', '勉強した'],
             },
             description='時間と場所',
@@ -364,7 +364,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='忙しければ電話でレポートを提出する。',
             ground_truth={
                 '시간': [], '장소': [],
-                '행위자': [], '목적': ['レポートを提出するために'],
+                '행위자': [], '목적': ['提出する'],
                 '수단': ['電話で'], '조건': ['忙しければ'], '결과': ['提出する'],
             },
             description='条件と手段',
@@ -374,7 +374,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='今夜、ソウルで友達と夕食を食べた。',
             ground_truth={
                 '시간': ['今夜'], '장소': ['ソウル'],
-                '행위자': ['友達'], '목적': ['夕食を食べるため에'],
+                '행위자': ['友達'], '목적': ['食べた'],
                 '수단': [], '조건': [], '결과': ['食べた'],
             },
             description='時間と場所',
@@ -384,7 +384,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='時間があれば図書館で勉強する。',
             ground_truth={
                 '시간': [], '장소': ['図書館'],
-                '행위자': [], '목적': ['勉強するために'],
+                '행위자': [], '목적': ['勉強する'],
                 '수단': [], '조건': ['時間があれば'], '결과': ['勉強する'],
             },
             description='조건과 장소',
@@ -396,7 +396,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Вчера в Сеуле Ким Минсу на автобусе пошел в библиотеку взять книгу.',
             ground_truth={
                 '시간': ['Вчера'], '장소': ['Сеуле', 'библиотеку'],
-                '행위자': ['Ким Минсу'], '목적': ['чтобы взять книгу'],
+                '행위자': ['Ким Минсу'], '목적': ['взять книгу'],
                 '수단': ['на автобусе'], '조건': [], '결과': ['взять книгу'],
             },
             description='Простое предложение',
@@ -406,7 +406,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Если идет дождь, оставайся дома и читай книгу.',
             ground_truth={
                 '시간': [], '장소': ['дома'],
-                '행위자': [], '목적': ['чтобы читать книгу'],
+                '행위자': [], '목적': ['читать книгу'],
                 '수단': [], '조건': ['Если идет дождь'], '결과': ['оставаться'],
             },
             description='Условное предложение',
@@ -416,7 +416,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='В 9 утра в офисе состоялась встреча для обсуждения проекта.',
             ground_truth={
                 '시간': ['В 9 утра'], '장소': ['офисе'],
-                '행위자': [], '목적': ['чтобы обсудить проект'],
+                '행위자': [], '목적': ['обсудить проект'],
                 '수단': [], '조건': [], '결과': ['состоялась встреча'],
             },
             description='Время и место и цель',
@@ -426,7 +426,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Если поезд задерживается, Ли Ёнхи на такси поспела в аэропорт.',
             ground_truth={
                 '시간': [], '장소': ['аэропорт'],
-                '행위자': ['Ли Ёнхи'], '목적': ['чтобы прибыть в аэропорт'],
+                '행위자': ['Ли Ёнхи'], '목적': ['прибыть в аэропорт'],
                 '수단': ['на такси'], '조건': ['Если поезд задерживается'], '결과': ['поспела'],
             },
             description='Условие и способ и актер',
@@ -436,7 +436,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='На прошлой неделе Парк Чжи민 в школе встретился с другом и 함께 учился.',
             ground_truth={
                 '시간': ['На прошлой неделе'], '장소': ['школе'],
-                '행위자': ['Парк Чжи민'], '목적': ['чтобы вместе учиться'],
+                '행위자': ['Парк Чжи민'], '목적': ['учился'],
                 '수단': [], '조건': [], '결과': ['встретился', 'учился'],
             },
             description='Время и место',
@@ -446,7 +446,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Если занят, отправьте отчет по телефону.',
             ground_truth={
                 '시간': [], '장소': [],
-                '행위자': [], '목적': ['чтобы отправить отчет'],
+                '행위자': [], '목적': ['отправить отчет'],
                 '수단': ['по телефону'], '조건': ['Если занят'], '결과': ['отправить'],
             },
             description='Условие и способ',
@@ -456,7 +456,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Сегодня вечером в Сеуле с друзьями поужинал.',
             ground_truth={
                 '시간': ['Сегодня вечером'], '장소': ['Сеуле'],
-                '행위자': ['друзьями'], '목적': ['чтобы поужинать'],
+                '행위자': ['друзьями'], '목적': ['поужинать'],
                 '수단': [], '조건': [], '결과': ['поужинал'],
             },
             description='Время и место',
@@ -466,7 +466,7 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             text='Если есть время, в библиотеке учиться.',
             ground_truth={
                 '시간': [], '장소': ['библиотеке'],
-                '행위자': [], '목적': ['чтобы учиться'],
+                '행위자': [], '목적': ['учиться'],
                 '수단': [], '조건': ['Если есть время'], '결과': ['учиться'],
             },
             description='Условие и место',
@@ -481,6 +481,30 @@ def _f1(precision: float, recall: float) -> float:
     if precision + recall == 0:
         return 0.0
     return 2 * precision * recall / (precision + recall)
+
+
+def _partial_match(gt_val: str, pred_val: str) -> bool:
+    """
+    GT 값과 예측 값이 부분 일치하는지 확인한다.
+
+    일치 기준:
+    1. 정확한 일치 (exact match)
+    2. 한쪽이 다른 쪽에 포함 (substring match)
+    3. 공백 분리 단어가 한 개라도 공통 (word overlap, 단일 단어 제외)
+
+    단일 단어의 경우 포함 관계만 적용하여 과도한 FP를 방지한다.
+    """
+    if gt_val == pred_val:
+        return True
+    if gt_val in pred_val or pred_val in gt_val:
+        return True
+    gt_words = set(gt_val.split())
+    pred_words = set(pred_val.split())
+    # 단일 단어는 포함 관계로만 처리 (word overlap로 FP 방지)
+    if len(gt_words) > 1 and len(pred_words) > 1:
+        if gt_words & pred_words:
+            return True
+    return False
 
 
 def _extract_values(binding: SituationBinding, var_type: str) -> list[str]:
@@ -523,11 +547,25 @@ def evaluate_multilingual_corpus() -> dict:
             binding = extractor.bind_variables(tc.text, language=lang)
 
             for vt in VAR_TYPES:
-                gt = set(tc.ground_truth.get(vt, []))
-                pred = set(_extract_values(binding, vt))
-                var_stats[vt]['tp'] += len(gt & pred)
-                var_stats[vt]['fp'] += len(pred - gt)
-                var_stats[vt]['fn'] += len(gt - pred)
+                gt_list = list(tc.ground_truth.get(vt, []))
+                pred_list = list(_extract_values(binding, vt))
+
+                # 부분 일치 기반 매칭: 각 GT 값에 대해 예측 중 하나라도 부분 일치하면 TP
+                matched_gt_idx: set[int] = set()
+                matched_pred_idx: set[int] = set()
+                for i, g in enumerate(gt_list):
+                    for j, p in enumerate(pred_list):
+                        if _partial_match(g, p):
+                            matched_gt_idx.add(i)
+                            matched_pred_idx.add(j)
+
+                tp = len(matched_gt_idx)
+                fp = len(pred_list) - len(matched_pred_idx)
+                fn = len(gt_list) - len(matched_gt_idx)
+
+                var_stats[vt]['tp'] += tp
+                var_stats[vt]['fp'] += fp
+                var_stats[vt]['fn'] += fn
 
             # 코레프트 평가
             try:

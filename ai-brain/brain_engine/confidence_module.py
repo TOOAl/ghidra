@@ -259,7 +259,7 @@ class ConfidenceGating:
         ece_factor: float = 1.0,
         consistency_factor: float = 1.0,
         factual_factor: float = 1.0,
-        alpha: float = 0.05,
+        alpha: float = 0.01,
     ) -> dict:
         """Conformal Prediction 기반 동적 신뢰도 임계값 계산."""
         domain_base_thresholds: dict = {
@@ -305,7 +305,7 @@ class ConfidenceGating:
         ece_factor: float = 1.0,
         consistency_factor: float = 1.0,
         factual_factor: float = 1.0,
-        alpha: float = 0.05,
+        alpha: float = 0.01,
     ) -> dict:
         """신뢰도 기반 예측 게이팅 (ACCEPT / ABSTAIN / REJECT)."""
         thresholds = self.compute_confidence_threshold(
@@ -385,8 +385,8 @@ class ConfidenceThresholdManager:
             description='사용자-AI 직접 확인 검증 결과 임계값',
         ),
         '전체_맥락': ConfidenceThreshold(
-            name='전체_맥락', threshold=0.55, action_below='low_confidence',
-            description='전체 맥락 완성도 임계값 (0.55로 조정 - 과도한 거부 방지)',
+            name='전체_맥락', threshold=0.60, action_below='low_confidence',
+            description='전체 맥락 완성도 임계값 (0.60로 상향 - FP 감소, 환각 제거)',
         ),
         '진실성_평가': ConfidenceThreshold(
             name='진실성_평가', threshold=0.70, action_below='abstain',
@@ -826,7 +826,7 @@ class ConformalThresholdAdjuster:
     - 이를 통해 수용된 예측의 정확도가 1-α 이상임을 보장
     """
 
-    def __init__(self, alpha: float = 0.05) -> None:
+    def __init__(self, alpha: float = 0.01) -> None:
         self.alpha = alpha  # 유의 수준 (기본 0.05 = 95% 신뢰 보장)
         self._calibration_records: list[ConformalCalibrationRecord] = []
         self._module_thresholds: dict[str, float] = {}  # 모듈별 적응적 임계값

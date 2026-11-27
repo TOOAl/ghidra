@@ -21,6 +21,7 @@ import json
 import math
 import os
 import random
+import re
 from collections import OrderedDict
 from dataclasses import asdict, dataclass, field
 from typing import Optional
@@ -1005,6 +1006,24 @@ class SituationVariableExtractor:
         '오늘', '내일', '어제', '모레', '그제', '이번 주', '다음 주',
     )
 
+    # 한국어 행위자 거짓 양성 필터 (추상 명사, 일반 명사, 대명사)
+    _KO_AGENT_ABSTRACT_NOUNS = (
+        '수도', '나라', '위치', '장소', '시간', '이유', '원인', '결과', '목적',
+        '방법', '방식', '수단', '조건', '배경', '상황', '문제', '답', '질문',
+        '내용', '의미', '정의', '개념', '이론', '사실', '진실', '거짓', '오류',
+        '인구', '날씨', '기온', '온도', '습도', '바람', '비', '눈', '안개',
+        '아침', '낮', '저녁', '밤', '오늘', '내일', '어제', '지금', '그때',
+        '모두', '일부', '전체', '대부분', '약간', '다수', '소수',
+        # 지명: 장소 변수와 중복 방지 (행위자 제외)
+        '부산', '도쿄', '베이징', '상하이',
+    )
+
+    # 한국어 대명사: 실제 개체가 아니므로 행위자 후보에서 제외
+    _KO_PRONOUNS_AS_AGENT = {
+        '彼女', '그', '이', '저', '그녀들', '그들', '이것들', '저것들',
+        '나', '우리', '당신', '저희', '저', '이것', '그것', '저것',
+    }
+
     # ------------------------------------------------------------------
     # 영어 전치사 기반 바인딩 패턴
     # ------------------------------------------------------------------
@@ -1356,24 +1375,7 @@ class SituationVariableExtractor:
 
         # 공백과 구두점으로 토큰화
         tokens = text.split()
-
-                # 1. 행위자 바인딩 (주격 조사 앞의 명사)
-        # 한국어 행위자 거짓 양성 필터 (추상 명사, 일반 명사, 대명사)
-        _ko_agent_abstract_nouns = (
-            '수도', '나라', '위치', '장소', '시간', '이유', '원인', '결과', '목적',
-            '방법', '방식', '수단', '조건', '배경', '상황', '문제', '답', '질문',
-            '내용', '의미', '정의', '개념', '이론', '사실', '진실', '거짓', '오류',
-            '인구', '날씨', '기온', '온도', '습도', '바람', '비', '눈', '안개',
-            '아침', '낮', '저녁', '밤', '오늘', '내일', '어제', '지금', '그때',
-            '모두', '일부', '전체', '대부분', '약간', '다수', '소수',
-            # 지명: 장소 변수와 중복 방지 (행위자 제외)
-            '부산', '도쿄', '베이징', '상하이',
-        )
-        # 한국어 대명사: 실제 개체가 아니므로 행위자 후보에서 제외
-        _ko_pronouns_as_agent = {
-            '她', '그', '이', '저', '她들', '그들', '이것들', '저것들',
-            '나', '우리', '당신', '저희', '저', '이것', '그것', '저것',
-        }
+        # 1. 행위자 바인딩 (주격 조사 앞의 명사)
         for i, token in enumerate(tokens):
             stripped = token.strip('.,!?:;"[]{}<>')
             # 2a. 주격 조사-attached 형태 처리 (가/이/는/은/께서)
@@ -1386,8 +1388,8 @@ class SituationVariableExtractor:
                 if self._is_meaningful(candidate):
                     cleaned = self._clean_bound_value(candidate, 'ko')
                     if (cleaned and cleaned not in binding.행위자
-                            and cleaned not in _ko_pronouns_as_agent):
-                        if cleaned not in _ko_agent_abstract_nouns:
+                            and cleaned not in self._KO_PRONOUNS_AS_AGENT):
+                        if cleaned not in self._KO_AGENT_ABSTRACT_NOUNS:
                             binding.행위자.append(cleaned)
             # 2b. 주격 조사 생략: 동사(~했다, ~공부했다, ~일했다 등) 앞의 명사를 행위자로 추정
             korean_verb_endings = (
@@ -1409,8 +1411,8 @@ class SituationVariableExtractor:
                     if prev_cleaned and self._is_meaningful(prev_cleaned):
                         cleaned = self._clean_bound_value(prev_cleaned, 'ko')
                         if (cleaned and cleaned not in binding.행위자
-                                and cleaned not in _ko_pronouns_as_agent):
-                            if cleaned not in _ko_agent_abstract_nouns:
+                                and cleaned not in self._KO_PRONOUNS_AS_AGENT):
+                            if cleaned not in self._KO_AGENT_ABSTRACT_NOUNS:
                                 binding.행위자.append(cleaned)
         # 2. 장소 바인딩 (처소격 조사 앞의 명사)
         # '로'/'으로'는 수단 조사이기도 하므로, 장소 추출 시 제외하여 오탐 방지
@@ -1440,8 +1442,7 @@ class SituationVariableExtractor:
                         binding.수단.append(cleaned)
 
         # 4. 시간 바인딩 (시간 명사 패턴)
-        import re as _re
-        time_pattern = _re.compile(
+        time_pattern = re.compile(
             r'(오전|오후)\s*\d{1,2}시|\d{1,2}시|\d{1,2}분|\d{1,2}초|'
             r'\d{4}년|\d{1,2}월|\d{1,2}일|오늘|내일|어제|모레|그제|'
             r'이번 주|다음 주|지난 주'
@@ -1453,7 +1454,7 @@ class SituationVariableExtractor:
 
         # 5. 조건 바인딩 (조건 어미 포함 전체 절 캡처)
         # '비가 오면' → '비가 오면' (조건 어미 포함, ground truth와 정확 일치)
-        condition_pattern = _re.compile(
+        condition_pattern = re.compile(
             r'([가-힣A-Za-z0-9\s]+?(?:으면|면|다면|경우|조건))'
         )
         for m in condition_pattern.finditer(text):
@@ -1510,8 +1511,7 @@ class SituationVariableExtractor:
             '끝났다', '끝냈습니다', '끝냈어요',
             '제출했다', '제출했습니다', '제출했어요',
         )
-        import re as _re
-        sentences = _re.split(r'([.!?。！？]+)', text)
+        sentences = re.split(r'([.!?。！？]+)', text)
         for i in range(0, len(sentences) - 1, 2):
             sentence = sentences[i] + (sentences[i + 1] if i + 1 < len(sentences) else '')
             sentence = sentence.strip()
@@ -1609,8 +1609,7 @@ class SituationVariableExtractor:
 
         # 한국어 조건 접미사 '면' 패턴: '바쁘면', '비가 오면', '시간이 있으면' 등
         # 의미 있는 어근(최소 2자) + '면' 형태만 캡처하여 FP 방지
-        import re as _re
-        _ko_conditional_pattern = _re.compile(r'([가-힣]{2,}(?:\s+[가-힣]{1,}){0,3})면')
+        _ko_conditional_pattern = re.compile(r'([가-힣]{2,}(?:\s+[가-힣]{1,}){0,3})면')
         for m in _ko_conditional_pattern.finditer(text):
             cond_val = m.group(1).strip() + '면'
             cond_val = cond_val.strip('.,!?:;\"[]{}<> ')
@@ -1626,37 +1625,6 @@ class SituationVariableExtractor:
                 cleaned = self._clean_bound_value(kw, 'ko')
                 if cleaned and cleaned not in binding.수단:
                     binding.수단.append(cleaned)
-
-        # 결과 키워드 직접 매칭 제거: 문장 기반 추출만 사용 (단어 단위 키워드는 오탐 다수 발생)
-        # 목적 전체 구문 캡처 (키워드만 추출하는 대신 구문 전체 추출)
-        # 목적 구문 전체 캡처: 목적 마커 기준 선행 텍스트 캡처
-        # '보고서 작성을 위해' → 마커 '위해' 기준 선행 ~20자 캡처
-        # KO 목적 마커: '위해' 단독은 일반적 표현이므로 FP 다수 발생 → 특정 구문만 사용
-        # 첫 번째 문장만 처리: 두 번째 문장은 템플릿 아티팩트(예: "그 X를 위해 위해 왔다")로 FP 유발
-        first_sentence = text.split('.')[0] if '.' in text else text
-        _ko_purpose_markers = ('를 위해', '을 위해', '목적으로', '목적이')
-        for marker in _ko_purpose_markers:
-            search_from = 0
-            while True:
-                idx = first_sentence.find(marker, search_from)
-                if idx == -1:
-                    break
-                # 마커 앞 ~30자 내에서 캡처 (다중 음절 목적어 포함: '보고서 작성을 위해')
-                start = max(0, idx - 30)
-                space_idx = first_sentence.rfind(' ', start, idx)
-                if space_idx >= 0 and space_idx >= start:
-                    start = space_idx + 1
-                purpose_val = first_sentence[start:idx + len(marker)].strip()
-                purpose_val = purpose_val.strip('.,!?:;"[]{}<> ')
-                # 동사 어미(했다, 왔다, 마쳤다 등)가 포함된 경우 목적어가 아님 → 제외
-                if any(purpose_val.endswith(v) for v in ('했다', '왔다', '마쳤다', '제출했다', '냈다')):
-                    search_from = idx + 1
-                    continue
-                if self._is_meaningful(purpose_val, min_len=3):
-                    cleaned = self._clean_bound_value(purpose_val, 'ko')
-                    if cleaned and cleaned not in binding.목적:
-                        binding.목적.append(cleaned)
-                search_from = idx + 1
 
         return binding
 
@@ -1679,7 +1647,6 @@ class SituationVariableExtractor:
             text: 분석할 한국어 텍스트
             binding: 결과를 병합할 SituationBinding 객체
         """
-        import re as _re
 
         # 한국어 동사/계사 목록 (주어-목적어 연결자, 조사 제외)
         ko_verbs = (
@@ -1718,12 +1685,12 @@ class SituationVariableExtractor:
         ko_syllable = r'[가-힣]'
 
         # 첨가 조사 제거 패턴
-        ko_particle_strip = _re.compile(r'(은|는|이|가|을|를|에|에서|로|으로|와|의)$')
+        ko_particle_strip = re.compile(r'(은|는|이|가|을|를|에|에서|로|으로|와|의)$')
 
         # SOV: [주어][주격 조사][목적어][목적격 조사][동사]
         # 조사 앞에 공백이 없을 수 있음 (한국어 붙여쓰기 규칙)
         # 목적어는 탐욕적 매칭(greedy)으로 다중 음절 완전 추출
-        sov_pattern = _re.compile(
+        sov_pattern = re.compile(
             r'(' + ko_syllable + r'{1,12}?)'  # 주어 (비탐욕적, 최소 매칭)
             r'(?:가|이|은|는|께서)'  # 주격 조사 (공백 없음 가능)
             r'\s*'  # 선택적 공백
@@ -1753,7 +1720,7 @@ class SituationVariableExtractor:
             # 목적어는 문장 기반 결과 추출에 의존하므로 SOV에서 결과 바인딩 생략
             # (중복 추출 방지: 문장 기반 추출이 더 정확한 구문을 캡처함)
         # SOV 변형: [주어][동사] (목적어 생략된 경우)
-        so_pattern = _re.compile(
+        so_pattern = re.compile(
             r'(' + ko_syllable + r'{1,12}?)'  # 주어
             r'(?:가|이|은|는|께서)'  # 주격 조사
             r'\s*'  # 선택적 공백
@@ -1776,7 +1743,7 @@ class SituationVariableExtractor:
                         binding.행위자.append(cleaned)
 
         # OV: [목적어][목적격 조사][동사] (주어 생략된 경우)
-        ov_pattern = _re.compile(
+        ov_pattern = re.compile(
             r'(' + ko_syllable + r'{1,12})'  # 목적어 (탐욕적)
             r'(?:을|를)'  # 목적격 조사
             r'\s*'  # 선택적 공백
@@ -1805,7 +1772,6 @@ class SituationVariableExtractor:
         순수 Python 규칙 기반, 외부 라이브러리 미사용.
         """
         binding = SituationBinding()
-        import re as _re
 
         # --- 영어 상황 변수 키워드 ---
         EN_TIME_KEYWORDS = (
@@ -1837,7 +1803,7 @@ class SituationVariableExtractor:
         # 1. 행위자 (문장 시작의 명사구 + 쉼표 뒤의 대문자 명사 + 에이전트 키워드)
         AGENT_STOP_WORDS = {'At', 'In', 'On', 'If', 'When', 'The', 'A', 'An', 'By', 'From', 'To', 'Of', 'For', 'With', 'Since', 'During', 'Before', 'After'}
         # 문장 시작의 대문자 명사
-        agent_match = _re.match(r'^([A-Z][a-zA-Z]+)', text)
+        agent_match = re.match(r'^([A-Z][a-zA-Z]+)', text)
         if agent_match:
             agent_val = agent_match.group(1).strip()
             if agent_val not in AGENT_STOP_WORDS and self._is_meaningful(agent_val):
@@ -1845,7 +1811,7 @@ class SituationVariableExtractor:
                 if cleaned:
                     binding.행위자.append(cleaned)
         # 쉼표나 문장 경계 뒤의 대문자 명사 (예: ", David exercised" → "David")
-        agent_comma_pattern = _re.compile(r'(?:^|[.!?]\s|,\s+)([A-Z][a-zA-Z]+)(?:\s|$)')
+        agent_comma_pattern = re.compile(r'(?:^|[.!?]\s|,\s+)([A-Z][a-zA-Z]+)(?:\s|$)')
         for m in agent_comma_pattern.finditer(text):
             agent_val = m.group(1).strip()
             if agent_val not in AGENT_STOP_WORDS and agent_val and self._is_meaningful(agent_val):
@@ -1854,8 +1820,7 @@ class SituationVariableExtractor:
                     binding.행위자.append(cleaned)
         # 키워드 직접 매칭
         text_lower = text.lower()
-        import re as _re_en
-        en_sentences = _re_en.split(r'([.!?]+)', text)
+        en_sentences = re.split(r'([.!?]+)', text)
         for kw in EN_AGENT_KEYWORDS:
             if kw in text_lower:
                 cleaned = self._clean_bound_value(kw, 'en')
@@ -1863,9 +1828,9 @@ class SituationVariableExtractor:
                     binding.행위자.append(cleaned)
 
         # 2. 장소 (전치사 뒤의 명사구 + of 뒤의 명사 + 장소 키워드)
-        place_pattern = _re.compile(
+        place_pattern = re.compile(
             r'\b(in|at|on|from|to|of)\s+([A-Z][a-zA-Z]+)',
-            _re.IGNORECASE,
+            re.IGNORECASE,
         )
         for m in place_pattern.finditer(text):
             place_val = m.group(2).strip()
@@ -1893,9 +1858,9 @@ class SituationVariableExtractor:
             sentence = sentence.strip()
             if not sentence:
                 continue
-            means_pattern = _re_en.compile(
+            means_pattern = re.compile(
                 r'\b(by|with|using|via)\s+([a-zA-Z]+(?:\s+[a-zA-Z]+){0,3})',
-                _re_en.IGNORECASE,
+                re.IGNORECASE,
             )
             for m in means_pattern.finditer(sentence):
                 means_val = (m.group(1) + ' ' + m.group(2)).strip()
@@ -1927,9 +1892,9 @@ class SituationVariableExtractor:
             sentence = sentence.strip()
             if not sentence:
                 continue
-            time_pattern = _re_en.compile(
+            time_pattern = re.compile(
                 r'\b(at|on|in|during|before|after|since)\s+([a-zA-Z0-9]+(?:\s+[a-zA-Z0-9]+){0,2})',
-                _re_en.IGNORECASE,
+                re.IGNORECASE,
             )
             for m in time_pattern.finditer(sentence):
                 time_val = m.group(2).strip()
@@ -1956,9 +1921,9 @@ class SituationVariableExtractor:
             sentence = sentence.strip()
             if not sentence:
                 continue
-            condition_pattern = _re_en.compile(
+            condition_pattern = re.compile(
                 r'\b(if|when|unless|provided|assuming)\s+([^.,!?]+)',
-                _re_en.IGNORECASE,
+                re.IGNORECASE,
             )
             for m in condition_pattern.finditer(sentence):
                 condition_val = m.group(2).strip()
@@ -1996,9 +1961,9 @@ class SituationVariableExtractor:
             sentence = sentence.strip()
             if not sentence:
                 continue
-            purpose_pattern = _re_en.compile(
+            purpose_pattern = re.compile(
                 r'\b(to|in order to|for)\s+([a-zA-Z]+(?:\s+[a-zA-Z]+){0,4})',
-                _re_en.IGNORECASE,
+                re.IGNORECASE,
             )
             for m in purpose_pattern.finditer(sentence):
                 purpose_val = (m.group(1) + ' ' + m.group(2)).strip()
@@ -2036,7 +2001,6 @@ class SituationVariableExtractor:
         - 결과: 是/成为/导致/得到 앞의 명사
         """
         binding = SituationBinding()
-        import re as _re
 
         # 1. 행위자 (마커 앞 1~4글자, 탐욕적. 동사 마커 제외)
         # 중국어 행위자 키워드 직접 매칭 (인명) - 정규식 패턴 제거 (FP 과다 방지)
@@ -2050,7 +2014,7 @@ class SituationVariableExtractor:
                     binding.행위자.append(cleaned)
 
         # 2. 장소 (마커 뒤 명사, 동사 어미 了/着/过/了/의 제거)
-        place_pattern = _re.compile(r'(?:在|从|到|向)([\u4e00-\u9fff]{1,8})([了着过]?[。，！？]?|$)')
+        place_pattern = re.compile(r'(?:在|从|到|向)([\u4e00-\u9fff]{1,8})([了着过]?[。，！？]?|$)')
         _zh_place_kws = ('中国', '韩国', '日本', '美国', '英国', '法国', '德国', '北京', '上海', '서울', '도쿄', '뉴욕', '런던', '파리', '베를린', '사무실', '교실', '회사', '학교', '도서관', '공원', '상점', '슈퍼마켓', '식당', '차량', '공항', '집', '가게', '병원', '은행', '시장', '역', '호텔', '공항', '카페')
         for m in place_pattern.finditer(text):
             place_val = m.group(1).strip()
@@ -2069,7 +2033,7 @@ class SituationVariableExtractor:
                     binding.장소.append(cleaned)
 
         # 3. 시간
-        time_pattern = _re.compile(r'(\\d+(?:年|月|日|时|分|秒))')
+        time_pattern = re.compile(r'(\\d+(?:年|月|日|时|分|秒))')
         for m in time_pattern.finditer(text):
             time_val = m.group(1).strip()
             if self._is_meaningful(time_val):
@@ -2094,7 +2058,7 @@ class SituationVariableExtractor:
                     binding.시간.append(cleaned)
 
         # 4. 조건 (如果/则/当/因为/由于/既然/的时候)
-        condition_pattern = _re.compile(r'(?:如果|则|当|既然)([^。，！？,]{1,30})')
+        condition_pattern = re.compile(r'(?:如果|则|当|既然)([^。，！？,]{1,30})')
         for m in condition_pattern.finditer(text):
             condition_val = m.group(0).strip()
             if self._is_meaningful(condition_val, min_len=2):
@@ -2102,7 +2066,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.조건:
                     binding.조건.append(cleaned)
         # "的时候" 조건 패턴
-        condition_when_pattern = _re.compile(r'([^。，！？]{1,30})的时候')
+        condition_when_pattern = re.compile(r'([^。，！？]{1,30})的时候')
         for m in condition_when_pattern.finditer(text):
             condition_val = m.group(1).strip()
             if self._is_meaningful(condition_val, min_len=2):
@@ -2110,7 +2074,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.조건:
                     binding.조건.append(cleaned)
         # 5. 수단 (通过/使用/由)
-        means_pattern = _re.compile(r'(?:通过|使用|由|용)([\u4e00-\u9fff]{1,8})([了着过]?|$)')
+        means_pattern = re.compile(r'(?:通过|使用|由|용)([\u4e00-\u9fff]{1,8})([了着过]?|$)')
         _zh_means_kws = ('使用', '通过', '工具', '方法', '方式', '手段', '媒介', '路径',
             '借助', '凭借', '靠', '依靠', '根据', '按照', '经由', '经过',
             '电脑', '手机', '笔', '纸', '刀', '叉', '勺', '杯', '碗', '盘')
@@ -2139,7 +2103,7 @@ class SituationVariableExtractor:
                     binding.수단.append(cleaned)
 
         # 6. 결과 (完成/导致/得到/变得 + 명사) - 템플릿 구조 매칭
-        result_pattern = _re.compile(r'(?:完成|导致|得到|变得|实现|获得)([\u4e00-\u9fff]{1,10})')
+        result_pattern = re.compile(r'(?:完成|导致|得到|变得|实现|获得)([\u4e00-\u9fff]{1,10})')
         for m in result_pattern.finditer(text):
             result_val = m.group(0).strip()
             if result_val and self._is_meaningful(result_val, min_len=2):
@@ -2155,7 +2119,7 @@ class SituationVariableExtractor:
                     binding.결과.append(cleaned)
 
         # 7. 목적 (为了/为了...而)
-        purpose_pattern = _re.compile(r'(?:为了)([^。，！？\s]{2,15})')
+        purpose_pattern = re.compile(r'(?:为了)([^。，！？\s]{2,15})')
         _zh_purpose_kws = ('为了', '目的', '为了...而', '目的', '目的是', '为了达到',
             '为了实现', '为了获得', '为了取得', '为了完成', '为了满足',
             '为了', '为了让', '为了能',
@@ -2193,7 +2157,6 @@ class SituationVariableExtractor:
             text: 분석할 중국어 텍스트
             binding: 결과를 병합할 SituationBinding 객체
         """
-        import re as _re
 
         # 중국어 동사/계사 목록 (주어-목적어 연결자, 순수 한자)
         zh_verbs = (
@@ -2217,10 +2180,10 @@ class SituationVariableExtractor:
 
         # SVO 패턴: [주어 1-8 CJK][동사][목적어 1-8 CJK]
         # 문장 부호(。！？)로 문장을 먼저 분리한 후 각 문장에서 SVO 추출
-        zh_sentences = _re.split(r'[。！？]', text)
-        svo_pattern = _re.compile(
+        zh_sentences = re.split(r'[。！？]', text)
+        svo_pattern = re.compile(
             r'([\u4e00-\u9fff]{1,6})\s*'  # 주어 (1-6 CJK 한자, 문장 내 제한)
-            r'(' + '|'.join(_re.escape(v) for v in zh_verbs) + r')\s*'  # 동사
+            r'(' + '|'.join(re.escape(v) for v in zh_verbs) + r')\s*'  # 동사
             r'([\u4e00-\u9fff]{1,6})'  # 목적어 (1-6 CJK 한자)
         )
 
@@ -2271,7 +2234,6 @@ class SituationVariableExtractor:
         - 결과: だ/です/なる/する 앞의 명사
         """
         binding = SituationBinding()
-        import re as _re
 
         # 1. 행위자 (마커 앞 1~8글자, 탐욕적. 동사 어미(ます/ました/です/だ) 제거)
         # 1. 행위자 (인명 풀 기반 - 과탐지 방지)
@@ -2297,7 +2259,7 @@ class SituationVariableExtractor:
                     binding.행위자.append(cleaned)
 
         # 2. 장소 (마커 뒤 명사, 동사 어미 제거)
-        place_pattern = _re.compile(r'(?:に|で|から|まで)([\u3040-\u30ff\u4e00-\u9fff]{1,10}?)(?:ます|ました|です|다|。|，|！|？|$)')
+        place_pattern = re.compile(r'(?:に|で|から|まで)([\u3040-\u30ff\u4e00-\u9fff]{1,10}?)(?:ます|ました|です|다|。|，|！|？|$)')
         for m in place_pattern.finditer(text):
             place_val = m.group(1).strip()
             if place_val and self._is_meaningful(place_val):
@@ -2323,7 +2285,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.장소:
                     binding.장소.append(cleaned)
         # 3. 시간
-        time_pattern = _re.compile(r'(\d+(?:時|分|秒|年|月|日))')
+        time_pattern = re.compile(r'(\d+(?:時|分|秒|年|月|日))')
         for m in time_pattern.finditer(text):
             time_val = m.group(1).strip()
             if self._is_meaningful(time_val):
@@ -2346,7 +2308,7 @@ class SituationVariableExtractor:
 
                         # 4. 조건 (もし/なら/과 - 마커 포함, 'ば'/'라면' 끝)
         # 'もし'/'则' 없이도 'ば'로 끝나는 조건절 (예: 忙しければ, 雨が降れば)
-        condition_pattern = _re.compile(r'((?:もし|则|과)?[^。，！？]{1,25}?(?:ば|れば)[。，！？]?)')
+        condition_pattern = re.compile(r'((?:もし|则|과)?[^。，！？]{1,25}?(?:ば|れば)[。，！？]?)')
         for m in condition_pattern.finditer(text):
             condition_val = m.group(1).strip()
             condition_val = condition_val.rstrip('。，！？')
@@ -2357,7 +2319,7 @@ class SituationVariableExtractor:
 
         # 5. 수단 (Xで → Xで, 마커 포함)
         # 문장 단위로 분할하여 'Xで' 패턴 찾기
-        ja_sentences = _re.split(r'([。！？]+)', text)
+        ja_sentences = re.split(r'([。！？]+)', text)
         for i in range(0, len(ja_sentences) - 1, 2):
             sentence = ja_sentences[i] + (ja_sentences[i + 1] if i + 1 < len(ja_sentences) else '')
             sentence = sentence.strip()
@@ -2367,7 +2329,7 @@ class SituationVariableExtractor:
             _ja_place_exclude = ('서울', '도쿄', '집', '학に', '회사', '사무실', '소울', '上海', '北京', '광州',
                                  'ソウル', '東京', '家', '学校', '会社', 'オフィス', '教室', '図書館',
                                  '공원', '식당', '호텔', '공항', '역', '병원', '은행', '상점')
-            means_pattern = _re.compile(r'([\u3040-\u30ff\u4e00-\u9fff\w]{1,15}?)\s*で(?=\s|$|[。，！？])')
+            means_pattern = re.compile(r'([\u3040-\u30ff\u4e00-\u9fff\w]{1,15}?)\s*で(?=\s|$|[。，！？])')
             for m in means_pattern.finditer(sentence):
                 means_val = m.group(1).strip() + 'で'
                 if any(pk in means_val for pk in _ja_place_exclude):
@@ -2414,7 +2376,7 @@ class SituationVariableExtractor:
             sentence = sentence.strip()
             if not sentence:
                 continue
-            purpose_pattern = _re.compile('([\u3040-\u30ff\u4e00-\u9fff\w]{1,15}?)ため(?:に|に)')
+            purpose_pattern = re.compile('([\u3040-\u30ff\u4e00-\u9fff\w]{1,15}?)ため(?:に|に)')
             for m in purpose_pattern.finditer(sentence):
                 purpose_val = m.group(0).strip()
                 if len(purpose_val) > 35:
@@ -2435,12 +2397,11 @@ class SituationVariableExtractor:
         - 시간: в/на/с/по/до/к/в течение 뒤의 표현
         """
         binding = SituationBinding()
-        import re as _re
         text_lower_ru = text.lower()
 
         # 1. 행위자 (대명사 또는 동사 앞의 명사)
         # 대소문자 무시를 위해 소문자화된 텍스트에서 매칭
-        pronoun_pattern = _re.compile(r'\b(я|ты|он|она|мы|вы|они)\b')
+        pronoun_pattern = re.compile(r'\b(я|ты|он|она|мы|вы|они)\b')
         for m in pronoun_pattern.finditer(text_lower_ru):
             agent_val = m.group(1).strip()
             if self._is_meaningful(agent_val):
@@ -2449,7 +2410,7 @@ class SituationVariableExtractor:
                     binding.행위자.append(cleaned)
 
         # 동사 앞의 명사 (주격: 대문자로 시작하거나 문장 시작)
-        agent_noun_pattern = _re.compile(
+        agent_noun_pattern = re.compile(
             r'(?:^|[.!?]\s+)([А-ЯЁ][а-яё]{2,})\s+'
             r'(?:есть|является|находится|создает|создал|управляет|работает|имеет)'
         )
@@ -2460,7 +2421,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.행위자:
                     binding.행위자.append(cleaned)
         # 대시(-) 구분 패턴: "А - Б" 형태에서 앞쪽 명사를 행위자로
-        agent_dash_pattern = _re.compile(
+        agent_dash_pattern = re.compile(
             r'^([А-ЯЁ][а-яё]{2,})\s*-\s*(?:есть|является|находится)'
         )
         for m in agent_dash_pattern.finditer(text):
@@ -2470,7 +2431,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.행위자:
                     binding.행위자.append(cleaned)
         # 행위자: 대문자 명사 + 일반적인 동사 (문장 중간의 행위자 탐지)
-        agent_verb_pattern = _re.compile(
+        agent_verb_pattern = re.compile(
             r'([А-ЯЁ][а-яё]{2,})\s+'
             r'(?:работает|работал|учится|учился|встречается|встречался|'
             r'говорит|сказал|идет|ехал|пишет|написал|имеет|есть|'
@@ -2501,7 +2462,7 @@ class SituationVariableExtractor:
 
         # 러시아어 수동태 행위자: 'был/была/было/были + причастие' 패턴
         # 예: 'Москва была основана в 1147 году' → 행위자: Москва
-        ru_passive_pattern = _re.compile(
+        ru_passive_pattern = re.compile(
             r'([А-ЯЁ][а-яё]{2,})\s+(?:был|была|было|были)\s+'
             r'(?:основан|создан|построен|написан|открыт|изобретен|создан|уничтожен)'
         )
@@ -2513,7 +2474,7 @@ class SituationVariableExtractor:
                     binding.행위자.append(cleaned)
 
         # 2. 장소 (전치격: в/на/из/из-под/к/по 뒤의 명사)
-        place_pattern = _re.compile(r'\b(в|на|из|из-под|к|по|на)\s+([а-яёa-zA-Z]{2,})', _re.IGNORECASE)
+        place_pattern = re.compile(r'\b(в|на|из|из-под|к|по|на)\s+([а-яёa-zA-Z]{2,})', re.IGNORECASE)
         _ru_place_kws = ('россия', 'москва', 'москве', 'город', 'страна', 'место', 'локация',
             'школа', 'школе', 'компания', 'офис', 'офисе', 'больница', 'больнице', 'банк', 'рынок', 'дом', 'дома', 'доме',
             'комната', 'кухне', 'спальне', 'ванне', 'сеул', 'китай', 'япония',
@@ -2532,7 +2493,7 @@ class SituationVariableExtractor:
                     binding.장소.append(cleaned)
         # 3. 시간 (в/на/с/по/до/к/в течение 뒤의 시간 표현)
         # 장소 표현 (в офисе, в городе 등)은 제외하고 시간 전치사 뒤의 시간 명사만 매칭
-        time_pattern = _re.compile(
+        time_pattern = re.compile(
             r'\b(в|на|с|по|до|к|в течение)\s+'
             r'(утро|день|вечер|ночь|час|минуту|минуту|секунду|день|неделю|месяц|год|'
             r'утром|днем|вечером|ночью|сегодня|завтра|вчера|сейчас|тогда|после|'
@@ -2546,7 +2507,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.시간:
                     binding.시간.append(cleaned)
         # 러시아어 특수 시간 패턴: 'с [년] года', 'в [년] году', 'с [월] [년]'
-        ru_time_special = _re.compile(
+        ru_time_special = re.compile(
             r'\b(с|в)\s+(\d+)\s+(года|году|годах|месяца|месяцев)\b'
         )
         for m in ru_time_special.finditer(text):
@@ -2572,7 +2533,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.시간:
                     binding.시간.append(cleaned)
         # 러시아어 다단어 시간 표현 (예: 'на прошлой неделе')
-        ru_multi_time_pattern = _re.compile(
+        ru_multi_time_pattern = re.compile(
             r'\b(на|в|с|к|до|из)\s+'
             r'(прошлой|этой|следующей)\s+'
             r'(неделе|месяце|году|утре|вечеру|ночи)'
@@ -2586,7 +2547,7 @@ class SituationVariableExtractor:
 
 
         # 4. 조건 (если/когда/ли)
-        condition_pattern = _re.compile(r'\b(если|когда)\s+([^.,!?]{1,30})')
+        condition_pattern = re.compile(r'\b(если|когда)\s+([^.,!?]{1,30})')
         for m in condition_pattern.finditer(text_lower_ru):
             condition_val = m.group(0).strip()
             # Handle double markers like 'Если если' -> 'если'
@@ -2614,7 +2575,7 @@ class SituationVariableExtractor:
                     binding.조건.append(cleaned)
 
         # 5. 수단 (с/через/посредством/используя)
-        means_pattern = _re.compile(
+        means_pattern = re.compile(
             r'\b(с|через|посредством|используя|по|на)\s+([а-яёa-zA-Z]{2,})'
         )
         for m in means_pattern.finditer(text):
@@ -2624,7 +2585,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.수단:
                     binding.수단.append(cleaned)
         # "использует [수단]" 패턴 (동사 + 수단)
-        means_verb_pattern = _re.compile(
+        means_verb_pattern = re.compile(
             r'использова(?:л|ла|ли|ет|ть)\s+([а-яёa-zA-Z]{2,})'
         )
         for m in means_verb_pattern.finditer(text):
@@ -2639,7 +2600,7 @@ class SituationVariableExtractor:
             if cleaned and cleaned not in binding.수단:
                 binding.수단.append(cleaned)
         # 6. 결과 (является/становится/ведет к/приводит к)
-        result_pattern = _re.compile(
+        result_pattern = re.compile(
             r'([а-яёa-zA-Z]{2,})\s+(?:является|становится|ведет к|приводит к)'
         )
         for m in result_pattern.finditer(text):
@@ -2650,7 +2611,7 @@ class SituationVariableExtractor:
                     binding.결과.append(cleaned)
 
         # RU 과거형 동사 결과 패턴
-        ru_result_past = _re.compile(
+        ru_result_past = re.compile(
             r'([а-яёa-zA-Z]+(?:л|ла|ло|ли|лся|лась|лось|лись))\s+([а-яёa-zA-Z]+(?:\s+[а-яёa-zA-Z]+){0,2})'
         )
         for m in ru_result_past.finditer(text):
@@ -2664,7 +2625,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.결과:
                     binding.결과.append(cleaned)
         # 대시 구분 결과 패턴: "А - Б" 형태에서 뒤쪽 명사를 결과로
-        result_dash_pattern = _re.compile(
+        result_dash_pattern = re.compile(
             r'(?:есть|является|находится)\s*-\s*([А-ЯЁ][а-яё]{2,})'
         )
         for m in result_dash_pattern.finditer(text):
@@ -2674,7 +2635,7 @@ class SituationVariableExtractor:
                 if cleaned and cleaned not in binding.결과:
                     binding.결과.append(cleaned)
         # 7. 목적 (для/чтобы/с целью)
-        purpose_pattern = _re.compile(r'\b(для|чтобы|с целью)\s+([^.,!?]{1,30})')
+        purpose_pattern = re.compile(r'\b(для|чтобы|с целью)\s+([^.,!?]{1,30})')
         for m in purpose_pattern.finditer(text_lower_ru):
             purpose_val = m.group(0).strip()
             if self._is_meaningful(purpose_val):
@@ -2712,7 +2673,6 @@ class SituationVariableExtractor:
             text: 분석할 러시아어 텍스트
             binding: 결과를 병합할 SituationBinding 객체
         """
-        import re as _re
 
         # 러시아어 동사/계사 목록 (주어-목적어 연결자, 다양한 활용형 포함)
         ru_verbs = (
@@ -2734,9 +2694,9 @@ class SituationVariableExtractor:
         # SVO 패턴: [주어 키릴문자 1-12글자][동사][목적어 키릴문자 1-12글자]
         # 주격(주어)은 대문자로 시작하거나 문장 시작 위치에 있음
         # 단일 문자 대명사(Я, Ты, Он, Она, Они)도 행위자로 인정
-        svo_pattern = _re.compile(
+        svo_pattern = re.compile(
             r'([А-ЯЁ][а-яё]{0,11})\s+'  # 주어 (대문자 시작, 1-12글자, 비탐욕적)
-            r'(' + '|'.join(_re.escape(v) for v in ru_verbs) + r')\s+'  # 동사
+            r'(' + '|'.join(re.escape(v) for v in ru_verbs) + r')\s+'  # 동사
             r'([а-яё]{1,12})'  # 목적어 (소문자, 1-12글자, 비탐욕적)
         )
 
@@ -2764,9 +2724,9 @@ class SituationVariableExtractor:
 
         # 러시아어 역순 SVO 패턴 (OVS, SOV 등 유연한 어순 대응)
         # [목적어][동사][주어] 형태도 탐지 (예: «Книгу читает студент»)
-        ovs_pattern = _re.compile(
+        ovs_pattern = re.compile(
             r'([а-яё]{1,12})\s+'  # 목적어
-            r'(' + '|'.join(_re.escape(v) for v in ru_verbs) + r')\s+'  # 동사
+            r'(' + '|'.join(re.escape(v) for v in ru_verbs) + r')\s+'  # 동사
             r'([А-ЯЁ][а-яё]{0,11})'  # 주어 (대문자 시작, 1-12글자)
         )
 
@@ -5203,8 +5163,7 @@ class UnsupervisedEvaluationInfrastructure:
             varied = text
             for old_p, new_p in _PARTICLE_VARIANTS:
                 # 단어 경계에서만 に체 (부분 문자열 に체 방지)
-                import re as _re
-                pattern = _re.compile(r'(\S)' + _re.escape(old_p) + r'(\s|$)')
+                pattern = re.compile(r'(\S)' + re.escape(old_p) + r'(\s|$)')
                 varied = pattern.sub(r'\1' + new_p + r'\2', varied)
             return varied
 

@@ -95,6 +95,14 @@ class BindingBase(ABC):
             return ''
         return value
 
+    def _strip_ko_particle(self, value: str) -> str:
+        """한국어 조사를 제거하여 어간만 추출한다."""
+        for p in ['을 통하여', '를 통하여', '을 타고', '를 타고', '에서', '에게', '한테',
+                  '으로', '로', '을', '를', '가', '이', '은', '는', '와', '과', '도', '만']:
+            if value.endswith(p) and len(value) > len(p):
+                return value[: -len(p)]
+        return value
+
     def _is_meaningful(self, value: str, min_len: int = 2) -> bool:
         """값이 의미 있는지 확인한다 (최소 길이, 숫자만 아닌 경우)."""
         value = value.strip()
@@ -272,8 +280,32 @@ class KoreanBinding(BindingBase):
             if any(stripped.endswith(p) for p in means_particles):
                 if self._is_meaningful(stripped):
                     cleaned = self._clean_bound_value(stripped)
-                    if cleaned and cleaned not in binding.수단:
+                    # 조사 제거 후 추상명사/장소명사 여부 확인
+                    stem = self._strip_ko_particle(cleaned)
+                    # 동사/추상명사/장소명사는 수단에서 제외
+                    if (cleaned and cleaned not in binding.수단
+                            and cleaned not in ko_generic_verbs
+                            and stem not in agent_abstract_nouns
+                            and cleaned not in agent_abstract_nouns):
                         binding.수단.append(cleaned)
+
+        # 한국어 수단 패턴: X를 타고 / X을 타고 (교통수단)
+        ko_means_pattern_str = patterns.get('ko_means_pattern', r'([가-힣]{2,})\s*(?:를|을)\s*타고\b')
+        if ko_means_pattern_str:
+            try:
+                ko_means_pattern = re.compile(ko_means_pattern_str)
+                for m in ko_means_pattern.finditer(text):
+                    means_val = m.group(1).strip()
+                    if self._is_meaningful(means_val):
+                        cleaned = self._clean_bound_value(means_val)
+                        stem = self._strip_ko_particle(cleaned)
+                        if (cleaned and cleaned not in binding.수단
+                                and cleaned not in ko_generic_verbs
+                                and stem not in agent_abstract_nouns
+                                and cleaned not in agent_abstract_nouns):
+                            binding.수단.append(cleaned)
+            except re.error:
+                pass
 
         # 4. 시간 바인딩 (시간 명사 패턴 + 키워드)
         time_pattern_str = patterns.get('time_pattern', '')
@@ -442,7 +474,9 @@ class KoreanBinding(BindingBase):
         for kw in agent_keywords:
             if kw in text:
                 cleaned = self._clean_bound_value(kw)
-                if cleaned and cleaned not in binding.행위자:
+                if (cleaned and cleaned not in binding.행위자
+                        and cleaned not in pronouns_as_agent
+                        and cleaned not in agent_abstract_nouns):
                     binding.행위자.append(cleaned)
 
         for kw in place_keywords:
@@ -1310,23 +1344,30 @@ class RussianBinding(BindingBase):
         self._bind_ru_variables_sentence_structure(text, binding, ru_verbs)
 
         # 암시적 목적/결과: 문장 끝 동사구 (명시적 마커가 없는 경우)
-        if not binding.목적 or not binding.결과:
+        # 둘 다 비어있을 때만 보완적으로 실행 (과도한 FP 방지)
+        if not binding.목적 and not binding.결과:
             ru_sentences = re.split(r'[.!?]', text)
             for sent in ru_sentences:
                 sent = sent.strip()
                 if not sent:
                     continue
-                for ending in ('ть', 'ся', 'л', 'ла', 'ло', 'ли', 'н', 'т'):
+                # 동사 어미만 사용 (н, т 제거 - 너무 많은 단어가 매칭됨)
+                for ending in ('ть', 'ся', 'л', 'ла', 'ло', 'ли'):
                     idx = sent.rfind(ending)
                     if idx >= 0 and idx > len(sent) - 3:
-                        start = max(0, idx - 8)
+                        start = max(0, idx - 10)
                         candidate = sent[start:idx + 1].strip()
                         candidate = candidate.rstrip('.!?')
-                        if self._is_meaningful(candidate, min_len=2):
-                            if not binding.목적 and candidate not in binding.목적:
-                                binding.목적.append(candidate)
-                            if not binding.결과 and candidate not in binding.결과:
-                                binding.결과.append(candidate)
+                        # 한글이나 영어 단어가 섞이면 제외 (오염 데이터 방지)
+                        if any(ord(c) > 0x4000 for c in candidate):
+                            break
+                        # 대문자로 시작하거나 알려진 동사 형태만
+                        if self._is_meaningful(candidate, min_len=3):
+                            if candidate[0].isupper() or candidate.endswith(('ть', 'ся', 'л', '라', 'ли')):
+                                if candidate not in binding.목적:
+                                    binding.목적.append(candidate)
+                                if candidate not in binding.결과:
+                                    binding.결과.append(candidate)
                         break
 
         return binding

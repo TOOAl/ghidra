@@ -904,16 +904,19 @@ class ChineseBinding(BindingBase):
                 if not sent:
                     continue
                 # 마지막 동사/명사구를 캡처 (마침표 앞 1~8자)
-                for end_marker in ('书', '读', '会', '吃', '학', '제', '먹', '공', '시', '연'):
+                for end_marker in ('书', '读', '会', '吃', '习', '学', '作', '去'):
                     idx = sent.rfind(end_marker)
                     if idx >= 0:
                         start = max(0, idx - 6)
                         candidate = sent[start:idx + 1].strip()
                         candidate = candidate.strip('.,!?:;"[]{}<> ')
+                        # 한글이 포함된 문장은 건너뜀
+                        if any(ord(c) >= 0xAC00 and ord(c) <= 0xD7AF for c in sent):
+                            break
                         if self._is_meaningful(candidate, min_len=2):
-                            if not binding.목적 and candidate not in binding.목적:
+                            if candidate not in binding.목적:
                                 binding.목적.append(candidate)
-                            if not binding.결과 and candidate not in binding.결과:
+                            if candidate not in binding.결과:
                                 binding.결과.append(candidate)
                         break
 

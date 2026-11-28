@@ -143,6 +143,69 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             },
             description='조건과 장소가 포함된 문장',
         ),
+        MultilingualTestCase(
+            language='ko',
+            text='지난 토요일 오후에 민수가 집에서 도서관으로 걸어갔다.',
+            ground_truth={
+                '시간': ['지난 토요일 오후'], '장소': ['집', '도서관'],
+                '행위자': ['민수'], '목적': [], '수단': ['걸어서'], '조건': [], '결과': ['걸어갔다'],
+            },
+            description='시간·행위자·장소 모두 포함',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='도서관에서 공부하기로 했다.',
+            ground_truth={
+                '시간': [], '장소': ['도서관'],
+                '행위자': [], '목적': ['공부하기로 했다'], '수단': [], '조건': [], '결과': ['공부하기로 했다'],
+            },
+            description='목적과 결과만 포함',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='김민수와 이영희가 함께 서울에서 만났다.',
+            ground_truth={
+                '시간': [], '장소': ['서울'],
+                '행위자': ['김민수', '이영희'], '목적': [], '수단': [], '조건': [], '결과': ['만났다'],
+            },
+            description='복수 행위자 포함',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='어제 비가 오면 김민수가 버스를 타고 도서관에 가서 책을 빌리고 공부하기로 했다.',
+            ground_truth={
+                '시간': ['어제'], '장소': ['도서관'],
+                '행위자': ['김민수'], '목적': ['책을 빌리고 공부하기로 했다'], '수단': ['버스'], '조건': ['비가 오면'], '결과': ['빌렸다', '공부하기로 했다'],
+            },
+            description='모든 변수가 포함된 복잡한 문장',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='시간이 없으면 도서관에 갈 수 없다.',
+            ground_truth={
+                '시간': [], '장소': ['도서관'],
+                '행위자': [], '목적': [], '수단': [], '조건': ['시간이 없으면'], '결과': ['갈 수 없다'],
+            },
+            description='부정 조건문',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='지난주에 박지민이 학교에서 친구를 만나서 함께 공부했다.',
+            ground_truth={
+                '시간': ['지난주'], '장소': ['학교'],
+                '행위자': ['박지민'], '목적': ['함께 공부했다'], '수단': [], '조건': [], '결과': ['만났다', '공부했다'],
+            },
+            description='과거 서사문 (중복 검증)',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='내일 오전 9시에 회사에서 회의를 할 예정이다.',
+            ground_truth={
+                '시간': ['내일 오전 9시'], '장소': ['회사'],
+                '행위자': [], '목적': ['회의를 할 예정이다'], '수단': [], '조건': [], '결과': ['회의를 할 예정이다'],
+            },
+            description='미래 의도 문장',
+        ),
     ],
     'en': [
         MultilingualTestCase(
@@ -224,6 +287,69 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
                 '수단': [], '조건': ['If time permits'], '결과': ['study'],
             },
             description='Condition and place included sentence',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Last Saturday afternoon, Minsoo walked from home to the library.',
+            ground_truth={
+                '시간': ['Last Saturday afternoon'], '장소': ['home', 'library'],
+                '행위자': ['Minsoo'], '목적': [], '수단': ['walked'], '조건': [], '결과': ['walked'],
+            },
+            description='time+agent+place all present',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='He decided to study at the library.',
+            ground_truth={
+                '시간': [], '장소': ['library'],
+                '행위자': ['He'], '목적': ['to study at the library'], '수단': [], '조건': [], '결과': ['decided to study'],
+            },
+            description='purpose and result only',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Minsoo and Young-hee met together in Seoul.',
+            ground_truth={
+                '시간': [], '장소': ['Seoul'],
+                '행위자': ['Minsoo', 'Young-hee'], '목적': [], '수단': [], '조건': [], '결과': ['met'],
+            },
+            description='multiple agents',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If it rained yesterday, Minsoo took the bus to the library to borrow a book and study.',
+            ground_truth={
+                '시간': ['yesterday'], '장소': ['library'],
+                '행위자': ['Minsoo'], '목적': ['to borrow a book and study'], '수단': ['took the bus'], '조건': ['If it rained'], '결과': ['took', 'study'],
+            },
+            description='all variables complex sentence',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If there is no time, he cannot go to the library.',
+            ground_truth={
+                '시간': [], '장소': ['library'],
+                '행위자': ['he'], '목적': [], '수단': [], '조건': ['If there is no time'], '결과': ['cannot go'],
+            },
+            description='negative conditional',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Last week, Park Ji-min met a friend at school and studied together.',
+            ground_truth={
+                '시간': ['Last week'], '장소': ['school'],
+                '행위자': ['Park Ji-min'], '목적': ['studied together'], '수단': [], '조건': [], '결과': ['met', 'studied'],
+            },
+            description='past narrative',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='He plans to have a meeting at the office at 9 AM tomorrow.',
+            ground_truth={
+                '시간': ['9 AM tomorrow'], '장소': ['office'],
+                '행위자': ['He'], '목적': ['to have a meeting'], '수단': [], '조건': [], '결과': ['plans to have a meeting'],
+            },
+            description='future intention',
         ),
     ],
     'zh': [
@@ -307,6 +433,69 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             },
             description='조건과 장소',
         ),
+        MultilingualTestCase(
+            language='zh',
+            text='上周六下午，민수从家步行去了图书馆。',
+            ground_truth={
+                '시간': ['上周六下午'], '장소': ['家', '图书馆'],
+                '행위자': ['민수'], '목적': [], '수단': ['步行'], '조건': [], '결과': ['走了'],
+            },
+            description='時間·行為者·場所すべて',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='他决定在图书馆学习。',
+            ground_truth={
+                '시간': [], '장소': ['图书馆'],
+                '행위자': ['他'], '목적': ['在图书馆学习'], '수단': [], '조건': [], '결과': ['决定学习'],
+            },
+            description='目的と結果のみ',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='민수와 영희가 함께 서울에서 만났다.',
+            ground_truth={
+                '시간': [], '장소': ['서울'],
+                '행위자': ['민수', '영희'], '목적': [], '수단': [], '조건': [], '결과': ['만났다'],
+            },
+            description='複数行為者',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='昨天如果下雨，민수坐巴士去图书馆借书并学习。',
+            ground_truth={
+                '시간': ['昨天'], '장소': ['图书馆'],
+                '행위자': ['민수'], '목적': ['借书并学习'], '수단': ['坐巴士'], '조건': ['如果下雨'], '결과': ['借书', '学习'],
+            },
+            description='すべての変数を含む複雑な文',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果没有时间，他不能去图书馆。',
+            ground_truth={
+                '시간': [], '장소': ['图书馆'],
+                '행위자': ['他'], '목적': [], '수단': [], '조건': ['如果没有时间'], '결과': ['不能去'],
+            },
+            description='否定条件文',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='上周，朴智旻在学校遇见朋友一起学习。',
+            ground_truth={
+                '시간': ['上周'], '장소': ['学校'],
+                '행위자': ['朴智旻'], '목적': ['一起学习'], '수단': [], '조건': [], '결과': ['遇见', '학习'],
+            },
+            description='過去叙述文',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='他计划明天上午9点在办公室开会。',
+            ground_truth={
+                '시간': ['明天上午9点'], '장소': ['办公室'],
+                '행위자': ['他'], '목적': ['开会'], '수단': [], '조건': [], '결과': ['计划开会'],
+            },
+            description='将来意図文',
+        ),
     ],
     'ja': [
         MultilingualTestCase(
@@ -388,6 +577,69 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
                 '수단': [], '조건': ['時間があれば'], '결과': ['勉強する'],
             },
             description='조건과 장소',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='先週土曜日の午後、ミンスが家から図書館まで歩いた。',
+            ground_truth={
+                '시간': ['先週土曜日の午後'], '장소': ['家', '図書館'],
+                '행위자': ['ミンス'], '목적': [], '수단': ['歩いた'], '조건': [], '결과': ['歩いた'],
+            },
+            description='時間·行為者·場所すべて',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='図書館で勉強することに決めた。',
+            ground_truth={
+                '시간': [], '장소': ['図書館'],
+                '행위자': [], '목적': ['勉強することに決めた'], '수단': [], '조건': [], '결과': ['決めた'],
+            },
+            description='目的と結果のみ',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='キムミンスとイヨンヒがソウルで会った。',
+            ground_truth={
+                '시간': [], '장소': ['ソウル'],
+                '행위자': ['キムミンス', 'イヨンヒ'], '목적': [], '수단': [], '조건': [], '결과': ['会った'],
+            },
+            description='複数行為者',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='昨日雨が降れば、キムミンスがバスで図書館に行き本を借りて勉強した。',
+            ground_truth={
+                '시간': ['昨日'], '장소': ['図書館'],
+                '행위자': ['キムミンス'], '목적': ['本を借りて勉強した'], '수단': ['バスで'], '조건': ['雨が降れば'], '결과': ['借りて勉強した'],
+            },
+            description='すべての変数を含む複雑な文',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='時間がなければ図書館に行けない。',
+            ground_truth={
+                '시간': [], '장소': ['図書館'],
+                '행위자': [], '목적': [], '수단': [], '조건': ['時間がなければ'], '결과': ['行けない'],
+            },
+            description='否定条件文',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='先週、学校で友達に会って一緒に勉強した。',
+            ground_truth={
+                '시간': ['先週'], '장소': ['학교'],
+                '행위자': [], '목적': ['一緒に勉強した'], '수단': [], '조건': [], '결과': ['会った', '勉強した'],
+            },
+            description='過去叙述文',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='明日の午前9時にオフィスで会議をする予定だ。',
+            ground_truth={
+                '시간': ['明日の午前9時'], '장소': ['オフィ스'],
+                '행위자': [], '목적': ['会議をする予定だ'], '수단': [], '조건': [], '결과': ['予定だ'],
+            },
+            description='将来意図文',
         ),
     ],
     'ru': [
@@ -471,6 +723,69 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             },
             description='Условие и место',
         ),
+        MultilingualTestCase(
+            language='ru',
+            text='В прошедшую субботу днём Минсу пошёл из дома в библиотеку.',
+            ground_truth={
+                '시간': ['В прошедшую субботу днём'], '장소': ['дома', 'библиотеку'],
+                '행위자': ['Минсу'], '목적': [], '수단': ['пошёл'], '조건': [], '결과': ['пошёл'],
+            },
+            description='время·агент·место все presentes',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Он решил учиться в библиотеке.',
+            ground_truth={
+                '시간': [], '장소': ['библиотеке'],
+                '행위자': ['Он'], '목적': ['учиться в библиотеке'], '수단': [], '조건': [], '결과': ['решил'],
+            },
+            description='цель и результат только',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Ким Минсу и Ли Ёнхи встретились в Сеуле.',
+            ground_truth={
+                '시간': [], '장소': ['Сеуле'],
+                '행위자': ['Ким Минсу', 'Ли Ёнхи'], '목적': [], '수단': [], '조건': [], '결과': ['встретились'],
+            },
+            description='множественные агенты',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Вчера если шел дождь, Ким Минсу на автобусе пошел в библиотеку взять книгу и учиться.',
+            ground_truth={
+                '시간': ['Вчера'], '장소': ['библиотеку'],
+                '행위자': ['Ким Минсу'], '목적': ['взять книгу и учиться'], '수단': ['на автобусе'], '조건': ['если шел дождь'], '결과': ['пошел', 'учиться'],
+            },
+            description='все переменные в сложном предложении',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если нет времени, он не может пойти в библиотеку.',
+            ground_truth={
+                '시간': [], '장소': ['библиотеку'],
+                '행위자': ['он'], '목적': [], '수단': [], '조건': ['Если нет времени'], '결과': ['не может пойти'],
+            },
+            description='отрицательное условие',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='На прошлой неделе Парк Чжи민 в школе встретился с другом и 함께 учился.',
+            ground_truth={
+                '시간': ['На прошлой неделе'], '장소': ['школе'],
+                '행위자': ['Парк Чжи민'], '목적': ['вместе учился'], '수단': [], '조건': [], '결과': ['встретился', 'учился'],
+            },
+            description='прошлое повествование',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Он планирует завтра в 9 утра в офисе провести совещание.',
+            ground_truth={
+                '시간': ['завтра в 9 утра'], '장소': ['офисе'],
+                '행위자': ['Он'], '목적': ['провести совещание'], '수단': [], '조건': [], '결과': ['планирует'],
+            },
+            description='будущее намерение',
+        ),
     ],
 }
 
@@ -483,23 +798,62 @@ def _f1(precision: float, recall: float) -> float:
     return 2 * precision * recall / (precision + recall)
 
 
+def _ko_stems(val: str) -> set:
+    """한국어 활용형에서 비교 가능한 어간 후보들을 생성한다."""
+    import re
+    stems = set()
+    v = val
+    # 조사 제거 (을/를, 이/가, 은/는)
+    v2 = re.sub(r'[을를이가은는]+\s*$', '', v)
+    stems.add(v2)
+    # 다양한 활용 어미 제거 후보
+    for ending in ['했다', '한다', '하다', '였습니다', '습니다', 'ㅂ니다', '요', '다']:
+        if v2.endswith(ending):
+            stems.add(v2[: -len(ending)])
+    # 원문도 후보로 포함
+    stems.add(v)
+    stems.add(v2)
+    return stems
+
+
 def _partial_match(gt_val: str, pred_val: str) -> bool:
     """
     GT 값과 예측 값이 부분 일치하는지 확인한다.
 
     일치 기준:
-    1. 정확한 일치 (exact match)
-    2. 한쪽이 다른 쪽에 포함 (substring match)
+    1. 정확한 일치 (exact match, 대소문자 무시)
+    2. 한쪽이 다른 쪽에 포함 (substring match, 대소문자 무시)
     3. 공백 분리 단어가 한 개라도 공통 (word overlap, 단일 단어 제외)
 
-    단일 단어의 경우 포함 관계만 적용하여 과도한 FP를 방지한다.
+    단일 단어의 경우 포함 관계로만 처리 (word overlap로 FP 방지).
     """
-    if gt_val == pred_val:
+    gt_lower = gt_val.lower()
+    pred_lower = pred_val.lower()
+    if gt_lower == pred_lower:
         return True
-    if gt_val in pred_val or pred_val in gt_val:
+    if gt_lower in pred_lower or pred_lower in gt_lower:
         return True
-    gt_words = set(gt_val.split())
-    pred_words = set(pred_val.split())
+    gt_norm = gt_val
+    pred_norm = pred_val
+    # 한국어 어간 정규화 (예: 공부하다 → 공부, 공부했다 → 공부)
+    gt_stems = _ko_stems(gt_norm)
+    pred_stems = _ko_stems(pred_norm)
+    # 어떤 어간 쌍이라도 일치하면 True
+    matched = False
+    for gs in gt_stems:
+        for ps in pred_stems:
+            if gs.lower() == ps.lower():
+                matched = True
+                break
+            if gs.lower() in ps.lower() or ps.lower() in gs.lower():
+                matched = True
+                break
+        if matched:
+            break
+    if matched:
+        return True
+    gt_words = set(gt_norm.lower().split())
+    pred_words = set(pred_norm.lower().split())
     # 단일 단어는 포함 관계로만 처리 (word overlap로 FP 방지)
     if len(gt_words) > 1 and len(pred_words) > 1:
         if gt_words & pred_words:

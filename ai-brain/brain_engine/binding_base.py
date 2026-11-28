@@ -1,0 +1,1388 @@
+#!/usr/bin/env python3
+"""
+상황 변수 바인딩 베이스 클래스 및 언어별 바인더.
+
+BindingBase:
+  - 공통 헬퍼 (_clean_bound_value, _is_meaningful, _tokenize 등)
+  - 설정 파일(binding_patterns.json) 기반 패턴 로드
+  - bind(text) -> SituationBinding 추상 인터페이스
+
+언어별 서브클래스:
+  - KoreanBinding, EnglishBinding, ChineseBinding, JapaneseBinding, RussianBinding
+
+순수 Python 구현, 외부 라이브러리 미사용, CPU 전용.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from abc import ABC, abstractmethod
+from typing import Optional
+
+# brain_engine 패키지 경로 확보
+for _p in (os.path.dirname(os.path.dirname(os.path.abspath(__file__))),):
+    if _p not in __import__('sys').path:
+        __import__('sys').path.insert(0, _p)
+
+
+_VAR_TYPES = ('시간', '장소', '행위자', '목적', '수단', '조건', '결과')
+
+
+def _SituationBinding():
+    """SituationBinding을 지연 임포트하여 순환 임포트를 방지한다."""
+    from brain_engine.unsupervised_evaluation_infrastructure import SituationBinding
+    return SituationBinding
+
+
+# 설정 파일 경로
+_PATTERNS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'binding_patterns.json'
+)
+
+_patterns_cache: dict[str, dict] = {}
+
+
+def load_patterns(language: str) -> dict:
+    """설정 파일에서 지정된 언어의 패턴을 로드한다 (캐시됨)."""
+    if language in _patterns_cache:
+        return _patterns_cache[language]
+
+    with open(_PATTERNS_PATH, 'r', encoding='utf-8') as f:
+        all_patterns = json.load(f)
+
+    patterns = all_patterns.get(language, all_patterns.get('ko', {}))
+    _patterns_cache[language] = patterns
+    return patterns
+
+
+class BindingBase(ABC):
+    """상황 변수 바인딩 베이스 클래스.
+
+    공통 로직:
+    - _clean_bound_value: 값 정리 (구두점/불용어 제거)
+    - _is_meaningful: 값 의미 여부 (최소 길이, 숫자만 배제)
+    - _tokenize: 공백/구두점 기반 토큰화
+    - _add_unique: 중복 없는 값 추가
+    - bind: 언어별 구현 (추상)
+    """
+
+    LANGUAGE: str = 'ko'
+
+    def __init__(self, language: str | None = None, patterns: dict | None = None) -> None:
+        self.language = language or self.LANGUAGE
+        self.patterns = patterns or load_patterns(self.language)
+        self._stopwords: set[str] = set()
+        self._init_stopwords()
+
+    def _init_stopwords(self) -> None:
+        """서브클래스에서 오버라이드하여 언어별 불용어 설정."""
+        pass
+
+    # ------------------------------------------------------------------
+    # 공통 헬퍼
+    # ------------------------------------------------------------------
+
+    def _clean_bound_value(self, value: str) -> str:
+        """바인딩된 값에서 앞뒤 구두점과 공백을 정리한다."""
+        value = value.strip()
+        if not value:
+            return ''
+        value = value.strip('.,!?:;"[]{}<>')
+        value = value.strip()
+        if value.lower() in self._stopwords:
+            return ''
+        return value
+
+    def _is_meaningful(self, value: str, min_len: int = 2) -> bool:
+        """값이 의미 있는지 확인한다 (최소 길이, 숫자만 아닌 경우)."""
+        value = value.strip()
+        if len(value) < min_len:
+            return False
+        if value.isdigit():
+            return False
+        return True
+
+    def _tokenize(self, text: str) -> list[str]:
+        """공백과 구두점으로 텍스트를 토큰화한다."""
+        return text.split()
+
+    def _strip_punct(self, token: str) -> str:
+        """토큰의 앞뒤 구두점을 제거한다."""
+        return token.strip('.,!?:;"[]{}<>')
+
+    def _add_unique(self, binding, var_type: str, value: str) -> None:
+        """중복되지 않는 값을 바인딩에 추가한다."""
+        cleaned = self._clean_bound_value(value)
+        if not cleaned:
+            return
+        current = getattr(binding, var_type, None)
+        if current is None:
+            current = []
+        if cleaned not in current:
+            current.append(cleaned)
+            setattr(binding, var_type, current)
+
+    def _contains_any(self, text: str, keywords: tuple[str, ...] | list[str]) -> bool:
+        """텍스트에 키워드 중 하나라도 포함되어 있는지 확인한다."""
+        for kw in keywords:
+            if kw in text:
+                return True
+        return False
+
+    def _find_keyword_positions(
+        self,
+        text: str,
+        keywords: tuple[str, ...] | list[str],
+    ) -> list[tuple[int, str]]:
+        """텍스트에서 키워드들의 (위치, 키워드) 쌍을 찾는다."""
+        positions: list[tuple[int, str]] = []
+        for kw in keywords:
+            start = 0
+            while True:
+                idx = text.find(kw, start)
+                if idx == -1:
+                    break
+                positions.append((idx, kw))
+                start = idx + 1
+        return positions
+
+    @abstractmethod
+    def bind(self, text: str):
+        """텍스트에서 상황 변수 값을 바인딩한다.
+
+        Args:
+            text: 분석할 텍스트
+
+        Returns:
+            SituationBinding: 변수 유형별 바인딩된 값 목록
+        """
+        raise NotImplementedError
+
+
+# ==================================================================
+# 언어별 바인더 구현
+# ==================================================================
+
+
+class KoreanBinding(BindingBase):
+    """한국어 상황 변수 바인더.
+
+    조사 기반 규칙:
+    - 행위자: 주격 조사(가/이/는/은/께서) 앞의 명사구
+    - 장소: 처소격 조사(에/에서) 앞의 명사구
+    - 수단: 도구격 조사(로/으로) 앞의 명사구
+    - 조건: 조건 어미(으면/면/다면) 앞의 절
+    - 시간: 시간 명사 패턴
+    - 목적: 명시적 목적 마커 또는 암시적 문장 끝 동사
+    - 결과: 동사 어미 앞의 구문
+    """
+
+    LANGUAGE = 'ko'
+
+    def _init_stopwords(self) -> None:
+        self._stopwords = set(
+            self.patterns.get('stopwords', [
+                '는', '이', '가', '을', '를', '은', '에', '에서', '로', '으로',
+                '와', '과', '의', '도', '만', '까지', '한테', '에게', '께서',
+                '하다', '있다', '없다', '이다', '입니다', '습니다', '어요', '아요',
+                'the', 'a', 'an', 'is', 'are', 'was', 'were', 'has', 'have',
+                'of', 'in', 'on', 'at', 'to', 'for', 'with', 'by',
+            ])
+        )
+
+    def bind(self, text: str):
+        binding = _SituationBinding()()
+        if not text or not text.strip():
+            return binding
+
+        patterns = self.patterns
+
+        agent_particles = tuple(patterns.get('agent_particles', ['가', '이', '는', '은', '께서']))
+        object_particles = tuple(patterns.get('object_particles', ['을', '를']))
+        place_particles = tuple(patterns.get('place_particles', ['에', '에서', '으로', '로']))
+        place_only_particles = tuple(patterns.get('place_only_particles', ['에', '에서']))
+        means_particles = tuple(patterns.get('means_particles', ['로', '으로', '을 통하여', '를 통하여']))
+        condition_particles = tuple(patterns.get('condition_particles', ['으면', '면', '다면', '경우', '조건']))
+
+        agent_abstract_nouns = set(patterns.get('agent_abstract_nouns', []))
+        pronouns_as_agent = set(patterns.get('pronouns_as_agent', []))
+        time_keywords = tuple(patterns.get('time_keywords', []))
+        place_keywords = tuple(patterns.get('place_keywords', []))
+        condition_keywords = tuple(patterns.get('condition_keywords', []))
+        means_keywords = tuple(patterns.get('means_keywords', []))
+        agent_keywords = tuple(patterns.get('agent_keywords', []))
+        purpose_markers = tuple(patterns.get('purpose_markers', []))
+        korean_verb_endings = tuple(patterns.get('korean_verb_endings', []))
+        implicit_result_endings = tuple(patterns.get('implicit_result_endings', []))
+        result_endings = tuple(patterns.get('result_endings', []))
+        ko_generic_verbs = set(patterns.get('ko_generic_verbs', []))
+
+        tokens = text.split()
+
+        # 1. 행위자 바인딩 (주격 조사 앞의 명사)
+        for i, token in enumerate(tokens):
+            stripped = self._strip_punct(token)
+            if any(stripped.endswith(p) for p in agent_particles):
+                candidate = stripped
+                for p in agent_particles:
+                    if candidate.endswith(p):
+                        candidate = candidate[: -len(p)].strip()
+                        break
+                if self._is_meaningful(candidate):
+                    cleaned = self._clean_bound_value(candidate)
+                    if (cleaned and cleaned not in binding.행위자
+                            and cleaned not in pronouns_as_agent
+                            and cleaned not in agent_abstract_nouns):
+                        binding.행위자.append(cleaned)
+            # 1b. 주격 조사 생략: 동사 앞의 명사를 행위자로 추정
+            if any(stripped.endswith(v) for v in korean_verb_endings):
+                if i > 0:
+                    prev_token = self._strip_punct(tokens[i - 1])
+                    all_particles = agent_particles + object_particles + place_particles + means_particles
+                    for p in all_particles:
+                        if prev_token.endswith(p):
+                            prev_token = prev_token[: -len(p)].strip()
+                            break
+                    if prev_token and self._is_meaningful(prev_token):
+                        cleaned = self._clean_bound_value(prev_token)
+                        if (cleaned and cleaned not in binding.행위자
+                                and cleaned not in pronouns_as_agent
+                                and cleaned not in agent_abstract_nouns):
+                            binding.행위자.append(cleaned)
+
+        # 2. 장소 바인딩 (처소격 조사 앞의 명사)
+        for i, token in enumerate(tokens):
+            stripped = self._strip_punct(token)
+            if any(stripped.endswith(p) for p in place_only_particles):
+                candidate = stripped
+                for p in place_only_particles:
+                    if candidate.endswith(p):
+                        candidate = candidate[: -len(p)].strip()
+                        break
+                if self._is_meaningful(candidate):
+                    cleaned = self._clean_bound_value(candidate)
+                    if cleaned and cleaned not in binding.장소:
+                        binding.장소.append(cleaned)
+
+        # 3. 수단 바인딩 (도구격 조사 포함 전체 토큰 유지)
+        for i, token in enumerate(tokens):
+            stripped = self._strip_punct(token)
+            if any(stripped.endswith(p) for p in means_particles):
+                if self._is_meaningful(stripped):
+                    cleaned = self._clean_bound_value(stripped)
+                    if cleaned and cleaned not in binding.수단:
+                        binding.수단.append(cleaned)
+
+        # 4. 시간 바인딩 (시간 명사 패턴 + 키워드)
+        time_pattern_str = patterns.get('time_pattern', '')
+        if time_pattern_str:
+            try:
+                time_pattern = re.compile(time_pattern_str)
+                for m in time_pattern.finditer(text):
+                    time_val = m.group(0).strip()
+                    if self._is_meaningful(time_val) and time_val not in binding.시간:
+                        binding.시간.append(time_val)
+            except re.error:
+                pass
+        for kw in time_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        # 5. 조건 바인딩 (조건 어미 포함 전체 절 캡처)
+        condition_pattern_str = patterns.get('condition_pattern', '')
+        if condition_pattern_str:
+            try:
+                condition_pattern = re.compile(condition_pattern_str)
+                for m in condition_pattern.finditer(text):
+                    condition_val = m.group(1).strip()
+                    if self._is_meaningful(condition_val, min_len=2):
+                        cleaned = self._clean_bound_value(condition_val)
+                        if cleaned and cleaned not in binding.조건:
+                            binding.조건.append(cleaned)
+            except re.error:
+                pass
+        for kw in condition_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.조건:
+                    binding.조건.append(cleaned)
+
+        # 한국어 조건 접미사 '면' 패턴
+        ko_cond_pattern_str = patterns.get('ko_conditional_pattern', '')
+        if ko_cond_pattern_str:
+            try:
+                ko_cond_pattern = re.compile(ko_cond_pattern_str)
+                for m in ko_cond_pattern.finditer(text):
+                    cond_val = m.group(1).strip() + '면'
+                    cond_val = cond_val.strip('.,!?:;\'"[]{}<> ')
+                    if self._is_meaningful(cond_val, min_len=3):
+                        cleaned = self._clean_bound_value(cond_val)
+                        if cleaned and cleaned not in binding.조건:
+                            binding.조건.append(cleaned)
+            except re.error:
+                pass
+
+        # 5.5. 목적 바인딩 (명시적 목적 마커)
+        first_sentence = text.split('.')[0] if '.' in text else text
+        for marker in purpose_markers:
+            search_from = 0
+            while True:
+                idx = first_sentence.find(marker, search_from)
+                if idx == -1:
+                    break
+                start = max(0, idx - 35)
+                space_idx = first_sentence.rfind(' ', start, idx)
+                if space_idx >= 0 and space_idx >= start:
+                    start = space_idx + 1
+                purpose_val = first_sentence[start:idx + len(marker)].strip()
+                purpose_val = purpose_val.strip('.,!?:;"[]{}<> ')
+                if any(purpose_val.endswith(v) for v in ('했다', '왔다', '마쳤다', '제출했다', '냈다')):
+                    search_from = idx + 1
+                    continue
+                if self._is_meaningful(purpose_val, min_len=3):
+                    cleaned = self._clean_bound_value(purpose_val)
+                    if cleaned and cleaned not in binding.목적:
+                        binding.목적.append(cleaned)
+                search_from = idx + 1
+
+        # 암시적 목적 바인딩 (명시적 마커가 없는 경우)
+        if not binding.목적:
+            sentences = re.split(r'([.!?。！？]+)', text)
+            for i in range(0, len(sentences) - 1, 2):
+                sentence = (sentences[i] + (sentences[i + 1] if i + 1 < len(sentences) else '')).strip()
+                if not sentence:
+                    continue
+                first_word = sentence.split()[0] if sentence.split() else ''
+                ko_result_pronouns = {'그', '她', '이', '저', '그것', '이것', '저것'}
+                if first_word in ko_result_pronouns:
+                    continue
+
+                best_idx = -1
+                best_ending = ''
+                for ending in implicit_result_endings:
+                    idx = sentence.rfind(ending)
+                    if idx > best_idx:
+                        best_idx = idx
+                        best_ending = ending
+
+                if best_idx >= 0:
+                    end = best_idx + len(best_ending)
+                    search_start = max(0, best_idx - 40)
+                    captured_purposes = []
+                    pos = best_idx
+                    for depth in range(2):
+                        space_idx = sentence.rfind(' ', search_start, pos)
+                        if space_idx >= 0:
+                            start = space_idx + 1
+                        else:
+                            start = search_start
+                        candidate = sentence[start:end].strip()
+                        candidate = candidate.strip('.,!?:;\'"[]{}<> ')
+                        if self._is_meaningful(candidate, min_len=2):
+                            captured_purposes.append(candidate)
+                        pos = space_idx if space_idx >= 0 else search_start - 1
+                        if pos < search_start:
+                            break
+
+                    for purpose_val in captured_purposes:
+                        cleaned = self._clean_bound_value(purpose_val)
+                        if not cleaned or cleaned in binding.목적:
+                            continue
+                        if cleaned in ko_generic_verbs:
+                            continue
+                        binding.목적.append(cleaned)
+
+        # 6. 결과 바인딩 (결과 패턴: 동사 어미 앞의 구문)
+        sentences = re.split(r'([.!?。！？]+)', text)
+        for i in range(0, len(sentences) - 1, 2):
+            sentence = (sentences[i] + (sentences[i + 1] if i + 1 < len(sentences) else '')).strip()
+            if not sentence:
+                continue
+            first_word = sentence.split()[0] if sentence.split() else ''
+            ko_result_pronouns = {'그', '她', '이', '저', '그것', '이것', '저것'}
+            if first_word in ko_result_pronouns:
+                continue
+
+            best_idx = -1
+            best_ending = ''
+            for ending in result_endings:
+                idx = sentence.rfind(ending)
+                if idx > best_idx:
+                    best_idx = idx
+                    best_ending = ending
+            if best_idx >= 0:
+                end = best_idx + len(best_ending)
+                search_start = max(0, best_idx - 50)
+                captured_results = []
+                pos = best_idx
+                for depth in range(2):
+                    space_idx = sentence.rfind(' ', search_start, pos)
+                    if space_idx >= 0:
+                        start = space_idx + 1
+                    else:
+                        start = search_start
+                    candidate = sentence[start:end].strip()
+                    candidate = candidate.strip('.,!?:;"[]{}<> ')
+                    if self._is_meaningful(candidate, min_len=2):
+                        captured_results.append(candidate)
+                    pos = space_idx if space_idx >= 0 else search_start - 1
+                    if pos < search_start:
+                        break
+
+                for result_val in captured_results:
+                    cleaned = self._clean_bound_value(result_val)
+                    if cleaned and cleaned not in binding.결과:
+                        binding.결과.append(cleaned)
+
+        # 한국어 키워드 직접 매칭
+        for kw in agent_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        for kw in place_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.장소:
+                    binding.장소.append(cleaned)
+
+        for kw in time_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        for kw in condition_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.조건:
+                    binding.조건.append(cleaned)
+
+        for kw in means_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+
+        return binding
+
+
+class EnglishBinding(BindingBase):
+    """영어 상황 변수 바인더.
+
+    전치사 기반 규칙 + 키워드 기반 보완.
+    """
+
+    LANGUAGE = 'en'
+
+    def _init_stopwords(self) -> None:
+        self._stopwords = set(
+            self.patterns.get('stopwords', [
+                'the', 'a', 'an', 'is', 'are', 'was', 'were', 'has', 'have',
+                'of', 'in', 'on', 'at', 'to', 'for', 'with', 'by', 'from',
+                'that', 'which', 'who', 'whom', 'this', 'these', 'those',
+            ])
+        )
+
+    def bind(self, text: str):
+        binding = _SituationBinding()()
+        if not text or not text.strip():
+            return binding
+
+        patterns = self.patterns
+
+        en_sentences = re.split(r'([.!?]+)', text)
+        text_lower = text.lower()
+
+        agent_stop_words = set(patterns.get('agent_stop_words', []))
+        time_keywords = tuple(patterns.get('time_keywords', []))
+        place_keywords = tuple(patterns.get('place_keywords', []))
+        agent_keywords = tuple(patterns.get('agent_keywords', []))
+        means_keywords = tuple(patterns.get('means_keywords', []))
+        condition_keywords = tuple(patterns.get('condition_keywords', []))
+        result_keywords = tuple(patterns.get('result_keywords', []))
+        purpose_keywords = tuple(patterns.get('purpose_keywords', []))
+        means_stop_words = tuple(patterns.get('means_stop_words', []))
+        purpose_stop_words = tuple(patterns.get('purpose_stop_words', []))
+        time_exclude_words = tuple(patterns.get('time_exclude_words', []))
+        place_exclude_words = tuple(patterns.get('place_exclude_words', []))
+        result_verbs = tuple(patterns.get('result_verbs', []))
+
+        # 1. 행위자 (문장 시작의 명사구 + 쉼표 뒤의 대문자 명사 + 에이전트 키워드)
+        agent_match = re.match(r'^([A-Z][a-zA-Z]+)', text)
+        if agent_match:
+            agent_val = agent_match.group(1).strip()
+            if agent_val not in agent_stop_words and self._is_meaningful(agent_val):
+                cleaned = self._clean_bound_value(agent_val)
+                if cleaned:
+                    binding.행위자.append(cleaned)
+        agent_comma_pattern_str = patterns.get('agent_comma_pattern', '')
+        if agent_comma_pattern_str:
+            try:
+                agent_comma_pattern = re.compile(agent_comma_pattern_str)
+                for m in agent_comma_pattern.finditer(text):
+                    agent_val = m.group(1).strip()
+                    if agent_val not in agent_stop_words and agent_val and self._is_meaningful(agent_val):
+                        cleaned = self._clean_bound_value(agent_val)
+                        if cleaned and cleaned not in binding.행위자:
+                            binding.행위자.append(cleaned)
+            except re.error:
+                pass
+        for kw in agent_keywords:
+            if kw in text_lower:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 2. 장소 (전치사 뒤의 명사구 + 장소 키워드)
+        place_pattern_str = patterns.get('place_pattern', '')
+        if place_pattern_str:
+            try:
+                place_pattern = re.compile(place_pattern_str, re.IGNORECASE)
+                for m in place_pattern.finditer(text):
+                    place_val = m.group(2).strip()
+                    if self._is_meaningful(place_val):
+                        if place_val.lower() in time_exclude_words:
+                            continue
+                        cleaned = self._clean_bound_value(place_val)
+                        if cleaned and cleaned not in binding.장소:
+                            binding.장소.append(cleaned)
+            except re.error:
+                pass
+        for kw in place_keywords:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.장소:
+                    binding.장소.append(cleaned)
+
+        # 3. 수단 (by/with/using/via 뒤의 명사구)
+        means_pattern_str = patterns.get('means_pattern', '')
+        if means_pattern_str:
+            try:
+                means_pattern = re.compile(means_pattern_str, re.IGNORECASE)
+                for i in range(0, len(en_sentences) - 1, 2):
+                    sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
+                    if not sentence:
+                        continue
+                    for m in means_pattern.finditer(sentence):
+                        means_val = (m.group(1) + ' ' + m.group(2)).strip()
+                        means_words = means_val.split()
+                        clean_words = []
+                        for w in means_words:
+                            if w.lower() in means_stop_words:
+                                break
+                            clean_words.append(w)
+                        means_val = ' '.join(clean_words)
+                        if self._is_meaningful(means_val):
+                            cleaned = self._clean_bound_value(means_val)
+                            if cleaned and cleaned not in binding.수단:
+                                binding.수단.append(cleaned)
+            except re.error:
+                pass
+        for kw in means_keywords:
+            if kw in text_lower and len(kw.split()) > 1:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+
+        # 4. 시간 (at/on/in/during/before/after/since 뒤의 표현)
+        time_pattern_str = patterns.get('time_pattern', '')
+        if time_pattern_str:
+            try:
+                time_pattern = re.compile(time_pattern_str, re.IGNORECASE)
+                for i in range(0, len(en_sentences) - 1, 2):
+                    sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
+                    if not sentence:
+                        continue
+                    for m in time_pattern.finditer(sentence):
+                        time_val = m.group(2).strip()
+                        if time_val and len(time_val) >= 1:
+                            # Exclude place expressions captured by time prepositions
+                            first_word = time_val.split()[0].lower() if time_val.split() else ''
+                            if time_val in place_keywords:
+                                continue
+                            if time_val.lower() in place_exclude_words:
+                                continue
+                            if first_word in place_exclude_words:
+                                continue
+                            # Exclude capitalized proper nouns (likely places, not times)
+                            if time_val.split()[0][0].isupper() and len(time_val.split()) == 1:
+                                continue
+                            cleaned = self._clean_bound_value(time_val)
+                            if cleaned and cleaned not in binding.시간:
+                                binding.시간.append(cleaned)
+            except re.error:
+                pass
+        for kw in time_keywords:
+            if kw in text_lower:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        # 5. 조건 (if/when/unless 뒤의 절)
+        condition_pattern_str = patterns.get('condition_pattern', '')
+        if condition_pattern_str:
+            try:
+                condition_pattern = re.compile(condition_pattern_str, re.IGNORECASE)
+                for i in range(0, len(en_sentences) - 1, 2):
+                    sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
+                    if not sentence:
+                        continue
+                    for m in condition_pattern.finditer(sentence):
+                        condition_val = m.group(2).strip()
+                        if self._is_meaningful(condition_val, min_len=3):
+                            cleaned = self._clean_bound_value(condition_val)
+                            if cleaned and cleaned not in binding.조건:
+                                binding.조건.append(cleaned)
+            except re.error:
+                pass
+
+        # 6. 결과 (문장 기반: 결과/완료 동사 + 목적어)
+        for i in range(0, len(en_sentences) - 1, 2):
+            sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
+            if not sentence:
+                continue
+            best_idx = -1
+            best_rv = ''
+            for rv in result_verbs:
+                idx = sentence.lower().rfind(rv)
+                if idx > best_idx:
+                    best_idx = idx
+                    best_rv = rv
+            if best_idx >= 0:
+                result_val = sentence[best_idx:].strip()
+                result_val = result_val.strip('.,!?')
+                if self._is_meaningful(result_val, min_len=5):
+                    cleaned = self._clean_bound_value(result_val)
+                    if cleaned and cleaned not in binding.결과:
+                        binding.결과.append(cleaned)
+
+        # 7. 목적 (to/in order to/for 뒤의 동사구)
+        purpose_pattern_str = patterns.get('purpose_pattern', '')
+        if purpose_pattern_str:
+            try:
+                purpose_pattern = re.compile(purpose_pattern_str, re.IGNORECASE)
+                for i in range(0, len(en_sentences) - 1, 2):
+                    sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
+                    if not sentence:
+                        continue
+                    for m in purpose_pattern.finditer(sentence):
+                        purpose_val = (m.group(1) + ' ' + m.group(2)).strip()
+                        purpose_words = purpose_val.split()
+                        clean_words = [purpose_words[0]] if purpose_words else []
+                        for w in purpose_words[1:]:
+                            if w.lower() in purpose_stop_words:
+                                break
+                            clean_words.append(w)
+                        purpose_val = ' '.join(clean_words)
+                        if self._is_meaningful(purpose_val, min_len=2):
+                            cleaned = self._clean_bound_value(purpose_val)
+                            if cleaned and cleaned not in binding.목적:
+                                binding.목적.append(cleaned)
+            except re.error:
+                pass
+
+        return binding
+
+
+class ChineseBinding(BindingBase):
+    """중국어 상황 변수 바인더.
+
+    조사/조사 어미 기반 규칙.
+    """
+
+    LANGUAGE = 'zh'
+
+    def _init_stopwords(self) -> None:
+        self._stopwords = set(
+            self.patterns.get('stopwords', [
+                '的', '了', '在', '是', '有', '和', '에', '对于', '从',
+                '到', '把', '被', '这', '那', '这些', '那些',
+            ])
+        )
+
+    def bind(self, text: str):
+        binding = _SituationBinding()()
+        if not text or not text.strip():
+            return binding
+
+        patterns = self.patterns
+
+        agent_kws = tuple(patterns.get('agent_kws', []))
+        place_kws = tuple(patterns.get('place_kws', []))
+        time_kws = tuple(patterns.get('time_kws', []))
+        means_kws = tuple(patterns.get('means_kws', []))
+        means_pool = tuple(patterns.get('means_pool', []))
+        result_kws = tuple(patterns.get('result_kws', []))
+        purpose_kws = tuple(patterns.get('purpose_kws', []))
+        zh_verbs = tuple(patterns.get('zh_verbs', []))
+
+        # 1. 행위자 (인명 풀 기반 직접 매칭)
+        for kw in agent_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 2. 장소 (마커 뒤 명사 + 장소 키워드)
+        place_pattern_str = patterns.get('place_pattern', '')
+        if place_pattern_str:
+            try:
+                place_pattern = re.compile(place_pattern_str)
+                for m in place_pattern.finditer(text):
+                    place_val = m.group(1).strip()
+                    if place_val and self._is_meaningful(place_val):
+                        if place_val not in place_kws:
+                            continue
+                        cleaned = self._clean_bound_value(place_val)
+                        if cleaned and cleaned not in binding.장소:
+                            binding.장소.append(cleaned)
+            except re.error:
+                pass
+        for kw in place_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.장소:
+                    binding.장소.append(cleaned)
+
+        # 3. 시간
+        time_pattern_str = patterns.get('time_pattern', '')
+        if time_pattern_str:
+            try:
+                time_pattern = re.compile(time_pattern_str)
+                for m in time_pattern.finditer(text):
+                    time_val = m.group(1).strip()
+                    if self._is_meaningful(time_val):
+                        cleaned = self._clean_bound_value(time_val)
+                        if cleaned and cleaned not in binding.시간:
+                            binding.시간.append(cleaned)
+            except re.error:
+                pass
+        for kw in time_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        # 4. 조건 (如果/则/当/因为/由于/既然/的时候)
+        condition_pattern_str = patterns.get('condition_pattern', '')
+        if condition_pattern_str:
+            try:
+                condition_pattern = re.compile(condition_pattern_str)
+                for m in condition_pattern.finditer(text):
+                    condition_val = m.group(0).strip()
+                    if self._is_meaningful(condition_val, min_len=2):
+                        cleaned = self._clean_bound_value(condition_val)
+                        if cleaned and cleaned not in binding.조건:
+                            binding.조건.append(cleaned)
+            except re.error:
+                pass
+        condition_when_pattern_str = patterns.get('condition_when_pattern', '')
+        if condition_when_pattern_str:
+            try:
+                condition_when_pattern = re.compile(condition_when_pattern_str)
+                for m in condition_when_pattern.finditer(text):
+                    condition_val = m.group(1).strip()
+                    if self._is_meaningful(condition_val, min_len=2):
+                        cleaned = self._clean_bound_value(condition_val)
+                        if cleaned and cleaned not in binding.조건:
+                            binding.조건.append(cleaned)
+            except re.error:
+                pass
+
+        # 5. 수단 (通过/使用/由)
+        means_pattern_str = patterns.get('means_pattern', '')
+        if means_pattern_str:
+            try:
+                means_pattern = re.compile(means_pattern_str)
+                for m in means_pattern.finditer(text):
+                    means_val = m.group(0).strip()
+                    for marker in ('因为', '为了', '。', '，', ',', '他', '그녀', '它'):
+                        idx = means_val.find(marker)
+                        if idx >= 0:
+                            means_val = means_val[:idx].strip()
+                            break
+                    if means_val and self._is_meaningful(means_val):
+                        if not any(kw in means_val for kw in means_kws):
+                            continue
+                        cleaned = self._clean_bound_value(means_val)
+                        if cleaned and cleaned not in binding.수단:
+                            binding.수단.append(cleaned)
+            except re.error:
+                pass
+        for kw in means_pool:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+        for kw in means_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+
+        # 6. 결과 (完成/导致/得到/변함 + 명사)
+        result_pattern_str = patterns.get('result_pattern', '')
+        if result_pattern_str:
+            try:
+                result_pattern = re.compile(result_pattern_str)
+                for m in result_pattern.finditer(text):
+                    result_val = m.group(0).strip()
+                    if result_val and self._is_meaningful(result_val, min_len=2):
+                        cleaned = self._clean_bound_value(result_val)
+                        if cleaned and cleaned not in binding.결과:
+                            binding.결과.append(cleaned)
+            except re.error:
+                pass
+        for kw in result_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.결과:
+                    binding.결과.append(cleaned)
+
+        # 7. 목적 (为了/为了...而)
+        purpose_pattern_str = patterns.get('purpose_pattern', '')
+        if purpose_pattern_str:
+            try:
+                purpose_pattern = re.compile(purpose_pattern_str)
+                for m in purpose_pattern.finditer(text):
+                    purpose_val = m.group(0).strip()
+                    if self._is_meaningful(purpose_val, min_len=2):
+                        purpose_core = purpose_val.replace('为了', '')
+                        if not any(kw in purpose_val for kw in purpose_kws):
+                            continue
+                        cleaned = self._clean_bound_value(purpose_val)
+                        if cleaned and cleaned not in binding.목적:
+                            binding.목적.append(cleaned)
+            except re.error:
+                pass
+
+        # 암시적 목적/결과: 문장 끝 동사구 (명시적 마커가 없는 경우)
+        if not binding.목적 or not binding.결과:
+            zh_sentences = re.split(r'[。！？]', text)
+            for sent in zh_sentences:
+                sent = sent.strip()
+                if not sent:
+                    continue
+                # 마지막 동사/명사구를 캡처 (마침표 앞 1~8자)
+                for end_marker in ('书', '读', '会', '吃', '학', '제', '먹', '공', '시', '연'):
+                    idx = sent.rfind(end_marker)
+                    if idx >= 0:
+                        start = max(0, idx - 6)
+                        candidate = sent[start:idx + 1].strip()
+                        candidate = candidate.strip('.,!?:;"[]{}<> ')
+                        if self._is_meaningful(candidate, min_len=2):
+                            if not binding.목적 and candidate not in binding.목적:
+                                binding.목적.append(candidate)
+                            if not binding.결과 and candidate not in binding.결과:
+                                binding.결과.append(candidate)
+                        break
+
+        return binding
+
+
+class JapaneseBinding(BindingBase):
+    """일본어 상황 변수 바인더.
+
+    조사 기반 규칙.
+    """
+
+    LANGUAGE = 'ja'
+
+    def _init_stopwords(self) -> None:
+        self._stopwords = set(
+            self.patterns.get('stopwords', [
+                '가', '는', '을', '에', '로', 'へ', 'の', 'と', '도', '에서',
+                '까지', '입니다', 'ます', 'た', '없는', '이', 'る',
+            ])
+        )
+
+    def bind(self, text: str):
+        binding = _SituationBinding()()
+        if not text or not text.strip():
+            return binding
+
+        patterns = self.patterns
+
+        agent_pool = tuple(patterns.get('agent_pool', []))
+        place_pool = tuple(patterns.get('place_pool', []))
+        time_kws = tuple(patterns.get('time_kws', []))
+        place_exclude = tuple(patterns.get('place_exclude', []))
+        result_verbs = tuple(patterns.get('result_verbs', []))
+        means_kws = tuple(patterns.get('means_kws', []))
+
+        # 1. 행위자 (인명 풀 기반)
+        for name in agent_pool:
+            for particle in ('가', '는', '을', '에', '로', '에'):
+                if name + particle in text:
+                    cleaned = self._clean_bound_value(name)
+                    if cleaned and cleaned not in binding.행위자:
+                        binding.행위자.append(cleaned)
+                    break
+            if name in text:
+                cleaned = self._clean_bound_value(name)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 2. 장소 (마커 뒤 명사 + 장소 키워드)
+        place_pattern_str = patterns.get('place_pattern', '')
+        if place_pattern_str:
+            try:
+                place_pattern = re.compile(place_pattern_str)
+                for m in place_pattern.finditer(text):
+                    place_val = m.group(1).strip()
+                    if place_val and self._is_meaningful(place_val):
+                        ja_place_names = set()
+                        for pname in ('서울', '한국', '중국', '미국', '도쿄', '상하이',
+                                      '서울', '도쿄', '도서관'):
+                            ja_place_names.add(pname)
+                        if place_val not in ja_place_names:
+                            continue
+                        cleaned = self._clean_bound_value(place_val)
+                        if cleaned and cleaned not in binding.장소:
+                            binding.장소.append(cleaned)
+            except re.error:
+                pass
+        for kw in place_pool:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.장소:
+                    binding.장소.append(cleaned)
+
+        # 3. 시간
+        time_pattern_str = patterns.get('time_pattern', '')
+        if time_pattern_str:
+            try:
+                time_pattern = re.compile(time_pattern_str)
+                for m in time_pattern.finditer(text):
+                    time_val = m.group(1).strip()
+                    if self._is_meaningful(time_val):
+                        cleaned = self._clean_bound_value(time_val)
+                        if cleaned and cleaned not in binding.시간:
+                            binding.시간.append(cleaned)
+            except re.error:
+                pass
+        for kw in time_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        # 4. 조건 (もし/라면/과 - 'ば'/'라면' 끝)
+        condition_pattern_str = patterns.get('condition_pattern', '')
+        if condition_pattern_str:
+            try:
+                condition_pattern = re.compile(condition_pattern_str)
+                for m in condition_pattern.finditer(text):
+                    condition_val = m.group(1).strip()
+                    condition_val = condition_val.rstrip('。，！？')
+                    if self._is_meaningful(condition_val, min_len=3):
+                        cleaned = self._clean_bound_value(condition_val)
+                        if cleaned and cleaned not in binding.조건:
+                            binding.조건.append(cleaned)
+            except re.error:
+                pass
+
+        # 5. 수단 (X로 → X로, 마커 포함)
+        ja_sentences = re.split(r'([。！？]+)', text)
+        means_pattern_str = patterns.get('means_pattern', '')
+        if means_pattern_str:
+            try:
+                means_pattern = re.compile(means_pattern_str)
+                for i in range(0, len(ja_sentences) - 1, 2):
+                    sentence = (ja_sentences[i] + (ja_sentences[i + 1] if i + 1 < len(ja_sentences) else '')).strip()
+                    if not sentence:
+                        continue
+                    for m in means_pattern.finditer(sentence):
+                        means_val = m.group(1).strip() + '로'
+                        if any(pk in means_val for pk in place_exclude):
+                            continue
+                        if means_val and self._is_meaningful(means_val):
+                            cleaned = self._clean_bound_value(means_val)
+                            if cleaned and cleaned not in binding.수단:
+                                binding.수단.append(cleaned)
+            except re.error:
+                pass
+        for kw in means_kws:
+            if kw in text:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+
+        # 6. 결과 (과거형 동사)
+        for i in range(0, len(ja_sentences) - 1, 2):
+            sentence = (ja_sentences[i] + (ja_sentences[i + 1] if i + 1 < len(ja_sentences) else '')).strip()
+            if not sentence:
+                continue
+            for rv in result_verbs:
+                idx = sentence.rfind(rv)
+                if idx >= 0:
+                    result_val = sentence[idx:].strip()
+                    result_val = result_val.rstrip('。．!?')
+                    if self._is_meaningful(result_val, min_len=2):
+                        cleaned = self._clean_bound_value(result_val)
+                        if cleaned and cleaned not in binding.결과:
+                            binding.결과.append(cleaned)
+                    break  # 문장당 하나의 결과만
+
+        # 7. 목적 (Xのため에 → Xのため에, 마커 포함)
+        purpose_pattern_str = patterns.get('purpose_pattern', '')
+        if purpose_pattern_str:
+            try:
+                purpose_pattern = re.compile(purpose_pattern_str)
+                for i in range(0, len(ja_sentences) - 1, 2):
+                    sentence = (ja_sentences[i] + (ja_sentences[i + 1] if i + 1 < len(ja_sentences) else '')).strip()
+                    if not sentence:
+                        continue
+                    for m in purpose_pattern.finditer(sentence):
+                        purpose_val = m.group(0).strip()
+                        if len(purpose_val) > 35:
+                            continue
+                        if self._is_meaningful(purpose_val, min_len=4):
+                            cleaned = self._clean_bound_value(purpose_val)
+                            if cleaned and cleaned not in binding.목적:
+                                binding.목적.append(cleaned)
+            except re.error:
+                pass
+
+        # 암시적 목적/결과: 문장 끝 동사구 (명시적 마커가 없는 경우)
+        if not binding.목적 or not binding.결과:
+            for sent in ja_sentences:
+                sent = sent.strip()
+                if not sent:
+                    continue
+                for ending in ('た', 'る', 'だ', 'す', 'く', 'む', 'ぶ', 'ぬ', 'ぐ'):
+                    idx = sent.rfind(ending)
+                    if idx >= 0 and idx > len(sent) - 3:
+                        start = max(0, idx - 8)
+                        candidate = sent[start:idx + 1].strip()
+                        candidate = candidate.rstrip('。．!?')
+                        if self._is_meaningful(candidate, min_len=2):
+                            if not binding.목적 and candidate not in binding.목적:
+                                binding.목적.append(candidate)
+                            if not binding.결과 and candidate not in binding.결과:
+                                binding.결과.append(candidate)
+                        break
+
+        return binding
+
+
+class RussianBinding(BindingBase):
+    """러시아어 상황 변수 바인더.
+
+    격 기반 규칙 (주격, 전치격, 도구격 등).
+    """
+
+    LANGUAGE = 'ru'
+
+    def _init_stopwords(self) -> None:
+        self._stopwords = set(
+            self.patterns.get('stopwords', [
+                'в', 'на', 'из', 'к', 'от', 'до', 'по', 'с', 'и', 'не',
+                'что', 'это', 'тот', 'эта', 'эти', 'те', 'я', 'ты', 'он',
+            ])
+        )
+
+    def bind(self, text: str):
+        binding = _SituationBinding()()
+        if not text or not text.strip():
+            return binding
+
+        patterns = self.patterns
+        text_lower_ru = text.lower()
+
+        agent_kws = tuple(patterns.get('agent_kws', []))
+        place_kws = tuple(patterns.get('place_kws', []))
+        time_kws = tuple(patterns.get('time_kws', []))
+        condition_kws = tuple(patterns.get('condition_kws', []))
+        result_verbs = tuple(patterns.get('result_verbs', []))
+        purpose_kws = tuple(patterns.get('purpose_kws', []))
+        ru_verbs = tuple(patterns.get('ru_verbs', []))
+
+        # 1. 행위자 (대명사 또는 동사 앞의 명사)
+        pronoun_pattern = re.compile(r'\b(я|ты|он|она|они|мы|вы)\b')
+        for m in pronoun_pattern.finditer(text_lower_ru):
+            agent_val = m.group(1).strip()
+            if self._is_meaningful(agent_val):
+                cleaned = self._clean_bound_value(agent_val)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 동사 앞의 명사 (주격)
+        agent_noun_pattern = re.compile(
+            r'(?:^|[.!?]\s+)([А-ЯЁ][а-яё]{2,})\s+'
+            r'(?:есть|является|находится|создает|создал|управляет|работает|имеет)'
+        )
+        for m in agent_noun_pattern.finditer(text):
+            agent_val = m.group(1).strip()
+            if self._is_meaningful(agent_val):
+                cleaned = self._clean_bound_value(agent_val)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 대시 구분 패턴
+        agent_dash_pattern = re.compile(
+            r'^([А-ЯЁ][а-яё]{2,})\s*-\s*(?:есть|является|находится)'
+        )
+        for m in agent_dash_pattern.finditer(text):
+            agent_val = m.group(1).strip()
+            if self._is_meaningful(agent_val):
+                cleaned = self._clean_bound_value(agent_val)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 행위자: 대문자 명사 + 일반적인 동사
+        agent_verb_pattern = re.compile(
+            r'([А-ЯЁ][а-яё]{2,})\s+'
+            r'(?:работает|учит|встречает|говорит|идёт|пишет|берёт|ищет|есть|живёт|делает|путешествует)'
+        )
+        for m in agent_verb_pattern.finditer(text):
+            agent_val = m.group(1).strip()
+            if self._is_meaningful(agent_val):
+                cleaned = self._clean_bound_value(agent_val)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        for kw in agent_kws:
+            if kw.lower() in text_lower_ru:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 러시아어 수동태 행위자
+        ru_passive_pattern = re.compile(
+            r'([А-ЯЁ][а-яё]{2,})\s+(?:был|была|было|были)\s+'
+            r'(?:основан|создан|построен|написан|открыт|изобретен|создан|уничтожен)'
+        )
+        for m in ru_passive_pattern.finditer(text):
+            agent_val = m.group(1).strip()
+            if self._is_meaningful(agent_val):
+                cleaned = self._clean_bound_value(agent_val)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 2. 장소 (전치격: в/на/из/из-под/к/по 뒤의 명사)
+        place_pattern = re.compile(r'\b(в|на|из|из-под|к|по)\s+([а-яёa-zA-Z]{2,})', re.IGNORECASE)
+        for m in place_pattern.finditer(text):
+            place_val = m.group(2).strip()
+            if self._is_meaningful(place_val):
+                if place_val.lower() not in place_kws:
+                    continue
+                cleaned = self._clean_bound_value(place_val)
+                if cleaned and cleaned not in binding.장소:
+                    binding.장소.append(cleaned)
+
+        # 3. 시간
+        time_pattern = re.compile(
+            r'\b(в|на|с|по|до|к|в течение)\s+'
+            r'(утро|день|вечер|ночь|час|минута|секунда|день|неделя|месяц|год|'
+            r'сегодня|завтра|вчера|сейчас|потом|'
+            r'январь|февраль|март|апрель|май|июнь|июль|'
+            r'август|сентябрь|октябрь|ноябрь|декабрь)\b'
+        )
+        for m in time_pattern.finditer(text):
+            time_val = m.group(0).strip()
+            if self._is_meaningful(time_val):
+                cleaned = self._clean_bound_value(time_val)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        ru_time_special = re.compile(
+            r'\b(в|в)\s+(\d+)\s+(год|год|год|месяц|месяц)\b'
+        )
+        for m in ru_time_special.finditer(text):
+            time_val = m.group(0).strip()
+            if self._is_meaningful(time_val):
+                cleaned = self._clean_bound_value(time_val)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        for kw in time_kws:
+            if kw.lower() in text_lower_ru:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        ru_multi_time_pattern = re.compile(
+            r'\b(в|в|в течение|в|к|в)\s+'
+            r'(прошлую|эту|следующую)\s+'
+            r'(неделю|месяц|год|утро|вечер|ночь)'
+        )
+        for m in ru_multi_time_pattern.finditer(text_lower_ru):
+            time_val = m.group(0).strip()
+            if self._is_meaningful(time_val):
+                cleaned = self._clean_bound_value(time_val)
+                if cleaned and cleaned not in binding.시간:
+                    binding.시간.append(cleaned)
+
+        # 4. 조건 (если/когда)
+        condition_pattern_str = patterns.get('condition_pattern', r'\b(если|когда)\s+([^.,!?]{1,30})')
+        condition_pattern = re.compile(condition_pattern_str)
+        for m in condition_pattern.finditer(text_lower_ru):
+            condition_val = m.group(0).strip()
+            # Clean up any duplicated condition markers
+            for prefix in ('Если если ', 'Когда когда ', 'Если Если ', 'Когда Когда '):
+                if condition_val.startswith(prefix):
+                    condition_val = condition_val[len(prefix.split()[0] + ' '):]
+                    break
+            if self._is_meaningful(condition_val, min_len=3):
+                cleaned = self._clean_bound_value(condition_val)
+                if cleaned and cleaned not in binding.조건:
+                    binding.조건.append(cleaned)
+
+        for kw in condition_kws:
+            if kw.lower() in text_lower_ru:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.조건:
+                    binding.조건.append(cleaned)
+
+        # 5. 수단 (с/через/посредством/используя/по/на)
+        means_pattern_str = patterns.get('means_pattern', r'\b(с|через|посредством|используя|по)\s+([а-яёa-zA-Z]{2,})')
+        means_pattern = re.compile(means_pattern_str)
+        for m in means_pattern.finditer(text):
+            means_val = m.group(0).strip()
+            if self._is_meaningful(means_val):
+                cleaned = self._clean_bound_value(means_val)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+
+        means_verb_pattern = re.compile(patterns.get('means_verb_pattern', r'(?:используя|с помощью|через|по)\s+([а-яёa-zA-Z]{2,})'))
+        for m in means_verb_pattern.finditer(text):
+            means_val = m.group(1).strip()
+            if self._is_meaningful(means_val):
+                cleaned = self._clean_bound_value(means_val)
+                if cleaned and cleaned not in binding.수단:
+                    binding.수단.append(cleaned)
+
+        # Korean '걸어서' removed - use Russian 'пешком' from patterns
+
+        # 6. 결과 (러시아어 과거형 동사: -л, -ла, -ло, -ли)
+        result_pattern = re.compile(
+            r'([а-яёa-zA-Z]{2,})(?:л|ла|ло|ли)\b'
+        )
+        for m in result_pattern.finditer(text):
+            result_val = m.group(1).strip() + 'л'
+            if self._is_meaningful(result_val, min_len=2):
+                cleaned = self._clean_bound_value(result_val)
+                if cleaned and cleaned not in binding.결과:
+                    binding.결과.append(cleaned)
+
+        # Use result_verbs from JSON patterns for explicit result extraction
+        result_verbs = tuple(patterns.get('result_verbs', []))
+        for rv in result_verbs:
+            if rv in text:
+                cleaned = self._clean_bound_value(rv)
+                if cleaned and cleaned not in binding.결과:
+                    binding.결과.append(cleaned)
+
+        # Result dash pattern (Russian only)
+        result_dash_pattern = re.compile(
+            r'(?:был|была|было|были)\s*-\s*([А-ЯЁ][а-яё]{2,})'
+        )
+        for m in result_dash_pattern.finditer(text):
+            result_val = m.group(1).strip()
+            if self._is_meaningful(result_val, min_len=2):
+                cleaned = self._clean_bound_value(result_val)
+                if cleaned and cleaned not in binding.결과:
+                    binding.결과.append(cleaned)
+
+        # 7. 목적
+        purpose_pattern = re.compile(patterns.get('purpose_pattern', r'\b(위해|그를 위해|목적)\s+([^.,!?]{1,30})'))
+        for m in purpose_pattern.finditer(text_lower_ru):
+            purpose_val = m.group(0).strip()
+            if self._is_meaningful(purpose_val):
+                cleaned = self._clean_bound_value(purpose_val)
+                if cleaned and cleaned not in binding.목적:
+                    binding.목적.append(cleaned)
+
+        for kw in purpose_kws:
+            if kw.lower() in text_lower_ru:
+                cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.목적:
+                    binding.목적.append(cleaned)
+
+        # 문장 구조 기반 바인딩 (SVO 패턴)
+        self._bind_ru_variables_sentence_structure(text, binding, ru_verbs)
+
+        # 암시적 목적/결과: 문장 끝 동사구 (명시적 마커가 없는 경우)
+        if not binding.목적 or not binding.결과:
+            ru_sentences = re.split(r'[.!?]', text)
+            for sent in ru_sentences:
+                sent = sent.strip()
+                if not sent:
+                    continue
+                for ending in ('ть', 'ся', 'л', 'ла', 'ло', 'ли', 'н', 'т'):
+                    idx = sent.rfind(ending)
+                    if idx >= 0 and idx > len(sent) - 3:
+                        start = max(0, idx - 8)
+                        candidate = sent[start:idx + 1].strip()
+                        candidate = candidate.rstrip('.!?')
+                        if self._is_meaningful(candidate, min_len=2):
+                            if not binding.목적 and candidate not in binding.목적:
+                                binding.목적.append(candidate)
+                            if not binding.결과 and candidate not in binding.결과:
+                                binding.결과.append(candidate)
+                        break
+
+        return binding
+
+    def _bind_ru_variables_sentence_structure(
+        self,
+        text: str,
+        binding,
+        ru_verbs: tuple[str, ...],
+    ) -> None:
+        """러시아어 SVO(주어-동사-목적어) 문장 구조 기반 상황 변수 바인딩."""
+        if not ru_verbs:
+            return
+        svo_pattern = re.compile(
+            r'([А-ЯЁ][а-яё]{0,11})\s+'
+            r'(' + '|'.join(re.escape(v) for v in ru_verbs) + r')\s+'
+            r'([а-яё]{1,12})'
+        )
+
+        for m in svo_pattern.finditer(text):
+            subject = m.group(1).strip()
+            verb = m.group(2).strip()
+            obj = m.group(3).strip()
+
+            if subject and self._is_meaningful(subject, min_len=1):
+                cleaned = self._clean_bound_value(subject)
+                if not cleaned:
+                    cleaned = subject
+                if cleaned and cleaned not in binding.행위자:
+                    if cleaned not in ru_verbs and len(cleaned) >= 1:
+                        binding.행위자.append(cleaned)
+
+            if obj and self._is_meaningful(obj, min_len=1):
+                cleaned = self._clean_bound_value(obj)
+                if cleaned and cleaned not in binding.결과:
+                    if cleaned not in ru_verbs and len(cleaned) >= 1:
+                        binding.결과.append(cleaned)
+
+
+# ==================================================================
+# 바인더 팩토리 / 레지스트리
+# ==================================================================
+
+_BINDER_CLASSES: dict[str, type[BindingBase]] = {
+    'ko': KoreanBinding,
+    'en': EnglishBinding,
+    'zh': ChineseBinding,
+    'ja': JapaneseBinding,
+    'ru': RussianBinding,
+}
+
+
+def get_binder(language: str = 'ko') -> BindingBase:
+    """지정된 언어에 대한 바인더 인스턴스를 반환한다.
+
+    지원되지 않는 언어는 한국어 바인더를 폴백으로 반환한다.
+    """
+    binder_cls = _BINDER_CLASSES.get(language, KoreanBinding)
+    return binder_cls(language=language)

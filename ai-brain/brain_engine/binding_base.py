@@ -676,22 +676,31 @@ class EnglishBinding(BindingBase):
             except re.error:
                 pass
 
-        # 6. 결과 (문장 기반: 결과/완료 동사 + 목적어)
+        # 6. 결과 (결과/완료 동사 + 최대 5단어 목적어, 단어 경계 기반 매칭)
+        en_result_stop = {'and', 'but', 'or', 'then', 'so', 'to', 'for', 'at', 'in', 'on',
+                          'by', 'from', 'with', 'of', 'into', 'onto', 'a', 'an', 'the'}
         for i in range(0, len(en_sentences) - 1, 2):
             sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
             if not sentence:
                 continue
-            best_idx = -1
-            best_rv = ''
+            sentence_lower = sentence.lower()
+            words = sentence.split()
+            result_positions = []
             for rv in result_verbs:
-                idx = sentence.lower().rfind(rv)
-                if idx > best_idx:
-                    best_idx = idx
-                    best_rv = rv
-            if best_idx >= 0:
-                result_val = sentence[best_idx:].strip()
-                result_val = result_val.strip('.,!?')
-                if self._is_meaningful(result_val, min_len=5):
+                for m in re.finditer(r'\b' + re.escape(rv) + r'\b', sentence_lower):
+                    result_positions.append(m.start())
+            result_positions.sort()
+            for pos in result_positions:
+                word_start = sentence_lower[:pos].count(' ')
+                clean_words = []
+                for j in range(word_start, min(word_start + 6, len(words))):
+                    wj = words[j].strip('.,!?')
+                    wjl = wj.lower()
+                    if wjl in en_result_stop:
+                        break
+                    clean_words.append(wj)
+                result_val = ' '.join(clean_words)
+                if self._is_meaningful(result_val, min_len=3):
                     cleaned = self._clean_bound_value(result_val)
                     if cleaned and cleaned not in binding.결과:
                         binding.결과.append(cleaned)
@@ -706,7 +715,7 @@ class EnglishBinding(BindingBase):
                     if not sentence:
                         continue
                     for m in purpose_pattern.finditer(sentence):
-                        purpose_val = (m.group(1) + ' ' + m.group(2)).strip()
+                        purpose_val = m.group(2).strip() if m.lastindex >= 2 else m.group(0).strip()
                         purpose_words = purpose_val.split()
                         clean_words = [purpose_words[0]] if purpose_words else []
                         for w in purpose_words[1:]:
@@ -916,7 +925,7 @@ class ChineseBinding(BindingBase):
                         if self._is_meaningful(candidate, min_len=2):
                             if candidate not in binding.목적:
                                 binding.목적.append(candidate)
-                            if candidate not in binding.결과:
+                            elif candidate not in binding.결과:
                                 binding.결과.append(candidate)
                         break
 
@@ -1297,6 +1306,11 @@ class RussianBinding(BindingBase):
                     binding.수단.append(cleaned)
 
         # Korean '걸어서' removed - use Russian 'пешком' from patterns
+        ru_result_exclude = set(list(place_kws) + list(time_kws) + list(agent_kws) + [
+            'дождь', 'снег', 'ветер', 'дома', 'стол', 'книга', 'книгу', 'отчет', 'отчёта',
+            'так시', 'автобус', 'поезд', 'самолет', 'кофе', 'чай', 'фонд', 'план',
+        ])
+
 
         # 6. 결과 (러시아어 과거형 동사: -л, -ла, -ло, -ли)
         result_pattern = re.compile(
@@ -1304,6 +1318,9 @@ class RussianBinding(BindingBase):
         )
         for m in result_pattern.finditer(text):
             result_val = m.group(1).strip() + 'л'
+            result_lower = result_val.lower()
+            if result_lower in ru_result_exclude:
+                continue
             if self._is_meaningful(result_val, min_len=2):
                 cleaned = self._clean_bound_value(result_val)
                 if cleaned and cleaned not in binding.결과:
@@ -1312,9 +1329,28 @@ class RussianBinding(BindingBase):
         # Use result_verbs from JSON patterns for explicit result extraction
         result_verbs = tuple(patterns.get('result_verbs', []))
         for rv in result_verbs:
-            if rv in text:
-                cleaned = self._clean_bound_value(rv)
+            for m in re.finditer(r'\b' + re.escape(rv) + r'\b', text, re.IGNORECASE):
+                cleaned = self._clean_bound_value(m.group(0))
                 if cleaned and cleaned not in binding.결과:
+                    binding.결과.append(cleaned)
+                break  # 동사당 하나만
+
+        # 6b. 러시아어 명령형 동사 결과 포착 (-йте, -이, -ь 어미)
+        ru_imperative_pattern = re.compile(
+            r'\b([а-яё]{3,})(?:йте|и|ь)\b'
+        )
+        ru_place_time_6b = set(list(place_kws) + list(time_kws))
+        for m in ru_imperative_pattern.finditer(text):
+            result_val = m.group(0).strip()
+            result_lower = result_val.lower()
+            if (result_lower in self._stopwords
+                    or result_lower in ru_place_time_6b
+                    or result_lower in ru_result_exclude):
+                continue
+            if self._is_meaningful(result_val, min_len=3):
+                cleaned = self._clean_bound_value(result_val)
+                if (cleaned and cleaned not in binding.결과
+                        and cleaned not in binding.목적):
                     binding.결과.append(cleaned)
 
         # Result dash pattern (Russian only)
@@ -1328,20 +1364,85 @@ class RussianBinding(BindingBase):
                 if cleaned and cleaned not in binding.결과:
                     binding.결과.append(cleaned)
 
-        # 7. 목적
-        purpose_pattern = re.compile(patterns.get('purpose_pattern', r'\b(위해|그를 위해|목적)\s+([^.,!?]{1,30})'))
+        # 7a. 명시적 목적 마커 (чтобы/для/с целиы 등)
+        purpose_pattern = re.compile(patterns.get('purpose_pattern', r'\b(чтобы|для|с целиы|ради|в целях)\s+([а-яё]+(?:\s+[а-яё]+){0,6})'))
         for m in purpose_pattern.finditer(text_lower_ru):
-            purpose_val = m.group(0).strip()
+            purpose_val = m.group(2).strip() if m.lastindex >= 2 else m.group(0).strip()
             if self._is_meaningful(purpose_val):
                 cleaned = self._clean_bound_value(purpose_val)
                 if cleaned and cleaned not in binding.목적:
                     binding.목적.append(cleaned)
 
+        # 7b. purpose_kws 직접 매칭
         for kw in purpose_kws:
             if kw.lower() in text_lower_ru:
                 cleaned = self._clean_bound_value(kw)
                 if cleaned and cleaned not in binding.목적:
                     binding.목적.append(cleaned)
+
+        # 7c. 문장 시작 명령형 동사 (러시아어 목적은 주로 명령문)
+        ru_sentences_7c = re.split(r'[.!?]', text)
+        ru_verb_endings = ('и', 'yte', 'ай', 'ь', 'ите', 'ешь', 'ит', 'ут', 'ют')
+        ru_verb_prefixes = ('по', 'за', 'на', 'вы', 'с', 'п', 'при', 'у', 'от', '도', 'вы')
+        ru_purpose_exclude = set(list(agent_kws) + list(place_kws) + list(time_kws) + [
+            'был', 'бы라', '브로', '브리', 'есть', '이сть',
+            'если', 'или', 'что', 'это', 'тот', 'эта', 'эти', 'те',
+            'когда', 'где', 'зачем', '왜',
+        ])
+        for sent in ru_sentences_7c:
+            sent = sent.strip()
+            if not sent:
+                continue
+            first_word = sent.split()[0] if sent.split() else ''
+            first_clean = first_word.strip(".,!?:;'[]{}<>")
+            first_lower = first_clean.lower()
+            if (len(first_clean) >= 3
+                    and first_lower not in self._stopwords
+                    and first_lower not in ru_purpose_exclude
+                    and first_clean not in binding.결과
+                    and (first_clean.endswith(ru_verb_endings)
+                         or first_clean in purpose_kws
+                         or first_clean in result_verbs
+                         or any(first_clean.startswith(p) for p in ru_verb_prefixes))):
+                if self._is_meaningful(first_clean, min_len=3):
+                    cleaned = self._clean_bound_value(first_clean)
+                    if cleaned and cleaned not in binding.목적:
+                        binding.목적.append(cleaned)
+
+        # 7d. 'и' (및) 뒤의 동사
+        for sent in ru_sentences_7c:
+            sent = sent.strip()
+            if not sent:
+                continue
+            words = sent.split()
+            for idx in range(len(words) - 1):
+                w = words[idx].strip(".,!?:;'[]{}<>").lower()
+                if w == 'и' and idx + 1 < len(words):
+                    nw = words[idx + 1].strip(".,!?:;'[]{}<>")
+                    nw_lower = nw.lower()
+                    if (len(nw_lower) >= 3
+                            and nw_lower not in self._stopwords
+                            and nw not in binding.결과
+                            and (nw_lower in purpose_kws
+                                 or nw_lower in result_verbs
+                                 or nw_lower.endswith(ru_verb_endings))):
+                        if self._is_meaningful(nw, min_len=3):
+                            cleaned = self._clean_bound_value(nw)
+                            if cleaned and cleaned not in binding.목적:
+                                binding.목적.append(cleaned)
+                        break
+
+        # 7e. 과거형 동사를 목적으로 (목적이 아직 없을 때)
+        if not binding.목적:
+            for m in re.finditer(r'([а-яёa-zA-Z]{2,})(?:л|라|로|리)\b', text):
+                result_val = m.group(1).strip() + 'л'
+                result_lower = result_val.lower()
+                if result_lower in ru_result_exclude:
+                    continue
+                if self._is_meaningful(result_val, min_len=2):
+                    cleaned = self._clean_bound_value(result_val)
+                    if cleaned and cleaned not in binding.목적:
+                        binding.목적.append(cleaned)
 
         # 문장 구조 기반 바인딩 (SVO 패턴)
         self._bind_ru_variables_sentence_structure(text, binding, ru_verbs)

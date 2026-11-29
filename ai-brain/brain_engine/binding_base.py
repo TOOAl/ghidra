@@ -547,7 +547,7 @@ class EnglishBinding(BindingBase):
         place_exclude_words = tuple(patterns.get('place_exclude_words', []))
         result_verbs = tuple(patterns.get('result_verbs', []))
 
-        # 1. 행위자 (문장 시작의 명사구 + 쉼표 뒤의 대문자 명사 + 에이전트 키워드)
+        # 1. 행위자 (문장 시작의 명사구 + 쉼표 뒤의 대문자 명사 + 대명사 + 에이전트 키워드)
         agent_match = re.match(r'^([A-Z][a-zA-Z]+)', text)
         if agent_match:
             agent_val = agent_match.group(1).strip()
@@ -567,6 +567,15 @@ class EnglishBinding(BindingBase):
                             binding.행위자.append(cleaned)
             except re.error:
                 pass
+        # 대명사 행위자 (명시적 행위자가 없을 때만)
+        if not binding.행위자:
+            en_pronouns = {'he', 'she', 'they', 'i', 'we', 'you'}
+            for pron in en_pronouns:
+                if re.search(r'\b' + pron + r'\b', text_lower):
+                    cleaned = self._clean_bound_value(pron.capitalize())
+                    if cleaned and cleaned not in binding.행위자:
+                        binding.행위자.append(cleaned)
+                    break  # 대명사 하나만
         for kw in agent_keywords:
             if kw in text_lower:
                 cleaned = self._clean_bound_value(kw)
@@ -717,10 +726,10 @@ class EnglishBinding(BindingBase):
                     for m in purpose_pattern.finditer(sentence):
                         purpose_val = m.group(2).strip() if m.lastindex >= 2 else m.group(0).strip()
                         purpose_words = purpose_val.split()
-                        clean_words = [purpose_words[0]] if purpose_words else []
-                        for w in purpose_words[1:]:
+                        clean_words = []
+                        for w in purpose_words:
                             if w.lower() in purpose_stop_words:
-                                break
+                                continue
                             clean_words.append(w)
                         purpose_val = ' '.join(clean_words)
                         if self._is_meaningful(purpose_val, min_len=2):
@@ -729,6 +738,114 @@ class EnglishBinding(BindingBase):
                                 binding.목적.append(cleaned)
             except re.error:
                 pass
+
+        # 7b. 명시적 마커 없는 목적 동사구 (대상 제한 스캔)
+        en_conjunctions = {'and', 'but', 'or', 'then', 'so'}
+        en_skip_words = {'a', 'an', 'the', 'it', 'this', 'that', 'and', 'but', 'or', 'so', 'then',
+                         'is', 'are', 'was', 'were', 'has', 'have', 'had', 'do', 'does', 'did',
+                         'will', 'would', 'could', 'should', 'may', 'might', 'can', 'be', 'been',
+                         'being', 'not', 'no', 'yes', 'at', 'in', 'on', 'by', 'from', 'with',
+                         'to', 'for', 'of', 'into', 'onto'}
+        en_place_time_hints = set(
+            list(place_keywords) + list(time_keywords) + list(place_exclude_words) + list(time_exclude_words)
+        )
+
+        def _en_is_verb_like(w: str) -> bool:
+            wl = w.lower()
+            if len(wl) < 3:
+                return False
+            # 알려진 동사(목적/결과 동사 목록)는 불용어 여부와 관계없이 동사로 인식
+            if wl in purpose_keywords or wl in result_verbs:
+                return True
+            # 불용어는 동사로 보지 않음
+            if wl in en_skip_words:
+                return False
+            return False
+
+        def _en_capture_phrase(words: list[str], start: int) -> str:
+            clean_words = []
+            for j in range(start, min(start + 4, len(words))):
+                wj = words[j].strip('.,!?')
+                wjl = wj.lower()
+                # 시작 동사는 불용어여도 포함, 이후 단어에서만 불용어로 중단
+                if j > start and wjl in en_skip_words:
+                    break
+                clean_words.append(wj)
+            return ' '.join(clean_words)
+
+        for i in range(0, len(en_sentences) - 1, 2):
+            sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
+            if not sentence:
+                continue
+            words = sentence.split()
+            n = len(words)
+            if n == 0:
+                continue
+
+            # 이미 이 문장에서 목적이 패턴(섹션 7)으로 잡혔으면 스킵
+            sentence_purposes_before = len(binding.목적)
+
+            # A) 'and'/'but'/'or' 뒤의 동사
+            if len(binding.목적) == sentence_purposes_before:
+                for idx in range(n - 1):
+                    w = words[idx].strip('.,!?').lower()
+                    if w in en_conjunctions and idx + 1 < n:
+                        nw = words[idx + 1].strip('.,!?')
+                        if _en_is_verb_like(nw):
+                            phrase = _en_capture_phrase(words, idx + 1)
+                            cleaned = self._clean_bound_value(phrase)
+                            if (cleaned and len(cleaned) >= 2
+                                    and cleaned not in binding.목적
+                                    and cleaned not in en_place_time_hints):
+                                binding.목적.append(cleaned)
+                                break
+
+            # B) 문장 끝의 동사 (마지막 3단어 중) - 목적성 강제 확인
+            if len(binding.목적) == sentence_purposes_before:
+                for idx in range(max(0, n - 3), n):
+                    w = words[idx].strip('.,!?')
+                    wl = w.lower()
+                    if _en_is_verb_like(w) and wl not in en_place_time_hints:
+                        # 문장 끝 동사가 전치사구 일부이면 장소 표현이므로 스킵
+                        if idx > 0:
+                            prev = words[idx - 1].strip('.,!?').lower()
+                            if prev in {'to', 'in', 'at', 'on', 'for', 'from', 'by', 'with', 'of', 'into'}:
+                                continue
+                        phrase = _en_capture_phrase(words, idx)
+                        cleaned = self._clean_bound_value(phrase)
+                        if (cleaned and len(cleaned) >= 2
+                                and cleaned not in binding.목적
+                                and cleaned not in en_place_time_hints):
+                            binding.목적.append(cleaned)
+
+            # C) 문장 시작의 동사 (명령문)
+            if len(binding.목적) == sentence_purposes_before:
+                w = words[0].strip('.,!?')
+                if _en_is_verb_like(w):
+                    phrase = _en_capture_phrase(words, 0)
+                    cleaned = self._clean_bound_value(phrase)
+                    if (cleaned and len(cleaned) >= 2
+                            and cleaned not in binding.목적
+                            and cleaned not in en_place_time_hints):
+                        binding.목적.append(cleaned)
+
+            # D) 첫 동사 (패턴/위 규칙으로 목적 없으면)
+            if len(binding.목적) == sentence_purposes_before:
+                for idx in range(n):
+                    w = words[idx].strip('.,!?')
+                    if _en_is_verb_like(w):
+                        # 직전이 전치사/stopword이면 장소/수단 표현이므로 스킵
+                        if idx > 0:
+                            prev = words[idx - 1].strip('.,!?').lower()
+                            if prev in en_skip_words:
+                                continue
+                        phrase = _en_capture_phrase(words, idx)
+                        cleaned = self._clean_bound_value(phrase)
+                        if (cleaned and len(cleaned) >= 2
+                                and cleaned not in binding.목적
+                                and cleaned not in en_place_time_hints):
+                            binding.목적.append(cleaned)
+                            break
 
         return binding
 

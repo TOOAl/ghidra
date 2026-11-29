@@ -2856,10 +2856,8 @@ def evaluate_multilingual_corpus() -> dict:
 
             # 신뢰도 게이팅 (맥락 완전도 기반)
             doc_ctx = context_scores[-1] if context_scores else 0.0
-            assessment = threshold_manager.assess_variable_recognition(
-                doc_ctx, len(VAR_TYPES),
-                notes=f'{lang} multilingual corpus',
-            )
+            assessment = threshold_manager.assess('전체_맥락', doc_ctx,
+                notes=f'{lang} multilingual corpus')
             if assessment.action == 'accept':
                 accept_count += 1
             elif assessment.action == 'low_confidence':

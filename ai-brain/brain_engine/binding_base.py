@@ -732,6 +732,23 @@ class EnglishBinding(BindingBase):
                                 continue
                             clean_words.append(w)
                         purpose_val = ' '.join(clean_words)
+                        # 캡처된 목적의 첫 단어가 동사(또는 동사 어간)인지 확인 - 장소/시간이 목적으로 잘못 포착되는 것 방지
+                        if purpose_val:
+                            first_word = purpose_val.split()[0].lower()
+                            # 간단한 동사 어간 추출 (ed, ing, s 제거)
+                            fw = first_word
+                            if fw.endswith('ed') and len(fw) > 4:
+                                fw = fw[:-2]
+                            elif fw.endswith('ing') and len(fw) > 5:
+                                fw = fw[:-3]
+                            elif fw.endswith('s') and len(fw) > 3 and not fw.endswith('ss'):
+                                fw = fw[:-1]
+                            if (first_word not in purpose_keywords
+                                    and fw not in purpose_keywords
+                                    and first_word not in result_verbs
+                                    and fw not in result_verbs):
+                                # 첫 단어가 동사가 아니면 목적어로 간주하지 않음 (장소/수단 오탐 방지)
+                                continue
                         if self._is_meaningful(purpose_val, min_len=2):
                             cleaned = self._clean_bound_value(purpose_val)
                             if cleaned and cleaned not in binding.목적:
@@ -750,12 +767,27 @@ class EnglishBinding(BindingBase):
             list(place_keywords) + list(time_keywords) + list(place_exclude_words) + list(time_exclude_words)
         )
 
+        def _en_stem_verb(w: str) -> str:
+            """동사 어간을 간단히 추출 (ed, ing, s 제거)."""
+            wl = w.lower()
+            if wl.endswith('ed') and len(wl) > 4:
+                return wl[:-2]
+            if wl.endswith('ing') and len(wl) > 5:
+                return wl[:-3]
+            if wl.endswith('s') and len(wl) > 3 and not wl.endswith('ss'):
+                return wl[:-1]
+            return wl
+
         def _en_is_verb_like(w: str) -> bool:
             wl = w.lower()
             if len(wl) < 3:
                 return False
             # 알려진 동사(목적/결과 동사 목록)는 불용어 여부와 관계없이 동사로 인식
             if wl in purpose_keywords or wl in result_verbs:
+                return True
+            # 동사 어간이 목적/결과 동사 목록에 있으면 동사로 인식 (과거명/현재명/복수형 대응)
+            stem = _en_stem_verb(wl)
+            if stem in purpose_keywords or stem in result_verbs:
                 return True
             # 불용어는 동사로 보지 않음
             if wl in en_skip_words:
@@ -785,28 +817,34 @@ class EnglishBinding(BindingBase):
             # 이미 이 문장에서 목적이 패턴(섹션 7)으로 잡혔으면 스킵
             sentence_purposes_before = len(binding.목적)
 
-            # A) 'and'/'but'/'or' 뒤의 동사
+            # A) 'and'/'but'/'or' 뒤의 동사 (연속 목적 표현)
             if len(binding.목적) == sentence_purposes_before:
                 for idx in range(n - 1):
                     w = words[idx].strip('.,!?').lower()
                     if w in en_conjunctions and idx + 1 < n:
                         nw = words[idx + 1].strip('.,!?')
-                        if _en_is_verb_like(nw):
+                        nwl = nw.lower()
+                        if _en_is_verb_like(nw) and nwl not in en_place_time_hints:
+                            # 캡처된 구의 첫 단어가 장소/시간 힌트이면 스킵
                             phrase = _en_capture_phrase(words, idx + 1)
                             cleaned = self._clean_bound_value(phrase)
+                            first_word = cleaned.split()[0].lower() if cleaned else ''
                             if (cleaned and len(cleaned) >= 2
                                     and cleaned not in binding.목적
-                                    and cleaned not in en_place_time_hints):
+                                    and first_word not in en_place_time_hints):
                                 binding.목적.append(cleaned)
                                 break
 
-            # B) 문장 끝의 동사 (마지막 3단어 중) - 목적성 강제 확인
+            # B) 문장 끝의 동사 (마지막 3단어 중) - 목적/결과 동사만
             if len(binding.목적) == sentence_purposes_before:
                 for idx in range(max(0, n - 3), n):
                     w = words[idx].strip('.,!?')
                     wl = w.lower()
-                    if _en_is_verb_like(w) and wl not in en_place_time_hints:
-                        # 문장 끝 동사가 전치사구 일부이면 장소 표현이므로 스킵
+                    stem = _en_stem_verb(wl)
+                    # 목적/결과 동사 목록에 있는 동사만 목적으로 간주 (이동 동사 제외)
+                    if (wl in purpose_keywords or stem in purpose_keywords
+                            or wl in result_verbs or stem in result_verbs):
+                        # 직전이 전치사이면 장소 표현이므로 스킵
                         if idx > 0:
                             prev = words[idx - 1].strip('.,!?').lower()
                             if prev in {'to', 'in', 'at', 'on', 'for', 'from', 'by', 'with', 'of', 'into'}:
@@ -821,7 +859,11 @@ class EnglishBinding(BindingBase):
             # C) 문장 시작의 동사 (명령문)
             if len(binding.목적) == sentence_purposes_before:
                 w = words[0].strip('.,!?')
-                if _en_is_verb_like(w):
+                wl = w.lower()
+                stem = _en_stem_verb(wl)
+                if ((wl in purpose_keywords or stem in purpose_keywords
+                        or wl in result_verbs or stem in result_verbs)
+                        and wl not in en_place_time_hints):
                     phrase = _en_capture_phrase(words, 0)
                     cleaned = self._clean_bound_value(phrase)
                     if (cleaned and len(cleaned) >= 2
@@ -829,11 +871,14 @@ class EnglishBinding(BindingBase):
                             and cleaned not in en_place_time_hints):
                         binding.목적.append(cleaned)
 
-            # D) 첫 동사 (패턴/위 규칙으로 목적 없으면)
+            # D) 첫 동사 (패턴/위 규칙으로 목적 없으면, 목적/결과 동사만)
             if len(binding.목적) == sentence_purposes_before:
                 for idx in range(n):
                     w = words[idx].strip('.,!?')
-                    if _en_is_verb_like(w):
+                    wl = w.lower()
+                    stem = _en_stem_verb(wl)
+                    if (wl in purpose_keywords or stem in purpose_keywords
+                            or wl in result_verbs or stem in result_verbs):
                         # 직전이 전치사/stopword이면 장소/수단 표현이므로 스킵
                         if idx > 0:
                             prev = words[idx - 1].strip('.,!?').lower()

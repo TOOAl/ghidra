@@ -29,6 +29,7 @@ from brain_engine.unsupervised_evaluation_infrastructure import (
 )
 from brain_engine.pure_python_neural_coref import get_neural_coref_resolver
 from brain_engine.confidence_threshold_manager import ConfidenceThresholdManager
+from brain_engine.context_graph import build_context_graph
 
 # 언어 평가 기관 기준 로드
 _EVAL_STANDARDS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'evaluation_standards.json')
@@ -2833,7 +2834,7 @@ def evaluate_multilingual_corpus() -> dict:
             except Exception:
                 pass
 
-            # 전체 맥락 완전도 (가중 매칭 점수 기반)
+            # 전체 맥락 완전도 (가중 매칭 + 컨텍스트 그래프 결합)
             total_gt_weight = 0.0
             total_match_score = 0.0
             for vt in VAR_TYPES:
@@ -2849,15 +2850,21 @@ def evaluate_multilingual_corpus() -> dict:
                             best_score = score
                     total_match_score += best_score * weight
 
-            if total_gt_weight > 0:
-                context_scores.append(total_match_score / total_gt_weight)
-            else:
-                context_scores.append(1.0)
+            matching_ctx = (total_match_score / total_gt_weight) if total_gt_weight > 0 else 1.0
 
-            # 신뢰도 게이팅 (맥락 완전도 기반)
-            doc_ctx = context_scores[-1] if context_scores else 0.0
-            assessment = threshold_manager.assess('전체_맥락', doc_ctx,
-                notes=f'{lang} multilingual corpus')
+            # 컨텍스트 그래프 (변수 간 관계 모델링)
+            context_graph = build_context_graph(binding, language=lang,
+                variable_weights=var_weights)
+            ctx_completeness = context_graph.compute_completeness(var_weights)
+            ctx_consistency = context_graph.compute_consistency()
+            ctx_score = context_graph.compute_context_score()
+
+            # 결합: GT 커버리지(70%) + 컨텍스트 그래프(30%)
+            context_scores.append(0.7 * matching_ctx + 0.3 * ctx_score)
+
+            # 신뢰도 게이팅 (맥락 완전도 + 일관성 기반)
+            assessment = threshold_manager.assess('전체_맥락', context_scores[-1],
+                notes=f'{lang} multilingual corpus (일관성={ctx_consistency:.3f})')
             if assessment.action == 'accept':
                 accept_count += 1
             elif assessment.action == 'low_confidence':

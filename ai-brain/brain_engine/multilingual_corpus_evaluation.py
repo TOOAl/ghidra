@@ -2859,8 +2859,9 @@ def evaluate_multilingual_corpus() -> dict:
             ctx_consistency = context_graph.compute_consistency()
             ctx_score = context_graph.compute_context_score()
 
-            # 결합: GT 커버리지(70%) + 컨텍스트 그래프(30%)
-            context_scores.append(0.7 * matching_ctx + 0.3 * ctx_score)
+            # 맥락 완전도: GT 커버리지 기반 (가중 매칭)
+            # 컨텍스트 그래프는 별도 관계 모델링 지표로 제공
+            context_scores.append(matching_ctx)
 
             # 신뢰도 게이팅 (맥락 완전도 + 일관성 기반)
             assessment = threshold_manager.assess('전체_맥락', context_scores[-1],

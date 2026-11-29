@@ -30,6 +30,15 @@ from brain_engine.unsupervised_evaluation_infrastructure import (
 from brain_engine.pure_python_neural_coref import get_neural_coref_resolver
 from brain_engine.confidence_threshold_manager import ConfidenceThresholdManager
 
+# 언어 평가 기관 기준 로드
+_EVAL_STANDARDS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'evaluation_standards.json')
+try:
+    import json
+    with open(_EVAL_STANDARDS_PATH, 'r', encoding='utf-8') as _f:
+        EVALUATION_STANDARDS = json.load(_f)
+except Exception:
+    EVALUATION_STANDARDS = {'languages': {}}
+
 
 @dataclass
 class MultilingualTestCase:
@@ -206,6 +215,356 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             },
             description='미래 의도 문장',
         ),
+        MultilingualTestCase(
+            language='ko',
+            text='내일 부산에서 회의가 열리고 프로젝트 마감일을 논의한다.',
+            ground_truth={
+                '시간': ['내일'],
+                '장소': ['부산'],
+                '행위자': [],
+                '목적': ['논의한다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['논의하다']
+            },
+            description='비즈니스 회의',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='오늘 아침에 서울에서 친구를 만나서 함께 점심을 먹다.',
+            ground_truth={
+                '시간': ['오전'],
+                '장소': ['서울'],
+                '행위자': ['친구'],
+                '목적': ['점심을 먹다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['먹다']
+            },
+            description='일상 식사 장면',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='비가 오면 집에 머물고 영화를 보다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['집'],
+                '행위자': [],
+                '목적': ['영화를 보다'],
+                '수단': [],
+                '조건': ['비가 오면'],
+                '결과': ['머물다']
+            },
+            description='조건문 포함',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='지난주에 부산에서 회의를 가졌고 중요한 결정을 내리다.',
+            ground_truth={
+                '시간': ['지난주'],
+                '장소': ['부산'],
+                '행위자': [],
+                '목적': ['결정을 내리다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['내리다']
+            },
+            description='출장과 결정',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='컴퓨터로 보고서를 작성하고 이메일로 전송하다.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['작성하다'],
+                '수단': ['컴퓨터', '이메일'],
+                '조건': [],
+                '결과': ['전송하다']
+            },
+            description='업무 문서 처리',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='책상 위에 책을 놓고 도서관으로 향하다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['책상', '도서관'],
+                '행위자': [],
+                '목적': ['향하다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['놓다']
+            },
+            description='이동과 배치',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='비가 오지 않으면 공원에서 산책하다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['공원'],
+                '행위자': [],
+                '목적': ['산책하다'],
+                '수단': [],
+                '조건': ['비가 오지 않으면'],
+                '결과': ['산책하다']
+            },
+            description='부정 조건',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='어제 박지수가 학교에서 숙제를 마치고 집으로 돌아오다.',
+            ground_truth={
+                '시간': ['어제'],
+                '장소': ['학교', '집'],
+                '행위자': ['박지수'],
+                '목적': ['마치다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['돌아오다']
+            },
+            description='학생 일상',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='버스를 타고 시장에 가서 과일을 사다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['시장'],
+                '행위자': [],
+                '목적': ['사다'],
+                '수단': ['버스'],
+                '조건': [],
+                '결과': ['사다']
+            },
+            description='쇼핑',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='비가 오면 택시를 타고 공항에 급히 도착하다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['공항'],
+                '행위자': [],
+                '목적': ['도착하다'],
+                '수단': ['택시'],
+                '조건': ['비가 오면'],
+                '결과': ['도착하다']
+            },
+            description='조건과 수단',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='지난달에 서울에서 김철수가 영화를 보고 감상을 쓰다.',
+            ground_truth={
+                '시간': ['지난달'],
+                '장소': ['서울'],
+                '행위자': ['김철수'],
+                '목적': ['쓰다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['쓰다']
+            },
+            description='문화 활동',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='추운 날이면 따뜻한 차를 마시다.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['마시다'],
+                '수단': [],
+                '조건': ['추운 날이면'],
+                '결과': ['마시다']
+            },
+            description='조건과 습관',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='오후 3시에 카페에서 미팅을 하고 업무를 논의하다.',
+            ground_truth={
+                '시간': ['오후 3시'],
+                '장소': ['카페'],
+                '행위자': [],
+                '목적': ['논의하다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['논의하다']
+            },
+            description='비즈니스 미팅',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='기차가 지연되면 이영희가 택시를 타고 공항에 급히 도착하다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['공항'],
+                '행위자': ['이영희'],
+                '목적': ['도착하다'],
+                '수단': ['택시'],
+                '조건': ['기차가 지연되면'],
+                '결과': ['도착하다']
+            },
+            description='조건과 수단, 행위자',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='지난주에 박지민이 학교에서 친구를 만나서 함께 공부하다.',
+            ground_truth={
+                '시간': ['지난주'],
+                '장소': ['학교'],
+                '행위자': ['박지민'],
+                '목적': ['공부하다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['만나다', '공부하다']
+            },
+            description='시간과 장소가 포함된 일상 문장',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='바쁘면 전화로 보고서를 제출하다.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['제출하다'],
+                '수단': ['전화로'],
+                '조건': ['바쁘면'],
+                '결과': ['제출하다']
+            },
+            description='조건과 수단',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='토요일에 서울에서 콘서트를 보러 가다.',
+            ground_truth={
+                '시간': ['토요일'],
+                '장소': ['서울'],
+                '행위자': [],
+                '목적': ['가다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['가다']
+            },
+            description='문화 행사',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='비가 오면 실내에서 책을 읽다.',
+            ground_truth={
+                '시간': [],
+                '장소': ['실내'],
+                '행위자': [],
+                '목적': ['읽다'],
+                '수단': [],
+                '조건': ['비가 오면'],
+                '결과': ['읽다']
+            },
+            description='조건과 실내 활동',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='어제 김민수가 병원에서 약을 타서 집으로 돌아오다.',
+            ground_truth={
+                '시간': ['어제'],
+                '장소': ['병원', '집'],
+                '행위자': ['김민수'],
+                '목적': ['타다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['돌아오다']
+            },
+            description='병원 방문',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='월요일에 회사에서 보고서를 제출하고 회의를 하다.',
+            ground_truth={
+                '시간': ['월요일'],
+                '장소': ['회사'],
+                '행위자': [],
+                '목적': ['제출하다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['회의하다']
+            },
+            description='업무 일정',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='저녁에 집에서 가족과 함께 식사를 하다.',
+            ground_truth={
+                '시간': ['저녁'],
+                '장소': ['집'],
+                '행위자': ['가족'],
+                '목적': ['식사를 하다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['식사하다']
+            },
+            description='가족 모임',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='비가 오면 우산을 들고 외출하다.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['외출하다'],
+                '수단': ['우산'],
+                '조건': ['비가 오면'],
+                '결과': ['외출하다']
+            },
+            description='조건과 수단',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='지난해에 제주도에서 여행을 다니다.',
+            ground_truth={
+                '시간': ['지난해'],
+                '장소': ['제주도'],
+                '행위자': [],
+                '목적': ['다니다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['다니다']
+            },
+            description='여행',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='오전 9시에 회사에서 회의가 열리고 프로젝트 계획을 논의하다.',
+            ground_truth={
+                '시간': ['오전 9시'],
+                '장소': ['회사'],
+                '행위자': [],
+                '목적': ['논의하다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['회의가 열리다']
+            },
+            description='시간과 장소, 목적이 포함된 비즈니스 문장',
+        ),
+        MultilingualTestCase(
+            language='ko',
+            text='주말에 친구들과 등산을 가다.',
+            ground_truth={
+                '시간': ['주말'],
+                '장소': [],
+                '행위자': ['친구들'],
+                '목적': ['가다'],
+                '수단': [],
+                '조건': [],
+                '결과': ['가다']
+            },
+            description='취미 활동',
+        ),
     ],
     'en': [
         MultilingualTestCase(
@@ -350,6 +709,356 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
                 '행위자': ['He'], '목적': ['to have a meeting'], '수단': [], '조건': [], '결과': ['plans to have a meeting'],
             },
             description='future intention',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Tomorrow in Busan, a meeting will be held and the project deadline will be discussed.',
+            ground_truth={
+                '시간': ['Tomorrow'],
+                '장소': ['Busan'],
+                '행위자': [],
+                '목적': ['discuss'],
+                '수단': [],
+                '조건': [],
+                '결과': ['discuss']
+            },
+            description='Business meeting',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Yesterday in Seoul, Minsoo Kim took the bus to the library and borrowed a book.',
+            ground_truth={
+                '시간': ['Yesterday'],
+                '장소': ['Seoul', 'library'],
+                '행위자': ['Minsoo Kim'],
+                '목적': ['borrowed'],
+                '수단': ['bus'],
+                '조건': [],
+                '결과': ['borrowed a book']
+            },
+            description='Daily routine',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If it rains, stay at home and read a book.',
+            ground_truth={
+                '시간': [],
+                '장소': ['home'],
+                '행위자': [],
+                '목적': ['read'],
+                '수단': [],
+                '조건': ['If it rains'],
+                '결과': ['stay']
+            },
+            description='Conditional',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Last week in Busan, a meeting was held and an important decision was made.',
+            ground_truth={
+                '시간': ['Last week'],
+                '장소': ['Busan'],
+                '행위자': [],
+                '목적': ['made'],
+                '수단': [],
+                '조건': [],
+                '결과': ['made']
+            },
+            description='Business trip',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Write a report on the computer and send it by email.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['write'],
+                '수단': ['computer', 'email'],
+                '조건': [],
+                '결과': ['send']
+            },
+            description='Document processing',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Put the book on the desk and head to the library.',
+            ground_truth={
+                '시간': [],
+                '장소': ['desk', 'library'],
+                '행위자': [],
+                '목적': ['head'],
+                '수단': [],
+                '조건': [],
+                '결과': ['put']
+            },
+            description='Movement',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If it does not rain, take a walk in the park.',
+            ground_truth={
+                '시간': [],
+                '장소': ['park'],
+                '행위자': [],
+                '목적': ['walk'],
+                '수단': [],
+                '조건': ['If it does not rain'],
+                '결과': ['walk']
+            },
+            description='Negative conditional',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Yesterday Ji-soo Park finished homework at school and returned home.',
+            ground_truth={
+                '시간': ['Yesterday'],
+                '장소': ['school', 'home'],
+                '행위자': ['Ji-soo Park'],
+                '목적': ['finish'],
+                '수단': [],
+                '조건': [],
+                '결과': ['return']
+            },
+            description='Student daily life',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Take the bus to the market and buy fruits.',
+            ground_truth={
+                '시간': [],
+                '장소': ['market'],
+                '행위자': [],
+                '목적': ['buy'],
+                '수단': ['bus'],
+                '조건': [],
+                '결과': ['buy']
+            },
+            description='Shopping',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If it rains, take a taxi and hurry to the airport.',
+            ground_truth={
+                '시간': [],
+                '장소': ['airport'],
+                '행위자': [],
+                '목적': ['hurry'],
+                '수단': ['taxi'],
+                '조건': ['If it rains'],
+                '결과': ['arrive']
+            },
+            description='Condition and means',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Last month in Seoul, Chul-soo Kim watched a movie and wrote a review.',
+            ground_truth={
+                '시간': ['Last month'],
+                '장소': ['Seoul'],
+                '행위자': ['Chul-soo Kim'],
+                '목적': ['write'],
+                '수단': [],
+                '조건': [],
+                '결과': ['write']
+            },
+            description='Cultural activity',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='On cold days, drink warm tea.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['drink'],
+                '수단': [],
+                '조건': ['On cold days'],
+                '결과': ['drink']
+            },
+            description='Condition and habit',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='At 3 PM, have a meeting at the cafe and discuss work.',
+            ground_truth={
+                '시간': ['3 PM'],
+                '장소': ['cafe'],
+                '행위자': [],
+                '목적': ['discuss'],
+                '수단': [],
+                '조건': [],
+                '결과': ['discuss']
+            },
+            description='Business meeting',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If the train is delayed, Young-hee Lee takes a taxi and hurries to the airport.',
+            ground_truth={
+                '시간': [],
+                '장소': ['airport'],
+                '행위자': ['Young-hee Lee'],
+                '목적': ['hurry'],
+                '수단': ['taxi'],
+                '조건': ['If the train is delayed'],
+                '결과': ['arrive']
+            },
+            description='Condition, means, agent',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Last week Ji-min Park met a friend at school and studied together.',
+            ground_truth={
+                '시간': ['Last week'],
+                '장소': ['school'],
+                '행위자': ['Ji-min Park'],
+                '목적': ['study'],
+                '수단': [],
+                '조건': [],
+                '결과': ['met', 'study']
+            },
+            description='Time and place',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If busy, submit a report by phone.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['submit'],
+                '수단': ['phone'],
+                '조건': ['If busy'],
+                '결과': ['submit']
+            },
+            description='Condition and means',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='On Saturday, go to Seoul to see a concert.',
+            ground_truth={
+                '시간': ['Saturday'],
+                '장소': ['Seoul'],
+                '행위자': [],
+                '목적': ['go'],
+                '수단': [],
+                '조건': [],
+                '결과': ['go']
+            },
+            description='Cultural event',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If it rains, read a book indoors.',
+            ground_truth={
+                '시간': [],
+                '장소': ['indoors'],
+                '행위자': [],
+                '목적': ['read'],
+                '수단': [],
+                '조건': ['If it rains'],
+                '결과': ['read']
+            },
+            description='Condition and indoor activity',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Yesterday Min-soo Kim got medicine at the hospital and returned home.',
+            ground_truth={
+                '시간': ['Yesterday'],
+                '장소': ['hospital', 'home'],
+                '행위자': ['Min-soo Kim'],
+                '목적': ['get'],
+                '수단': [],
+                '조건': [],
+                '결과': ['return']
+            },
+            description='Hospital visit',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='On Monday, submit a report at the company and have a meeting.',
+            ground_truth={
+                '시간': ['Monday'],
+                '장소': ['company'],
+                '행위자': [],
+                '목적': ['submit'],
+                '수단': [],
+                '조건': [],
+                '결과': ['meeting']
+            },
+            description='Work schedule',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='In the evening, have dinner with family at home.',
+            ground_truth={
+                '시간': ['evening'],
+                '장소': ['home'],
+                '행위자': ['family'],
+                '목적': ['dinner'],
+                '수단': [],
+                '조건': [],
+                '결과': ['dinner']
+            },
+            description='Family gathering',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='If it rains, go out with an umbrella.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['go out'],
+                '수단': ['umbrella'],
+                '조건': ['If it rains'],
+                '결과': ['go out']
+            },
+            description='Condition and means',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Last year, travel around Jeju Island.',
+            ground_truth={
+                '시간': ['Last year'],
+                '장소': ['Jeju Island'],
+                '행위자': [],
+                '목적': ['travel'],
+                '수단': [],
+                '조건': [],
+                '결과': ['travel']
+            },
+            description='Travel',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='At 9 AM, a meeting is held at the company and project plans are discussed.',
+            ground_truth={
+                '시간': ['9 AM'],
+                '장소': ['company'],
+                '행위자': [],
+                '목적': ['discuss'],
+                '수단': [],
+                '조건': [],
+                '결과': ['meeting']
+            },
+            description='Time, place, purpose',
+        ),
+        MultilingualTestCase(
+            language='en',
+            text='Go hiking with friends on the weekend.',
+            ground_truth={
+                '시간': ['weekend'],
+                '장소': [],
+                '행위자': ['friends'],
+                '목적': ['go'],
+                '수단': [],
+                '조건': [],
+                '결과': ['go']
+            },
+            description='Hobby',
         ),
     ],
     'zh': [
@@ -496,6 +1205,356 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             },
             description='将来意図文',
         ),
+        MultilingualTestCase(
+            language='zh',
+            text='明天在釜山举行会议并讨论项目截止日期。',
+            ground_truth={
+                '시간': ['明天'],
+                '장소': ['釜山'],
+                '행위자': [],
+                '목적': ['讨论'],
+                '수단': [],
+                '조건': [],
+                '결과': ['讨论']
+            },
+            description='商务会议',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='昨天在首尔，金民秀坐公交车去图书馆借书。',
+            ground_truth={
+                '시간': ['昨天'],
+                '장소': ['首尔', '图书馆'],
+                '행위자': ['金民秀'],
+                '목적': ['借书'],
+                '수단': ['公交车'],
+                '조건': [],
+                '결과': ['借书']
+            },
+            description='日常',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果下雨，待在家里看书。',
+            ground_truth={
+                '시간': [],
+                '장소': ['家'],
+                '행위자': [],
+                '목적': ['看书'],
+                '수단': [],
+                '조건': ['如果下雨'],
+                '결과': ['待在']
+            },
+            description='条件',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='上周在釜山开会并做出重要决定。',
+            ground_truth={
+                '시간': ['上周'],
+                '장소': ['釜山'],
+                '행위자': [],
+                '목적': ['决定'],
+                '수단': [],
+                '조건': [],
+                '결과': ['做出']
+            },
+            description='出差',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='用电脑写报告并通过电邮发送。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['写'],
+                '수단': ['电脑', '电邮'],
+                '조건': [],
+                '결과': ['发送']
+            },
+            description='文档处理',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='把书放在桌子上，然后去图书馆。',
+            ground_truth={
+                '시간': [],
+                '장소': ['桌子', '图书馆'],
+                '행위자': [],
+                '목적': ['去'],
+                '수단': [],
+                '조건': [],
+                '결과': ['放']
+            },
+            description='移动',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果不下雨，去公园散步。',
+            ground_truth={
+                '시간': [],
+                '장소': ['公园'],
+                '행위자': [],
+                '목적': ['散步'],
+                '수단': [],
+                '조건': ['如果不下雨'],
+                '결과': ['散步']
+            },
+            description='否定条件',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='昨天朴志洙在学校做完作业回家。',
+            ground_truth={
+                '시간': ['昨天'],
+                '장소': ['学校', '家'],
+                '행위자': ['朴志洙'],
+                '목적': ['做完'],
+                '수단': [],
+                '조건': [],
+                '결과': ['回家']
+            },
+            description='学生生活',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='坐公交车去市场买水果。',
+            ground_truth={
+                '시간': [],
+                '장소': ['市场'],
+                '행위자': [],
+                '목적': ['买'],
+                '수단': ['公交车'],
+                '조건': [],
+                '결과': ['买']
+            },
+            description='购物',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果下雨，坐出租车快点去机场。',
+            ground_truth={
+                '시간': [],
+                '장소': ['机场'],
+                '행위자': [],
+                '목적': ['去'],
+                '수단': ['出租车'],
+                '조건': ['如果下雨'],
+                '결과': ['到达']
+            },
+            description='条件和手段',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='上个月在首尔，金哲洙看电影并写观后感。',
+            ground_truth={
+                '시간': ['上个月'],
+                '장소': ['首尔'],
+                '행위자': ['金哲洙'],
+                '목적': ['写'],
+                '수단': [],
+                '조건': [],
+                '결과': ['写']
+            },
+            description='文化活动',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='寒天喝热茶。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['喝'],
+                '수단': [],
+                '조건': ['寒天'],
+                '결과': ['喝']
+            },
+            description='条件和习惯',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='下午3点在咖啡厅开会讨论工作。',
+            ground_truth={
+                '시간': ['下午3점'],
+                '장소': ['咖啡厅'],
+                '행위자': [],
+                '목적': ['讨论'],
+                '수단': [],
+                '조건': [],
+                '결과': ['讨论']
+            },
+            description='商务会议',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果火车延误，李英熙坐出租车快点去机场。',
+            ground_truth={
+                '시간': [],
+                '장소': ['机场'],
+                '행위자': ['李英熙'],
+                '목적': ['去'],
+                '수단': ['出租车'],
+                '조건': ['如果火车延误'],
+                '결과': ['到达']
+            },
+            description='条件和手段',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='上周朴智珉在学校见朋友并一起学习。',
+            ground_truth={
+                '시간': ['上周'],
+                '장소': ['学校'],
+                '행위자': ['朴智珉'],
+                '목적': ['学习'],
+                '수단': [],
+                '조건': [],
+                '결과': ['见', '学习']
+            },
+            description='时间和地点',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果很忙，用电话提交报告。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['提交'],
+                '수단': ['电话'],
+                '조건': ['如果很忙'],
+                '결과': ['提交']
+            },
+            description='条件和手段',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='星期六去首尔看音乐会。',
+            ground_truth={
+                '시간': ['星期六'],
+                '장소': ['首尔'],
+                '행위자': [],
+                '목적': ['去'],
+                '수단': [],
+                '조건': [],
+                '결과': ['去']
+            },
+            description='文化活动',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果下雨，在室内看书。',
+            ground_truth={
+                '시간': [],
+                '장소': ['室内'],
+                '행위자': [],
+                '목적': ['看'],
+                '수단': [],
+                '조건': ['如果下雨'],
+                '결과': ['看']
+            },
+            description='条件和室内活动',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='昨天金民秀在医院拿药回家。',
+            ground_truth={
+                '시간': ['昨天'],
+                '장소': ['医院', '家'],
+                '행위자': ['金民秀'],
+                '목적': ['拿'],
+                '수단': [],
+                '조건': [],
+                '결과': ['回家']
+            },
+            description='医院',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='星期一在公司提交报告并开会。',
+            ground_truth={
+                '시간': ['星期一'],
+                '장소': ['公司'],
+                '행위자': [],
+                '목적': ['提交'],
+                '수단': [],
+                '조건': [],
+                '결과': ['开会']
+            },
+            description='工作日程',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='晚上在家和家人一起吃晚饭。',
+            ground_truth={
+                '시간': ['晚上'],
+                '장소': ['家'],
+                '행위자': ['家人'],
+                '목적': ['吃'],
+                '수단': [],
+                '조건': [],
+                '결과': ['吃']
+            },
+            description='家庭聚会',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='如果下雨，带伞外出。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['外出'],
+                '수단': ['伞'],
+                '조건': ['如果下雨'],
+                '결과': ['外出']
+            },
+            description='条件和手段',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='去년去济南岛旅行。',
+            ground_truth={
+                '시간': ['去년'],
+                '장소': ['济南岛'],
+                '행위자': [],
+                '목적': ['旅行'],
+                '수단': [],
+                '조건': [],
+                '결과': ['旅行']
+            },
+            description='旅行',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='上午9점在公司开会讨论项目计划。',
+            ground_truth={
+                '시간': ['上午9점'],
+                '장소': ['公司'],
+                '행위자': [],
+                '목적': ['讨论'],
+                '수단': [],
+                '조건': [],
+                '결과': ['开会']
+            },
+            description='时间和地점',
+        ),
+        MultilingualTestCase(
+            language='zh',
+            text='周末和朋友一起去远足。',
+            ground_truth={
+                '시간': ['周末'],
+                '장소': [],
+                '행위자': ['朋友'],
+                '목적': ['去'],
+                '수단': [],
+                '조건': [],
+                '결과': ['去']
+            },
+            description='爱好',
+        ),
     ],
     'ja': [
         MultilingualTestCase(
@@ -640,6 +1699,356 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
                 '행위자': [], '목적': ['会議をする予定だ'], '수단': [], '조건': [], '결과': ['予定だ'],
             },
             description='将来意図文',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='明日、プサンで会議が開かれプロジェクト締切を議論する。',
+            ground_truth={
+                '시간': ['明日'],
+                '장소': ['プサン'],
+                '행위자': [],
+                '목적': ['議論する'],
+                '수단': [],
+                '조건': [],
+                '결과': ['議論する']
+            },
+            description='ビジネス会議',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='昨日、ソウルでキムミンスがバスで図書館に行き本を借りた。',
+            ground_truth={
+                '시간': ['昨日'],
+                '장소': ['ソウル', '図書館'],
+                '행위자': ['キムミンス'],
+                '목적': ['借りた'],
+                '수단': ['バス'],
+                '조건': [],
+                '결과': ['借りた']
+            },
+            description='日常',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='雨なら家にいて本を読む。',
+            ground_truth={
+                '시간': [],
+                '장소': ['家'],
+                '행위자': [],
+                '목적': ['読む'],
+                '수단': [],
+                '조건': ['雨なら'],
+                '결과': ['いる']
+            },
+            description='条件',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='先週プサンで会議が開かれ重要な決定が下された。',
+            ground_truth={
+                '시간': ['先週'],
+                '장소': ['プサン'],
+                '행위자': [],
+                '목적': ['下された'],
+                '수단': [],
+                '조건': [],
+                '결과': ['下された']
+            },
+            description='出張',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='コンピュータでレポートを書きメールで送信する。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['書き'],
+                '수단': ['コンピュータ', 'メール'],
+                '조건': [],
+                '결과': ['送信']
+            },
+            description='文書処理',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='机の上に本を置き図書館へ向かう。',
+            ground_truth={
+                '시간': [],
+                '장소': ['机', '図書館'],
+                '행위자': [],
+                '목적': ['向かう'],
+                '수단': [],
+                '조건': [],
+                '결과': ['置く']
+            },
+            description='移動',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='雨がなければ公園を散歩する。',
+            ground_truth={
+                '시간': [],
+                '장소': ['公園'],
+                '행위자': [],
+                '목적': ['散歩する'],
+                '수단': [],
+                '조건': ['雨がなければ'],
+                '결과': ['散歩する']
+            },
+            description='否定条件',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='昨日パクジスが学校で宿題を終え家に帰った。',
+            ground_truth={
+                '시간': ['昨日'],
+                '장소': ['学校', '家'],
+                '행위자': ['パクジス'],
+                '목적': ['終え'],
+                '수단': [],
+                '조건': [],
+                '결과': ['帰った']
+            },
+            description='学生生活',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='バスで市場に行き果物を買う。',
+            ground_truth={
+                '시간': [],
+                '장소': ['市場'],
+                '행위자': [],
+                '목적': ['買う'],
+                '수단': ['バス'],
+                '조건': [],
+                '결과': ['買う']
+            },
+            description='買い物',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='雨ならタクシーで急いで空港に着く。',
+            ground_truth={
+                '시간': [],
+                '장소': ['空港'],
+                '행위자': [],
+                '목적': ['着く'],
+                '수단': ['タクシー'],
+                '조건': ['雨なら'],
+                '결과': ['着く']
+            },
+            description='条件と手段',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='先月ソウルでキムチョルスが映画を見て感想を書く。',
+            ground_truth={
+                '시간': ['先月'],
+                '장소': ['ソウル'],
+                '행위자': ['キムチョルス'],
+                '목적': ['書く'],
+                '수단': [],
+                '조건': [],
+                '결과': ['書く']
+            },
+            description='文化活動',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='寒い日は温かいお茶を飲む。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['飲む'],
+                '수단': [],
+                '조건': ['寒い日は'],
+                '결과': ['飲む']
+            },
+            description='条件と習慣',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='午後3時にカフェで会議を開き仕事を議論する。',
+            ground_truth={
+                '시간': ['午後3時'],
+                '장소': ['カフェ'],
+                '행위자': [],
+                '목적': ['議論する'],
+                '수단': [],
+                '조건': [],
+                '결과': ['議論する']
+            },
+            description='ビジネス会議',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='電車が遅れたらイヨンヒがタクシーで急いで空港に着く。',
+            ground_truth={
+                '시간': [],
+                '장소': ['空港'],
+                '행위자': ['イヨンヒ'],
+                '목적': ['着く'],
+                '수단': ['タクシー'],
+                '조건': ['電車が遅れたら'],
+                '결과': ['着く']
+            },
+            description='条件と手段',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='先週パクジミンが学校で友達に会い一緒に勉強する。',
+            ground_truth={
+                '시간': ['先週'],
+                '장소': ['学校'],
+                '행위자': ['パクジミン'],
+                '목적': ['勉強する'],
+                '수단': [],
+                '조건': [],
+                '결과': ['会う', '勉強する']
+            },
+            description='時間と場所',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='忙しければ電話でレポートを提出する。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['提出する'],
+                '수단': ['電話'],
+                '조건': ['忙しければ'],
+                '결과': ['提出する']
+            },
+            description='条件と手段',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='土曜日にソウルへコンサートを見に行く。',
+            ground_truth={
+                '시간': ['土曜日'],
+                '장소': ['ソウル'],
+                '행위자': [],
+                '목적': ['行く'],
+                '수단': [],
+                '조건': [],
+                '결과': ['行く']
+            },
+            description='文化行事',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='雨なら室内で本を読む。',
+            ground_truth={
+                '시간': [],
+                '장소': ['室内'],
+                '행위자': [],
+                '목적': ['読む'],
+                '수단': [],
+                '조건': ['雨なら'],
+                '결과': ['読む']
+            },
+            description='条件と室内活動',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='昨日キムミンスが病院で薬をもらい家に帰る。',
+            ground_truth={
+                '시간': ['昨日'],
+                '장소': ['病院', '家'],
+                '행위자': ['キムミンス'],
+                '목적': ['もらい'],
+                '수단': [],
+                '조건': [],
+                '결과': ['帰る']
+            },
+            description='病院',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='月曜日に会社でレポートを提出し会議をする。',
+            ground_truth={
+                '시간': ['月曜日'],
+                '장소': ['会社'],
+                '행위자': [],
+                '목적': ['提出し'],
+                '수단': [],
+                '조건': [],
+                '결과': ['会議をする']
+            },
+            description='仕事スケジュール',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='夜に家で家族と一緒に夕食を食べる。',
+            ground_truth={
+                '시간': ['夜'],
+                '장소': ['家'],
+                '행위자': ['家族'],
+                '목적': ['食べる'],
+                '수단': [],
+                '조건': [],
+                '결과': ['食べる']
+            },
+            description='家族の集まり',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='雨なら傘を持って外出する。',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['外出する'],
+                '수단': ['傘'],
+                '조건': ['雨なら'],
+                '결과': ['外出する']
+            },
+            description='条件と手段',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='去年済州島を旅行する。',
+            ground_truth={
+                '시간': ['去年'],
+                '장소': ['済州島'],
+                '행위자': [],
+                '목적': ['旅行する'],
+                '수단': [],
+                '조건': [],
+                '결과': ['旅行する']
+            },
+            description='旅行',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='午前9時に会社で会議が開かれプロジェクト計画を議論する。',
+            ground_truth={
+                '시간': ['午前9時'],
+                '장소': ['会社'],
+                '행위자': [],
+                '목적': ['議論する'],
+                '수단': [],
+                '조건': [],
+                '결과': ['会議が開かれる']
+            },
+            description='時間と場所',
+        ),
+        MultilingualTestCase(
+            language='ja',
+            text='週末に友達とハイキングに行く。',
+            ground_truth={
+                '시간': ['週末'],
+                '장소': [],
+                '행위자': ['友達'],
+                '목적': ['行く'],
+                '수단': [],
+                '조건': [],
+                '결과': ['行く']
+            },
+            description='趣味',
         ),
     ],
     'ru': [
@@ -786,6 +2195,356 @@ MULTILINGUAL_CORPUS: dict[str, list[MultilingualTestCase]] = {
             },
             description='будущее намерение',
         ),
+        MultilingualTestCase(
+            language='ru',
+            text='Завтра в Пусане состоится совещание и будет обсужден срок проекта.',
+            ground_truth={
+                '시간': ['Завтра'],
+                '장소': ['Пусане'],
+                '행위자': [],
+                '목적': ['обсужден'],
+                '수단': [],
+                '조건': [],
+                '결과': ['обсужден']
+            },
+            description='Деловая встреча',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Вчера в Сеуле Ким Минсу поехал на автобусе в библиотеку и взял книгу.',
+            ground_truth={
+                '시간': ['Вчера'],
+                '장소': ['Сеуле', 'библиотеку'],
+                '행위자': ['Ким Минсу'],
+                '목적': ['взял'],
+                '수단': ['автобусе'],
+                '조건': [],
+                '결과': ['взял']
+            },
+            description='Повседневность',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если идет дождь, оставайтесь дома и читайте книгу.',
+            ground_truth={
+                '시간': [],
+                '장소': ['дома'],
+                '행위자': [],
+                '목적': ['читать'],
+                '수단': [],
+                '조건': ['Если идет дождь'],
+                '결과': ['оставайтесь']
+            },
+            description='Условие',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='На прошлой неделе в Пусане состоялось совещание и было принято важное решение.',
+            ground_truth={
+                '시간': ['На прошлой неделе'],
+                '장소': ['Пусане'],
+                '행위자': [],
+                '목적': ['принято'],
+                '수단': [],
+                '조건': [],
+                '결과': ['принято']
+            },
+            description='Командировка',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Напишите отчет на компьютере и отправьте по электронной почте.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['Напишите'],
+                '수단': ['компьютере', 'электронной почте'],
+                '조건': [],
+                '결과': ['отправьте']
+            },
+            description='Документы',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Положите книгу на стол и идите в библиотеку.',
+            ground_truth={
+                '시간': [],
+                '장소': ['стол', 'библиотеку'],
+                '행위자': [],
+                '목적': ['идите'],
+                '수단': [],
+                '조건': [],
+                '결과': ['Положите']
+            },
+            description='Движение',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если не идет дождь, гуляйте в парке.',
+            ground_truth={
+                '시간': [],
+                '장소': ['парке'],
+                '행위자': [],
+                '목적': ['гуляйте'],
+                '수단': [],
+                '조건': ['Если не идет дождь'],
+                '결과': ['гуляйте']
+            },
+            description='Отрицание условия',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Вчера Пак Чису закончил уроки в школе и пошел домой.',
+            ground_truth={
+                '시간': ['Вчера'],
+                '장소': ['школе', 'домой'],
+                '행위자': ['Пак Чису'],
+                '목적': ['закончил'],
+                '수단': [],
+                '조건': [],
+                '결과': ['пошел']
+            },
+            description='Школьная жизнь',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Поезжайте на автобусе на рынок и купите фрукты.',
+            ground_truth={
+                '시간': [],
+                '장소': ['рынок'],
+                '행위자': [],
+                '목적': ['купите'],
+                '수단': ['автобусе'],
+                '조건': [],
+                '결과': ['купите']
+            },
+            description='Покупки',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если идет дождь, езжайте на такси и поспешите в аэропорт.',
+            ground_truth={
+                '시간': [],
+                '장소': ['аэропорт'],
+                '행위자': [],
+                '목적': ['поспешите'],
+                '수단': ['такси'],
+                '조건': ['Если идет дождь'],
+                '결과': ['приезжайте']
+            },
+            description='Условие и средство',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В прошлом месяце в Сеуле Ким Чхольсу смотрел фильм и написал отзыв.',
+            ground_truth={
+                '시간': ['В прошлом месяце'],
+                '장소': ['Сеуле'],
+                '행위자': ['Ким Чхольсу'],
+                '목적': ['написал'],
+                '수단': [],
+                '조건': [],
+                '결과': ['написал']
+            },
+            description='Культура',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В холодные дни пейте горячий чай.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['пейте'],
+                '수단': [],
+                '조건': ['В холодные дни'],
+                '결과': ['пейте']
+            },
+            description='Условие и привычка',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В 3 часа дня в кафе проведите совещание и обсудите работу.',
+            ground_truth={
+                '시간': ['3 часа дня'],
+                '장소': ['кафе'],
+                '행위자': [],
+                '목적': ['обсудите'],
+                '수단': [],
+                '조건': [],
+                '결과': ['обсудите']
+            },
+            description='Деловая встреча',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если поезд задержится, Лиёнхи едет на такси и поспешит в аэропорт.',
+            ground_truth={
+                '시간': [],
+                '장소': ['аэропорт'],
+                '행위자': ['Лиёнхи'],
+                '목적': ['поспешит'],
+                '수단': ['такси'],
+                '조건': ['Если поезд задержится'],
+                '결과': ['приедет']
+            },
+            description='Условие и средство',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='На прошлой неделе Пак Чжимин встретил друга в школе и 함께 учился.',
+            ground_truth={
+                '시간': ['На прошлой неделе'],
+                '장소': ['школе'],
+                '행위자': ['Пак Чжимин'],
+                '목적': ['учился'],
+                '수단': [],
+                '조건': [],
+                '결과': ['встретил', 'учился']
+            },
+            description='Время и место',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если заняты, отправьте отчет по телефону.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['отправьте'],
+                '수단': ['телефону'],
+                '조건': ['Если заняты'],
+                '결과': ['отправьте']
+            },
+            description='Условие и средство',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В субботу поезжайте в Сеул на концерт.',
+            ground_truth={
+                '시간': ['субботу'],
+                '장소': ['Сеул'],
+                '행위자': [],
+                '목적': ['поезжайте'],
+                '수단': [],
+                '조건': [],
+                '결과': ['поезжайте']
+            },
+            description='Культурное событие',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если идет дождь, читайте книгу в помещении.',
+            ground_truth={
+                '시간': [],
+                '장소': ['помещении'],
+                '행위자': [],
+                '목적': ['читайте'],
+                '수단': [],
+                '조건': ['Если идет дождь'],
+                '결과': ['читайте']
+            },
+            description='Условие и помещение',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Вчера Ким Минсу получил лекарство в больнице и пошел домой.',
+            ground_truth={
+                '시간': ['Вчера'],
+                '장소': ['больнице', 'домой'],
+                '행위자': ['Ким Минсу'],
+                '목적': ['получил'],
+                '수단': [],
+                '조건': [],
+                '결과': ['пошел']
+            },
+            description='Больница',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В понедельник в компании сдайте отчет и проведите совещание.',
+            ground_truth={
+                '시간': ['понедельник'],
+                '장소': ['компании'],
+                '행위자': [],
+                '목적': ['сдайте'],
+                '수단': [],
+                '조건': [],
+                '결과': ['проведите']
+            },
+            description='Рабочий график',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Вечером дома поужинайте с семьей.',
+            ground_truth={
+                '시간': ['вечером'],
+                '장소': ['дома'],
+                '행위자': ['семьей'],
+                '목적': ['поужинайте'],
+                '수단': [],
+                '조건': [],
+                '결과': ['поужинайте']
+            },
+            description='Семья',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='Если идет дождь, выходите с зонтом.',
+            ground_truth={
+                '시간': [],
+                '장소': [],
+                '행위자': [],
+                '목적': ['выходите'],
+                '수단': ['зонтом'],
+                '조건': ['Если идет дождь'],
+                '결과': ['выходите']
+            },
+            description='Условие и средство',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В прошлом году путешествуйте по Чеджудо.',
+            ground_truth={
+                '시간': ['В прошлом году'],
+                '장소': ['Чеджудо'],
+                '행위자': [],
+                '목적': ['путешествуйте'],
+                '수단': [],
+                '조건': [],
+                '결과': ['путешествуйте']
+            },
+            description='Путешествие',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В 9 часов утра в компании состоялось совещание и был обсужден план проекта.',
+            ground_truth={
+                '시간': ['9 часов утра'],
+                '장소': ['компании'],
+                '행위자': [],
+                '목적': ['обсужден'],
+                '수단': [],
+                '조건': [],
+                '결과': ['состоялось']
+            },
+            description='Время и место',
+        ),
+        MultilingualTestCase(
+            language='ru',
+            text='В выходные идите в горы с друзьями.',
+            ground_truth={
+                '시간': ['выходные'],
+                '장소': [],
+                '행위자': ['друзьями'],
+                '목적': ['идите'],
+                '수단': [],
+                '조건': [],
+                '결과': ['идите']
+            },
+            description='Хобби',
+        ),
     ],
 }
 
@@ -816,49 +2575,175 @@ def _ko_stems(val: str) -> set:
     return stems
 
 
-def _partial_match(gt_val: str, pred_val: str) -> bool:
-    """
-    GT 값과 예측 값이 부분 일치하는지 확인한다.
+def _en_stems(val: str) -> set:
+    """영어 활용형에서 비교 가능한 어간 후보들을 생성한다."""
+    stems = set()
+    v = val.strip()
+    stems.add(v)
+    # 과거형/과거분사 -ed
+    if v.endswith('ed') and len(v) > 4:
+        stems.add(v[:-2])
+        if len(v) > 5 and v[-3] == v[-4]:
+            stems.add(v[:-3])
+    # 현재분사 -ing
+    if v.endswith('ing') and len(v) > 5:
+        stems.add(v[:-3])
+        if len(v) > 6 and v[-4] == v[-5]:
+            stems.add(v[:-4])
+    # 복수/삼인칭 -s
+    if v.endswith('s') and not v.endswith('ss') and len(v) > 3:
+        stems.add(v[:-1])
+    return stems
 
-    일치 기준:
-    1. 정확한 일치 (exact match, 대소문자 무시)
-    2. 한쪽이 다른 쪽에 포함 (substring match, 대소문자 무시)
-    3. 공백 분리 단어가 한 개라도 공통 (word overlap, 단일 단어 제외)
 
-    단일 단어의 경우 포함 관계로만 처리 (word overlap로 FP 방지).
+def _ru_stems(val: str) -> set:
+    """러시아어 활용형에서 비교 가능한 어간 후보들을 생성한다."""
+    stems = set()
+    v = val.strip()
+    stems.add(v)
+    # 부정사 -ть, -ти, -чь
+    for ending in ('ть', 'ти', 'чь'):
+        if v.endswith(ending) and len(v) > len(ending) + 2:
+            stems.add(v[: -len(ending)])
+    # 과거형 -л, -ла, -ло, -ли
+    for ending in ('ли', 'ла', 'ло', 'л'):
+        if v.endswith(ending) and len(v) > len(ending) + 2:
+            stems.add(v[: -len(ending)])
+    # 명령형 -йте, -и, -ь
+    for ending in ('йте', 'и', 'ь'):
+        if v.endswith(ending) and len(v) > len(ending) + 2:
+            stems.add(v[: -len(ending)])
+    return stems
+
+
+def _match_score(gt_val: str, pred_val: str, language: str = 'ko') -> tuple[str, float]:
     """
-    gt_lower = gt_val.lower()
-    pred_lower = pred_val.lower()
+    GT 값과 예측 값의 일치 수준과 점수를 반환한다.
+
+    일치 수준 (언어 평가 기관 기준 적용):
+    - exact (1.0): 완전히 일치
+    - stem (0.8): 어간 일치 (활용형 차이, 예: had↔have, walked↔walk)
+    - partial (0.6): 부분 포함 (예: 'to have a meeting' ↔ 'have a meeting')
+    - semantic (0.4): 의미 동등 (동의어·유의어)
+    - mismatch (0.0): 불일치
+
+    Returns: (level, score)
+    """
+    gt_lower = gt_val.lower().strip()
+    pred_lower = pred_val.lower().strip()
+
+    if not gt_lower or not pred_lower:
+        return 'mismatch', 0.0
+
+    # 1. 정확한 일치
     if gt_lower == pred_lower:
-        return True
-    if gt_lower in pred_lower or pred_lower in gt_lower:
-        return True
-    gt_norm = gt_val
-    pred_norm = pred_val
-    # 한국어 어간 정규화 (예: 공부하다 → 공부, 공부했다 → 공부)
-    gt_stems = _ko_stems(gt_norm)
-    pred_stems = _ko_stems(pred_norm)
-    # 어떤 어간 쌍이라도 일치하면 True
-    matched = False
-    for gs in gt_stems:
-        for ps in pred_stems:
-            if gs.lower() == ps.lower():
-                matched = True
+        return 'exact', 1.0
+
+    # 2. 어간 일치 (언어별 정규화)
+    stem_match = False
+
+    # 한국어 어간
+    gt_ko_stems = _ko_stems(gt_val)
+    pred_ko_stems = _ko_stems(pred_val)
+    for gs in gt_ko_stems:
+        for ps in pred_ko_stems:
+            if gs.lower() == ps.lower() and len(gs) > 1 and len(ps) > 1:
+                stem_match = True
                 break
-            if gs.lower() in ps.lower() or ps.lower() in gs.lower():
-                matched = True
+            if (gs.lower() in ps.lower() or ps.lower() in gs.lower()) and len(gs) > 2 and len(ps) > 2:
+                stem_match = True
                 break
-        if matched:
+        if stem_match:
             break
-    if matched:
-        return True
-    gt_words = set(gt_norm.lower().split())
-    pred_words = set(pred_norm.lower().split())
-    # 단일 단어는 포함 관계로만 처리 (word overlap로 FP 방지)
-    if len(gt_words) > 1 and len(pred_words) > 1:
-        if gt_words & pred_words:
-            return True
-    return False
+
+    if not stem_match:
+        # 영어 어간
+        gt_en_stems = _en_stems(gt_val)
+        pred_en_stems = _en_stems(pred_val)
+        for gs in gt_en_stems:
+            for ps in pred_en_stems:
+                if gs.lower() == ps.lower() and len(gs) > 2 and len(ps) > 2:
+                    stem_match = True
+                    break
+                if (gs.lower() in ps.lower() or ps.lower() in gs.lower()) and len(gs) > 3 and len(ps) > 3:
+                    stem_match = True
+                    break
+            if stem_match:
+                break
+
+    if not stem_match:
+        # 러시아어 어간
+        gt_ru_stems = _ru_stems(gt_val)
+        pred_ru_stems = _ru_stems(pred_val)
+        for gs in gt_ru_stems:
+            for ps in pred_ru_stems:
+                if gs.lower() == ps.lower() and len(gs) > 2 and len(ps) > 2:
+                    stem_match = True
+                    break
+                if (gs.lower() in ps.lower() or ps.lower() in gs.lower()) and len(gs) > 3 and len(ps) > 3:
+                    stem_match = True
+                    break
+                # 접두사 일치 (러시아어 부정사/명령형 어간 차이 보완, 최소 4자)
+                if len(gs) >= 4 and len(ps) >= 4:
+                    if gs.lower().startswith(ps.lower()) or ps.lower().startswith(gs.lower()):
+                        stem_match = True
+                        break
+            if stem_match:
+                break
+
+    if stem_match:
+        return 'stem', 0.8
+
+    # 3. 부분 포함 (substring match)
+    if gt_lower in pred_lower or pred_lower in gt_lower:
+        return 'partial', 0.6
+
+    # 4. 의미 동등 (동의어 맵)
+    semantic_map = {
+        'en': {
+            'buy': {'purchase', 'acquire', 'get'}, 'have': {'eat', 'dine', 'consume'},
+            'go': {'travel', 'visit', 'attend'}, 'make': {'create', 'prepare', 'cook'},
+            'read': {'study', 'review'}, 'write': {'compose', 'draft'},
+            'speak': {'talk', 'say', 'tell'}, 'meet': {'encounter', 'see'},
+            'take': {'get', 'fetch', 'bring'}, 'put': {'place', 'set', 'lay'},
+        },
+        'ko': {
+            '빌리다': {'대출하다', '읽다'}, '먹다': {'식사하다', '취식하다'},
+            '가다': {'방문하다', '이동하다'}, '읽다': {'학습하다', '공부하다'},
+            '보다': {'감상하다', '확인하다'}, '만나다': {'만나다', '봉착하다'},
+        },
+        'ja': {
+            '買う': {'購入する'}, '食べる': {'食事する'}, '行く': {'訪れる'},
+            '読む': {'学習する'}, '書く': {'作成する'}, '会う': {'出会う'},
+        },
+        'zh': {
+            '买': {'购买'}, '吃': {'就餐'}, '去': {'前往'}, '读': {'学习'},
+            '写': {'撰写'}, '见': {'遇见'}, '做': {'制作'},
+        },
+        'ru': {
+            'купить': {'приобрести'}, 'есть': {'принимать пищу'},
+            'идти': {'приезжать'}, 'читать': {'изучать'},
+            'писать': {'составить'}, 'видеть': {'встретить'},
+        },
+    }
+    lang_semantic = semantic_map.get(language, {})
+    for pred_word, synonyms in lang_semantic.items():
+        if pred_word in pred_lower:
+            for syn in synonyms:
+                if syn in gt_lower:
+                    return 'semantic', 0.4
+        for syn in synonyms:
+            if syn in pred_lower and pred_word in gt_lower:
+                return 'semantic', 0.4
+
+    # 5. 불일치
+    return 'mismatch', 0.0
+
+
+def _partial_match(gt_val: str, pred_val: str) -> bool:
+    """하위 호환성을 위한 래퍼: _match_score의 boolean 결과 반환."""
+    _, score = _match_score(gt_val, pred_val)
+    return score > 0.0
 
 
 def _extract_values(binding: SituationBinding, var_type: str) -> list[str]:
@@ -888,9 +2773,14 @@ def evaluate_multilingual_corpus() -> dict:
     total_docs = 0
 
     for lang, test_cases in MULTILINGUAL_CORPUS.items():
+        # 언어별 평가 기준 로드
+        lang_standards = EVALUATION_STANDARDS.get('languages', {}).get(lang, {})
+        var_weights = lang_standards.get('variable_weights', {vt: 1.0 for vt in VAR_TYPES})
+
         var_stats: dict[str, dict] = {}
         for vt in VAR_TYPES:
-            var_stats[vt] = {'tp': 0, 'fp': 0, 'fn': 0}
+            var_stats[vt] = {'weighted_tp': 0.0, 'weighted_fp': 0.0, 'weighted_fn': 0.0,
+                             'match_levels': {'exact': 0, 'stem': 0, 'partial': 0, 'semantic': 0, 'mismatch': 0}}
 
         context_scores: list[float] = []
         accept_count = 0
@@ -903,23 +2793,39 @@ def evaluate_multilingual_corpus() -> dict:
             for vt in VAR_TYPES:
                 gt_list = list(tc.ground_truth.get(vt, []))
                 pred_list = list(_extract_values(binding, vt))
+                weight = var_weights.get(vt, 1.0)
 
-                # 부분 일치 기반 매칭: 각 GT 값에 대해 예측 중 하나라도 부분 일치하면 TP
-                matched_gt_idx: set[int] = set()
-                matched_pred_idx: set[int] = set()
-                for i, g in enumerate(gt_list):
-                    for j, p in enumerate(pred_list):
-                        if _partial_match(g, p):
-                            matched_gt_idx.add(i)
-                            matched_pred_idx.add(j)
+                # 각 GT 값에 대해 예측 중 가장 높은 점수의 매칭 찾기 (재현율 기여)
+                gt_best_scores: list[float] = []
+                for g in gt_list:
+                    best_score = 0.0
+                    best_level = 'mismatch'
+                    for p in pred_list:
+                        level, score = _match_score(g, p, lang)
+                        if score > best_score:
+                            best_score = score
+                            best_level = level
+                    gt_best_scores.append(best_score)
+                    if best_score > 0:
+                        var_stats[vt]['match_levels'][best_level] += 1
 
-                tp = len(matched_gt_idx)
-                fp = len(pred_list) - len(matched_pred_idx)
-                fn = len(gt_list) - len(matched_gt_idx)
+                # 각 예측 값에 대해 GT 중 가장 높은 점수의 매칭 찾기 (정밀도 기여)
+                pred_best_scores: list[float] = []
+                for p in pred_list:
+                    best_score = 0.0
+                    for g in gt_list:
+                        level, score = _match_score(g, p, lang)
+                        if score > best_score:
+                            best_score = score
+                    pred_best_scores.append(best_score)
 
-                var_stats[vt]['tp'] += tp
-                var_stats[vt]['fp'] += fp
-                var_stats[vt]['fn'] += fn
+                # 가중 점수 누적 (언어 평가 기관 기준 적용)
+                gt_sum = sum(gt_best_scores)
+                pred_sum = sum(pred_best_scores)
+                
+                var_stats[vt]['weighted_tp'] += gt_sum * weight  # 매칭된 GT 점수 합
+                var_stats[vt]['weighted_fn'] += (len(gt_list) - gt_sum) * weight  # 매칭되지 않은 GT 개수
+                var_stats[vt]['weighted_fp'] += (len(pred_list) - pred_sum) * weight  # 매칭되지 않은 예측 개수
 
             # 코레프트 평가
             try:
@@ -927,22 +2833,31 @@ def evaluate_multilingual_corpus() -> dict:
             except Exception:
                 pass
 
-            # 전체 맥락 완전도
-            total_vars = sum(len(tc.ground_truth.get(vt, [])) for vt in VAR_TYPES)
-            recognized = sum(
-                1 for vt in VAR_TYPES
-                if any(v in _extract_values(binding, vt)
-                       for v in tc.ground_truth.get(vt, []))
-            )
-            if total_vars > 0:
-                context_scores.append(recognized / total_vars)
+            # 전체 맥락 완전도 (가중 매칭 점수 기반)
+            total_gt_weight = 0.0
+            total_match_score = 0.0
+            for vt in VAR_TYPES:
+                gt_list = list(tc.ground_truth.get(vt, []))
+                pred_list = list(_extract_values(binding, vt))
+                weight = var_weights.get(vt, 1.0)
+                total_gt_weight += len(gt_list) * weight
+                for g in gt_list:
+                    best_score = 0.0
+                    for p in pred_list:
+                        _, score = _match_score(g, p, lang)
+                        if score > best_score:
+                            best_score = score
+                    total_match_score += best_score * weight
+
+            if total_gt_weight > 0:
+                context_scores.append(total_match_score / total_gt_weight)
             else:
                 context_scores.append(1.0)
 
-            # 신뢰도 게이팅
-            var_ratio = recognized / max(len(VAR_TYPES), 1)
+            # 신뢰도 게이팅 (맥락 완전도 기반)
+            doc_ctx = context_scores[-1] if context_scores else 0.0
             assessment = threshold_manager.assess_variable_recognition(
-                recognized, len(VAR_TYPES),
+                doc_ctx, len(VAR_TYPES),
                 notes=f'{lang} multilingual corpus',
             )
             if assessment.action == 'accept':
@@ -952,23 +2867,27 @@ def evaluate_multilingual_corpus() -> dict:
             else:
                 reject_count += 1
 
-        # 언어별 결과
+        # 언어별 결과 (가중 스코어링)
         per_var: dict = {}
         for vt in VAR_TYPES:
             vs = var_stats[vt]
-            prec = vs['tp'] / max(vs['tp'] + vs['fp'], 1)
-            rec = vs['tp'] / max(vs['tp'] + vs['fn'], 1)
+            wtp = vs['weighted_tp']
+            wfp = vs['weighted_fp']
+            wfn = vs['weighted_fn']
+            prec = wtp / max(wtp + wfp, 1)
+            rec = wtp / max(wtp + wfn, 1)
             per_var[vt] = {
                 'precision': round(prec, 4), 'recall': round(rec, 4),
                 'f1': round(_f1(prec, rec), 4),
-                'tp': vs['tp'], 'fp': vs['fp'], 'fn': vs['fn'],
+                'weighted_tp': round(wtp, 2), 'weighted_fp': round(wfp, 2), 'weighted_fn': round(wfn, 2),
+                'match_levels': vs['match_levels'],
             }
 
-        all_tp = sum(vs['tp'] for vs in var_stats.values())
-        all_fp = sum(vs['fp'] for vs in var_stats.values())
-        all_fn = sum(vs['fn'] for vs in var_stats.values())
-        lang_p = all_tp / max(all_tp + all_fp, 1)
-        lang_r = all_tp / max(all_tp + all_fn, 1)
+        all_wtp = sum(vs['weighted_tp'] for vs in var_stats.values())
+        all_wfp = sum(vs['weighted_fp'] for vs in var_stats.values())
+        all_wfn = sum(vs['weighted_fn'] for vs in var_stats.values())
+        lang_p = all_wtp / max(all_wtp + all_wfp, 1)
+        lang_r = all_wtp / max(all_wtp + all_wfn, 1)
         lang_f1 = _f1(lang_p, lang_r)
         avg_ctx = sum(context_scores) / max(len(context_scores), 1)
 
@@ -1055,7 +2974,7 @@ def print_report(result: dict) -> None:
         for vt, vr in lr['per_var_results'].items():
             lines.append(
                 f'    {vt}: P={vr["precision"]:.4f} R={vr["recall"]:.4f} F1={vr["f1"]:.4f} '
-                f'(TP={vr["tp"]}, FP={vr["fp"]}, FN={vr["fn"]})'
+                f'(wTP={vr.get("weighted_tp", 0)}, wFP={vr.get("weighted_fp", 0)}, wFN={vr.get("weighted_fn", 0)})'
             )
         lines.append('')
     lines.append('## 한계')

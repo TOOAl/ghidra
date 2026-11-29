@@ -1,0 +1,152 @@
+{
+  "version": "1.0",
+  "description": "다국어 코퍼스 평가에 각국 언어 평가 기관 기준을 도입한 다차원 스코어링 프레임워크",
+  "languages": {
+    "en": {
+      "agency": "ETS / TOEFL iBT (미국)",
+      "standard": "TOEFL iBT Scoring Rubric",
+      "dimensions": {
+        "delivery": 0.33,
+        "language_use": 0.33,
+        "topic_development": 0.34
+      },
+      "cefr_mapping": {
+        "A1": "0-30",
+        "A2": "31-41",
+        "B1": "42-71",
+        "B2": "72-94",
+        "C1": "95-114",
+        "C2": "115-120"
+      },
+      "variable_weights": {
+        "장소": 1.0,
+        "행위자": 1.0,
+        "목적": 1.2,
+        "결과": 1.2,
+        "수단": 0.8,
+        "조건": 0.9,
+        "시간": 1.0
+      }
+    },
+    "ja": {
+      "agency": "Japan Foundation / JLPT (일본)",
+      "standard": "JLPT N1-N5 Scoring System",
+      "dimensions": {
+        "language_knowledge": 0.33,
+        "reading": 0.33,
+        "listening": 0.34
+      },
+      "section_minimums": {
+        "min_per_variable_type": 0.4
+      },
+      "levels": {
+        "N5": "A1", "N4": "A2", "N3": "B1", "N2": "B2", "N1": "C1"
+      },
+      "variable_weights": {
+        "장소": 1.0,
+        "행위자": 1.0,
+        "목적": 1.2,
+        "결과": 1.2,
+        "수단": 0.8,
+        "조건": 0.9,
+        "시간": 1.0
+      }
+    },
+    "zh": {
+      "agency": "Chinese Testing International / HSK (중국)",
+      "standard": "HSK 1-6 Scoring System",
+      "dimensions": {
+        "listening": 0.33,
+        "reading": 0.33,
+        "writing": 0.34
+      },
+      "levels": {
+        "HSK1": "A1", "HSK2": "A2", "HSK3": "B1", "HSK4": "B2", "HSK5": "C1", "HSK6": "C2"
+      },
+      "variable_weights": {
+        "장소": 1.0,
+        "행위자": 1.0,
+        "목적": 1.2,
+        "결과": 1.2,
+        "수단": 0.8,
+        "조건": 0.9,
+        "시간": 1.0
+      }
+    },
+    "ru": {
+      "agency": "TORFL / Russia (러시아)",
+      "standard": "TORFL Elementary-C2 Scoring System",
+      "dimensions": {
+        "grammar_vocabulary": 0.33,
+        "reading": 0.33,
+        "listening_writing_speaking": 0.34
+      },
+      "levels": {
+        "Elementary": "A1", "Basic": "A2", "B1": "B1", "B2": "B2", "C1": "C1", "C2": "C2"
+      },
+      "variable_weights": {
+        "장소": 1.0,
+        "행위자": 1.0,
+        "목적": 1.2,
+        "결과": 1.2,
+        "수단": 0.8,
+        "조건": 0.9,
+        "시간": 1.0
+      }
+    },
+    "ko": {
+      "agency": "TOPIK / Korea (한국)",
+      "standard": "TOPIK I-II Scoring System",
+      "dimensions": {
+        "listening": 0.33,
+        "reading": 0.33,
+        "writing": 0.34
+      },
+      "levels": {
+        "급1": "A1", "급2": "A2", "급3": "B1", "급4": "B2", "급5": "C1", "급6": "C2"
+      },
+      "variable_weights": {
+        "장소": 1.0,
+        "행위자": 1.0,
+        "목적": 1.2,
+        "결과": 1.2,
+        "수단": 0.8,
+        "조건": 0.9,
+        "시간": 1.0
+      }
+    }
+  },
+  "matching_levels": {
+    "exact": {
+      "score": 1.0,
+      "label": "완전 일치",
+      "description": "예측 값이 정답과 완전히 일치"
+    },
+    "stem": {
+      "score": 0.8,
+      "label": "어간 일치",
+      "description": "원형/과거형/명사형 등 어간은 동일하나 형태가 다름 (예: had ↔ have, walked ↔ walk)"
+    },
+    "partial": {
+      "score": 0.6,
+      "label": "부분 일치",
+      "description": "예측 값이 정답에 포함되거나 그 반대 (예: 'to have a meeting' ↔ 'have a meeting')"
+    },
+    "semantic": {
+      "score": 0.4,
+      "label": "의미 동등",
+      "description": "단어는 다르지만 의미가 동등한 변수 (예: 'buy' ↔ 'purchase')"
+    },
+    "mismatch": {
+      "score": 0.0,
+      "label": "불일치",
+      "description": "다른 변수 유형이거나 전혀 관련 없음"
+    }
+  },
+  "scoring_rules": {
+    "context_completeness_formula": "weighted_sum_of_match_scores / total_gt_weighted_sum",
+    "f1_formula": "2 * (weighted_precision * weighted_recall) / (weighted_precision + weighted_recall)",
+    "accept_threshold": 0.7,
+    "section_minimum_rule": "모든 변수 유형에서 최소 평균 점수 0.4 이상 필요"
+  }
+}

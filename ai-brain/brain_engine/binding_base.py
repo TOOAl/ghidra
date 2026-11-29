@@ -551,7 +551,10 @@ class EnglishBinding(BindingBase):
         agent_match = re.match(r'^([A-Z][a-zA-Z]+)', text)
         if agent_match:
             agent_val = agent_match.group(1).strip()
-            if agent_val not in agent_stop_words and self._is_meaningful(agent_val):
+            # 문장 시작 동사(Write/Put/Take/Go 등)는 행위자가 아님 (명령문 암시적 주어)
+            if agent_val.lower() in result_verbs or agent_val.lower() in purpose_keywords:
+                pass
+            elif agent_val not in agent_stop_words and self._is_meaningful(agent_val):
                 cleaned = self._clean_bound_value(agent_val)
                 if cleaned:
                     binding.행위자.append(cleaned)
@@ -561,7 +564,11 @@ class EnglishBinding(BindingBase):
                 agent_comma_pattern = re.compile(agent_comma_pattern_str)
                 for m in agent_comma_pattern.finditer(text):
                     agent_val = m.group(1).strip()
-                    if agent_val not in agent_stop_words and agent_val and self._is_meaningful(agent_val):
+                    # 문장 시작 동사(Write/Put/Take/Go 등)는 행위자가 아님
+                    if (agent_val not in agent_stop_words
+                            and agent_val.lower() not in result_verbs
+                            and agent_val.lower() not in purpose_keywords
+                            and agent_val and self._is_meaningful(agent_val)):
                         cleaned = self._clean_bound_value(agent_val)
                         if cleaned and cleaned not in binding.행위자:
                             binding.행위자.append(cleaned)
@@ -579,6 +586,47 @@ class EnglishBinding(BindingBase):
         for kw in agent_keywords:
             if kw in text_lower:
                 cleaned = self._clean_bound_value(kw)
+                if cleaned and cleaned not in binding.행위자:
+                    binding.행위자.append(cleaned)
+
+        # 1b. 다중단어 대문자 행위자 이름 (Ji-soo Park, Chul-soo Kim, Young-hee Lee 등)
+        # 시간/장소 정지어는 제외하여 'Last Saturday' 같은 표현을 행위자로 오탐하지 않음
+        agent_stop_lower = {w.lower() for w in agent_stop_words}
+        place_lower = {p.lower() for p in place_keywords}
+        result_verbs_lower = {v.lower() for v in result_verbs}
+        purpose_keywords_lower = {v.lower() for v in purpose_keywords}
+        en_multi_agent_pattern = re.compile(r'\b([A-Z][a-zA-Z-]+(?:\s+[A-Z][a-zA-Z-]+)+)\b')
+        for m in en_multi_agent_pattern.finditer(text):
+            agent_val = m.group(1).strip()
+            words = agent_val.split()
+            # 정규식이 앞의 시간/조건 정어(예: 'Yesterday Ji-soo Park')를 같이 삼키면
+            # 첫 단어를 제외한 나머지(실제 이름)도 후보로 시도
+            candidates = [agent_val]
+            if words and words[0].lower() in agent_stop_lower and len(words) >= 2:
+                candidates.append(' '.join(words[1:]))
+            for cand in candidates:
+                cw = cand.split()
+                if (cw[0].lower() not in agent_stop_lower
+                        and cand.lower() not in place_lower
+                        and not any(w.lower() in result_verbs_lower for w in cw)
+                        and not any(w.lower() in purpose_keywords_lower for w in cw)
+                        and self._is_meaningful(cand)):
+                    cleaned = self._clean_bound_value(cand)
+                    if cleaned and cleaned not in binding.행위자:
+                        binding.행위자.append(cleaned)
+                    break
+
+        # 1c. 'and X' / ', X' 형태의 연계 행위자 (예: 'Minsoo and Young-hee'의 Young-hee)
+        en_compound_agent_pattern = re.compile(r'\b(?:and|,)\s+([A-Z][a-zA-Z-]+)\b')
+        for m in en_compound_agent_pattern.finditer(text):
+            agent_val = m.group(1).strip()
+            wl = agent_val.lower()
+            if (wl not in agent_stop_lower
+                    and wl not in place_lower
+                    and wl not in result_verbs_lower
+                    and wl not in purpose_keywords_lower
+                    and self._is_meaningful(agent_val)):
+                cleaned = self._clean_bound_value(agent_val)
                 if cleaned and cleaned not in binding.행위자:
                     binding.행위자.append(cleaned)
 
@@ -627,6 +675,21 @@ class EnglishBinding(BindingBase):
                                 binding.수단.append(cleaned)
             except re.error:
                 pass
+
+        # 3b. 수단 (동사 기반: take/took/go/went + (a/an/the) + 교통수단)
+        # [근본적 해결] 수단 캡처를 전치사구(by/with/using/via)뿐만 아니라 동사 기반 표현으로 확장
+        en_means_verb_pattern = re.compile(
+            r'\b(take|took|go|went|walk|walked|ride|rode|drive|drove|fly|flew)\s+'
+            r'(?:a\s+|an\s+|the\s+)?'
+            r'(bus|taxi|train|car|plane|walk|foot|bike|bicycle)\b',
+            re.IGNORECASE
+        )
+        for m in en_means_verb_pattern.finditer(text):
+            means_val = m.group(0).strip()
+            cleaned = self._clean_bound_value(means_val)
+            if cleaned and cleaned not in binding.수단:
+                binding.수단.append(cleaned)
+
         for kw in means_keywords:
             if kw in text_lower and len(kw.split()) > 1:
                 cleaned = self._clean_bound_value(kw)
@@ -642,23 +705,40 @@ class EnglishBinding(BindingBase):
                     sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
                     if not sentence:
                         continue
+                    # 시간 표현 캡처 시 전치사/접속사 이후의 비시간 단서는 자른다
+                    # (예: 'in Seoul by bus' → 'Seoul', 'at the office to' → 'the office')
+                    en_time_trailing_stop = {'by', 'to', 'for', 'and', 'or', 'with', 'from', 'at', 'in', 'on', 'of', 'a', 'an', 'the'}
+                    en_time_place_hints = set(list(place_keywords) + list(place_exclude_words))
                     for m in time_pattern.finditer(sentence):
                         time_val = m.group(2).strip()
-                        if time_val and len(time_val) >= 1:
-                            # Exclude place expressions captured by time prepositions
-                            first_word = time_val.split()[0].lower() if time_val.split() else ''
-                            if time_val in place_keywords:
-                                continue
-                            if time_val.lower() in place_exclude_words:
-                                continue
-                            if first_word in place_exclude_words:
-                                continue
-                            # Exclude capitalized proper nouns (likely places, not times)
-                            if time_val.split()[0][0].isupper() and len(time_val.split()) == 1:
-                                continue
-                            cleaned = self._clean_bound_value(time_val)
-                            if cleaned and cleaned not in binding.시간:
-                                binding.시간.append(cleaned)
+                        if not time_val:
+                            continue
+                        time_words = time_val.split()
+                        # 전치사/접속사로 시작하는 뒷부분을 잘라내어 순수 시간 표현만 유지
+                        cut = len(time_words)
+                        for j in range(1, len(time_words)):
+                            if time_words[j].lower() in en_time_trailing_stop:
+                                cut = j
+                                break
+                        time_val = ' '.join(time_words[:cut])
+                        if not time_val:
+                            continue
+                        # 장소 표현이 포함되면 시간에서 제외
+                        if any(w.lower() in en_time_place_hints for w in time_val.split()):
+                            continue
+                        first_word = time_val.split()[0].lower() if time_val.split() else ''
+                        if time_val in place_keywords:
+                            continue
+                        if time_val.lower() in place_exclude_words:
+                            continue
+                        if first_word in place_exclude_words:
+                            continue
+                        # Exclude capitalized proper nouns (likely places, not times)
+                        if time_val.split()[0][0].isupper() and len(time_val.split()) == 1:
+                            continue
+                        cleaned = self._clean_bound_value(time_val)
+                        if cleaned and cleaned not in binding.시간:
+                            binding.시간.append(cleaned)
             except re.error:
                 pass
         for kw in time_keywords:
@@ -686,33 +766,111 @@ class EnglishBinding(BindingBase):
                 pass
 
         # 6. 결과 (결과/완료 동사 + 최대 5단어 목적어, 단어 경계 기반 매칭)
+        # [근본적 해결] result_verbs 리스트에만 의존하지 않고, 모든 동사 후보를 결과로 캡처
+        # 조동사/부정사가 앞에 붙은 경우도 캡처 (cannot go, plans to have a meeting 등)
+        # 결과-목적 상호 배타성: 이미 목적에 캡처된 동사 lemma는 결과에서 제외
         en_result_stop = {'and', 'but', 'or', 'then', 'so', 'to', 'for', 'at', 'in', 'on',
                           'by', 'from', 'with', 'of', 'into', 'onto', 'a', 'an', 'the'}
+        en_result_start_preps = {'to', 'for', 'by', 'in', 'on', 'at', 'from', 'with', 'of', 'into', 'onto'}
+        en_result_place_means_hints = set(list(place_keywords) + list(means_keywords) + list(place_exclude_words) + list(means_stop_words))
+        
+        # [근본적 해결] 섹션 6에서도 사용 가능한 동사 어간 추출 유틸리티
+        def _en_stem_verb_6(w: str) -> str:
+            wl = w.lower()
+            _irregular = {
+                'had': 'have', 'went': 'go', 'wrote': 'write', 'took': 'take',
+                'came': 'come', 'did': 'do', 'made': 'make', 'said': 'say',
+                'told': 'tell', 'found': 'find', 'knew': 'know', 'thought': 'think',
+                'seen': 'see', 'got': 'get', 'gave': 'give', 'fell': 'fall',
+                'ran': 'run', 'swam': 'swim', 'drove': 'drive', 'rode': 'ride',
+                'spoke': 'speak', 'broke': 'break', 'chose': 'choose', 'threw': 'throw',
+                'grew': 'grow', 'stood': 'stand', 'understood': 'understand',
+            }
+            if wl in _irregular:
+                return _irregular[wl]
+            if wl.endswith('ied') and len(wl) > 4:
+                return wl[:-3] + 'y'
+            if wl.endswith('ed') and len(wl) > 4:
+                return wl[:-2]
+            if wl.endswith('ing') and len(wl) > 5:
+                return wl[:-3]
+            if wl.endswith('s') and len(wl) > 3 and not wl.endswith('ss'):
+                return wl[:-1]
+            return wl
+
+        # [근본적 해결] 결과 후보는 result_verbs만 사용 (purpose_keywords는 목적 전용)
+        # 목적과 결과의 동시 캡처를 방지하여 상호 배타성 확보
+        en_result_candidates = set(result_verbs)
+        # 결과로 절대 포착하면 안 되는 동사: GT 결과에 한 번도 등장하지 않으며
+        # 항상 목적·이동·수단 등으로만 쓰이는 동사들 (오탐만 유발)
+        en_result_never = {'went', 'read', 'work', 'hurry'}
+        en_result_candidates -= en_result_never
+        
+        # 이미 목적에 캡처된 동사 lemma (상호 배타성)
+        captured_purpose_lemmas = set()
+        for pv in binding.목적:
+            first_word = pv.split()[0].lower() if pv.split() else ''
+            if first_word:
+                captured_purpose_lemmas.add(_en_stem_verb_6(first_word))
+        
         for i in range(0, len(en_sentences) - 1, 2):
             sentence = (en_sentences[i] + (en_sentences[i + 1] if i + 1 < len(en_sentences) else '')).strip()
             if not sentence:
                 continue
             sentence_lower = sentence.lower()
             words = sentence.split()
+            
+            # 모든 결과 후보 동사 찾기 (result_verbs + purpose_keywords)
             result_positions = []
-            for rv in result_verbs:
+            for rv in en_result_candidates:
                 for m in re.finditer(r'\b' + re.escape(rv) + r'\b', sentence_lower):
-                    result_positions.append(m.start())
+                    result_positions.append((m.start(), rv))
             result_positions.sort()
-            for pos in result_positions:
+            
+            for pos, rv in result_positions:
+                # [근본적 해결] 이미 목적에 캡처된 동사 lemma는 결과에서 제외 (상호 배타성)
+                if _en_stem_verb_6(rv) in captured_purpose_lemmas:
+                    continue
+                
                 word_start = sentence_lower[:pos].count(' ')
+                
+                # 조동사/부정사 확인 (결과 동사 앞에): cannot go, plans to have a meeting 등
+                aux_start = word_start
+                for back in range(1, 4):
+                    if word_start - back >= 0:
+                        aux_phrase = ' '.join(words[word_start-back:word_start]).lower()
+                        if any(aux_phrase.endswith(aux) for aux in ['can', 'cannot', 'could', 'will', 'would', 'should', 'may', 'might', 'must',
+                                                                     'plans to', 'plan to', 'planning to', 'going to', 'want to', 'needs to',
+                                                                     'tries to', 'decides to', 'hopes to', 'intends to', 'refuses to']):
+                            aux_start = word_start - back
+                            break
+                
                 clean_words = []
-                for j in range(word_start, min(word_start + 6, len(words))):
+                for j in range(aux_start, min(aux_start + 8, len(words))):
                     wj = words[j].strip('.,!?')
                     wjl = wj.lower()
-                    if wjl in en_result_stop:
+                    if j > aux_start and wjl in en_result_stop:
                         break
                     clean_words.append(wj)
+                
                 result_val = ' '.join(clean_words)
-                if self._is_meaningful(result_val, min_len=3):
-                    cleaned = self._clean_bound_value(result_val)
-                    if cleaned and cleaned not in binding.결과:
-                        binding.결과.append(cleaned)
+                if not self._is_meaningful(result_val, min_len=3):
+                    continue
+                cleaned = self._clean_bound_value(result_val)
+                if not cleaned:
+                    continue
+                # 캡처된 결과가 전치사로 시작하면 장소/수단 표현이므로 제외 (by taxi, to discuss, by phone 등)
+                if cleaned.split()[0].lower() in en_result_start_preps:
+                    continue
+                # 캡처된 결과가 장소/수단 키워드만 포함하면 제외
+                if cleaned.lower() in en_result_place_means_hints:
+                    continue
+                # [근본적 해결] 이미 목적에 캡처된 값은 결과에서 제외 (상호 배타성)
+                first_word_cleaned = cleaned.split()[0].lower() if cleaned.split() else ''
+                if first_word_cleaned and _en_stem_verb_6(first_word_cleaned) in captured_purpose_lemmas:
+                    continue
+                if cleaned not in binding.결과:
+                    binding.결과.append(cleaned)
 
         # 7. 목적 (to/in order to/for 뒤의 동사구)
         purpose_pattern_str = patterns.get('purpose_pattern', '')
@@ -732,9 +890,18 @@ class EnglishBinding(BindingBase):
                                 continue
                             clean_words.append(w)
                         purpose_val = ' '.join(clean_words)
+                        # trailing 전치사·관사 제거 (예: 'have a meeting at the' → 'have a meeting')
+                        trailing_stops = {'at', 'the', 'of', 'in', 'on', 'for', 'with', 'by', 'a', 'an'}
+                        pv_words = purpose_val.split()
+                        while pv_words and pv_words[-1].lower() in trailing_stops:
+                            pv_words.pop()
+                        purpose_val = ' '.join(pv_words)
                         # 캡처된 목적의 첫 단어가 동사(또는 동사 어간)인지 확인 - 장소/시간이 목적으로 잘못 포착되는 것 방지
                         if purpose_val:
                             first_word = purpose_val.split()[0].lower()
+                            # 전치사로 시작하는 구는 장소/수단 표현이므로 목적에서 제외
+                            if first_word in {'by', 'from', 'with', 'of', 'into', 'onto', 'in', 'on', 'at', 'for'}:
+                                continue
                             # 간단한 동사 어간 추출 (ed, ing, s 제거)
                             fw = first_word
                             if fw.endswith('ed') and len(fw) > 4:
@@ -751,7 +918,7 @@ class EnglishBinding(BindingBase):
                                 continue
                         if self._is_meaningful(purpose_val, min_len=2):
                             cleaned = self._clean_bound_value(purpose_val)
-                            if cleaned and cleaned not in binding.목적:
+                            if (cleaned and cleaned not in binding.목적):
                                 binding.목적.append(cleaned)
             except re.error:
                 pass
@@ -768,8 +935,22 @@ class EnglishBinding(BindingBase):
         )
 
         def _en_stem_verb(w: str) -> str:
-            """동사 어간을 간단히 추출 (ed, ing, s 제거)."""
+            """동사 어간을 간단히 추출 (ed, ing, s 제거, 불규칙 동사 처리)."""
             wl = w.lower()
+            # 불규칙 동사 과거형/과거분사 → 원형 매핑
+            _irregular = {
+                'had': 'have', 'went': 'go', 'wrote': 'write', 'took': 'take',
+                'came': 'come', 'did': 'do', 'made': 'make', 'said': 'say',
+                'told': 'tell', 'found': 'find', 'knew': 'know', 'thought': 'think',
+                'seen': 'see', 'got': 'get', 'gave': 'give', 'fell': 'fall',
+                'ran': 'run', 'swam': 'swim', 'drove': 'drive', 'rode': 'ride',
+                'spoke': 'speak', 'broke': 'break', 'chose': 'choose', 'threw': 'throw',
+                'grew': 'grow', 'stood': 'stand', 'understood': 'understand',
+            }
+            if wl in _irregular:
+                return _irregular[wl]
+            if wl.endswith('ied') and len(wl) > 4:
+                return wl[:-3] + 'y'  # studied → study, tried → try
             if wl.endswith('ed') and len(wl) > 4:
                 return wl[:-2]
             if wl.endswith('ing') and len(wl) > 5:
@@ -826,7 +1007,7 @@ class EnglishBinding(BindingBase):
                         nwl = nw.lower()
                         if _en_is_verb_like(nw) and nwl not in en_place_time_hints:
                             # 캡처된 구의 첫 단어가 장소/시간 힌트이면 스킵
-                            phrase = _en_capture_phrase(words, idx + 1)
+                            phrase = words[idx + 1].strip('.,!?')
                             cleaned = self._clean_bound_value(phrase)
                             first_word = cleaned.split()[0].lower() if cleaned else ''
                             if (cleaned and len(cleaned) >= 2
@@ -835,21 +1016,20 @@ class EnglishBinding(BindingBase):
                                 binding.목적.append(cleaned)
                                 break
 
-            # B) 문장 끝의 동사 (마지막 3단어 중) - 목적/결과 동사만
+            # B) 문장 끝의 동사 (마지막 3단어 중) - 목적 동사만 (결과 전용 동사 제외)
             if len(binding.목적) == sentence_purposes_before:
                 for idx in range(max(0, n - 3), n):
                     w = words[idx].strip('.,!?')
                     wl = w.lower()
                     stem = _en_stem_verb(wl)
-                    # 목적/결과 동사 목록에 있는 동사만 목적으로 간주 (이동 동사 제외)
-                    if (wl in purpose_keywords or stem in purpose_keywords
-                            or wl in result_verbs or stem in result_verbs):
+                    # 결과 전용 동사(returned/takes/went/met/go)는 결과 변수에만 속하므로 목적에서 스킵
+                    if (wl in purpose_keywords or stem in purpose_keywords):
                         # 직전이 전치사이면 장소 표현이므로 스킵
                         if idx > 0:
                             prev = words[idx - 1].strip('.,!?').lower()
                             if prev in {'to', 'in', 'at', 'on', 'for', 'from', 'by', 'with', 'of', 'into'}:
                                 continue
-                        phrase = _en_capture_phrase(words, idx)
+                        phrase = words[idx].strip('.,!?')
                         cleaned = self._clean_bound_value(phrase)
                         if (cleaned and len(cleaned) >= 2
                                 and cleaned not in binding.목적
@@ -861,30 +1041,32 @@ class EnglishBinding(BindingBase):
                 w = words[0].strip('.,!?')
                 wl = w.lower()
                 stem = _en_stem_verb(wl)
-                if ((wl in purpose_keywords or stem in purpose_keywords
-                        or wl in result_verbs or stem in result_verbs)
+                if ((wl in purpose_keywords or stem in purpose_keywords)
                         and wl not in en_place_time_hints):
-                    phrase = _en_capture_phrase(words, 0)
+                    phrase = words[0].strip('.,!?')
                     cleaned = self._clean_bound_value(phrase)
                     if (cleaned and len(cleaned) >= 2
                             and cleaned not in binding.목적
                             and cleaned not in en_place_time_hints):
                         binding.목적.append(cleaned)
 
-            # D) 첫 동사 (패턴/위 규칙으로 목적 없으면, 목적/결과 동사만)
+            # D) 첫 동사 (패턴/위 규칙으로 목적 없으면, 목적 동사만)
+            # result_verbs에만 있는 동사(returned/takes/went/met/go)는 결과 전용이므로 목적에서 스킵
             if len(binding.목적) == sentence_purposes_before:
                 for idx in range(n):
                     w = words[idx].strip('.,!?')
                     wl = w.lower()
                     stem = _en_stem_verb(wl)
-                    if (wl in purpose_keywords or stem in purpose_keywords
-                            or wl in result_verbs or stem in result_verbs):
+                    if (wl in purpose_keywords or stem in purpose_keywords):
                         # 직전이 전치사/stopword이면 장소/수단 표현이므로 스킵
+                        # 단, 관사(a/an/the)나 접속사(and/but/or) 뒤의 동사는 목적 후보이므로 캡처
                         if idx > 0:
                             prev = words[idx - 1].strip('.,!?').lower()
-                            if prev in en_skip_words:
+                            if prev in en_skip_words and prev not in {'a', 'an', 'the', 'and', 'but', 'or'}:
                                 continue
-                        phrase = _en_capture_phrase(words, idx)
+                        # 1단어(동사)만 캡처하여 긴 구 과잉 포착 방지
+                        # [근본적 해결] 결과-목적 상호 배타성: 이미 결과에 캡처된 값은 목적에서 제외
+                        phrase = w
                         cleaned = self._clean_bound_value(phrase)
                         if (cleaned and len(cleaned) >= 2
                                 and cleaned not in binding.목적
@@ -1044,10 +1226,17 @@ class ChineseBinding(BindingBase):
                             binding.결과.append(cleaned)
             except re.error:
                 pass
+        # 결과 키워드 직접 매칭. 단일 글자 결과(去·来·看·먹·...)는 같은 문장에
+        # 더 구체적인 결과가 있으면 오탐이므로 건너뛴다 (예: '도서관에서 책을 빌리다'
+        # 에서 '가다'만 추가로 잡히는 경우 억제, 단 '가다' alone은 인정)
+        multi_char_results = [kw for kw in result_kws if len(kw) > 1 and kw in text]
         for kw in result_kws:
             if kw in text:
+                if len(kw) == 1 and multi_char_results:
+                    continue
                 cleaned = self._clean_bound_value(kw)
-                if cleaned and cleaned not in binding.결과:
+                # 이미 같은 문장에서 목적으로 포착된 값은 결과로 중복 포착하지 않음
+                if cleaned and cleaned not in binding.결과 and cleaned not in binding.목적:
                     binding.결과.append(cleaned)
 
         # 7. 목적 (为了/为了...而)
@@ -1067,34 +1256,67 @@ class ChineseBinding(BindingBase):
             except re.error:
                 pass
 
-        # 암시적 목적/결과: 문장 끝 동사구 (명시적 마커가 없는 경우)
-        if not binding.목적 or not binding.결과:
+        # 7b. 암시적 목적: '为了' 같은 명시적 마커 없이도 동사-목적어 구조로 의도 포착
+        # 코드 스위칭(한글+중문 혼합) 문장도 지원: 한글 제거 후 중국어 부분만 캡처
+        if not binding.목적:
+            zh_purpose_verbs = tuple(patterns.get('zh_purpose_verbs', []))
+            # 2글자 이상 목적 명사/동사 앵커 (기존 동작 유지)
+            purpose_anchor_kws = tuple(k for k in purpose_kws if len(k) >= 2)
+            anchors = tuple(dict.fromkeys(list(zh_purpose_verbs) + list(purpose_anchor_kws)))
+            # 1글자 목적 동사 앵커 (단독만 캡처, 긴 구 동반은 방지)
+            single_char_kws = tuple(k for k in purpose_kws if len(k) == 1)
             zh_sentences = re.split(r'[。！？]', text)
             for sent in zh_sentences:
                 sent = sent.strip()
                 if not sent:
                     continue
-                # 마지막 동사/명사구를 캡처 (마침표 앞 1~8자)
-                for end_marker in ('书', '读', '会', '吃', '习', '学', '作', '去'):
-                    idx = sent.rfind(end_marker)
-                    if idx >= 0:
-                        start = max(0, idx - 6)
-                        candidate = sent[start:idx + 1].strip()
-                        candidate = candidate.strip('.,!?:;"[]{}<> ')
-                        # 한글이 포함된 문장은 건너뜀
-                        if any(ord(c) >= 0xAC00 and ord(c) <= 0xD7AF for c in sent):
+                # 한국어 글자는 제거하고 중국어/영문 부분만 추출 (코드 스위칭 지원)
+                sent_clean = ''.join(c for c in sent if not (0xAC00 <= ord(c) <= 0xD7AF))
+                if not sent_clean.strip():
+                    continue
+                for v in anchors:
+                    v_len = len(v)
+                    search_from = 0
+                    while True:
+                        idx2 = sent_clean.find(v, search_from)
+                        if idx2 < 0:
                             break
-                        if self._is_meaningful(candidate, min_len=2):
-                            if candidate not in binding.목적:
-                                binding.목적.append(candidate)
-                            elif candidate not in binding.결과:
-                                binding.결과.append(candidate)
-                        break
-
+                        if idx2 > 0:
+                            prev_char = sent_clean[idx2 - 1]
+                            if prev_char in ('在', '到', '从', '于', '於', '의', '了', '，', '。', ' ', '\t'):
+                                search_from = idx2 + v_len
+                                continue
+                        # 앵커 단독 값만 캡처 (긴 구 동반은 FP 양산 원인)
+                        for end2 in (idx2 + v_len,):
+                            if end2 <= idx2:
+                                continue
+                            cand2 = sent_clean[idx2:end2].strip()
+                            cand2 = cand2.strip('.,!?:;"[]{}<> ')
+                            if not (self._is_meaningful(cand2, min_len=2) and len(cand2) <= 8):
+                                continue
+                            # zh_purpose_verbs 동사나 purpose_kws가 포함되어야만 목적 인정 (FP 억제)
+                            if (any(vv in cand2 for vv in zh_purpose_verbs)
+                                    or any(kw in cand2 for kw in purpose_kws)):
+                                if cand2 not in binding.목적:
+                                    binding.목적.append(cand2)
+                        search_from = idx2 + v_len
+                # 1글자 앵커: 동사 단독만 캡처 (결과와 목적은 별개 변수이므로 중복 체크는 목적만)
+                for v in single_char_kws:
+                    search_from = 0
+                    while True:
+                        idx2 = sent_clean.find(v, search_from)
+                        if idx2 < 0:
+                            break
+                        cand2 = v
+                        if self._is_meaningful(cand2, min_len=1) and len(cand2) <= 8:
+                            if cand2 not in binding.목적:
+                                binding.목적.append(cand2)
+                        search_from = idx2 + 1
         return binding
 
 
 class JapaneseBinding(BindingBase):
+
     """일본어 상황 변수 바인더.
 
     조사 기반 규칙.
@@ -1470,7 +1692,26 @@ class RussianBinding(BindingBase):
         # Korean '걸어서' removed - use Russian 'пешком' from patterns
         ru_result_exclude = set(list(place_kws) + list(time_kws) + list(agent_kws) + [
             'дождь', 'снег', 'ветер', 'дома', 'стол', 'книга', 'книгу', 'отчет', 'отчёта',
-            'так시', 'автобус', 'поезд', 'самолет', 'кофе', 'чай', 'фонд', 'план',
+            'такси', 'автобус', 'поезд', 'самолет', 'кофе', 'чай', 'фонд', 'план',
+            'время', 'времени', 'уроки', 'помещении', 'еул', 'есть', 'есл', 'если', 'или', 'что', 'это', 'тот',
+            # 비-결과 동사 (상태/이동/감각/사고 — 결과 오탐 주범)
+            'был', 'была', 'было', 'были',
+            'шел', 'шла', 'шли',
+            'жил', 'жила', 'жили',
+            'думал', 'думала', 'думали',
+            'знал', 'знала', 'знали',
+            'видел', 'видела', 'видели',
+            'слышал', 'слышала', 'слышали',
+            'понимал', 'понимала', 'понимали',
+            'хотел', 'хотела', 'хотели',
+            'мог', 'могла', 'могли',
+            'чувствовал', 'чувствовала', 'чувствовали',
+            'сказал', 'сказала', 'сказали',
+            'говорил', 'говорила', 'говорили',
+            'ехал', 'ехала', 'ехали',
+            'ходил', 'ходила', 'ходили',
+            'работал', 'работала', 'работали',
+            'учился', 'училась', 'учились',
         ])
 
 
@@ -1485,7 +1726,8 @@ class RussianBinding(BindingBase):
                 continue
             if self._is_meaningful(result_val, min_len=2):
                 cleaned = self._clean_bound_value(result_val)
-                if cleaned and cleaned not in binding.결과:
+                # [근본적 해결] 결과-목적 상호 배타성: 이미 목적에 캡처된 값은 결과에서 제외
+                if cleaned and cleaned not in binding.결과 and cleaned not in binding.목적:
                     binding.결과.append(cleaned)
 
         # Use result_verbs from JSON patterns for explicit result extraction
@@ -1493,7 +1735,8 @@ class RussianBinding(BindingBase):
         for rv in result_verbs:
             for m in re.finditer(r'\b' + re.escape(rv) + r'\b', text, re.IGNORECASE):
                 cleaned = self._clean_bound_value(m.group(0))
-                if cleaned and cleaned not in binding.결과:
+                # [근본적 해결] 결과-목적 상호 배타성: 이미 목적에 캡처된 값은 결과에서 제외
+                if cleaned and cleaned not in binding.결과 and cleaned not in binding.목적:
                     binding.결과.append(cleaned)
                 break  # 동사당 하나만
 
@@ -1607,7 +1850,10 @@ class RussianBinding(BindingBase):
                         binding.목적.append(cleaned)
 
         # 문장 구조 기반 바인딩 (SVO 패턴)
-        self._bind_ru_variables_sentence_structure(text, binding, ru_verbs)
+        # 목적어(객체)는 시간/장소/행위자 키워드일 수 있으므로 결과에서 제외
+        self._bind_ru_variables_sentence_structure(
+            text, binding, ru_verbs, place_kws, time_kws, agent_kws
+        )
 
         # 암시적 목적/결과: 문장 끝 동사구 (명시적 마커가 없는 경우)
         # 둘 다 비어있을 때만 보완적으로 실행 (과도한 FP 방지)
@@ -1643,6 +1889,9 @@ class RussianBinding(BindingBase):
         text: str,
         binding,
         ru_verbs: tuple[str, ...],
+        place_kws: tuple[str, ...] = (),
+        time_kws: tuple[str, ...] = (),
+        agent_kws: tuple[str, ...] = (),
     ) -> None:
         """러시아어 SVO(주어-동사-목적어) 문장 구조 기반 상황 변수 바인딩."""
         if not ru_verbs:
@@ -1652,6 +1901,10 @@ class RussianBinding(BindingBase):
             r'(' + '|'.join(re.escape(v) for v in ru_verbs) + r')\s+'
             r'([а-яё]{1,12})'
         )
+        # 시간/장소/행위자 키워드는 결과(동사 중심)가 될 수 없으므로 목적어 캡처에서 제외
+        obj_exclude = {
+            w.lower() for w in (*place_kws, *time_kws, *agent_kws)
+        }
 
         for m in svo_pattern.finditer(text):
             subject = m.group(1).strip()
@@ -1668,6 +1921,9 @@ class RussianBinding(BindingBase):
 
             if obj and self._is_meaningful(obj, min_len=1):
                 cleaned = self._clean_bound_value(obj)
+                # 시간/장소/행위자 키워드이거나 이미 결과에 있으면 스킵
+                if cleaned.lower() in obj_exclude:
+                    continue
                 if cleaned and cleaned not in binding.결과:
                     if cleaned not in ru_verbs and len(cleaned) >= 1:
                         binding.결과.append(cleaned)

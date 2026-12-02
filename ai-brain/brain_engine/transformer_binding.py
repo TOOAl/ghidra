@@ -220,25 +220,6 @@ class TransformerBindingModel(nn.Module):
         return spans
 
 
-def build_sentencepiece_tokenizer_for_texts(
-    texts: list[str],
-    model_prefix: str = "models/spm",
-    vocab_size: int = 1000,
-    model_type: str = "bpe",
-) -> SentencePieceTokenizer:
-    """
-    텍스트 리스트로부터 SentencePiece 토크나이저를 학습하고 반환한다.
-    """
-    from .tokenizer_utils import build_sentencepiece_tokenizer
-
-    return build_sentencepiece_tokenizer(
-        texts=texts,
-        model_prefix=model_prefix,
-        vocab_size=vocab_size,
-        model_type=model_type,
-    )
-
-
 def encode_text(
     text: str,
     tokenizer: SentencePieceTokenizer,

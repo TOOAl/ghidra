@@ -1,7 +1,7 @@
 """하이브리드 상황 변수 바인더.
 
 인간-컴퓨터 협업의 핵심 구조:
-- 신경망 (LightweightBindingModel): 7개 변수 span 후보를 빠르게 제시
+- 신경망 (LightweightBindingModel 또는 TransformerBindingModel): 7개 변수 span 후보를 빠르게 제시
 - 룰 기반 전문가 (ExpertOrchestrator): 동일 문장에 대해 규칙 기반 예측
 - 교차 검증: 두 결과가 일치하면 높은 신뢰도로 확정, 불일치하면 신뢰도 낮은 것으로 판단
 - 신뢰도 임계값: 낮으면 "판단 유보"로 인간 검토 대기
@@ -14,7 +14,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Optional
+from typing import Any, Optional
 
 import torch
 
@@ -26,6 +26,7 @@ from brain_engine.neural_binding import (
     BindingSpan,
     VARIABLE_TYPES,
 )
+from brain_engine.transformer_binding import TransformerBindingModel
 from brain_engine.unsupervised_evaluation_infrastructure import SituationBinding
 
 
@@ -47,12 +48,14 @@ class HybridBinder:
 
     두 경로의 결과를 교차 검증하여 신뢰도를 높이고,
     불확실한 경우는 인간 검토 대기열로 보낸다.
+
+    신경망 모델로는 LightweightBindingModel 또는 TransformerBindingModel을 사용할 수 있다.
     """
 
     def __init__(
         self,
         language: str = "en",
-        neural_model: Optional[LightweightBindingModel] = None,
+        neural_model: Optional[Any] = None,
         token_to_id: Optional[dict] = None,
         confidence_threshold: float = 0.75,
         cross_validation_threshold: float = 0.5,
@@ -68,7 +71,7 @@ class HybridBinder:
 
         self.orchestrator = ExpertOrchestrator(language, self.patterns, stopwords)
 
-        # 신경망 모델 (선택 사항)
+        # 신경망 모델 (선택 사항) - LightweightBindingModel 또는 TransformerBindingModel
         self.neural_model = neural_model
         self.token_to_id = token_to_id
 

@@ -1,10 +1,14 @@
-"""학습된 경량 신경망 모델을 ONNX로 내보내고 INT8 양자화를 적용한다.
+"""학습된 신경망 모델을 ONNX로 내보내고 INT8 양자화를 적용한다.
 
 양자화 파이프라인:
   PyTorch 모델 (FP32) → ONNX Export → ONNX Runtime INT8 Quantization
 
 참고: 양자화는 학습된 가중치가 있어야만 가능하므로,
 먼저 train_neural.py로 모델을 학습한 후 이 스크립트를 실행한다.
+
+지원 모델:
+- TransformerBindingModel (Attention is All You Need, 기본)
+- LightweightBindingModel (경량 버전)
 """
 
 from __future__ import annotations
@@ -16,20 +20,49 @@ import torch
 import torch.nn as nn
 
 from brain_engine.neural_binding import LightweightBindingModel, VARIABLE_TYPES
+from brain_engine.transformer_binding import TransformerBindingModel
 
 # 경로
 MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
-MODEL_PATH = os.path.join(MODEL_DIR, "lightweight_binding.pt")
-VOCAB_PATH = os.path.join(MODEL_DIR, "vocab.json")
-ONNX_FP32_PATH = os.path.join(MODEL_DIR, "lightweight_binding_fp32.onnx")
-ONNX_INT8_PATH = os.path.join(MODEL_DIR, "lightweight_binding_int8.onnx")
+
+
+def _load_model_and_vocab(model_path: str):
+    """체크포인트에서 모델과 어휘 사전을 로드한다."""
+    checkpoint = torch.load(model_path, map_location="cpu")
+    vocab = checkpoint["vocab"]
+    model_type = checkpoint.get("model_type", "transformer")
+    d_model = checkpoint.get("d_model", 128 if model_type == "transformer" else 64)
+    pad_token_id = checkpoint.get("pad_token_id", 0)
+    vocab_size = len(vocab)
+
+    if model_type == "transformer":
+        model = TransformerBindingModel(
+            vocab_size=vocab_size,
+            d_model=d_model,
+            n_heads=checkpoint.get("n_heads", 4),
+            n_layers=checkpoint.get("n_layers", 2),
+            d_ff=checkpoint.get("d_ff", 512),
+            max_len=checkpoint.get("max_len", 128),
+            pad_token_id=pad_token_id,
+        )
+    else:
+        model = LightweightBindingModel(
+            vocab_size=vocab_size,
+            d_model=d_model,
+            pad_token_id=pad_token_id,
+        )
+
+    model.load_state_dict(checkpoint["model_state_dict"])
+    model.eval()
+    return model, vocab, model_type, d_model, pad_token_id, vocab_size
 
 
 def export_to_onnx(
-    model: LightweightBindingModel,
+    model: nn.Module,
     vocab_size: int,
     max_len: int = 128,
     pad_token_id: int = 0,
+    onnx_path: str = "",
 ) -> str:
     """PyTorch 모델을 ONNX로 내보낸다."""
     model.eval()
@@ -38,10 +71,13 @@ def export_to_onnx(
     dummy_input = torch.randint(0, vocab_size, (1, max_len), dtype=torch.long)
     dummy_mask = torch.ones(1, max_len, dtype=torch.long)
 
+    if not onnx_path:
+        onnx_path = os.path.join(MODEL_DIR, "binding_fp32.onnx")
+
     torch.onnx.export(
         model,
         (dummy_input, dummy_mask),
-        ONNX_FP32_PATH,
+        onnx_path,
         export_params=True,
         opset_version=13,
         do_constant_folding=True,
@@ -54,13 +90,14 @@ def export_to_onnx(
             "attention_mask": {0: "batch_size", 1: "sequence_length"},
         },
     )
-    print(f"ONNX FP32 모델 저장: {ONNX_FP32_PATH}")
-    return ONNX_FP32_PATH
+    print(f"ONNX FP32 모델 저장: {onnx_path}")
+    return onnx_path
 
 
 def quantize_to_int8(
     onnx_fp32_path: str,
     onnx_int8_path: str,
+    vocab_size: int,
     max_len: int = 128,
     num_calibration_samples: int = 50,
 ) -> str:
@@ -91,12 +128,9 @@ def quantize_to_int8(
                 "attention_mask": attention_mask.numpy(),
             }
 
-    # 어휘 사전 로드 (vocab_size용)
-    with open(VOCAB_PATH, "r", encoding="utf-8") as f:
-        vocab = json.load(f)
-    vocab_size = len(vocab)
-
-    calibration_reader = CalibrationReader(vocab_size, max_len, num_calibration_samples)
+    calibration_reader = CalibrationReader(
+        vocab_size=vocab_size, max_len=max_len, num_samples=num_calibration_samples
+    )
 
     quantize_static(
         model_input=onnx_fp32_path,
@@ -109,62 +143,28 @@ def quantize_to_int8(
     return onnx_int8_path
 
 
-def compare_model_sizes() -> None:
-    """FP32와 INT8 모델 크기를 비교한다."""
+def compare_model_sizes(paths: list[str]) -> None:
+    """모델 크기를 비교한다."""
     import os
 
-    for path in [ONNX_FP32_PATH, ONNX_INT8_PATH]:
+    for path in paths:
         if os.path.exists(path):
             size_mb = os.path.getsize(path) / (1024 * 1024)
             print(f"  {os.path.basename(path)}: {size_mb:.2f} MB")
 
 
-def main() -> None:
-    if not os.path.exists(MODEL_PATH):
-        print(f"오류: 학습된 모델을 찾을 수 없습니다: {MODEL_PATH}")
-        print("먼저 train_neural.py를 실행하여 모델을 학습하세요.")
-        return
-
-    # 체크포인트 로드
-    checkpoint = torch.load(MODEL_PATH, map_location="cpu")
-    vocab = checkpoint["vocab"]
-    d_model = checkpoint.get("d_model", 64)
-    pad_token_id = checkpoint.get("pad_token_id", 0)
-    vocab_size = len(vocab)
-
-    print(f"Vocab size: {vocab_size}")
-    print(f"d_model: {d_model}")
-    print(f"Pad token id: {pad_token_id}")
-
-    # 모델 생성 및 가중치 로드
-    model = LightweightBindingModel(
-        vocab_size=vocab_size,
-        d_model=d_model,
-        pad_token_id=pad_token_id,
-    )
-    model.load_state_dict(checkpoint["model_state_dict"])
-    model.eval()
-
-    # 1. ONNX FP32 내보내기
-    print("\n=== 1. ONNX FP32 내보내기 ===")
-    export_to_onnx(model, vocab_size, max_len=128, pad_token_id=pad_token_id)
-
-    # 2. INT8 양자화
-    print("\n=== 2. INT8 양자화 ===")
-    quantize_to_int8(ONNX_FP32_PATH, ONNX_INT8_PATH, max_len=128)
-
-    # 3. 크기 비교
-    print("\n=== 3. 모델 크기 비교 ===")
-    compare_model_sizes()
-
-    # 4. ONNX Runtime으로 추론 테스트
-    print("\n=== 4. ONNX Runtime 추론 테스트 ===")
+def test_onnx_inference(
+    onnx_int8_path: str,
+    vocab_size: int,
+    max_len: int = 128,
+) -> None:
+    """ONNX Runtime으로 추론 테스트를 수행한다."""
     import onnxruntime as ort
     import numpy as np
 
-    session = ort.InferenceSession(ONNX_INT8_PATH)
-    dummy_input = np.random.randint(0, vocab_size, (1, 128)).astype(np.int64)
-    dummy_mask = np.ones((1, 128), dtype=np.int64)
+    session = ort.InferenceSession(onnx_int8_path)
+    dummy_input = np.random.randint(0, vocab_size, (1, max_len)).astype(np.int64)
+    dummy_mask = np.ones((1, max_len), dtype=np.int64)
 
     outputs = session.run(None, {
         "input_ids": dummy_input,
@@ -172,10 +172,55 @@ def main() -> None:
     })
     print(f"출력 개수: {len(outputs)}")
     for i, var_type in enumerate(VARIABLE_TYPES):
-        print(f"  {var_type}: shape {outputs[i].shape}")
+        if i < len(outputs):
+            print(f"  {var_type}: shape {outputs[i].shape}")
+
+
+def main(model_path: str = "") -> None:
+    if not model_path:
+        model_path = os.path.join(MODEL_DIR, "transformer_binding.pt")
+        if not os.path.exists(model_path):
+            model_path = os.path.join(MODEL_DIR, "lightweight_binding.pt")
+
+    if not os.path.exists(model_path):
+        print(f"오류: 학습된 모델을 찾을 수 없습니다: {model_path}")
+        print("먼저 train_neural.py를 실행하여 모델을 학습하세요.")
+        return
+
+    print(f"모델 로드: {model_path}")
+    model, vocab, model_type, d_model, pad_token_id, vocab_size = _load_model_and_vocab(
+        model_path
+    )
+    print(f"모델 타입: {model_type}")
+    print(f"Vocab size: {vocab_size}")
+    print(f"d_model: {d_model}")
+    print(f"Pad token id: {pad_token_id}")
+
+    max_len = 128
+
+    # 1. ONNX FP32 내보내기
+    print("\n=== 1. ONNX FP32 내보내기 ===")
+    onnx_fp32_path = os.path.join(MODEL_DIR, f"{model_type}_binding_fp32.onnx")
+    export_to_onnx(model, vocab_size, max_len=max_len, pad_token_id=pad_token_id, onnx_path=onnx_fp32_path)
+
+    # 2. INT8 양자화
+    print("\n=== 2. INT8 양자화 ===")
+    onnx_int8_path = os.path.join(MODEL_DIR, f"{model_type}_binding_int8.onnx")
+    quantize_to_int8(onnx_fp32_path, onnx_int8_path, vocab_size=vocab_size, max_len=max_len)
+
+    # 3. 크기 비교
+    print("\n=== 3. 모델 크기 비교 ===")
+    compare_model_sizes([onnx_fp32_path, onnx_int8_path])
+
+    # 4. ONNX Runtime으로 추론 테스트
+    print("\n=== 4. ONNX Runtime 추론 테스트 ===")
+    test_onnx_inference(onnx_int8_path, vocab_size, max_len=max_len)
 
     print("\n✅ ONNX 변환 및 INT8 양자화 완료!")
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    model_path = sys.argv[1] if len(sys.argv) > 1 else ""
+    main(model_path)

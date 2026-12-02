@@ -1,10 +1,13 @@
 """경량 신경망 바인딩 모델 학습 스크립트.
 
-MULTILINGUAL_CORPUS의 ground truth를 약한 라벨(weak supervision)로 사용하여
-LightweightBindingModel을 학습한다.
+데이터 증강을 통해 학습 데이터를 확대하고,
+TransformerBindingModel 또는 LightweightBindingModel을 약한 감독 학습(weak supervision)으로 학습한다.
 
 학습 후 모델은 models/ 디렉토리에 저장되고, ONNX 변환 및 양자화 파이프라인으로
 연결될 수 있다.
+
+Attention is All You Need (Vaswani et al., 2017) 아키텍처를 적용한
+Transformer 인코더를 기본 모델로 사용한다.
 """
 
 from __future__ import annotations
@@ -18,7 +21,7 @@ import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
 
-from brain_engine.multilingual_corpus_evaluation import MULTILINGUAL_CORPUS
+from brain_engine.data_augmentation import build_augmented_corpus
 from brain_engine.neural_binding import (
     LightweightBindingModel,
     build_char_vocab,
@@ -27,6 +30,7 @@ from brain_engine.neural_binding import (
     TAG_TO_ID,
     ID_TO_TAG,
 )
+from brain_engine.transformer_binding import TransformerBindingModel
 
 # 모델 저장 디렉토리
 MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
@@ -38,36 +42,34 @@ torch.manual_seed(42)
 
 
 def build_training_samples(
+    samples_per_original: int = 3,
+    max_total: Optional[int] = None,
     max_len: int = 128,
     train_ratio: float = 0.8,
 ) -> tuple[
-    dict[str, torch.Tensor],  # train_input_ids
-    dict[str, torch.Tensor],  # train_attention_mask
+    torch.Tensor,  # train_input_ids
+    torch.Tensor,  # train_attention_mask
     dict[str, torch.Tensor],  # train_labels (var_type -> (batch, seq_len))
-    dict[str, torch.Tensor],  # val_input_ids
-    dict[str, torch.Tensor],  # val_attention_mask
+    torch.Tensor,  # val_input_ids
+    torch.Tensor,  # val_attention_mask
     dict[str, torch.Tensor],  # val_labels
     dict[str, int],           # vocab
 ]:
-    """MULTILINGUAL_CORPUS로부터 학습/검증 샘플을 구성한다.
+    """증강된 코퍼스로부터 학습/검증 샘플을 구성한다.
 
     각 변수별 ground truth span을 BIO 태그로 변환하여 라벨링한다.
     """
+    # 증강된 샘플 리스트 생성
+    all_samples = build_augmented_corpus(
+        samples_per_original=samples_per_original,
+        max_total=max_total,
+    )
+
     # 모든 텍스트로 어휘 사전 구축
-    all_texts = []
-    for lang_data in MULTILINGUAL_CORPUS.values():
-        for tc in lang_data:
-            all_texts.append(tc.text)
+    all_texts = [s["text"] for s in all_samples]
     vocab = build_char_vocab(all_texts)
     pad_id = vocab["[PAD]"]
     unk_id = vocab["[UNK]"]
-
-    # 모든 샘플 수집 (언어별)
-    all_samples = []
-    for lang, lang_data in MULTILINGUAL_CORPUS.items():
-        for tc in lang_data:
-            gt = tc.ground_truth
-            all_samples.append((tc.text, gt, lang))
 
     random.shuffle(all_samples)
     split_idx = int(len(all_samples) * train_ratio)
@@ -79,30 +81,30 @@ def build_training_samples(
         mask_list = []
         labels_dict: dict[str, list[list[int]]] = {vt: [] for vt in VARIABLE_TYPES}
 
-        for text, gt, lang in samples:
+        for sample in samples:
+            text = sample["text"]
+            gt = sample["ground_truth"]
             input_ids, tokens, mask = encode_text(text, vocab, max_len=max_len)
             input_ids_list.append(input_ids.squeeze(0))
             mask_list.append(mask.squeeze(0))
 
-            # 각 변수별 BIO 라벨 생성
+            # 각 변수별 BIO 라벨 생성 (max_len 길이로 패딩)
             for var_type in VARIABLE_TYPES:
-                labels = [TAG_TO_ID["O"]] * len(tokens)
+                labels = [TAG_TO_ID["O"]] * max_len
                 gt_values = gt.get(var_type, [])
                 for gt_val in gt_values:
                     gt_chars = list(gt_val.replace(" ", ""))
                     # 토큰 시퀀스에서 gt_chars와 일치하는 구간 찾기
                     found = False
-                    for i in range(len(tokens) - len(gt_chars) + 1):
+                    for i in range(min(len(tokens), max_len) - len(gt_chars) + 1):
                         if tokens[i:i + len(gt_chars)] == gt_chars:
-                            labels[i] = TAG_TO_ID["B"]
-                            for j in range(1, len(gt_chars)):
-                                if i + j < len(tokens):
-                                    labels[i + j] = TAG_TO_ID["I"]
-                            found = True
-                            break
-                    if not found:
-                        # 정확한 매칭 실패 시 부분 매칭 시도
-                        pass
+                            if i + len(gt_chars) <= max_len:
+                                labels[i] = TAG_TO_ID["B"]
+                                for j in range(1, len(gt_chars)):
+                                    if i + j < max_len:
+                                        labels[i + j] = TAG_TO_ID["I"]
+                                found = True
+                                break
                 labels_dict[var_type].append(labels)
 
         input_ids_tensor = torch.stack(input_ids_list)
@@ -127,22 +129,49 @@ def train_model(
     epochs: int = 20,
     batch_size: int = 16,
     lr: float = 1e-3,
-    d_model: int = 64,
+    d_model: int = 128,
+    n_heads: int = 4,
+    n_layers: int = 2,
+    d_ff: int = 512,
     max_len: int = 128,
-) -> LightweightBindingModel:
-    """경량 신경망 모델을 학습한다."""
+    samples_per_original: int = 3,
+    max_total: Optional[int] = None,
+    model_type: str = "transformer",  # "transformer" 또는 "lightweight"
+) -> nn.Module:
+    """경량 신경망 모델을 증강된 데이터로 학습한다.
+
+    Args:
+        model_type: "transformer" (기본, Attention is All You Need) 또는 "lightweight"
+    """
     (
         train_input_ids, train_mask, train_labels,
         val_input_ids, val_mask, val_labels,
         vocab,
-    ) = build_training_samples(max_len=max_len)
+    ) = build_training_samples(
+        samples_per_original=samples_per_original,
+        max_total=max_total,
+        max_len=max_len,
+    )
 
     vocab_size = len(vocab)
-    model = LightweightBindingModel(
-        vocab_size=vocab_size,
-        d_model=d_model,
-        pad_token_id=vocab["[PAD]"],
-    )
+    pad_token_id = vocab["[PAD]"]
+
+    if model_type == "transformer":
+        model = TransformerBindingModel(
+            vocab_size=vocab_size,
+            d_model=d_model,
+            n_heads=n_heads,
+            n_layers=n_layers,
+            d_ff=d_ff,
+            max_len=max_len,
+            pad_token_id=pad_token_id,
+        )
+    else:
+        model = LightweightBindingModel(
+            vocab_size=vocab_size,
+            d_model=d_model,
+            pad_token_id=pad_token_id,
+        )
 
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
 
@@ -228,17 +257,21 @@ def train_model(
         model.load_state_dict(best_state)
 
     # 모델 저장
-    model_path = os.path.join(MODEL_DIR, "lightweight_binding.pt")
+    model_path = os.path.join(MODEL_DIR, f"{model_type}_binding.pt")
     torch.save({
         "model_state_dict": model.state_dict(),
         "vocab": vocab,
+        "model_type": model_type,
         "d_model": d_model,
+        "n_heads": n_heads if model_type == "transformer" else None,
+        "n_layers": n_layers if model_type == "transformer" else None,
+        "d_ff": d_ff if model_type == "transformer" else None,
         "pad_token_id": vocab["[PAD]"],
     }, model_path)
     print(f"\n모델 저장: {model_path}")
 
     # 어휘 사전 저장
-    vocab_path = os.path.join(MODEL_DIR, "vocab.json")
+    vocab_path = os.path.join(MODEL_DIR, f"{model_type}_vocab.json")
     with open(vocab_path, "w", encoding="utf-8") as f:
         json.dump(vocab, f, ensure_ascii=False, indent=2)
     print(f"어휘 사전 저장: {vocab_path}")
@@ -247,6 +280,19 @@ def train_model(
 
 
 if __name__ == "__main__":
-    print("=== 경량 신경망 바인딩 모델 학습 시작 ===")
-    model = train_model(epochs=20, batch_size=16, lr=1e-3, d_model=64, max_len=128)
+    print("=== Transformer 기반 신경망 바인딩 모델 학습 시작 (데이터 증강 적용) ===")
+    print("아키텍처: Attention is All You Need (Transformer Encoder)")
+    model = train_model(
+        epochs=20,
+        batch_size=16,
+        lr=1e-3,
+        d_model=128,
+        n_heads=4,
+        n_layers=2,
+        d_ff=512,
+        max_len=128,
+        samples_per_original=3,
+        max_total=None,
+        model_type="transformer",
+    )
     print("=== 학습 완료 ===")

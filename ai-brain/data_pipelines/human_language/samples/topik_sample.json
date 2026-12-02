@@ -1,0 +1,23 @@
+[
+  {
+    "text": "어제 박지수 학생이 학교에서 숙제를 마치고 집에 돌아왔습니다.",
+    "variable_type": "시간",
+    "expected_answer": "어제",
+    "explanation": "과거 시제를 나타내는 시간 부사입니다.",
+    "tags": ["시간", "과거", "일상"]
+  },
+  {
+    "text": "지민이 도서관에서 책을 읽고 있습니다.",
+    "variable_type": "장소",
+    "expected_answer": "도서관",
+    "explanation": "행동이 발생하는 장소를 나타냅니다.",
+    "tags": ["장소", "교육기관"]
+  },
+  {
+    "text": "엄마가 시장에 가서 과일을 샀습니다.",
+    "variable_type": "행위자",
+    "expected_answer": "엄마",
+    "explanation": "동작의 주체를 나타냅니다.",
+    "tags": ["행위자", "가족"]
+  }
+]

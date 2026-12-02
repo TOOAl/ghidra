@@ -19,14 +19,8 @@ from typing import Any, Optional
 import torch
 
 from brain_engine.binding_base import load_patterns
-from brain_engine.neural_binding import (
-    LightweightBindingModel,
-    build_char_vocab,
-    encode_text,
-    BindingSpan,
-    VARIABLE_TYPES,
-)
-from brain_engine.transformer_binding import TransformerBindingModel
+from brain_engine.neural_binding import VARIABLE_TYPES
+from brain_engine.tokenizer_utils import SentencePieceTokenizer
 from brain_engine.unsupervised_evaluation_infrastructure import SituationBinding
 
 
@@ -35,7 +29,7 @@ class HybridBindingResult:
     """하이브리드 바인딩 결과."""
 
     binding: SituationBinding
-    neural_spans: dict[str, list[BindingSpan]] = field(default_factory=dict)
+    neural_spans: dict[str, list[dict]] = field(default_factory=dict)
     rule_spans: dict[str, list[str]] = field(default_factory=dict)
     cross_validated: dict[str, list[str]] = field(default_factory=dict)
     needs_review: dict[str, list[str]] = field(default_factory=dict)
@@ -56,7 +50,7 @@ class HybridBinder:
         self,
         language: str = "en",
         neural_model: Optional[Any] = None,
-        token_to_id: Optional[dict] = None,
+        tokenizer: Optional[SentencePieceTokenizer] = None,
         confidence_threshold: float = 0.75,
         cross_validation_threshold: float = 0.5,
     ) -> None:
@@ -73,7 +67,7 @@ class HybridBinder:
 
         # 신경망 모델 (선택 사항) - LightweightBindingModel 또는 TransformerBindingModel
         self.neural_model = neural_model
-        self.token_to_id = token_to_id
+        self.tokenizer = tokenizer
 
     def bind(self, text: str) -> HybridBindingResult:
         """
@@ -97,16 +91,20 @@ class HybridBinder:
                 target.extend(values)
 
         # --- 경로 A: 신경망 ---
-        neural_spans: dict[str, list[BindingSpan]] = {}
-        if self.neural_model is not None and self.token_to_id is not None:
-            input_ids, tokens, mask = encode_text(text, self.token_to_id)
+        neural_spans: dict[str, list[dict]] = {}
+        if self.neural_model is not None and self.tokenizer is not None:
+            from brain_engine.neural_binding import encode_text
+
+            input_ids, tokens, mask = encode_text(text, self.tokenizer)
             all_spans = self.neural_model.predict_spans(
-                input_ids, tokens, mask,
+                input_ids,
+                self.tokenizer,
+                attention_mask=mask,
                 confidence_threshold=self.confidence_threshold,
             )
             # 변수 타입별로 그룹화
             for span in all_spans:
-                neural_spans.setdefault(span.variable_type, []).append(span)
+                neural_spans.setdefault(span["variable_type"], []).append(span)
 
         # --- 교차 검증 ---
         cross_validated: dict[str, list[str]] = {}
@@ -115,7 +113,7 @@ class HybridBinder:
         for var_type in VARIABLE_TYPES:
             rule_values = set(rule_spans.get(var_type, []))
             neural_values = {
-                s.value for s in neural_spans.get(var_type, [])
+                s["value"] for s in neural_spans.get(var_type, [])
             }
 
             # 두 경로 모두에서 잡힌 값: 높은 신뢰도
@@ -128,9 +126,9 @@ class HybridBinder:
 
             # 신경망만 잡았고 신뢰도가 낮으면 검토 대상
             for span in neural_spans.get(var_type, []):
-                if span.value in neural_only and span.confidence < self.cross_validation_threshold:
+                if span["value"] in neural_only and span["confidence"] < self.cross_validation_threshold:
                     needs_review.setdefault(var_type, []).append(
-                        f"{span.value} (neural conf={span.confidence:.2f})"
+                        f'{span["value"]} (neural conf={span["confidence"]:.2f})'
                     )
 
             # 룰만 잡은 값도 검토 대상 (신경망이 놓침)

@@ -13,27 +13,36 @@
 
 from __future__ import annotations
 
-import json
 import os
 
 import torch
 import torch.nn as nn
 
-from brain_engine.neural_binding import LightweightBindingModel, VARIABLE_TYPES
+from brain_engine.neural_binding import LightweightBindingModel, VARIABLE_TYPES, encode_text
 from brain_engine.transformer_binding import TransformerBindingModel
+from brain_engine.tokenizer_utils import SentencePieceTokenizer
 
 # 경로
 MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
 
 
-def _load_model_and_vocab(model_path: str):
-    """체크포인트에서 모델과 어휘 사전을 로드한다."""
+def _load_model_and_tokenizer(model_path: str):
+    """체크포인트에서 모델과 SentencePiece 토크나이저를 로드한다."""
     checkpoint = torch.load(model_path, map_location="cpu")
-    vocab = checkpoint["vocab"]
     model_type = checkpoint.get("model_type", "transformer")
     d_model = checkpoint.get("d_model", 128 if model_type == "transformer" else 64)
     pad_token_id = checkpoint.get("pad_token_id", 0)
-    vocab_size = len(vocab)
+
+    # SentencePiece 토크나이저 로드
+    tokenizer_model_path = checkpoint.get("tokenizer_model")
+    if tokenizer_model_path and os.path.exists(tokenizer_model_path):
+        tokenizer = SentencePieceTokenizer(model_path=tokenizer_model_path)
+    else:
+        # 토크나이저 모델이 없으면 빈 토크나이저 생성 (추론 불가)
+        tokenizer = SentencePieceTokenizer()
+        print("경고: SentencePiece 모델 파일을 찾을 수 없습니다.")
+
+    vocab_size = tokenizer.vocab_size
 
     if model_type == "transformer":
         model = TransformerBindingModel(
@@ -54,7 +63,7 @@ def _load_model_and_vocab(model_path: str):
 
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
-    return model, vocab, model_type, d_model, pad_token_id, vocab_size
+    return model, tokenizer, model_type, d_model, pad_token_id, vocab_size
 
 
 def export_to_onnx(
@@ -178,9 +187,9 @@ def test_onnx_inference(
 
 def main(model_path: str = "") -> None:
     if not model_path:
-        model_path = os.path.join(MODEL_DIR, "transformer_binding.pt")
+        model_path = os.path.join(MODEL_DIR, "transformer_binding_spm.pt")
         if not os.path.exists(model_path):
-            model_path = os.path.join(MODEL_DIR, "lightweight_binding.pt")
+            model_path = os.path.join(MODEL_DIR, "lightweight_binding_spm.pt")
 
     if not os.path.exists(model_path):
         print(f"오류: 학습된 모델을 찾을 수 없습니다: {model_path}")
@@ -188,11 +197,11 @@ def main(model_path: str = "") -> None:
         return
 
     print(f"모델 로드: {model_path}")
-    model, vocab, model_type, d_model, pad_token_id, vocab_size = _load_model_and_vocab(
+    model, tokenizer, model_type, d_model, pad_token_id, vocab_size = _load_model_and_tokenizer(
         model_path
     )
     print(f"모델 타입: {model_type}")
-    print(f"Vocab size: {vocab_size}")
+    print(f"Vocab size (SentencePiece): {vocab_size}")
     print(f"d_model: {d_model}")
     print(f"Pad token id: {pad_token_id}")
 
@@ -200,12 +209,12 @@ def main(model_path: str = "") -> None:
 
     # 1. ONNX FP32 내보내기
     print("\n=== 1. ONNX FP32 내보내기 ===")
-    onnx_fp32_path = os.path.join(MODEL_DIR, f"{model_type}_binding_fp32.onnx")
+    onnx_fp32_path = os.path.join(MODEL_DIR, f"{model_type}_binding_spm_fp32.onnx")
     export_to_onnx(model, vocab_size, max_len=max_len, pad_token_id=pad_token_id, onnx_path=onnx_fp32_path)
 
     # 2. INT8 양자화
     print("\n=== 2. INT8 양자화 ===")
-    onnx_int8_path = os.path.join(MODEL_DIR, f"{model_type}_binding_int8.onnx")
+    onnx_int8_path = os.path.join(MODEL_DIR, f"{model_type}_binding_spm_int8.onnx")
     quantize_to_int8(onnx_fp32_path, onnx_int8_path, vocab_size=vocab_size, max_len=max_len)
 
     # 3. 크기 비교

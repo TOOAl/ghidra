@@ -1,8 +1,8 @@
 """경량 신경망 상황 변수 바인딩 모델.
 
 구조 단순화 원칙 적용:
-- Transformer 전체 아키텍처가 아닌, 최소한의 신경망 구성 요소만 사용
 - 임베딩 + 단순 문맥 인코더 + 7개 변수별 분류 헤드
+- 서브워드 토크나이저 (SentencePiece) 적용
 - 기존 룰 기반 전문가 시스템과 하이브리드로 교차 검증 가능
 
 입력: 토큰 ID 시퀀스
@@ -17,6 +17,8 @@ from typing import Optional
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+
+from .tokenizer_utils import SentencePieceTokenizer
 
 
 # 7개 변수 타입 (한국어 키)
@@ -100,7 +102,7 @@ class SimpleContextEncoder(nn.Module):
 
         attn = F.softmax(scores, dim=-1)  # (batch, 1, seq_len)
         attended = torch.bmm(attn, v)  # (batch, 1, d_model)
-        attended = attended.squeeze(1)  # (batch, d_model)
+        attended = attended[:, 0, :]  # (batch, d_model)
 
         # 각 토큰에 문맥 정보 주입 (잔차 연결)
         context = attended.unsqueeze(1).expand(-1, seq_len, -1)  # (batch, seq_len, d_model)
@@ -179,28 +181,28 @@ class LightweightBindingModel(nn.Module):
     def predict_spans(
         self,
         input_ids: torch.Tensor,
-        tokens: list[str],
+        tokenizer: SentencePieceTokenizer,
         attention_mask: torch.Tensor | None = None,
         confidence_threshold: float = 0.7,
-    ) -> list[BindingSpan]:
+    ) -> list:
         """
         모델 순전파로 span 후보를 추출한다.
 
         Args:
             input_ids: (1, seq_len) 단일 문장
-            tokens: 토큰 문자열 리스트
+            tokenizer: SentencePieceTokenizer (토큰 조각 복원용)
             attention_mask: (1, seq_len)
             confidence_threshold: 신뢰도 임계값
 
         Returns:
-            추출된 span 리스트
+            추출된 span 리스트 (딕셔너리 리스트)
         """
         self.eval()
         with torch.no_grad():
             output = self.forward(input_ids, attention_mask)
             logits_dict = output["logits"]
 
-        spans: list[BindingSpan] = []
+        spans = []
         seq_len = input_ids.size(1)
 
         for var_type in VARIABLE_TYPES[: self.num_variables]:
@@ -219,6 +221,7 @@ class LightweightBindingModel(nn.Module):
                     start = i
                     confidence = max_probs[i].item()
                     i += 1
+                    # I 태그 이어받기
                     while i < seq_len:
                         next_tag = ID_TO_TAG[pred_tags[i].item()]
                         if next_tag == "I":
@@ -226,56 +229,61 @@ class LightweightBindingModel(nn.Module):
                             i += 1
                         else:
                             break
-                    end = i
+                    end = i  # exclusive
 
-                    span_tokens = tokens[start:end]
-                    # 한국어/중국어/일본어는 공백 없이, 영어는 공백으로 결합
-                    value = "".join(span_tokens)
+                    # 서브워드 토큰을 원래 텍스트로 복원
+                    token_ids = input_ids[0, start:end].tolist()
+                    pieces = [tokenizer.get_piece(tid) for tid in token_ids]
+                    value = tokenizer._sp.decode(pieces) if tokenizer._sp else "".join(pieces)
 
                     if confidence >= confidence_threshold and value.strip():
-                        spans.append(
-                            BindingSpan(
-                                variable_type=var_type,
-                                value=value.strip(),
-                                start=start,
-                                end=end,
-                                confidence=confidence,
-                            )
-                        )
+                        spans.append({
+                            "variable_type": var_type,
+                            "value": value.strip(),
+                            "start": start,
+                            "end": end,
+                            "confidence": confidence,
+                        })
                 else:
                     i += 1
 
         return spans
 
 
-def build_char_vocab(texts: list[str]) -> dict[str, int]:
-    """간단한 문자 수준 어휘 사전 구축."""
-    chars = set()
-    for text in texts:
-        chars.update(text.replace(" ", ""))
-    vocab = ["[PAD]", "[UNK]"] + sorted(chars)
-    return {token: idx for idx, token in enumerate(vocab)}
+def build_sentencepiece_tokenizer_for_texts(
+    texts: list[str],
+    model_prefix: str = "models/spm",
+    vocab_size: int = 1000,
+    model_type: str = "bpe",
+) -> SentencePieceTokenizer:
+    """
+    텍스트 리스트로부터 SentencePiece 토크나이저를 학습하고 반환한다.
+    """
+    from .tokenizer_utils import build_sentencepiece_tokenizer
+
+    return build_sentencepiece_tokenizer(
+        texts=texts,
+        model_prefix=model_prefix,
+        vocab_size=vocab_size,
+        model_type=model_type,
+    )
 
 
 def encode_text(
     text: str,
-    token_to_id: dict[str, int],
+    tokenizer: SentencePieceTokenizer,
     max_len: int = 128,
 ) -> tuple[torch.Tensor, list[str], torch.Tensor]:
-    """텍스트를 토큰 ID 시퀀스로 인코딩 (문자 수준)."""
-    tokens = list(text.replace(" ", ""))
-    if len(tokens) > max_len:
-        tokens = tokens[:max_len]
+    """
+    텍스트를 서브워드 토큰 ID 시퀀스로 인코딩 (SentencePiece 기반).
 
-    unk_id = token_to_id.get("[UNK]", 1)
-    pad_id = token_to_id.get("[PAD]", 0)
-
-    input_ids = [token_to_id.get(t, unk_id) for t in tokens]
-    attention_mask = [1] * len(input_ids)
-
-    while len(input_ids) < max_len:
-        input_ids.append(pad_id)
-        attention_mask.append(0)
+    Returns:
+        input_ids: (1, seq_len)
+        tokens: 서브워드 토큰 리스트 (디버깅/표시용)
+        attention_mask: (1, seq_len)
+    """
+    input_ids, attention_mask = tokenizer.encode(text, max_len=max_len)
+    tokens = [tokenizer.get_piece(i) for i in input_ids if i != tokenizer.pad_token_id]
 
     input_ids_tensor = torch.tensor([input_ids], dtype=torch.long)
     attention_mask_tensor = torch.tensor([attention_mask], dtype=torch.long)

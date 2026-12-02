@@ -5,7 +5,7 @@
 대한 span을 BIO 태깅 방식으로 분류한다.
 
 구조:
-  입력 문장 → 토크나이저 → Transformer Encoder →
+  입력 문장 → 토크나이저(SentencePiece) → Transformer Encoder →
   7개 변수별 분류 헤드 (각 변수당 BIO 3태그: B, I, O) →
   span 추출 → 상황 바인딩
 
@@ -25,6 +25,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .attention_utils import TransformerEncoder
+from .tokenizer_utils import SentencePieceTokenizer
 
 
 # 7개 변수 타입 (한국어 키)
@@ -150,28 +151,28 @@ class TransformerBindingModel(nn.Module):
     def predict_spans(
         self,
         input_ids: torch.Tensor,
-        tokens: list[str],
+        tokenizer: SentencePieceTokenizer,
         attention_mask: torch.Tensor | None = None,
         confidence_threshold: float = 0.7,
-    ) -> list[BindingSpan]:
+    ) -> list:
         """
         모델 순전파로 span 후보를 추출한다.
 
         Args:
             input_ids: (1, seq_len) 단일 문장
-            tokens: 토큰 문자열 리스트 (span 값 재구성용)
+            tokenizer: SentencePieceTokenizer (토큰 조각 복원용)
             attention_mask: (1, seq_len)
             confidence_threshold: 신뢰도 임계값
 
         Returns:
-            추출된 span 리스트
+            추출된 span 리스트 (딕셔너리 리스트)
         """
         self.eval()
         with torch.no_grad():
             output = self.forward(input_ids, attention_mask)
             logits_dict = output["logits"]
 
-        spans: list[BindingSpan] = []
+        spans = []
         seq_len = input_ids.size(1)
 
         for var_type in VARIABLE_TYPES[: self.num_variables]:
@@ -200,67 +201,59 @@ class TransformerBindingModel(nn.Module):
                             break
                     end = i  # exclusive
 
-                    # span 값 구성
-                    span_tokens = tokens[start:end]
-                    # 한국어/중국어/일본어는 공백 없이 결합, 영어는 공백 결합
-                    value = "".join(span_tokens)
+                    # 서브워드 토큰을 원래 텍스트로 복원
+                    token_ids = input_ids[0, start:end].tolist()
+                    pieces = [tokenizer.get_piece(tid) for tid in token_ids]
+                    value = tokenizer._sp.decode(pieces) if tokenizer._sp else "".join(pieces)
 
                     if confidence >= confidence_threshold and value.strip():
-                        spans.append(
-                            BindingSpan(
-                                variable_type=var_type,
-                                value=value.strip(),
-                                start=start,
-                                end=end,
-                                confidence=confidence,
-                            )
-                        )
+                        spans.append({
+                            "variable_type": var_type,
+                            "value": value.strip(),
+                            "start": start,
+                            "end": end,
+                            "confidence": confidence,
+                        })
                 else:
                     i += 1
 
         return spans
 
 
-def build_char_vocab(texts: list[str]) -> dict[str, int]:
-    """간단한 문자 수준 토크나이저 (한국어 등 agglutinative 언어에 적합).
-
-    실제 사용 시에는 SentencePiece 또는 WordPiece 토크나이저를 권장.
+def build_sentencepiece_tokenizer_for_texts(
+    texts: list[str],
+    model_prefix: str = "models/spm",
+    vocab_size: int = 1000,
+    model_type: str = "bpe",
+) -> SentencePieceTokenizer:
     """
-    token_to_id: dict[str, int] = {}
-    for text in texts:
-        for ch in text.replace(" ", ""):
-            if ch not in token_to_id:
-                token_to_id[ch] = len(token_to_id)
-    token_to_id["[PAD]"] = len(token_to_id)
-    token_to_id["[UNK]"] = len(token_to_id)
-    return token_to_id
+    텍스트 리스트로부터 SentencePiece 토크나이저를 학습하고 반환한다.
+    """
+    from .tokenizer_utils import build_sentencepiece_tokenizer
+
+    return build_sentencepiece_tokenizer(
+        texts=texts,
+        model_prefix=model_prefix,
+        vocab_size=vocab_size,
+        model_type=model_type,
+    )
 
 
 def encode_text(
     text: str,
-    token_to_id: dict[str, int],
+    tokenizer: SentencePieceTokenizer,
     max_len: int = 128,
 ) -> tuple[torch.Tensor, list[str], torch.Tensor]:
-    """텍스트를 토큰 ID 시퀀스로 인코딩 (문자 수준).
+    """
+    텍스트를 서브워드 토큰 ID 시퀀스로 인코딩 (SentencePiece 기반).
 
     Returns:
         input_ids: (1, seq_len)
-        tokens: 토큰 문자열 리스트
+        tokens: 서브워드 토큰 리스트 (디버깅/표시용)
         attention_mask: (1, seq_len)
     """
-    tokens = list(text.replace(" ", ""))
-    if len(tokens) > max_len:
-        tokens = tokens[:max_len]
-
-    unk_id = token_to_id.get("[UNK]", len(token_to_id) - 1)
-    pad_id = token_to_id.get("[PAD]", len(token_to_id) - 2)
-
-    input_ids = [token_to_id.get(t, unk_id) for t in tokens]
-    attention_mask = [1] * len(input_ids)
-
-    while len(input_ids) < max_len:
-        input_ids.append(pad_id)
-        attention_mask.append(0)
+    input_ids, attention_mask = tokenizer.encode(text, max_len=max_len)
+    tokens = [tokenizer.get_piece(i) for i in input_ids if i != tokenizer.pad_token_id]
 
     input_ids_tensor = torch.tensor([input_ids], dtype=torch.long)
     attention_mask_tensor = torch.tensor([attention_mask], dtype=torch.long)

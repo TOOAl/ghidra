@@ -25,10 +25,10 @@ from brain_engine.multilingual_corpus_evaluation import MULTILINGUAL_CORPUS
 from brain_engine.binding_base import load_patterns
 from brain_engine.neural_binding import (
     LightweightBindingModel,
-    build_char_vocab,
-    encode_text,
     VARIABLE_TYPES,
+    encode_text,
 )
+from brain_engine.tokenizer_utils import SentencePieceTokenizer
 from brain_engine.orchestrator import ExpertOrchestrator
 
 
@@ -122,14 +122,14 @@ class SelfConsistencyChecker:
         self,
         language: str,
         neural_model: Optional[LightweightBindingModel] = None,
-        token_to_id: Optional[dict] = None,
+        tokenizer: Optional[SentencePieceTokenizer] = None,
     ) -> None:
         self.language = language
         self.patterns = load_patterns(language)
         stopwords = set(self.patterns.get("stopwords", []))
         self.orchestrator = ExpertOrchestrator(language, self.patterns, stopwords)
         self.neural_model = neural_model
-        self.token_to_id = token_to_id
+        self.tokenizer = tokenizer
 
     def check(self, text: str) -> ConsistencyReport:
         """단일 문서에 대한 자기 일관성 검사."""
@@ -143,13 +143,16 @@ class SelfConsistencyChecker:
         # 신경망 추출
         neural_spans: dict[str, list[str]] = {}
         neural_available = False
-        if self.neural_model is not None and self.token_to_id is not None:
-            input_ids, tokens, mask = encode_text(text, self.token_to_id)
+        if self.neural_model is not None and self.tokenizer is not None:
+            input_ids, tokens, mask = encode_text(text, self.tokenizer)
             all_spans = self.neural_model.predict_spans(
-                input_ids, tokens, mask, confidence_threshold=0.6
+                input_ids,
+                self.tokenizer,
+                attention_mask=mask,
+                confidence_threshold=0.6,
             )
             for span in all_spans:
-                neural_spans.setdefault(span.variable_type, []).append(span.value)
+                neural_spans.setdefault(span["variable_type"], []).append(span["value"])
             neural_available = True
 
         # 변수별 겹침 비율
@@ -242,10 +245,10 @@ class UnsupervisedEvaluator:
     def __init__(
         self,
         neural_model: Optional[LightweightBindingModel] = None,
-        token_to_id: Optional[dict] = None,
+        tokenizer: Optional[SentencePieceTokenizer] = None,
     ) -> None:
         self.neural_model = neural_model
-        self.token_to_id = token_to_id
+        self.tokenizer = tokenizer
 
     def evaluate(self, max_docs_per_lang: Optional[int] = None) -> UnsupervisedEvaluationResult:
         """
@@ -269,7 +272,7 @@ class UnsupervisedEvaluator:
         for lang, lang_data in MULTILINGUAL_CORPUS.items():
             docs = lang_data[:max_docs_per_lang] if max_docs_per_lang else lang_data
             checker = SelfConsistencyChecker(
-                lang, self.neural_model, self.token_to_id
+                lang, self.neural_model, self.tokenizer
             )
             cluster_checker = ClusterConsistencyChecker()
             constraint_checker = ConstraintViolationChecker()
@@ -370,10 +373,10 @@ class UnsupervisedEvaluator:
 def run_unsupervised_evaluation(
     max_docs_per_lang: Optional[int] = None,
     neural_model: Optional[LightweightBindingModel] = None,
-    token_to_id: Optional[dict] = None,
+    tokenizer: Optional[SentencePieceTokenizer] = None,
 ) -> UnsupervisedEvaluationResult:
     """비감독 평가를 실행하고 결과를 반환한다."""
-    evaluator = UnsupervisedEvaluator(neural_model, token_to_id)
+    evaluator = UnsupervisedEvaluator(neural_model, tokenizer)
     result = evaluator.evaluate(max_docs_per_lang=max_docs_per_lang)
     evaluator.print_report(result)
     return result

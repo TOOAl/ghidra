@@ -298,6 +298,7 @@ def compute_variable_loss(
     output_logits: dict[str, torch.Tensor],
     targets: dict[str, dict[str, torch.Tensor]],
     device: str,
+    bio_class_weights: Optional[list[float]] = None,
 ) -> tuple[torch.Tensor, dict[str, float]]:
     """
     변수별 BIO 태그 손실과 존재 여부 손실을 계산한다.
@@ -306,11 +307,16 @@ def compute_variable_loss(
         output_logits: 모델 출력 (variable_logits: {변수명: (batch, seq_len, 3)})
         targets: 정답 라벨 ({변수명: {"exist": tensor, "bio": tensor}})
         device: 연산 장치
+        bio_class_weights: BIO 태그 클래스 가중치 [O, B, I] (기본값: [1.0, 5.0, 5.0])
 
     Returns:
         (총 손실, 손실 구성요소 딕셔너리)
     """
-    criterion_bio = nn.CrossEntropyLoss(ignore_index=-100)
+    if bio_class_weights is None:
+        bio_class_weights = [1.0, 5.0, 5.0]  # O, B, I - 클래스 불균형 보정
+
+    weight_tensor = torch.tensor(bio_class_weights, device=device)
+    criterion_bio = nn.CrossEntropyLoss(ignore_index=-100, weight=weight_tensor)
     criterion_exist = nn.CrossEntropyLoss()
 
     total_loss = torch.tensor(0.0, device=device)

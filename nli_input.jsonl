@@ -1,0 +1,50 @@
+{"item_id": "ko_0001", "premise": "어제 지민이가 학교에서 숙제를 했어.", "hypothesis": "어제 지민이가 학교에서 숙제를 했어.", "language": "ko"}
+{"item_id": "ko_0002", "premise": "소방관이 불타는 집에서 아이를 구했다.", "hypothesis": "소방관이 불타는 집에서 아이를 구했다.", "language": "ko"}
+{"item_id": "ko_0003", "premise": "지민이가 버스를 타고 공원에 갔다.", "hypothesis": "지민이가 버스를 타고 공원에 갔다.", "language": "ko"}
+{"item_id": "ko_0004", "premise": "엄마가 시장에 가서 과일을 샀다.", "hypothesis": "엄마가 시장에 가서 과일을 샀다.", "language": "ko"}
+{"item_id": "ko_0005", "premise": "비가 오는 날에 등산을 하면 위험하다.", "hypothesis": "비가 오는 날에 등산을 하면 위험하다.", "language": "ko"}
+{"item_id": "ko_0006", "premise": "지난주에 아빠가 자전거를 타고 출근했다.", "hypothesis": "지난주에 아빠가 자전거를 타고 출근했다.", "language": "ko"}
+{"item_id": "ko_0007", "premise": "토요일 오후에 도서관에서 책을 읽었다.", "hypothesis": "토요일 오후에 도서관에서 책을 읽었다.", "language": "ko"}
+{"item_id": "ko_0008", "premise": "친구가 선물을 주어서 기뻤다.", "hypothesis": "친구가 선물을 주어서 기뻤다.", "language": "ko"}
+{"item_id": "ko_0009", "premise": "기차를 타고 부산으로 여행을 갔다.", "hypothesis": "기차를 타고 부산으로 여행을 갔다.", "language": "ko"}
+{"item_id": "ko_0010", "premise": "열심히 공부해서 좋은 성적을 받았다.", "hypothesis": "열심히 공부해서 좋은 성적을 받았다.", "language": "ko"}
+{"item_id": "en_0001", "premise": "Yesterday, Jane Smith took the train to the office in Tokyo to meet a client.", "hypothesis": "어제 제인 스미스는 고객을 만나기 위해 기차를 타고 도쿄에 있는 사무실로 갔다.", "language": "en"}
+{"item_id": "en_0002", "premise": "Last week, the firefighter rescued the child from the burning house.", "hypothesis": "지난주 소방관은 불타는 집에서 아이를 구했다.", "language": "en"}
+{"item_id": "en_0003", "premise": "Jane went to the park by bus on Saturday afternoon.", "hypothesis": "제인은 토요일 오후에 버스를 타고 공원에 갔다.", "language": "en"}
+{"item_id": "en_0004", "premise": "The mother bought fruits at the market yesterday.", "hypothesis": "어머니는 어제 시장에서 과일을 샀다.", "language": "en"}
+{"item_id": "en_0005", "premise": "It is dangerous to hike when it rains.", "hypothesis": "비가 올 때 등산하는 것은 위험하다.", "language": "en"}
+{"item_id": "en_0006", "premise": "John commuted to work by bicycle last week.", "hypothesis": "존은 지난주에 자전거를 타고 출근했다.", "language": "en"}
+{"item_id": "en_0007", "premise": "She read books at the library on Saturday afternoon.", "hypothesis": "그녀는 토요일 오후에 도서관에서 책을 읽었다.", "language": "en"}
+{"item_id": "en_0008", "premise": "I was happy because my friend gave me a gift.", "hypothesis": "친구가 선물을 줘서 나는 기뻤다.", "language": "en"}
+{"item_id": "en_0009", "premise": "We traveled to Busan by train.", "hypothesis": "우리는 기차를 타고 부산으로 여행을 갔다.", "language": "en"}
+{"item_id": "en_0010", "premise": "He got good grades by studying hard.", "hypothesis": "그는 열심히 공부해서 좋은 성적을 받았다.", "language": "en"}
+{"item_id": "zh_0001", "premise": "昨天，小明在学校完成了作业。", "hypothesis": "어제 샤오밍은 학교에서 숙제를 마쳤다.", "language": "zh"}
+{"item_id": "zh_0002", "premise": "消防员从燃烧的房子里救出了孩子。", "hypothesis": "소방관은 불타는 집에서 아이를 구해 냈다.", "language": "zh"}
+{"item_id": "zh_0003", "premise": "小明坐公交车去了公园。", "hypothesis": "샤오밍은 버스를 타고 공원에 갔다.", "language": "zh"}
+{"item_id": "zh_0004", "premise": "妈妈去市场买了水果。", "hypothesis": "엄마는 시장에 가서 과일을 샀다.", "language": "zh"}
+{"item_id": "zh_0005", "premise": "下雨天登山很危险。", "hypothesis": "비 오는 날에 등산하는 것은 매우 위험하다.", "language": "zh"}
+{"item_id": "zh_0006", "premise": "上周爸爸骑自行车上班。", "hypothesis": "지난주에 아빠는 자전거를 타고 출근했다.", "language": "zh"}
+{"item_id": "zh_0007", "premise": "星期六下午她在图书馆读书。", "hypothesis": "그녀는 토요일 오후에 도서관에서 책을 읽었다.", "language": "zh"}
+{"item_id": "zh_0008", "premise": "朋友送给我礼物，我很开心。", "hypothesis": "친구가 나에게 선물을 줘서 나는 매우 기뻤다.", "language": "zh"}
+{"item_id": "zh_0009", "premise": "我们坐火车去了釜山旅行。", "hypothesis": "우리는 기차를 타고 부산으로 여행을 갔다.", "language": "zh"}
+{"item_id": "zh_0010", "premise": "他通过努力学习取得了好成绩。", "hypothesis": "그는 열심히 공부해서 좋은 성적을 거두었다.", "language": "zh"}
+{"item_id": "ja_0001", "premise": "昨日、ジミンが学校で宿題をしました。", "hypothesis": "어제 지민은 학교에서 숙제를 했다.", "language": "ja"}
+{"item_id": "ja_0002", "premise": "消防士が燃えている家から子供を救出した。", "hypothesis": "소방관이 불타는 집에서 아이를 구출했다.", "language": "ja"}
+{"item_id": "ja_0003", "premise": "ジミンはバスに乗って公園に行った。", "hypothesis": "지민은 버스를 타고 공원에 갔다.", "language": "ja"}
+{"item_id": "ja_0004", "premise": "お母さんが市場で果物を買った。", "hypothesis": "엄마가 시장에서 과일을 샀다.", "language": "ja"}
+{"item_id": "ja_0005", "premise": "雨の日に登山すると危険です。", "hypothesis": "비 오는 날에 등산하면 위험합니다.", "language": "ja"}
+{"item_id": "ja_0006", "premise": "先週、お父さんが自転車で通勤した。", "hypothesis": "지난주에 아버지는 자전거를 타고 출근했다.", "language": "ja"}
+{"item_id": "ja_0007", "premise": "土曜日の午後、図書館で本を読んだ。", "hypothesis": "토요일 오후에 도서관에서 책을 읽었다.", "language": "ja"}
+{"item_id": "ja_0008", "premise": "友達がプレゼントをくれて嬉しかった。", "hypothesis": "친구가 선물을 줘서 기뻤다.", "language": "ja"}
+{"item_id": "ja_0009", "premise": "電車で釜山へ旅行に行った。", "hypothesis": "기차를 타고 부산으로 여행을 갔다.", "language": "ja"}
+{"item_id": "ja_0010", "premise": "一生懸命勉強して良い成績を取った。", "hypothesis": "열심히 공부해서 좋은 성적을 받았다.", "language": "ja"}
+{"item_id": "ru_0001", "premise": "Вчера Мишаня сделал уроки в школе.", "hypothesis": "미샤냐는 어제 학교에서 숙제를 했다.", "language": "ru"}
+{"item_id": "ru_0002", "premise": "Пожарный спас ребенка из горящего дома.", "hypothesis": "소방관은 불타는 집에서 아이를 구했다.", "language": "ru"}
+{"item_id": "ru_0003", "premise": "Мишаня поехал в парк на автобусе.", "hypothesis": "미샤냐는 버스를 타고 공원에 갔다.", "language": "ru"}
+{"item_id": "ru_0004", "premise": "Мама купила фрукты на рынке вчера.", "hypothesis": "엄마는 어제 시장에서 과일을 샀다.", "language": "ru"}
+{"item_id": "ru_0005", "premise": "В дождливую погоду 올라가ть в горы опасно.", "hypothesis": "비 오는 날씨에 산에 오르는 것은 위험하다.", "language": "ru"}
+{"item_id": "ru_0006", "premise": "На прошлой неделе папа ездил на работу на велосипеде.", "hypothesis": "지난주에 아빠는 자전거를 타고 출근했다.", "language": "ru"}
+{"item_id": "ru_0007", "premise": "В субботу днем он читал книги в библиотеке.", "hypothesis": "토요일 낮에 그는 도서관에서 책을 읽었다.", "language": "ru"}
+{"item_id": "ru_0008", "premise": "Я был рад, потому что друг подарил мне подарок.", "hypothesis": "친구가 선물을 줘서 나는 기뻤다.", "language": "ru"}
+{"item_id": "ru_0009", "premise": "Мы поехали в Пусан на поезде.", "hypothesis": "우리는 기차를 타고 부산으로 갔다.", "language": "ru"}
+{"item_id": "ru_0010", "premise": "Он получил хорошие оценки, усердно занимаясь.", "hypothesis": "그는 열심히 공부해서 좋은 성적을 받았다.", "language": "ru"}

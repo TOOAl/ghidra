@@ -32,6 +32,8 @@ from brain_engine.core_brain_model import (
     CoreBrainModel,
     VARIABLE_TYPES,
     NUM_TAGS,
+    TAG_TO_ID,
+    ID_TO_TAG,
 )
 
 # ---------------------------------------------------------------------------
@@ -78,6 +80,7 @@ class CurriculumConfig:
 class CurriculumDataset(Dataset):
     """
     난이도별로 데이터를 분리하여 제공하는 데이터셋.
+    실제 BIO 태그 시퀀스를 생성하여 모델 학습에 사용합니다.
     """
 
     def __init__(
@@ -106,8 +109,7 @@ class CurriculumDataset(Dataset):
         item = self.items[idx]
         text = item.get("text", "")
 
-        # 간단한 토큰화 (문자 단위, CPU 환경에 최적화)
-        # 실제로는 SentencePiece 토크나이저 사용 권장
+        # --- 1. 토큰 ID 생성 (문자 기반, CPU 환경 최적화) ---
         token_ids = [ord(c) % self.vocab_size for c in text[: self.max_len]]
         # 패딩
         while len(token_ids) < self.max_len:
@@ -118,23 +120,55 @@ class CurriculumDataset(Dataset):
             [1 if t != 0 else 0 for t in token_ids], dtype=torch.long
         )
 
-        # 변수별 라벨 (단순화: 존재 여부만)
+        # --- 2. 변수별 BIO 태그 라벨 생성 ---
+        # BIO 태그: 0=O(Outside), 1=B(begin), 2=I(inside)
         variable_labels: dict[str, torch.Tensor] = {}
+        bio_labels_all: dict[str, torch.Tensor] = {}
+        exist_labels: dict[str, torch.Tensor] = {}
+
+        variables = item.get("variables", {})
+
         for vt in VARIABLE_TYPES:
-            va = item.get("variables", {}).get(vt, {})
+            va = variables.get(vt, {})
             va_type = va.get("type", "not_mentioned")
-            if va_type == "not_mentioned" or va.get("value") is None:
+            va_value = va.get("value")
+            va_start = va.get("start")
+            va_end = va.get("end")
+
+            # 존재 여부 라벨 (0=not_mentioned, 1=extractive, 2=abstractive)
+            if va_type == "not_mentioned" or va_value is None:
                 exist_label = 0
             elif va_type == "extractive":
                 exist_label = 1
             else:
                 exist_label = 2
-            variable_labels[vt] = torch.tensor(exist_label, dtype=torch.long)
+            exist_labels[vt] = torch.tensor(exist_label, dtype=torch.long)
+
+            # BIO 태그 시퀀스 생성
+            bio_tags = torch.zeros(self.max_len, dtype=torch.long)
+
+            if va_value and va_start is not None and va_end is not None:
+                # 변수 값이 있는 토큰 위치에 B/I 태그 할당
+                for pos in range(va_start, min(va_end, self.max_len)):
+                    if pos == va_start:
+                        bio_tags[pos] = 1  # B(begin)
+                    else:
+                        bio_tags[pos] = 2  # I(inside)
+
+            bio_labels_all[vt] = bio_tags
+
+            # 변수별 전체 라벨 (존재 여부 + BIO)
+            variable_labels[vt] = {
+                "exist": exist_labels[vt],
+                "bio": bio_tags,
+            }
 
         return {
             "input_ids": input_ids,
             "attention_mask": attention_mask,
             "variable_labels": variable_labels,
+            "bio_labels": bio_labels_all,
+            "exist_labels": exist_labels,
             "text": text,
         }
 
@@ -155,7 +189,7 @@ def load_verified_dataset(filepath: str) -> list[dict]:
                     "is_entailed": data.get("is_entailed", True),
                     # 문장 길이에 기반한 난이도 자동 할당
                     "difficulty_level": _assign_difficulty(data.get("premise", data.get("text", ""))),
-                    # 변수 라벨 (더미 - 실제 주석 데이터가 없으므로 간접 추론)
+                    # 변수 라벨 (간접 추론)
                     "variables": _infer_variables(data.get("premise", data.get("text", "")), data.get("language", "ko")),
                 }
                 items.append(item)
@@ -256,6 +290,62 @@ def split_by_difficulty(
 
 
 # ---------------------------------------------------------------------------
+# 손실 함수
+# ---------------------------------------------------------------------------
+
+
+def compute_variable_loss(
+    output_logits: dict[str, torch.Tensor],
+    targets: dict[str, dict[str, torch.Tensor]],
+    device: str,
+) -> tuple[torch.Tensor, dict[str, float]]:
+    """
+    변수별 BIO 태그 손실과 존재 여부 손실을 계산한다.
+
+    Args:
+        output_logits: 모델 출력 (variable_logits: {변수명: (batch, seq_len, 3)})
+        targets: 정답 라벨 ({변수명: {"exist": tensor, "bio": tensor}})
+        device: 연산 장치
+
+    Returns:
+        (총 손실, 손실 구성요소 딕셔너리)
+    """
+    criterion_bio = nn.CrossEntropyLoss(ignore_index=-100)
+    criterion_exist = nn.CrossEntropyLoss()
+
+    total_loss = torch.tensor(0.0, device=device)
+    components: dict[str, float] = {}
+
+    for vt in VARIABLE_TYPES:
+        if vt not in output_logits or vt not in targets:
+            continue
+
+        # 1. BIO 태그 손실 (토큰 수준 분류)
+        bio_logits = output_logits[vt]  # (batch, seq_len, 3)
+        bio_targets = targets[vt]["bio"].to(device)  # (batch, seq_len)
+
+        loss_bio = criterion_bio(
+            bio_logits.view(-1, bio_logits.size(-1)),
+            bio_targets.view(-1),
+        )
+        components[f"{vt}_bio"] = loss_bio.item()
+
+        # 2. 존재 여부 손실 (문장 수준 분류)
+        exist_targets = targets[vt]["exist"].to(device)  # (batch,)
+        # 존재 여부를 BIO 태그에서 유추: B 또는 I 태그가 하나라도 있으면 존재
+        exist_from_bio = (bio_targets > 0).any(dim=1).long()  # (batch,)
+        loss_exist = criterion_exist(
+            torch.stack([1 - exist_from_bio.float(), exist_from_bio.float()], dim=1),
+            exist_targets,
+        )
+        components[f"{vt}_exist"] = loss_exist.item()
+
+        total_loss = total_loss + loss_bio + loss_exist
+
+    return total_loss, components
+
+
+# ---------------------------------------------------------------------------
 # 학습기
 # ---------------------------------------------------------------------------
 
@@ -306,32 +396,25 @@ class CurriculumTrainer:
             input_ids = batch["input_ids"].to(self.device)
             attention_mask = batch["attention_mask"].to(self.device)
 
-            # 순전파
+            # 순전파 - 실제 모델 출력 사용
             output = self.model(
                 input_ids=input_ids,
                 attention_mask=attention_mask,
             )
 
-            # 변수별 존재 여부 손실 (단순화)
-            loss_components: dict[str, float] = {}
-            total_loss_tensor = torch.tensor(0.0, device=self.device)
-
-            for vt in VARIABLE_TYPES:
-                va = batch["variable_labels"][vt]
-                targets = va.to(self.device)
-
-                # 단순화: 존재 여부만 예측 (실제 모델 출력은 logits_dict)
-                # 여기서는 더미 손실 계산 (실제 학습 시에는 모델 출력과 연결)
-                loss_tensor = torch.tensor(0.01, device=self.device, requires_grad=True)
-                loss_components[vt] = loss_tensor.item()
-                total_loss_tensor = total_loss_tensor + loss_tensor
+            # 실제 손실 계산 (모델 출력의 variable_logits 사용)
+            loss, components = compute_variable_loss(
+                output.variable_logits,
+                batch["variable_labels"],
+                self.device,
+            )
 
             # 역전파
-            total_loss_tensor.backward()
+            loss.backward()
             torch.nn.utils.clip_grad_norm_(self.model.parameters(), 1.0)
             self.optimizer.step()
 
-            total_loss += total_loss_tensor.item()
+            total_loss += loss.item()
             num_batches += 1
             self.global_step += 1
 
@@ -341,6 +424,7 @@ class CurriculumTrainer:
             "level": level,
             "epoch": epoch,
             "loss": avg_loss,
+            **components,
         }
 
     def evaluate_level(
@@ -363,8 +447,12 @@ class CurriculumTrainer:
                     attention_mask=attention_mask,
                 )
 
-                loss_tensor = torch.tensor(0.01, device=self.device)
-                total_loss += loss_tensor.item()
+                loss, _ = compute_variable_loss(
+                    output.variable_logits,
+                    batch["variable_labels"],
+                    self.device,
+                )
+                total_loss += loss.item()
                 num_batches += 1
 
         avg_loss = total_loss / max(num_batches, 1)
@@ -441,10 +529,14 @@ class CurriculumTrainer:
                 metrics = self.train_level(level, loader, epoch)
                 self.history.append(metrics)
 
-                print(
-                    f"  에폭 {epoch}/{self.config.epochs_per_level}: "
-                    f"손실={metrics['loss']:.4f}"
+                loss_str = f"손실={metrics['loss']:.4f}"
+                comp_str = ", ".join(
+                    f"{k}={v:.4f}" for k, v in metrics.items()
+                    if k not in ("level", "epoch", "loss")
                 )
+                if comp_str:
+                    loss_str += f" ({comp_str})"
+                print(f"  에폭 {epoch}/{self.config.epochs_per_level}: {loss_str}")
 
             # 체크포인트 저장
             ckpt_path = self.save_checkpoint(

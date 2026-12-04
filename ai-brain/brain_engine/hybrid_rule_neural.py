@@ -56,93 +56,219 @@ class HybridConfig:
 
 class RuleBasedExtractor:
     """
-    키워드/형태소 패턴 기반 변수 추출기.
+    키워드/패턴 기반 변수 추출기.
 
-    명시적 변수(시간, 장소, 행위자, 수단)를 키워드 사전과
-    간단한 패턴 매칭으로 추출합니다.
+    모든 7개 변수(시간, 장소, 행위자, 목적, 수단, 조건, 결과)를
+    언어별 키워드 사전과 정규식 패턴으로 추출합니다.
+    출력 키는 항상 표준 변수명(한국어)을 사용합니다.
     """
 
-    def __init__(self) -> None:
-        # 언어별 키워드 사전 (변수별)
-        self.keywords = {
-            "ko": {
-                "시간": [
-                    "오늘", "어제", "내일", "이번 주말", "지난 주",
-                    "오전", "오후", "저녁", "새벽", "자정",
-                    "월요일", "화요일", "수요일", "목요일", "금요일",
-                    "토요일", "일요일",
-                ],
-                "장소": [
-                    "학교", "도서관", "공원", "시장", "회사", "집",
-                    "카페", "병원", "백화점", "영화관", "식당",
-                    "극장", "스타디움", "사무실", "실험실",
-                    "버스 정류장", "지하철 역",
-                ],
-                "행위자": [
-                    "지민이", "민수", "소연", "현우", "영희",
-                    "선생님", "부모님", "친구", "동생", "형",
-                    "소방관", "의사", "경찰", "엄마", "아빠",
-                    "아이", "학생", "간호사", "요리사", "배우",
-                ],
-                "수단": [
-                    "버스", "지하철", "자전거", "도보", "자동차",
-                    "기차", "택시", "오토바이", "컴퓨터", "도구",
-                    "장비", "소프트웨어", "기계", "카메라",
-                ],
-            },
-            "en": {
-                "time": [
-                    "yesterday", "today", "tomorrow", "last week",
-                    "this morning", "this afternoon", "tonight",
-                    "midnight", "monday", "tuesday", "wednesday",
-                ],
-                "place": [
-                    "school", "library", "park", "office", "market",
-                    "home", "cafe", "hospital", "mall", "cinema",
-                    "restaurant", "theater", "stadium",
-                ],
-                "actor": [
-                    "John", "Sarah", "Mike", "Emma", "David",
-                    "teacher", "doctor", "police", "nurse",
-                    "chef", "actor", "student", "parent",
-                ],
-                "means": [
-                    "bus", "train", "bicycle", "car", "walk",
-                    "taxi", "motorcycle", "subway", "computer",
-                    "tool", "equipment",
-                ],
-            },
-            "zh": {
-                "时间": ["昨天", "今天", "明天", "上周", "本周末", "上午", "下午", "晚上"],
-                "장소": ["学校", "图书馆", "公园", "超市", "公司", "家", "咖啡馆", "医院"],
-                "행위자": ["小明", "小红", "老师", "医生", "警察", "妈妈", "爸爸", "朋友"],
-                "수단": ["电脑", "工具", "设备", "汽车", "公交车", "地铁"],
-            },
-            "ja": {
-                "時間": ["昨日", "今日", "明日", "先週", "今週末", "午前", "午後", "夜"],
-                "場所": ["学校", "図書館", "公園", "市場", "会社", "家", "カフェ", "병원"],
-                "행동자": ["ジミン", "ミンス", "ソヨン", "先生", "医者", "警察", "友達"],
-                "수단": ["コンピュータ", "道具", "機器", "車", "電車", "バス"],
-            },
-            "ru": {
-                "время": ["Вчера", "Сегодня", "Завтра", "Утром", "Днем", "Вечером"],
-                "место": ["школу", "библиотеку", "парк", "дом", "кафе", "больницу"],
-                "актер": ["Чжомин", "Мини", "Учитель", "Врач", "Полиция", "Мама", "Папа"],
-                "средство": ["компьютер", "инструмент", "машину", "автобус", "метро"],
-            },
-        }
+    # 표준 변수명 → 언어별 키 매핑
+    _LANG_KEY_MAP = {
+        "ko": {
+            "시간": "시간",
+            "장소": "장소",
+            "행위자": "행위자",
+            "목적": "목적",
+            "수단": "수단",
+            "조건": "조건",
+            "결과": "결과",
+        },
+        "en": {
+            "time": "시간",
+            "place": "장소",
+            "actor": "행위자",
+            "purpose": "목적",
+            "means": "수단",
+            "condition": "조건",
+            "result": "결과",
+        },
+        "zh": {
+            "시간": "시간",
+            "장소": "장소",
+            "행위자": "행위자",
+            "목적": "목적",
+            "수단": "수단",
+            "조건": "조건",
+            "결과": "결과",
+        },
+        "ja": {
+            "시간": "시간",
+            "장소": "장소",
+            "행위자": "행위자",
+            "목적": "목적",
+            "수단": "수단",
+            "조건": "조건",
+            "결과": "결과",
+        },
+        "ru": {
+            "시간": "시간",
+            "장소": "장소",
+            "행위자": "행위자",
+            "목적": "목적",
+            "수단": "수단",
+            "조건": "조건",
+            "결과": "결과",
+        },
+    }
 
-        # 조사/전치사 패턴 (장소, 수단 등 앞에서 자주 등장)
-        self.particle_patterns = {
-            "ko": {
-                "장소": [r"에서", r"에", r"로", r"으로"],
-                "수단": [r"를 타고", r"로", r"으로", r"를 사용해"],
-            },
-            "en": {
-                "place": [r"at ", r"in ", r"to "],
-                "means": [r"by ", r"with ", r"using "],
-            },
-        }
+    # 표준 변수명 → 언어별 키워드 목록
+    _KEYWORDS = {
+        "ko": {
+            "시간": [
+                "오늘", "어제", "내일", "이번 주말", "지난 주",
+                "오전", "오후", "저녁", "새벽", "자정",
+                "월요일", "화요일", "수요일", "목요일", "금요일",
+                "토요일", "일요일",
+                "시", "분", "초",
+            ],
+            "장소": [
+                "학교", "도서관", "공원", "시장", "회사", "집",
+                "카페", "병원", "백화점", "영화관", "식당",
+                "극장", "스타디움", "사무실", "실험실",
+                "버스 정류장", "지하철 역",
+            ],
+            "행위자": [
+                "지민이", "민수", "소연", "현우", "영희",
+                "선생님", "부모님", "친구", "동생", "형",
+                "소방관", "의사", "경찰", "엄마", "아빠",
+                "아이", "학생", "간호사", "요리사", "배우",
+            ],
+            "목적": [
+                "위해", "하려고", "목적으로", "때문에",
+                "because", "in order to",
+            ],
+            "수단": [
+                "버스", "지하철", "자전거", "도보", "자동차",
+                "기차", "택시", "오토바이", "컴퓨터", "도구",
+                "장비", "소프트웨어", "기계", "카메라",
+                "사용해", "로", "으로",
+            ],
+            "조건": [
+                "만약", "이면", "는 경우", "라면", "provided that",
+                "if", "when",
+            ],
+            "결과": [
+                "결과", "결과적으로", "때문에", "으므로",
+                "result", "outcome", "therefore", "consequently",
+            ],
+        },
+        "en": {
+            "시간": [
+                "yesterday", "today", "tomorrow", "last week",
+                "this morning", "this afternoon", "tonight",
+                "midnight", "monday", "tuesday", "wednesday",
+                "hour", "minute", "second",
+            ],
+            "장소": [
+                "school", "library", "park", "office", "market",
+                "home", "cafe", "hospital", "mall", "cinema",
+                "restaurant", "theater", "stadium",
+            ],
+            "행위자": [
+                "John", "Sarah", "Mike", "Emma", "David",
+                "teacher", "doctor", "police", "nurse",
+                "chef", "actor", "student", "parent",
+            ],
+            "목적": [
+                "because", "in order to", "for the purpose of",
+                "to ", "so that",
+            ],
+            "수단": [
+                "bus", "train", "bicycle", "car", "walk",
+                "taxi", "motorcycle", "subway", "computer",
+                "tool", "equipment", "using ", "by ", "with ",
+            ],
+            "조건": [
+                "if ", "when ", "provided that", "assuming ",
+            ],
+            "결과": [
+                "result", "outcome", "consequently", "therefore",
+                "as a result", "thus",
+            ],
+        },
+        "zh": {
+            "시간": ["昨天", "今天", "明天", "上周", "本周末", "上午", "下午", "晚上", "时", "분"],
+            "장소": ["학교", "도서관", "공원", "시장", "회사", "집", "카페", "병원"],
+            "행위자": ["소명", "소홍", "선생님", "의사", "경찰", "엄마", "아빠", "친구"],
+            "목적": ["위해", "목적", "때문", "since", "because"],
+            "수단": ["컴퓨터", "도구", "설비", "자동차", "버스", "지하철", "사용"],
+            "조건": ["만약", "일 때", "단지", "만약", "if"],
+            "결과": ["결과", "따라서", "그래서", "결과적으로", "result"],
+        },
+        "ja": {
+            "시간": ["昨日", "今日", "明日", "先週", "今週末", "午前", "午後", "夜", "時", "분"],
+            "장소": ["학교", "도서관", "공원", "시장", "회사", "집", "카페", "병원"],
+            "행위자": ["지민", "민수", "소연", "선생님", "의사", "경찰", "친구"],
+            "목적": ["목적", "のために", "because", "since"],
+            "수단": ["컴퓨터", "도구", "기계", "차", "전차", "버스", "사용"],
+            "조건": ["もし", "라면", "경우", "if"],
+            "결과": ["결과", "결과적으로", "그래서", "결과적으로", "result"],
+        },
+        "ru": {
+            "시간": ["Вчера", "Сегодня", "Завтра", "Утром", "Днем", "Вечером", "час"],
+            "장소": ["школу", "библиотеку", "парк", "집", "카페", "병원"],
+            "행위자": ["Чжомин", "мини", "선생님", "의사", "경찰", "엄마", "아빠"],
+            "목적": ["для", "цель", "потому что", "because"],
+            "수단": ["компьютер", "도구", "기계", "차", "버스", "사용"],
+            "조건": ["если", "когда", "조건부", "if"],
+            "결과": ["результат", "따라서", "그래서", "thus", "result"],
+        },
+    }
+
+    # 정규식 패턴 (언어별, 변수별)
+    _PATTERNS = {
+        "ko": {
+            "시간": [r"\d+시", r"\d+분", r"오전|오후|저녁|새벽|자정|오늘|어제|내일"],
+            "장소": [r"학교|도서관|공원|시장|회사|집|카페|병원|백화점|영화관|식당"],
+            "행위자": [r"지민|민수|소연|현우|영희|선생님|의사|경찰|엄마|아빠|학생|간호사"],
+            "목적": [r"위해|려고|목적으로|때문에"],
+            "수단": [r"버스|지하철|자전거|자동차|기차|택시|오토바이|컴퓨터|도구|사용해"],
+            "조건": [r"만약|이면|는 경우|라면"],
+            "결과": [r"결과|결과적으로|때문에|므로"],
+        },
+        "en": {
+            "시간": [r"\d+:\d+|yesterday|today|tomorrow|morning|afternoon|tonight|midnight"],
+            "장소": [r"school|library|park|office|market|home|cafe|hospital|mall|cinema"],
+            "행위자": [r"John|Sarah|Mike|teacher|doctor|nurse|student|chef"],
+            "목적": [r"because|in order to|so that"],
+            "수단": [r"using |by |with |bus|train|car"],
+            "조건": [r"if |when |provided that"],
+            "결과": [r"result|outcome|therefore|consequently"],
+        },
+        "zh": {
+            "시간": [r"昨天|今天|明天|上午|下午|晚上|\d+시|\d+분"],
+            "장소": [r"학교|도서관|공원|회사|집|병원"],
+            "행위자": [r"소명|소홍|선생님|의사|경찰|친구"],
+            "목적": [r"위해|목적|때문|since|because"],
+            "수단": [r"컴퓨터|도구|자동차|지하철|사용"],
+            "조건": [r"만약|일 때|단지|만약|if"],
+            "결과": [r"결과|따라서|그래서|result"],
+        },
+        "ja": {
+            "시간": [r"昨日|今日|明日|午前|午後|夜|\d+시|\d+분"],
+            "장소": [r"학교|도서관|공원|회사|집|카페|병원"],
+            "행위자": [r"지민|선생님|의사|경찰|친구"],
+            "목적": [r"목적|のために|because|since"],
+            "수단": [r"컴퓨터|도구|차|전차|버스|사용"],
+            "조건": [r"もし|라면|경우|if"],
+            "결과": [r"결과|결과적으로|그래서|result"],
+        },
+        "ru": {
+            "시간": [r"Вчера|Сегодня|Завтра|Утром|Днем|Вечером|\d+ час"],
+            "장소": [r"школу|библиотеку|парк|집|카페|병원"],
+            "행위자": [r"Чжомин|선생님|의사|경찰|엄마|아빠"],
+            "목적": [r"для|цель|потому что|because"],
+            "수단": [r"компьютер|도구|기계|차|버스|사용"],
+            "조건": [r"если|когда|조건부|if"],
+            "결과": [r"результат|따라서|그래서|thus|result"],
+        },
+    }
+
+    def __init__(self) -> None:
+        self.var_names = ["시간", "장소", "행위자", "목적", "수단", "조건", "결과"]
+        import re
+        self._re = re
 
     def extract(
         self,
@@ -152,32 +278,53 @@ class RuleBasedExtractor:
         """
         텍스트에서 변수를 규칙 기반으로 추출합니다.
 
-        Returns:
-            {변수명: (값, 신뢰도)} 딕셔너리. 추출 실패 시 값=None, 신뢰도=0.
-        """
-        results = {}
-        kw_dict = self.keywords.get(lang, {})
+        Args:
+            text: 원본 텍스트
+            lang: 언어 코드 ("ko", "en", "zh", "ja", "ru")
 
-        for var_name, keywords in kw_dict.items():
+        Returns:
+            {표준변수명: (값, 신뢰도)} 딕셔너리.
+            추출 실패 시 값=None, 신뢰도=0.0.
+        """
+        results: dict[str, tuple[Optional[str], float]] = {}
+        key_map = self._LANG_KEY_MAP.get(lang, {})
+        keywords = self._KEYWORDS.get(lang, {})
+        patterns = self._PATTERNS.get(lang, {})
+
+        for std_var in self.var_names:
             best_match: Optional[str] = None
             best_conf = 0.0
 
-            for kw in keywords:
-                if kw in text:
-                    # 정확한 단어 매칭 시 더 높은 신뢰도
-                    # 간단한 휴리스틱: 키워드 길이 기반
-                    conf = min(0.9, 0.5 + len(kw) * 0.05)
-                    if conf > best_conf:
-                        best_match = kw
-                        best_conf = conf
+            # 1. 키워드 매칭
+            for src_key, std_key in key_map.items():
+                if std_key != std_var:
+                    continue
+                kw_list = keywords.get(src_key, [])
+                for kw in kw_list:
+                    if kw in text:
+                        conf = min(0.85, 0.5 + len(kw) * 0.05)
+                        if conf > best_conf:
+                            best_match = kw
+                            best_conf = conf
+
+            # 2. 정규식 패턴 매칭
+            for src_key, std_key in key_map.items():
+                if std_key != std_var:
+                    continue
+                pat_list = patterns.get(src_key, [])
+                for pat in pat_list:
+                    if self._re.search(pat, text):
+                        conf = min(0.75, 0.45 + len(pat) * 0.02)
+                        if conf > best_conf:
+                            best_match = f"pattern:{pat}"
+                            best_conf = conf
 
             if best_match is not None:
-                results[var_name] = (best_match, best_conf)
+                results[std_var] = (best_match, best_conf)
             else:
-                results[var_name] = (None, 0.0)
+                results[std_var] = (None, 0.0)
 
         return results
-
 
 # ---------------------------------------------------------------------------
 # 신경망 인코더 (경량 트랜스포머)
@@ -424,17 +571,34 @@ def hybrid_predict(
     mask: torch.Tensor,
     texts: list[str],
     langs: list[str],
-    entity_threshold: float = 0.6,
-    rule_conf_thresh: float = 0.7,
+    entity_threshold: float = 0.7,
+    rule_conf_thresh: float = 0.75,
+    abstract_threshold: float = 0.75,
+    temperature: float = 1.0,
+    explicit_vars: Optional[list[str]] = None,
+    abstract_vars: Optional[list[str]] = None,
 ) -> list[dict]:
     """
     규칙 우선 + 신경망 보완 하이브리드 예측.
 
     규칙 기반으로 confident하게 추출된 변수는 규칙 결과를 사용하고,
     나머지 변수는 신경망 예측을 사용합니다.
+
+    전략:
+    - 명시적 변수: 규칙 신뢰도 높으면 규칙, 없으면 신경망 (적당한 임계값)
+    - 추상적 변수: 신경망 전용, 약간 높은 임계값 적용
+    - 규칙 기반 억제 제거 (Recall 보존을 위해)
     """
     model.eval()
     var_names = ["시간", "장소", "행위자", "목적", "수단", "조건", "결과"]
+
+    if explicit_vars is None:
+        explicit_vars = ["시간", "장소", "행위자", "수단"]
+    if abstract_vars is None:
+        abstract_vars = ["목적", "조건", "결과"]
+
+    explicit_set = set(explicit_vars)
+    abstract_set = set(abstract_vars)
 
     with torch.no_grad():
         output = model(input_ids, mask, texts=texts, langs=langs)
@@ -455,33 +619,36 @@ def hybrid_predict(
             if var_name in rule_preds and i < len(rule_preds[var_name]):
                 rule_value, rule_conf = rule_preds[var_name][i]
 
-            # 2. 신경망 예측
+            # 2. 신경망 예측 (Temperature Scaling 적용)
             logits = neural_logits[var_name][i]  # [3]
-            probs = torch.softmax(logits, dim=-1)
+            # 온도 스케일링: T>1이면 분포가 부드러워져 모델의 확신도가 낮아짐 (False Positive 억제)
+            scaled_logits = logits / temperature
+            probs = torch.softmax(scaled_logits, dim=-1)
             prob_o = probs[0].item()
             prob_bi = (probs[1] + probs[2]).item()
-            neural_pred_tag = 1 if prob_bi >= entity_threshold else 0
             neural_conf = max(prob_o, prob_bi)
 
-            # 3. 융합: 규칙 신뢰도가 높으면 규칙 우선, 아니면 신경망
+            # 3. 융합 로직 (모든 변수에 규칙 우선 적용)
             if rule_value is not None and rule_conf >= rule_conf_thresh:
-                # 규칙 기반 예측 (변수 존재)
-                final_tag = 1  # B/I (변수 존재)
+                # 규칙 신뢰도가 높으면 규칙 결과 채택 (모든 변수)
+                final_tag = 1
                 final_conf = rule_conf
                 source = "rule"
             elif rule_value is not None and rule_conf >= 0.4:
-                # 규칙 결과가 있지만 신뢰도가 중간 → 신경망과 결합
-                if prob_bi >= entity_threshold:
+                # 규칙 결과가 있지만 신뢰도가 중간 → 신경망과 결합 (높은 임계값 요구)
+                thr = abstract_threshold if var_name in abstract_set else entity_threshold
+                if prob_bi >= thr:
                     final_tag = 1
                     final_conf = max(rule_conf, neural_conf)
                     source = "hybrid"
                 else:
                     final_tag = 0
-                    final_conf = rule_conf
-                    source = "rule_low"
+                    final_conf = neural_conf
+                    source = "rule_low_neural_0"
             else:
-                # 신경망 전용
-                final_tag = neural_pred_tag
+                # 규칙 정보 없음 → 신경망 전용
+                thr = abstract_threshold if var_name in abstract_set else entity_threshold
+                final_tag = 1 if prob_bi >= thr else 0
                 final_conf = neural_conf
                 source = "neural"
 
@@ -491,7 +658,7 @@ def hybrid_predict(
                 "source": source,
                 "rule_value": rule_value,
                 "rule_confidence": rule_conf,
-                "neural_tag": neural_pred_tag,
+                "neural_tag": 1 if prob_bi >= (abstract_threshold if var_name in abstract_set else entity_threshold) else 0,
                 "neural_confidence": neural_conf,
                 "prob_o": prob_o,
                 "prob_bi": prob_bi,
@@ -830,7 +997,7 @@ def main():
                 output_logits=output["variable_outputs"],
                 targets=korean_targets,
                 device=str(device),
-                bio_class_weights=[1.0, 15.0, 10.0],
+                bio_class_weights=[2.0, 5.0, 5.0],
             )
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
@@ -853,7 +1020,7 @@ def main():
                 output_logits=val_output["variable_outputs"],
                 targets=korean_val,
                 device=str(device),
-                bio_class_weights=[1.0, 15.0, 10.0],
+                bio_class_weights=[2.0, 5.0, 5.0],
             )
 
         if val_loss < best_val_loss - min_delta:

@@ -49,8 +49,9 @@ class EvalConfig:
     d_ff: int = 256
     max_len: int = 96
     device: str = "cpu"
-    entity_threshold: float = 0.6
-    rule_conf_thresh: float = 0.7
+    entity_threshold: float = 0.75
+    rule_conf_thresh: float = 0.85
+    abstract_threshold: float = 0.95
     confidence_thresholds: list = field(default_factory=lambda: [0.3, 0.5, 0.7, 0.9])
 
 
@@ -129,6 +130,8 @@ class HybridModelEvaluator:
             langs=langs,
             entity_threshold=self.config.entity_threshold,
             rule_conf_thresh=self.config.rule_conf_thresh,
+            abstract_threshold=self.config.abstract_threshold,
+            temperature=1.0,
         )
 
         elapsed = time.time() - start_time

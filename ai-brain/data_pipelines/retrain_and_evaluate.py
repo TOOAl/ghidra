@@ -400,13 +400,50 @@ class RetrainTrainer:
 # ---------------------------------------------------------------------------
 
 
+
+def post_process_bio_tags(
+    pred_tags: list[int],
+    valid_len: int,
+) -> list[int]:
+    """
+    BIO 태그 후처리 규칙 적용.
+
+    규칙 1: I without B - I 태그가 B 태그 없이 연속으로 나오면 첫 I를 B로 변경
+    규칙 2: Consecutive B - 연속된 B 태그는 첫 번째만 B, 나머지는 I로 변경
+    규칙 3: Isolated B-O - B 뒤에 바로 O가 오면 단일 토큰 엔티티로 인정 (유지)
+
+    Args:
+        pred_tags: 예측된 BIO 태그 리스트 (0=O, 1=B, 2=I)
+        valid_len: 패딩 제외 유효 길이
+
+    Returns:
+        후처리된 BIO 태그 리스트
+    """
+    processed = list(pred_tags[:valid_len]) + [0] * (len(pred_tags) - valid_len)
+
+    for i in range(valid_len):
+        # 규칙 2: 연속된 B 태그 처리
+        if processed[i] == 1:  # B
+            j = i + 1
+            while j < valid_len and processed[j] == 1:
+                processed[j] = 2  # B -> I
+                j += 1
+
+        # 규칙 1: I without B 처리
+        if processed[i] == 2:  # I
+            if i == 0 or processed[i - 1] == 0:
+                processed[i] = 1  # I -> B
+
+    return processed
+
+
 def compute_f1_from_predictions(
     predictions: list[dict],
     ground_truths: list[dict],
     val_input_ids: torch.Tensor,
     val_targets: dict,
     trainer: RetrainTrainer,
-    confidence_threshold: float = 0.7,
+    confidence_threshold: float = 0.3,
 ) -> EvalResult:
     """
     예측 결과로부터 토큰 수준 F1 점수를 계산합니다.
@@ -437,16 +474,19 @@ def compute_f1_from_predictions(
             # 예측 BIO 태그 (한국어 변수명 사용) - predict 메서드는 pred[vt] 구조 반환
             pred_annotation = pred.get(ko_vt, {})
             pred_tags = pred_annotation.get('predicted_tags', [])
+
+            # 패딩 토큰 제외 (attention_mask 기반) - 후처리 전에 먼저 계산
+            input_id = val_input_ids[idx].tolist()
+            pad_token_id = 0
+            valid_len = sum(1 for t in input_id if t != pad_token_id)
+
+            # BIO 태그 후처리 적용
+            pred_tags = post_process_bio_tags(pred_tags, valid_len)
             conf_list = pred_annotation.get('confidence', [0.0])
             conf = conf_list[0] if conf_list else 0.0
 
             # 정답 BIO 태그 (인덱스 기반 val_targets)
             gt_bio = val_targets[vi]['bio'][idx].tolist() if idx < len(val_targets[vi]['bio']) else [0] * len(pred_tags)
-
-            # 패딩 토큰 제외 (attention_mask 기반)
-            input_id = val_input_ids[idx].tolist()
-            pad_token_id = 0
-            valid_len = sum(1 for t in input_id if t != pad_token_id)
 
             pred_tags = pred_tags[:valid_len]
             gt_bio = gt_bio[:valid_len]
@@ -651,7 +691,7 @@ def main():
         eval_input_ids,
         eval_targets,
         trainer,
-        confidence_threshold=0.7,
+        confidence_threshold=0.3,
     )
 
     print(f"  Macro F1:  {eval_result.macro_f1:.4f}")

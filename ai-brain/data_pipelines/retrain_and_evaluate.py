@@ -46,6 +46,10 @@ from brain_engine.objective_evaluation import (
     ObjectiveEvaluator,
     create_evaluator,
 )
+from brain_engine.learning_rate_scheduler import (
+    WarmupCosineAnnealingLR,
+    create_brain_training_scheduler,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -65,9 +69,12 @@ class RetrainConfig:
     pad_token_id: int = 0
     device: str = "cpu"
     batch_size: int = 16
-    learning_rate: float = 1e-3
-    epochs: int = 10
+    learning_rate: float = 5e-3
+    epochs: int = 100
     train_ratio: float = 0.8
+    scheduler_type: str = "warmup_cosine"
+    warmup_epochs: int = 10
+    min_lr: float = 1e-6
 
 
 @dataclass
@@ -233,7 +240,17 @@ class RetrainTrainer:
         print(f"모델 생성: {self.total_params:,} 파라미터")
 
         # 옵티마이저
-        self.optimizer = optim.Adam(self.model.parameters(), lr=self.config.learning_rate)
+        self.optimizer = optim.AdamW(self.model.parameters(), lr=self.config.learning_rate)
+
+        # 학습률 스케줄러 (WarmupCosine)
+        self.scheduler, self.scheduler_name, self.lr_monitor = create_brain_training_scheduler(
+            self.optimizer,
+            scheduler_type=self.config.scheduler_type,
+            total_epochs=self.config.epochs,
+            warmup_epochs=self.config.warmup_epochs,
+            initial_lr=self.config.learning_rate,
+            min_lr=self.config.min_lr,
+        )
 
         # 태그 매핑
         self.tag_to_id = {"O": 0, "B": 1, "I": 2}
@@ -283,7 +300,7 @@ class RetrainTrainer:
                 output_logits=variable_logits,
                 targets=korean_targets,
                 device=str(self.device),
-                bio_class_weights=[1.0, 20.0, 20.0],
+                bio_class_weights=[1.0, 30.0, 20.0],
             )
 
             loss.backward()
@@ -292,6 +309,18 @@ class RetrainTrainer:
             total_loss += loss.item()
 
         return total_loss / num_batches if num_batches > 0 else 0.0
+
+    def step_scheduler(self, val_loss=None):
+        if self.config.scheduler_type == "plateau":
+            self.scheduler.step(val_loss if val_loss is not None else 0.0)
+        else:
+            self.scheduler.step()
+        current_lr = self.optimizer.param_groups[0]["lr"]
+        self.lr_monitor.record(
+            getattr(self, '_current_epoch', 0),
+            current_lr,
+            val_loss,
+        )
 
     def evaluate_loss(
         self,
@@ -312,7 +341,7 @@ class RetrainTrainer:
             for vi in range(len(VARIABLE_TYPES)):
                 batch_targets[vi] = {
                     'exist': targets[vi]['exist'].to(self.device),
-                    'bio': targets[vi]['bio'][batch_indices if 'batch_indices' in dir() else slice(None)].to(self.device),
+                    'bio': targets[vi]['bio'].to(self.device),
                 }
 
             output = self.model(input_ids, attention_mask)
@@ -330,7 +359,7 @@ class RetrainTrainer:
                 output_logits=variable_logits,
                 targets=korean_targets,
                 device=str(self.device),
-                bio_class_weights=[1.0, 20.0, 20.0],
+                bio_class_weights=[1.0, 30.0, 20.0],
             )
 
             return loss.item()
@@ -405,8 +434,8 @@ def compute_f1_from_predictions(
             var_name = lang_var_names[vi]
             ko_vt = VARIABLE_TYPES[vi]
 
-            # 예측 BIO 태그 (한국어 변수명 사용)
-            pred_annotation = pred.get('annotation', {}).get(ko_vt, {})
+            # 예측 BIO 태그 (한국어 변수명 사용) - predict 메서드는 pred[vt] 구조 반환
+            pred_annotation = pred.get(ko_vt, {})
             pred_tags = pred_annotation.get('predicted_tags', [])
             conf_list = pred_annotation.get('confidence', [0.0])
             conf = conf_list[0] if conf_list else 0.0
@@ -590,7 +619,11 @@ def main():
         train_result.total_epochs = epoch + 1
 
         val_str = f", Val Loss = {val_loss:.4f}" if val_input_ids.size(0) > 0 else ""
-        print(f"  Epoch {epoch + 1:2d}/{config.epochs}: Train Loss = {train_loss:.4f}{val_str}")
+        print(f"  Epoch {epoch + 1:2d}/{config.epochs}: Train Loss = {train_loss:.4f}, LR = {trainer.optimizer.param_groups[0]['lr']:.2e}{val_str}")
+        
+        # 학습률 스케줄러 스텝
+        trainer._current_epoch = epoch + 1
+        trainer.step_scheduler(val_loss if val_input_ids.size(0) > 0 else None)
 
     # 모델 저장
     model_dir = Path("ai-brain/models/retrained")

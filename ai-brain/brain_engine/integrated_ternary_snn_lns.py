@@ -652,6 +652,65 @@ def items_to_tensors(
 
 
 # ---------------------------------------------------------------------------
+# 계층적 데이터 분할 (Stratified Split by Language)
+# ---------------------------------------------------------------------------
+
+
+def stratified_split(
+    items: list[dict],
+    train_ratio: float = 0.8,
+    seed: int = 42,
+) -> tuple[list[dict], list[dict]]:
+    """
+    언어별로 계층적 분할을 수행합니다.
+
+    각 언어별로 train/val을 80/20 비율로 분리하여,
+    검증셋이 특정 언어에 치우치지 않도록 합니다.
+
+    Args:
+        items: 전체 데이터 아이템 리스트
+        train_ratio: 학습 데이터 비율 (기본 0.8)
+        seed: 랜덤 시드
+
+    Returns:
+        (train_items, val_items)
+    """
+    import random
+
+    rng = random.Random(seed)
+
+    # 언어별로 그룹화
+    lang_groups: dict[str, list[dict]] = {}
+    for item in items:
+        lang = item.get("language", "ko")
+        lang_groups.setdefault(lang, []).append(item)
+
+    train_items: list[dict] = []
+    val_items: list[dict] = []
+
+    for lang, group in lang_groups.items():
+        # 각 언어 그룹 내부 셔플
+        rng.shuffle(group)
+        split_idx = int(len(group) * train_ratio)
+        train_items.extend(group[:split_idx])
+        val_items.extend(group[split_idx:])
+
+    # 전체 셔플 (언어 순서로 정렬되지 않도록)
+    rng.shuffle(train_items)
+    rng.shuffle(val_items)
+
+    # 분할 결과 출력
+    print("  [언어별 분할 결과]")
+    for lang in sorted(lang_groups.keys()):
+        train_count = sum(1 for it in train_items if it.get("language") == lang)
+        val_count = sum(1 for it in val_items if it.get("language") == lang)
+        total = train_count + val_count
+        print(f"    {lang.upper()}: 학습 {train_count}개 / 검증 {val_count}개 (총 {total}개)")
+
+    return train_items, val_items
+
+
+# ---------------------------------------------------------------------------
 # 메인 실험
 # ---------------------------------------------------------------------------
 
@@ -671,9 +730,7 @@ def main():
         print("⚠️ 데이터가 없습니다.")
         return
 
-    split_idx = int(len(items) * 0.8)
-    train_items = items[:split_idx]
-    val_items = items[split_idx:]
+    train_items, val_items = stratified_split(items, train_ratio=0.8, seed=42)
     print(f"  학습: {len(train_items)}개, 검증: {len(val_items)}개")
 
     # 2. 텐서 변환

@@ -351,14 +351,25 @@ class BrainOrchestrator:
         return assessments
 
     def on_improvement_proposal(
-        self, proposal_id: str, target_module: str = "metacognition"
+        self,
+        proposal_id: str,
+        target_module: str = "metacognition",
+        auto_apply: bool = True,
     ) -> bool:
         """
-        개선 제안을 대상 모듈에 적용한다.
+        개선 제안을 대상 모듈의 실제 파라미터에 자동 적용한다.
+
+        지원하는 모듈-영역 매핑:
+          - metacognition / confidence_calibration → confidence_threshold
+          - reasoner / max_reasoning_steps → max_reasoning_steps
+          - code_generator / default_indent → default_indent
+          - self_improvement / trend_window → trend_window
+          - self_improvement / min_samples_for_trend → min_samples_for_trend
 
         Args:
             proposal_id: 적용할 제안 ID
-            target_module: 적용 대상 모듈 ("metacognition", "reasoner", "code_generator")
+            target_module: 적용 대상 모듈 ("metacognition", "reasoner", "code_generator", "self_improvement")
+            auto_apply: 제안 적용 후 모듈 파라미터 자동 반영 여부
 
         Returns:
             bool: 적용 성공 여부
@@ -373,25 +384,83 @@ class BrainOrchestrator:
             if proposal is None or proposal.applied:
                 return False
 
-            # 제안을 대상 모듈 파라미터에 반영
+            # 1단계: 자기 개선 엔진에서 제안 적용 상태로 표시
             success = self.self_improvement.apply_proposal(proposal_id)
+            if not success:
+                self.self_improvement.set_proposal_result(
+                    proposal_id, "failure"
+                )
+                return False
 
-            if success and target_module == "metacognition":
-                # 신뢰도 임계값을 메타인지 엔진에 반영
+            # 2단계: 대상 모듈의 실제 파라미터에 자동 반영
+            if auto_apply:
+                param_applied = self._apply_proposal_to_module(
+                    target_module, proposal
+                )
+                if not param_applied:
+                    # 파라미터 반영 실패해도 제안 자체는 적용됨
+                    self.self_improvement.set_proposal_result(
+                        proposal_id, "applied_no_param"
+                    )
+                    return True
+
+            self.self_improvement.set_proposal_result(proposal_id, "success")
+            return True
+
+    def _apply_proposal_to_module(
+        self, target_module: str, proposal: "ImprovementProposal"
+    ) -> bool:
+        """
+        개선 제안을 대상 모듈의 실제 파라미터에 반영한다.
+
+        Args:
+            target_module: 대상 모듈 이름
+            proposal: 적용할 개선 제안
+
+        Returns:
+            bool: 파라미터 반영 성공 여부
+        """
+        try:
+            if target_module == "metacognition":
                 if proposal.area == "confidence_calibration":
-                    try:
-                        self.metacognition.confidence_threshold = float(
-                            proposal.after_value
-                        )
-                    except (TypeError, ValueError):
-                        pass
+                    self.metacognition.confidence_threshold = float(
+                        proposal.after_value
+                    )
+                    return True
+                return False
 
-            if success:
-                self.self_improvement.set_proposal_result(proposal_id, "success")
-            else:
-                self.self_improvement.set_proposal_result(proposal_id, "failure")
+            if target_module == "reasoner":
+                if proposal.area == "max_reasoning_steps":
+                    self.reasoner.max_reasoning_steps = int(
+                        proposal.after_value
+                    )
+                    return True
+                return False
 
-            return success
+            if target_module == "code_generator":
+                if proposal.area == "default_indent":
+                    indent = str(proposal.after_value)
+                    self.code_generator.default_indent = indent
+                    return True
+                return False
+
+            if target_module == "self_improvement":
+                if proposal.area == "trend_window":
+                    self.self_improvement.trend_window = int(
+                        proposal.after_value
+                    )
+                    return True
+                if proposal.area == "min_samples_for_trend":
+                    self.self_improvement.min_samples_for_trend = int(
+                        proposal.after_value
+                    )
+                    return True
+                return False
+
+            return False
+
+        except (TypeError, ValueError, AttributeError):
+            return False
 
     # ------------------------------------------------------------------
     # 상태 영속성

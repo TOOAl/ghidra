@@ -26,6 +26,8 @@ from brain_engine.brain_orchestrator import (
     PipelineResult,
 )
 
+from brain_engine.self_improvement import ImprovementProposal
+
 
 class FixedConfigLoader:
     """테스트용 설정 로더."""
@@ -263,7 +265,8 @@ def test_on_improvement_proposal():
     )
     assert success is True
     assert prop.applied is True
-    assert prop.result == "success"
+    # 제안 적용은 성공; 파라미터 반영 여부는 영역 매칭에 따라 success 또는 applied_no_param
+    assert prop.result in ("success", "applied_no_param")
 
 
 def test_on_improvement_proposal_unknown_id():
@@ -278,6 +281,114 @@ def test_on_improvement_proposal_already_applied():
     proposals = orch.self_improvement.propose_improvements({"accuracy": 0.3})
     orch.on_improvement_proposal(proposals[0].proposal_id)
     assert orch.on_improvement_proposal(proposals[0].proposal_id) is False
+
+
+def test_on_improvement_proposal_applies_to_metacognition():
+    """개선 제안이 메타인지 임계값에 자동 반영된다."""
+    orch = BrainOrchestrator()
+    before = orch.metacognition.confidence_threshold
+    proposals = orch.self_improvement.propose_improvements(
+        {"average_confidence": 0.3}
+    )
+    conf_proposals = [p for p in proposals if p.area == "confidence_calibration"]
+    assert len(conf_proposals) >= 1
+
+    prop = conf_proposals[0]
+    success = orch.on_improvement_proposal(
+        prop.proposal_id, target_module="metacognition"
+    )
+    assert success is True
+    assert prop.result == "success"
+    # 메타인지 임계값이 after_value로 변경되어야 함
+    assert orch.metacognition.confidence_threshold == float(
+        prop.after_value
+    )
+    assert orch.metacognition.confidence_threshold != before
+
+
+def test_on_improvement_proposal_applies_to_reasoner():
+    """개선 제안이 추론 엔진의 max_reasoning_steps에 자동 반영된다."""
+    orch = BrainOrchestrator()
+    before = orch.reasoner.max_reasoning_steps
+    proposals = orch.self_improvement.propose_improvements(
+        {"accuracy": 0.3}
+    )
+    # reasoner 관련 제안이 없을 수 있으므로 수동으로 생성
+    prop = ImprovementProposal(
+        proposal_id="prop_test_reasoner",
+        area="max_reasoning_steps",
+        description="테스트",
+        before_value=before,
+        after_value=20,
+        expected_impact=0.3,
+    )
+    orch.self_improvement._proposals.append(prop)
+
+    success = orch.on_improvement_proposal(
+        prop.proposal_id, target_module="reasoner"
+    )
+    assert success is True
+    assert orch.reasoner.max_reasoning_steps == 20
+
+
+def test_on_improvement_proposal_applies_to_code_generator():
+    """개선 제안이 코드 생성기의 default_indent에 자동 반영된다."""
+    orch = BrainOrchestrator()
+    prop = ImprovementProposal(
+        proposal_id="prop_test_cg",
+        area="default_indent",
+        description="테스트",
+        before_value="    ",
+        after_value="  ",
+        expected_impact=0.2,
+    )
+    orch.self_improvement._proposals.append(prop)
+
+    success = orch.on_improvement_proposal(
+        prop.proposal_id, target_module="code_generator"
+    )
+    assert success is True
+    assert orch.code_generator.default_indent == "  "
+
+
+def test_on_improvement_proposal_applies_to_self_improvement():
+    """개선 제안이 자기 개선 엔진의 trend_window에 자동 반영된다."""
+    orch = BrainOrchestrator()
+    prop = ImprovementProposal(
+        proposal_id="prop_test_si",
+        area="trend_window",
+        description="테스트",
+        before_value=10,
+        after_value=20,
+        expected_impact=0.2,
+    )
+    orch.self_improvement._proposals.append(prop)
+
+    success = orch.on_improvement_proposal(
+        prop.proposal_id, target_module="self_improvement"
+    )
+    assert success is True
+    assert orch.self_improvement.trend_window == 20
+
+
+def test_on_improvement_proposal_auto_apply_false():
+    """auto_apply=False면 모듈 파라미터는 변경되지 않음."""
+    orch = BrainOrchestrator()
+    before = orch.metacognition.confidence_threshold
+    proposals = orch.self_improvement.propose_improvements(
+        {"average_confidence": 0.3}
+    )
+    conf_proposals = [p for p in proposals if p.area == "confidence_calibration"]
+    assert len(conf_proposals) >= 1
+
+    prop = conf_proposals[0]
+    success = orch.on_improvement_proposal(
+        prop.proposal_id, target_module="metacognition", auto_apply=False
+    )
+    assert success is True
+    assert prop.applied is True
+    # auto_apply=False면 파라미터는 변경되지 않음
+    assert orch.metacognition.confidence_threshold == before
 
 
 # ---------------------------------------------------------------------------

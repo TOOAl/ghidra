@@ -201,6 +201,153 @@ def test_generate_from_intent_check():
     assert snippet.is_valid is True
 
 
+# ---------------------------------------------------------------------------
+# 다국어 코드 생성
+# ---------------------------------------------------------------------------
+
+
+def test_generate_from_intent_javascript():
+    """JavaScript 코드 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_from_intent(
+        "add two numbers", name="add", language="javascript"
+    )
+    assert "function add(a, b)" in snippet.code
+    assert "return a + b;" in snippet.code
+    assert snippet.language == "javascript"
+    assert snippet.is_valid is True
+
+
+def test_generate_from_intent_cpp():
+    """C++ 코드 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_from_intent(
+        "add two numbers", name="add", language="cpp"
+    )
+    assert "int add(int a, int b)" in snippet.code
+    assert "return a + b;" in snippet.code
+    assert snippet.language == "cpp"
+    assert snippet.is_valid is True
+
+
+def test_generate_from_intent_java():
+    """Java 코드 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_from_intent(
+        "add two numbers", name="add", language="java"
+    )
+    assert "public static int add(int a, int b)" in snippet.code
+    assert "return a + b;" in snippet.code
+    assert snippet.language == "java"
+    assert snippet.is_valid is True
+
+
+def test_generate_from_intent_greet_javascript():
+    """JavaScript 인사 코드 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_from_intent(
+        "사용자에게 인사를 건넨다.", name="greet_user", language="javascript"
+    )
+    assert "function greet_user(name)" in snippet.code
+    assert "안녕하세요" in snippet.code
+    assert snippet.language == "javascript"
+    assert snippet.is_valid is True
+
+
+def test_generate_from_intent_unsupported_language():
+    """지원하지 않는 언어는 기본 스켈레톤과 오류."""
+    gen = CodeGenerator()
+    snippet = gen.generate_from_intent(
+        "add two numbers", name="add", language="rust"
+    )
+    assert snippet.language == "rust"
+    assert snippet.is_valid is False
+    assert len(snippet.errors) >= 1
+
+
+def test_get_supported_languages():
+    """지원 언어 목록 조회."""
+    gen = CodeGenerator()
+    languages = gen.get_supported_languages()
+    assert "python" in languages
+    assert "javascript" in languages
+    assert "cpp" in languages
+    assert "java" in languages
+
+
+def test_get_language_extension():
+    """언어별 파일 확장자 조회."""
+    gen = CodeGenerator()
+    assert gen.get_language_extension("python") == ".py"
+    assert gen.get_language_extension("javascript") == ".js"
+    assert gen.get_language_extension("cpp") == ".cpp"
+    assert gen.get_language_extension("java") == ".java"
+    assert gen.get_language_extension("rust") is None
+
+
+def test_get_multilang_templates():
+    """다국어 템플릿 조회."""
+    gen = CodeGenerator()
+    templates = gen.get_multilang_templates()
+    assert "greet" in templates
+    assert "python" in templates["greet"]
+    assert "javascript" in templates["greet"]
+
+
+def test_validate_javascript_code():
+    """JavaScript 코드 검증."""
+    gen = CodeGenerator()
+    snippet = gen.validate_code(
+        "function add(a, b) { return a + b; }", language="javascript"
+    )
+    assert snippet.language == "javascript"
+    assert snippet.is_valid is True
+
+
+def test_validate_javascript_braces_mismatch():
+    """JavaScript 중괄호 불균형 탐지."""
+    gen = CodeGenerator()
+    snippet = gen.validate_code("function add(a, b) { return a + b;", language="javascript")
+    assert snippet.is_valid is False
+    assert len(snippet.errors) >= 1
+
+
+def test_validate_java_class_required():
+    """Java 클래스 정의 필요 검증."""
+    gen = CodeGenerator()
+    snippet = gen.validate_code("public static void main() {}", language="java")
+    assert snippet.is_valid is False
+    assert any("클래스" in e for e in snippet.errors)
+
+
+def test_generate_function_with_language():
+    """언어 지정 함수 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_function(
+        "add", params=["a", "b"], language="javascript"
+    )
+    assert "function add" in snippet.code or "def add" in snippet.code
+    assert snippet.language == "javascript"
+
+
+def test_generate_class_with_language():
+    """언어 지정 클래스 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_class("Calculator", language="java")
+    assert "public class Calculator" in snippet.code or "class Calculator" in snippet.code
+    assert snippet.language == "java"
+
+
+def test_generate_module_with_language():
+    """언어 지정 모듈 생성."""
+    gen = CodeGenerator()
+    snippet = gen.generate_module(
+        description="테스트 모듈", language="cpp"
+    )
+    assert snippet.language == "cpp"
+    assert snippet.is_valid is True
+
+
 def test_generate_from_intent_unknown():
     """인식 불가 의도는 기본 스켈레톤과 오류 표시."""
     gen = CodeGenerator()

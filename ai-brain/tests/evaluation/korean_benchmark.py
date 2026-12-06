@@ -648,8 +648,15 @@ class KoreanBenchmarkHarness:
             json.dump(asdict(result), f, ensure_ascii=False, indent=2)
 
 
-def run_all_benchmarks():
-    """데이터셋 파일이 있을 때 전체 벤치마크를 실행한다."""
+def run_all_benchmarks(
+    pretrained_path: Path | str | None = None,
+):
+    """데이터셋 파일이 있을 때 전체 벤치마크를 실행한다.
+
+    Args:
+        pretrained_path: 사전 학습된 인코더/감성 헤드 가중치 경로 (선택).
+            지정하면 해당 가중치를 모델에 로드한 후 평가한다.
+    """
     _APP_ROOT = Path(__file__).resolve().parents[2]  # ai-brain
 
     config_loader = ConfigLoader(
@@ -658,6 +665,16 @@ def run_all_benchmarks():
     )
     config = HybridConfig(config_loader=config_loader)
     model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
+
+    # 사전 학습 가중치 로드 (인코더 + sentiment_head)
+    if pretrained_path is not None:
+        ckpt = torch.load(pretrained_path, map_location="cpu")
+        if "encoder" in ckpt:
+            model.encoder.load_state_dict(ckpt["encoder"])
+        if "sentiment_head" in ckpt:
+            model.sentiment_head.load_state_dict(ckpt["sentiment_head"])
+        print(f"사전 학습 가중치 로드: {pretrained_path}")
+
     reasoner = LogicalReasoner()
 
     harness = KoreanBenchmarkHarness(model, reasoner)
@@ -730,4 +747,10 @@ def run_all_benchmarks():
 
 
 if __name__ == "__main__":
-    run_all_benchmarks()
+    _APP_ROOT = Path(__file__).resolve().parents[2]  # ai-brain
+    pretrained_model = _APP_ROOT / "models" / "korean_encoder_nsmc.pt"
+    run_all_benchmarks(
+        pretrained_path=str(pretrained_model)
+        if pretrained_model.exists()
+        else None
+    )

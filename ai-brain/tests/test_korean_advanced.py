@@ -394,3 +394,122 @@ def test_mini_klue_ner_evaluation(config_loader):
     assert result.total_samples == 2
     assert result.f1_macro is not None
     assert 0.0 <= result.f1_macro <= 1.0
+
+
+# ---------------------------------------------------------------------------
+# 한계 2: KorQuAD QA 검증 (축약 샘플)
+# ---------------------------------------------------------------------------
+
+
+def test_mini_korquad_qa_evaluation(config_loader):
+    """KorQuAD QA 미니 평가: 축약 샘플로 QA span 헤드 검증."""
+    config = HybridConfig(config_loader=config_loader)
+    model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
+    reasoner = LogicalReasoner()
+    harness = KoreanBenchmarkHarness(model, reasoner)
+
+    # 축약 KorQuAD 스타일 샘플 (지문 / 질문 / 정답)
+    samples = [
+        {
+            "context": "오늘 서울에서 김철수가 공부를 했어요.",
+            "question": "누가 공부를 했나요?",
+            "answer_text": "김철수",
+        },
+        {
+            "context": "내일 부산으로 출장 간다.",
+            "question": "어디로 가나요?",
+            "answer_text": "부산",
+        },
+        {
+            "context": "학생이 도서관에서 책을 읽고 있다.",
+            "question": "어디에서 책을 읽나요?",
+            "answer_text": "도서관",
+        },
+        {
+            "context": "버스를 타고 학교에 갔어요.",
+            "question": "어떤 수단으로 갔나요?",
+            "answer_text": "버스",
+        },
+        {
+            "context": "공부를 해서 시험에 합격했다.",
+            "question": "무엇을 했나요?",
+            "answer_text": "공부를",
+        },
+        {
+            "context": "오늘 날씨가 좋아서 산책했다.",
+            "question": "왜 산책했나요?",
+            "answer_text": "날씨가",
+        },
+        {
+            "context": "만약 비가 오면 우산을 쓴다.",
+            "question": "무엇을 쓰나요?",
+            "answer_text": "우산을",
+        },
+        {
+            "context": "따라서 프로젝트는 성공했다.",
+            "question": "결과는 무엇인가요?",
+            "answer_text": "성공했다",
+        },
+    ]
+    result = harness.evaluate_korquad(samples)
+
+    assert result.dataset == "KorQuAD"
+    assert result.total_samples == 8
+    assert result.exact_match is not None and 0.0 <= result.exact_match <= 1.0
+    assert result.f1_qa is not None and 0.0 <= result.f1_qa <= 1.0
+    assert result.avg_latency_ms >= 0.0
+
+
+# ---------------------------------------------------------------------------
+# 한계 3: Platt 신뢰도 보정기 일반화 (train/validation 분리)
+# ---------------------------------------------------------------------------
+
+
+def test_platt_calibrator_generalization(config_loader):
+    """Platt 보정기: train으로 학습, validation으로 일반화 성능 측정."""
+    config = HybridConfig(config_loader=config_loader)
+    model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
+    reasoner = LogicalReasoner()
+    harness = KoreanBenchmarkHarness(model, reasoner)
+
+    # KorNLI 스타일 샘플 (train/validation 분리)
+    all_samples = [
+        {"premise": "오늘 회의는 성공했다", "hypothesis": "오늘 회의는 실패했다", "label": "contradiction"},
+        {"premise": "학생이 도서관에서 책을 읽는다", "hypothesis": "학생이 책을 읽고 있다", "label": "entailment"},
+        {"premise": "내일 비가 온다", "hypothesis": "학교에 간다", "label": "neutral"},
+        {"premise": "오늘 날씨가 좋다", "hypothesis": "오늘 날씨가 좋다", "label": "entailment"},
+        {"premise": "그는 밥을 먹었다", "hypothesis": "그는 밥을 안 먹었다", "label": "contradiction"},
+        {"premise": "아이들이 공원에서 뛴다", "hypothesis": "아이들이 밖에서 놀고 있다", "label": "entailment"},
+        {"premise": "회의가 끝났다", "hypothesis": "회의가 시작됐다", "label": "contradiction"},
+        {"premise": "책을 읽는다", "hypothesis": "책을 읽고 있다", "label": "entailment"},
+    ]
+
+    # 앞 6개: train, 뒤 2개: validation
+    train_samples = all_samples[:6]
+    val_samples = all_samples[6:]
+
+    # Train으로 Platt 보정기 학습
+    raw_confs, accuracies = [], []
+    for s in train_samples:
+        pred = harness.strategy.predict_nli(s["premise"], s["hypothesis"])
+        raw_confs.append(pred.raw_confidence)
+        accuracies.append(1.0 if pred.label == s["label"] else 0.0)
+    model.fit_nli_calibrator(raw_confs, accuracies)
+
+    # Validation으로 보정 전/후 ECE 측정
+    val_raw, val_acc, val_cal = [], [], []
+    for s in val_samples:
+        pred = harness.strategy.predict_nli(s["premise"], s["hypothesis"])
+        val_raw.append(pred.raw_confidence)
+        val_acc.append(1.0 if pred.label == s["label"] else 0.0)
+        val_cal.append(model.calibrate_nli_confidence(pred.raw_confidence))
+
+    from brain_engine.calibration import expected_calibration_error
+
+    ece_before = expected_calibration_error(val_raw, val_acc)
+    ece_after = expected_calibration_error(val_cal, val_acc)
+
+    # 보정 후 ECE가 보정 전보다 작거나 유사해야 함 (일반화)
+    assert 0.0 <= ece_before <= 1.0
+    assert 0.0 <= ece_after <= 1.0
+    assert ece_after <= ece_before + 0.1  # 일반화 성능 저하 제한

@@ -248,6 +248,8 @@ class HybridRuleNeuralModel(nn.Module):
         self.qa_span_head = (
             qa_span_head if qa_span_head is not None else nn.Linear(config.d_model, 2)
         )
+        # 한국어 감성 분석 이진 분류 헤드 (긍정/부정) — NSMC 사전 학습용
+        self.sentiment_head = nn.Linear(config.d_model, 2)
         # NLI 출력 신뢰도 플랫 스케일링 보정기
         self.nli_calibrator = (
             nli_calibrator
@@ -552,6 +554,7 @@ class HybridRuleNeuralModel(nn.Module):
         confidence = self.confidence_head(pooled)
         nli_logits = self.nli_head(pooled)  # (batch, nli_classes)
         qa_span_logits = self.qa_span_head(seq_output)  # (batch, seq_len, 2)
+        sentiment_logits = self.sentiment_head(pooled)  # (batch, 2)
         rule_predictions = {}
         if texts is not None and langs is not None:
             for i in range(batch_size):
@@ -568,6 +571,7 @@ class HybridRuleNeuralModel(nn.Module):
             "confidence": confidence,
             "nli_logits": nli_logits,
             "qa_span_logits": qa_span_logits,
+            "sentiment_logits": sentiment_logits,
             "rule_predictions": rule_predictions,
         }
 

@@ -1,0 +1,41 @@
+{
+  "task": "nsmc_sentiment_pretraining",
+  "train_samples": 10000,
+  "val_samples": 1000,
+  "test_samples": 2000,
+  "epochs": 5,
+  "final_train_acc": 0.8306,
+  "final_val_acc": 0.792,
+  "test_acc": 0.75,
+  "history": {
+    "train_loss": [
+      0.5922,
+      0.469,
+      0.4384,
+      0.3988,
+      0.3754
+    ],
+    "train_acc": [
+      0.6842,
+      0.7771,
+      0.797,
+      0.8184,
+      0.8306
+    ],
+    "val_loss": [
+      0.4977,
+      0.4877,
+      0.4837,
+      0.5356,
+      0.4946
+    ],
+    "val_acc": [
+      0.765,
+      0.779,
+      0.781,
+      0.768,
+      0.792
+    ]
+  },
+  "model_path": "models/korean_encoder_nsmc.pt"
+}

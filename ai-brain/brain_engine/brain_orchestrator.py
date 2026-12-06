@@ -2,15 +2,21 @@
 두뇌 오케스트레이터 (Brain Orchestrator)
 
 4가지 핵심 기능 모듈(논리 추론, 메타인지, 코드 생성, 자기 개선)과
-기존 코드베이스(인지 사이클, 브레인 API, 영구 저장소, 상태 관리)를
-통합 조정하는 오케스트레이터이다.
+한계 해결 모듈(에피소딕 메모리, 온라인 학습, 외부 도구 연동, 인간 피드백,
+자기 코드 수정), 기존 코드베이스(인지 사이클, 브레인 API, 영구 저장소,
+상태 관리)를 통합 조정하는 오케스트레이터이다.
 
 주요 기능:
-  - 4개 핵심 모듈 인스턴스 생성 및 생명주기 관리
+  - 모든 모듈 인스턴스 생성 및 생명주기 관리
   - 인지 사이클 → 논리 추론 → 메타인지 → 코드 생성 → 자기 개선 파이프라인 오케스트레이션
+  - 경험 저장 및 회상 (에피소딕 메모리)
+  - 경험 기반 적응 학습 (온라인 학습기)
+  - 외부 도구 안전한 연동 (외부 도구 관리자)
+  - 인간 피드백 루프 (RLHF 스타일)
+  - 자기 코드 분석 및 수정 (코드 수정기)
   - 모듈 간 상태 직렬화/복원 (영구 저장소 연동)
   - config_loader 기반 통합 설정 관리
-  - 모듈 간 이벤트 연동 (추론 완료 → 메타인지 평가 → 코드 생성 보완 → 자기 개선 적용)
+  - 모듈 간 이벤트 연동
   - 스레드 안전성 (RLock 사용)
 
 순수 Python 구현, 외부 의존 없음.
@@ -46,6 +52,11 @@ class PipelineResult:
     metacognition_assessment: Optional[dict] = None
     generated_code: Optional[dict] = None
     improvement_cycle: Optional[dict] = None
+    episodic_recall: list[dict] = field(default_factory=list)
+    online_learning: Optional[dict] = None
+    tool_execution: Optional[dict] = None
+    human_feedback: Optional[dict] = None
+    code_modification: Optional[dict] = None
     overall_success: bool = False
     summary: str = ""
 
@@ -54,7 +65,7 @@ class BrainOrchestrator:
     """
     두뇌 오케스트레이터.
 
-    4개 핵심 기능 모듈과 기존 코드베이스를 통합 조정한다.
+    모든 핵심 기능 모듈과 한계 해결 모듈, 기존 코드베이스를 통합 조정한다.
     스레드 안전성을 위해 RLock을 사용한다.
     """
 
@@ -63,6 +74,7 @@ class BrainOrchestrator:
         config_loader: Optional[object] = None,
         enable_persistence: bool = False,
         persistence_root: Optional[str] = None,
+        safe_workspace: Optional[str] = None,
     ) -> None:
         """
         BrainOrchestrator 초기화.
@@ -71,10 +83,12 @@ class BrainOrchestrator:
             config_loader: 통합 설정 로더 (선택)
             enable_persistence: 영구 저장소 연동 여부
             persistence_root: 영구 저장소 루트 경로 (선택)
+            safe_workspace: 안전한 작업 디렉토리 (외부 도구 연동용)
         """
         self.config_loader = config_loader
         self.enable_persistence = enable_persistence
         self.persistence_root = persistence_root
+        self.safe_workspace = safe_workspace
         self._lock = threading.RLock()
 
         # 설정 값 로드
@@ -92,6 +106,13 @@ class BrainOrchestrator:
         self._metacognition: Optional[object] = None
         self._code_generator: Optional[object] = None
         self._self_improvement: Optional[object] = None
+
+        # 한계 해결 모듈 인스턴스 (지연 생성)
+        self._episodic_memory: Optional[object] = None
+        self._online_learner: Optional[object] = None
+        self._external_tool_manager: Optional[object] = None
+        self._human_feedback: Optional[object] = None
+        self._code_modifier: Optional[object] = None
 
         # 기존 코드베이스 연동 객체 (외부에서 주입)
         self._cognitive_cycle_engine: Optional[object] = None
@@ -148,6 +169,63 @@ class BrainOrchestrator:
             )
         return self._self_improvement
 
+    @property
+    def episodic_memory(self):
+        """에피소딕 메모리 인스턴스 (지연 생성)."""
+        if self._episodic_memory is None:
+            from brain_engine.episodic_memory import EpisodicMemory
+
+            self._episodic_memory = EpisodicMemory(
+                config_loader=self.config_loader
+            )
+        return self._episodic_memory
+
+    @property
+    def online_learner(self):
+        """온라인 학습기 인스턴스 (지연 생성)."""
+        if self._online_learner is None:
+            from brain_engine.online_learner import OnlineLearner
+
+            self._online_learner = OnlineLearner(
+                config_loader=self.config_loader
+            )
+        return self._online_learner
+
+    @property
+    def external_tool_manager(self):
+        """외부 도구 관리자 인스턴스 (지연 생성)."""
+        if self._external_tool_manager is None:
+            from brain_engine.external_tool import ExternalToolManager
+
+            self._external_tool_manager = ExternalToolManager(
+                config_loader=self.config_loader,
+                safe_workspace=self.safe_workspace,
+            )
+        return self._external_tool_manager
+
+    @property
+    def human_feedback(self):
+        """인간 피드백 시스템 인스턴스 (지연 생성)."""
+        if self._human_feedback is None:
+            from brain_engine.human_feedback import HumanFeedbackSystem
+
+            self._human_feedback = HumanFeedbackSystem(
+                config_loader=self.config_loader
+            )
+        return self._human_feedback
+
+    @property
+    def code_modifier(self):
+        """코드 수정기 인스턴스 (지연 생성)."""
+        if self._code_modifier is None:
+            from brain_engine.code_modifier import CodeModifier
+
+            self._code_modifier = CodeModifier(
+                config_loader=self.config_loader,
+                workspace_root=self.safe_workspace,
+            )
+        return self._code_modifier
+
     # ------------------------------------------------------------------
     # 기존 코드베이스 연동 주입
     # ------------------------------------------------------------------
@@ -174,6 +252,7 @@ class BrainOrchestrator:
 
     # ------------------------------------------------------------------
     # 핵심 파이프라인: 인지 → 추론 → 메타인지 → 코드 생성 → 자기 개선
+    #                                                                   → 경험 저장 → 학습 → 피드백 → 코드 수정
     # ------------------------------------------------------------------
 
     def run_full_pipeline(
@@ -181,6 +260,8 @@ class BrainOrchestrator:
         problem_text: str,
         lang: str = "ko",
         session_id: Optional[str] = None,
+        user_id: Optional[str] = None,
+        use_external_tools: bool = False,
     ) -> PipelineResult:
         """
         전체 파이프라인을 순차적으로 실행한다.
@@ -190,11 +271,18 @@ class BrainOrchestrator:
         3. 메타인지 평가 (추론 결과 신뢰도 평가)
         4. 코드 생성 (메타인지 결과 기반 보완 코드 생성)
         5. 자기 개선 (성능 기록 및 개선 제안)
+        6. 경험 저장 (에피소딕 메모리)
+        7. 온라인 학습 (경험 기반 파라미터 적응)
+        8. 외부 도구 연동 (선택)
+        9. 인간 피드백 수집 인터페이스 제공
+        10. 코드 수정 분석 (자기 코드 분석)
 
         Args:
             problem_text: 분석할 문제 텍스트
             lang: 언어 코드
             session_id: 세션 ID (생략 시 자동 생성)
+            user_id: 사용자 ID (피드백 연동용)
+            use_external_tools: 외부 도구 사용 여부
 
         Returns:
             PipelineResult: 파이프라인 실행 결과
@@ -269,7 +357,6 @@ class BrainOrchestrator:
             )
 
             # 4단계: 코드 생성 (메타인지 평가 결과 기반)
-            # 저신뢰도 평가 시 보완 코드 생성 제안
             if not assessment.is_reliable:
                 code_snippet = self.code_generator.generate_from_intent(
                     intent_text=f"보완 로직: {problem_text}",
@@ -287,6 +374,85 @@ class BrainOrchestrator:
             result.improvement_cycle = cycle.to_dict()
             context.results["self_improvement"] = cycle.to_dict()
 
+            # 6단계: 경험 저장 (에피소딕 메모리)
+            outcome = "success" if assessment.is_reliable else "partial"
+            episode_id = self.episodic_memory.store_experience(
+                problem_text=problem_text,
+                solution_text=result.summary,
+                outcome=outcome,
+                confidence=assessment.accuracy_estimate,
+                context=f"session:{session_id}",
+                tags=[lang, "pipeline"],
+                importance=assessment.accuracy_estimate,
+            )
+            context.results["episodic_memory"] = {
+                "episode_id": episode_id,
+                "outcome": outcome,
+            }
+
+            # 유사한 과거 경험 회상
+            similar_experiences = self.episodic_memory.recall_successful_only(
+                problem_text, top_k=3
+            )
+            result.episodic_recall = [e.to_dict() for e in similar_experiences]
+
+            # 7단계: 온라인 학습 (경험 기반 파라미터 적응)
+            learning_result = self.online_learner.update_from_experience(
+                problem_text=problem_text,
+                solution_text=result.summary,
+                outcome=outcome,
+                confidence=assessment.accuracy_estimate,
+                parameter_name="confidence_threshold",
+            )
+            result.online_learning = {
+                "parameter": "confidence_threshold",
+                "old_value": 0.6,  # 기본값 (실제 값은 온라인 학습기에서 조회 가능)
+                "new_value": learning_result,
+            }
+
+            # 8단계: 외부 도구 연동 (선택)
+            if use_external_tools:
+                # 계산기 예시 (실제 사용 시에는 문제 분석 결과에 따라 도구 선택)
+                tool_result = self.external_tool_manager.call_tool(
+                    "calculator",
+                    {"expression": "2 + 2"},
+                    user_id=user_id,
+                )
+                result.tool_execution = {
+                    "tool": "calculator",
+                    "success": tool_result.success,
+                    "output": tool_result.output,
+                    "error": tool_result.error,
+                }
+
+            # 9단계: 인간 피드백 수집 인터페이스 (예측 보상 기록)
+            output_id = f"output_{session_id}"
+            self.human_feedback.record_reward_prediction(
+                output_id=output_id,
+                predicted_reward=assessment.accuracy_estimate,
+                features={
+                    "causal_count": float(len(causal_relations)),
+                    "contradiction_count": float(len(contradictions)),
+                    "metacognition_confidence": assessment.confidence,
+                },
+            )
+            result.human_feedback = {
+                "output_id": output_id,
+                "predicted_reward": assessment.accuracy_estimate,
+            }
+
+            # 10단계: 코드 수정 분석 (자기 코드 분석)
+            # 자신이 생성한 코드에 대해 문제점 분석
+            if result.generated_code:
+                code_issues = self.code_modifier.analyze_source(
+                    result.generated_code.get("code", ""),
+                    file_path=f"generated_{session_id}.py",
+                )
+                result.code_modification = {
+                    "issues_found": len(code_issues),
+                    "issues": [i.to_dict() for i in code_issues],
+                }
+
             # 종합 판정
             result.overall_success = (
                 (cycle_result.success if cycle_result else True)
@@ -297,7 +463,9 @@ class BrainOrchestrator:
                 f"모순 {len(contradictions)}건, "
                 f"메타인지 {'신뢰' if assessment.is_reliable else '비신뢰'} "
                 f"(정확도 {assessment.accuracy_estimate:.2f}), "
-                f"자기개선 제안 {len(cycle.proposals)}건"
+                f"경험 저장: {episode_id}, "
+                f"온라인 학습: {learning_result:.3f}, "
+                f"과거 경험 회상: {len(similar_experiences)}건"
             )
 
             # 상태 영속성 연동
@@ -310,23 +478,126 @@ class BrainOrchestrator:
             return result
 
     # ------------------------------------------------------------------
+    # 인간 피드백 제출
+    # ------------------------------------------------------------------
+
+    def submit_human_feedback(
+        self,
+        output_id: str,
+        rating: float,
+        user_id: Optional[str] = None,
+        accuracy_rating: Optional[float] = None,
+        usefulness_rating: Optional[float] = None,
+        comment: Optional[str] = None,
+        correction: Optional[str] = None,
+        context: Optional[str] = None,
+    ) -> str:
+        """
+        사용자 피드백을 제출한다.
+
+        Args:
+            output_id: 평가 대상 출력 ID
+            rating: 전체 평점 (1.0 ~ 5.0)
+            user_id: 사용자 ID (선택)
+            accuracy_rating: 정확도 평점 (선택)
+            usefulness_rating: 유용성 평점 (선택)
+            comment: 코멘트 (선택)
+            correction: 사용자 수정된 정답 (선택)
+            context: 피드백 맥락 (선택)
+
+        Returns:
+            str: 생성된 피드백 ID
+        """
+        with self._lock:
+            return self.human_feedback.submit_feedback(
+                output_id=output_id,
+                rating=rating,
+                user_id=user_id,
+                accuracy_rating=accuracy_rating,
+                usefulness_rating=usefulness_rating,
+                comment=comment,
+                correction=correction,
+                context=context,
+            )
+
+    # ------------------------------------------------------------------
+    # 외부 도구 연동
+    # ------------------------------------------------------------------
+
+    def call_external_tool(
+        self,
+        tool_name: str,
+        arguments: dict,
+        user_id: Optional[str] = None,
+    ):
+        """외부 도구를 호출한다."""
+        with self._lock:
+            return self.external_tool_manager.call_tool(
+                tool_name=tool_name,
+                arguments=arguments,
+                user_id=user_id,
+            )
+
+    # ------------------------------------------------------------------
+    # 코드 수정
+    # ------------------------------------------------------------------
+
+    def analyze_own_code(
+        self, file_path: str
+    ) -> list[dict]:
+        """자신의 코드 파일을 분석해 문제점을 탐지한다."""
+        with self._lock:
+            issues = self.code_modifier.analyze_file(file_path)
+            return [i.to_dict() for i in issues]
+
+    def propose_code_refactoring(
+        self,
+        file_path: str,
+        issue_type: Optional[str] = None,
+    ) -> list[dict]:
+        """코드 리팩토링 제안을 생성한다."""
+        with self._lock:
+            changes = self.code_modifier.propose_refactoring(
+                file_path, issue_type
+            )
+            return [c.to_dict() for c in changes]
+
+    def apply_code_change(
+        self,
+        change: dict,
+        verify: bool = True,
+    ) -> bool:
+        """코드 변경을 적용한다."""
+        with self._lock:
+            from brain_engine.code_modifier import CodeChange
+
+            cc = CodeChange(
+                change_id=change["change_id"],
+                file_path=change["file_path"],
+                change_type=change["change_type"],
+                description=change["description"],
+                old_code=change["old_code"],
+                new_code=change["new_code"],
+                applied=change.get("applied", False),
+                applied_at=change.get("applied_at"),
+                rollback_available=change.get("rollback_available", True),
+                verification_passed=change.get("verification_passed", False),
+            )
+            return self.code_modifier.apply_change(cc, verify=verify)
+
+    def rollback_code_change(self, change_id: str) -> bool:
+        """코드 변경을 롤백한다."""
+        with self._lock:
+            return self.code_modifier.rollback_change(change_id)
+
+    # ------------------------------------------------------------------
     # 모듈 간 이벤트 연동
     # ------------------------------------------------------------------
 
     def on_reasoning_complete(
         self, causal_relations: list[dict]
     ) -> list[dict]:
-        """
-        추론 완료 이벤트 핸들러.
-
-        메타인지 평가를 트리거하고, 저신뢰도인 경우 코드 생성을 제안한다.
-
-        Args:
-            causal_relations: 추출된 인과 관계 목록
-
-        Returns:
-            list[dict]: 메타인지 평가 결과 목록
-        """
+        """추론 완료 이벤트 핸들러."""
         assessments = []
         with self._lock:
             for rel in causal_relations:
@@ -343,7 +614,6 @@ class BrainOrchestrator:
                 assessments.append(assessment.to_dict())
 
                 if not assessment.is_reliable:
-                    # 저신뢰도 인과 관계 → 보완 코드 생성
                     self.code_generator.generate_from_intent(
                         intent_text=f"보완: {rel.get('cause', '')} → {rel.get('effect', '')}",
                         name=f"fix_causal_{len(assessments)}",
@@ -356,24 +626,7 @@ class BrainOrchestrator:
         target_module: str = "metacognition",
         auto_apply: bool = True,
     ) -> bool:
-        """
-        개선 제안을 대상 모듈의 실제 파라미터에 자동 적용한다.
-
-        지원하는 모듈-영역 매핑:
-          - metacognition / confidence_calibration → confidence_threshold
-          - reasoner / max_reasoning_steps → max_reasoning_steps
-          - code_generator / default_indent → default_indent
-          - self_improvement / trend_window → trend_window
-          - self_improvement / min_samples_for_trend → min_samples_for_trend
-
-        Args:
-            proposal_id: 적용할 제안 ID
-            target_module: 적용 대상 모듈 ("metacognition", "reasoner", "code_generator", "self_improvement")
-            auto_apply: 제안 적용 후 모듈 파라미터 자동 반영 여부
-
-        Returns:
-            bool: 적용 성공 여부
-        """
+        """개선 제안을 대상 모듈의 실제 파라미터에 자동 적용한다."""
         with self._lock:
             proposal = None
             for p in self.self_improvement.get_proposals():
@@ -384,7 +637,6 @@ class BrainOrchestrator:
             if proposal is None or proposal.applied:
                 return False
 
-            # 1단계: 자기 개선 엔진에서 제안 적용 상태로 표시
             success = self.self_improvement.apply_proposal(proposal_id)
             if not success:
                 self.self_improvement.set_proposal_result(
@@ -392,13 +644,11 @@ class BrainOrchestrator:
                 )
                 return False
 
-            # 2단계: 대상 모듈의 실제 파라미터에 자동 반영
             if auto_apply:
                 param_applied = self._apply_proposal_to_module(
                     target_module, proposal
                 )
                 if not param_applied:
-                    # 파라미터 반영 실패해도 제안 자체는 적용됨
                     self.self_improvement.set_proposal_result(
                         proposal_id, "applied_no_param"
                     )
@@ -410,16 +660,7 @@ class BrainOrchestrator:
     def _apply_proposal_to_module(
         self, target_module: str, proposal: "ImprovementProposal"
     ) -> bool:
-        """
-        개선 제안을 대상 모듈의 실제 파라미터에 반영한다.
-
-        Args:
-            target_module: 대상 모듈 이름
-            proposal: 적용할 개선 제안
-
-        Returns:
-            bool: 파라미터 반영 성공 여부
-        """
+        """개선 제안을 대상 모듈의 실제 파라미터에 반영한다."""
         try:
             if target_module == "metacognition":
                 if proposal.area == "confidence_calibration":
@@ -439,8 +680,9 @@ class BrainOrchestrator:
 
             if target_module == "code_generator":
                 if proposal.area == "default_indent":
-                    indent = str(proposal.after_value)
-                    self.code_generator.default_indent = indent
+                    self.code_generator.default_indent = str(
+                        proposal.after_value
+                    )
                     return True
                 return False
 
@@ -452,6 +694,19 @@ class BrainOrchestrator:
                     return True
                 if proposal.area == "min_samples_for_trend":
                     self.self_improvement.min_samples_for_trend = int(
+                        proposal.after_value
+                    )
+                    return True
+                return False
+
+            if target_module == "online_learner":
+                if proposal.area == "learning_rate":
+                    self.online_learner.learning_rate = float(
+                        proposal.after_value
+                    )
+                    return True
+                if proposal.area == "reward_discount":
+                    self.online_learner.reward_discount = float(
                         proposal.after_value
                     )
                     return True
@@ -477,6 +732,11 @@ class BrainOrchestrator:
             "metacognition": self.metacognition.to_dict(),
             "code_generator": self.code_generator.to_dict(),
             "self_improvement": self.self_improvement.to_dict(),
+            "episodic_memory": self.episodic_memory.to_dict(),
+            "online_learner": self.online_learner.to_dict(),
+            "external_tool_manager": self.external_tool_manager.to_dict(),
+            "human_feedback": self.human_feedback.to_dict(),
+            "code_modifier": self.code_modifier.to_dict(),
             "contexts": {
                 sid: {
                     "problem_text": ctx.problem_text,
@@ -488,12 +748,10 @@ class BrainOrchestrator:
             },
         }
 
-        # persistence가 save 메서드를 가지는지 확인
         save_fn = getattr(self._persistence, "save_state", None)
         if save_fn is not None:
             save_fn(state)
         else:
-            # 일반 dict 저장 시도
             try:
                 self._persistence.save(state)
             except Exception:
@@ -510,6 +768,16 @@ class BrainOrchestrator:
                 self.code_generator.set_state(state["code_generator"])
             if "self_improvement" in state:
                 self.self_improvement.set_state(state["self_improvement"])
+            if "episodic_memory" in state:
+                self.episodic_memory.set_state(state["episodic_memory"])
+            if "online_learner" in state:
+                self.online_learner.set_state(state["online_learner"])
+            if "external_tool_manager" in state:
+                self.external_tool_manager.set_state(state["external_tool_manager"])
+            if "human_feedback" in state:
+                self.human_feedback.set_state(state["human_feedback"])
+            if "code_modifier" in state:
+                self.code_modifier.set_state(state["code_modifier"])
 
     # ------------------------------------------------------------------
     # 조회 및 유틸리티
@@ -523,6 +791,11 @@ class BrainOrchestrator:
                 "metacognition": self.metacognition.to_dict(),
                 "code_generator": self.code_generator.to_dict(),
                 "self_improvement": self.self_improvement.to_dict(),
+                "episodic_memory": self.episodic_memory.to_dict(),
+                "online_learner": self.online_learner.to_dict(),
+                "external_tool_manager": self.external_tool_manager.to_dict(),
+                "human_feedback": self.human_feedback.to_dict(),
+                "code_modifier": self.code_modifier.to_dict(),
             }
 
     def get_context(self, session_id: str) -> Optional[OrchestrationContext]:
@@ -534,3 +807,24 @@ class BrainOrchestrator:
         """모든 실행 컨텍스트를 초기화한다."""
         with self._lock:
             self._contexts.clear()
+
+    def get_system_stats(self) -> dict:
+        """전체 시스템 통계를 반환한다."""
+        with self._lock:
+            return {
+                "active_sessions": len(self._contexts),
+                "reasoner_stats": self.reasoner.get_state()
+                if hasattr(self.reasoner, "get_state")
+                else {},
+                "metacognition_metrics": self.metacognition.get_metrics().to_dict()
+                if hasattr(self.metacognition.get_metrics(), "to_dict")
+                else str(self.metacognition.get_metrics()),
+                "self_improvement_stats": self.self_improvement.get_state()
+                if hasattr(self.self_improvement, "get_state")
+                else {},
+                "episodic_memory_stats": self.episodic_memory.get_stats(),
+                "online_learner_stats": self.online_learner.get_stats(),
+                "external_tool_stats": self.external_tool_manager.get_stats(),
+                "human_feedback_stats": self.human_feedback.get_stats(),
+                "code_modifier_stats": self.code_modifier.get_stats(),
+            }

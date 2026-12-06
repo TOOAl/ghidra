@@ -4,10 +4,25 @@ models/*.sbrain
 models/forged_brains.json
 models/*.bin
 models/*.safetensors
+models/*.pt
+models/*.pth
 runtime/
 !runtime/.gitkeep
 models/
 !models/.gitkeep
+
+# Caches and build artifacts
+.cache/
+**/.cache/
+node_modules/
+**/node_modules/
+.venv/
+venv/
+.env/
+
+# Embedded sub-repositories
+ai-brain/.cache/isolated_model/
+ai-brain/research/alternative_datasets/
 
 # Local SQLite search cache (rebuilt automatically from vault/*.md on any PC)
 state/*.db

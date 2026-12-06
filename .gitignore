@@ -90,3 +90,36 @@ core.*
 __pycache__
 
 gradle.lockfile
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Caches and build artifacts
+.cache/
+**/.cache/
+node_modules/
+**/node_modules/
+.next/
+dist/
+build/
+
+# Large binary models and data
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+*.onnx
+
+# Embedded sub-repositories (accidentally added)
+ai-brain/.cache/isolated_model/
+ai-brain/research/alternative_datasets/
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store

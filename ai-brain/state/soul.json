@@ -1,12 +1,12 @@
 {
   "name": "시냅스몽",
   "born_at": "2026-11-09T08:37:11Z",
-  "xp": 6284,
+  "xp": 6287,
   "satiety": 15,
   "mood": 100,
   "pose": "04_brainstorm",
   "last_fed_ts": 1794219969.3347056,
-  "last_interaction_ts": 1796558676.496635,
+  "last_interaction_ts": 1796558798.192856,
   "memories_eaten": 5,
   "questions_answered": 1,
   "brains_forged": 14,
@@ -19,6 +19,10 @@
   ],
   "last_speech": "꼬르륵... 새로운 메모나 아이디어 한 줄만 먹여 주세요!",
   "recent_events": [
+    {
+      "time": "2026-12-06T12:06:38Z",
+      "text": "주인님과 교감 (기분 +7, XP +3)"
+    },
     {
       "time": "2026-12-06T12:04:36Z",
       "text": "주인님과 교감 (기분 +7, XP +3)"
@@ -73,10 +77,6 @@
     },
     {
       "time": "2026-12-06T08:34:04Z",
-      "text": "주인님과 교감 (기분 +7, XP +3)"
-    },
-    {
-      "time": "2026-12-06T08:21:28Z",
       "text": "주인님과 교감 (기분 +7, XP +3)"
     }
   ],

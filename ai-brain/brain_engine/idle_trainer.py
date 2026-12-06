@@ -51,53 +51,53 @@ class IdleTrainerConfig:
     strengthen_factor: float = 1.1
     weaken_factor: float = 0.9
 
-    def __post_init__(self, config_loader: Optional[ConfigLoader] = None) -> None:
-        """설정 로더에서 값을 주입받아 하드코딩된 기본값을 대체한다."""
-        if config_loader is None:
-            raise ValueError(
-                "IdleTrainerConfig requires a config_loader instance. "
-                "Pass config_loader=ConfigLoader(...) or inject it from the model."
-            )
-        self.idle_threshold_seconds = config_loader.get_float(
-            "idle_trainer", "idle_threshold_seconds", self.idle_threshold_seconds
+    @classmethod
+    def from_config_loader(
+        cls, config_loader: ConfigLoader
+    ) -> "IdleTrainerConfig":
+        """설정 로더에서 값을 읽어 IdleTrainerConfig를 생성한다."""
+        instance = cls()
+        instance.idle_threshold_seconds = config_loader.get_float(
+            "idle_trainer", "idle_threshold_seconds", instance.idle_threshold_seconds
         )
-        self.check_interval_seconds = config_loader.get_float(
-            "idle_trainer", "check_interval_seconds", self.check_interval_seconds
+        instance.check_interval_seconds = config_loader.get_float(
+            "idle_trainer", "check_interval_seconds", instance.check_interval_seconds
         )
-        self.max_training_duration_seconds = config_loader.get_float(
+        instance.max_training_duration_seconds = config_loader.get_float(
             "idle_trainer", "max_training_duration_seconds",
-            self.max_training_duration_seconds,
+            instance.max_training_duration_seconds,
         )
-        self.enable_pattern_retraining = config_loader.get_bool(
+        instance.enable_pattern_retraining = config_loader.get_bool(
             "idle_trainer", "enable_pattern_retraining",
-            self.enable_pattern_retraining,
+            instance.enable_pattern_retraining,
         )
-        self.enable_rlvr_optimization = config_loader.get_bool(
+        instance.enable_rlvr_optimization = config_loader.get_bool(
             "idle_trainer", "enable_rlvr_optimization",
-            self.enable_rlvr_optimization,
+            instance.enable_rlvr_optimization,
         )
-        self.enable_verifier_improvement = config_loader.get_bool(
+        instance.enable_verifier_improvement = config_loader.get_bool(
             "idle_trainer", "enable_verifier_improvement",
-            self.enable_verifier_improvement,
+            instance.enable_verifier_improvement,
         )
-        self.enable_memory_consolidation = config_loader.get_bool(
+        instance.enable_memory_consolidation = config_loader.get_bool(
             "idle_trainer", "enable_memory_consolidation",
-            self.enable_memory_consolidation,
+            instance.enable_memory_consolidation,
         )
-        self.consolidation_threshold = config_loader.get_float(
+        instance.consolidation_threshold = config_loader.get_float(
             "idle_trainer", "consolidation_threshold",
-            self.consolidation_threshold,
+            instance.consolidation_threshold,
         )
-        self.forgetting_threshold = config_loader.get_float(
+        instance.forgetting_threshold = config_loader.get_float(
             "idle_trainer", "forgetting_threshold",
-            self.forgetting_threshold,
+            instance.forgetting_threshold,
         )
-        self.strengthen_factor = config_loader.get_float(
-            "idle_trainer", "strengthen_factor", self.strengthen_factor
+        instance.strengthen_factor = config_loader.get_float(
+            "idle_trainer", "strengthen_factor", instance.strengthen_factor
         )
-        self.weaken_factor = config_loader.get_float(
-            "idle_trainer", "weaken_factor", self.weaken_factor
+        instance.weaken_factor = config_loader.get_float(
+            "idle_trainer", "weaken_factor", instance.weaken_factor
         )
+        return instance
 
 
 class IdleDetector:
@@ -149,7 +149,12 @@ class BackgroundPatternTrainer:
         self.rule_generalizer = rule_generalizer
         self.rlvr_calibrator = rlvr_calibrator
         self.static_verifier = static_verifier
-        self.config = config or IdleTrainerConfig()
+        if config is not None:
+            self.config = config
+        elif config_loader is not None:
+            self.config = IdleTrainerConfig.from_config_loader(config_loader)
+        else:
+            self.config = IdleTrainerConfig()
         self._lock = threading.RLock()
 
         # 장기 기억 통합기
@@ -650,13 +655,19 @@ class IdleTrainer:
         rlvr_calibrator=None,
         static_verifier=None,
         config: Optional[IdleTrainerConfig] = None,
+        config_loader: Optional[ConfigLoader] = None,
     ) -> None:
         if config_loader is None:
             raise ValueError(
                 "IdleTrainer requires a config_loader instance. "
                 "Pass config_loader=ConfigLoader(...) or inject it from the model."
             )
-        self.config = config or IdleTrainerConfig()
+        if config is not None:
+            self.config = config
+        elif config_loader is not None:
+            self.config = IdleTrainerConfig.from_config_loader(config_loader)
+        else:
+            self.config = IdleTrainerConfig()
         self.brain_state = brain_state
         self.config_loader = config_loader
         self.idle_detector = IdleDetector(

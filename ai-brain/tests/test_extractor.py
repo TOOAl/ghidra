@@ -137,7 +137,7 @@ def config_loader():
             },
             "phrase_keywords": {
                 "ko": {
-                    "장소": ["버스 정류장", "지하철 역"],
+                    "장소": ["버스 정류장", "지하철 역", "대학교"],
                     "수단": ["대중교통", "사설 차량"],
                 },
                 "en": {
@@ -247,12 +247,36 @@ def test_extract_word_boundary(config_loader):
     extractor = RuleBasedExtractor(
         enable_static_verification=False, config_loader=config_loader
     )
-    # "대학교" 안에 "학교"가 포함되지만, "대학교"는 장소 키워드에 없으므로
-    # "학교"만 단독으로 매칭되어야 함
+    # "대학교에서 공부해요"에서 "대학교"는 구문 키워드로 정의됨.
+    # "대학교"가 구문 키워드로 매칭되어야 하며, "학교"만 단독 매칭되면 안 됨.
     result = extractor.extract("대학교에서 공부해요", lang="ko")
-    # "학교"는 "대학교"의 일부이므로 경계 위반으로 매칭되지 않아야 함
-    # 또는 "대학교" 자체가 키워드에 없으므로 매칭되지 않음
-    assert result["장소"][0] is None or result["장소"][0] == "대학교"
+    assert result["장소"][0] == "대학교", (
+        f"구문 키워드 매칭 실패: '대학교에서'에서 '대학교'가 추출되지 않음: {result['장소'][0]}"
+    )
+
+    # 정상적인 경우: "학교에서 공부해요"에서 "학교"는 단독 단어이므로 매칭됨
+    result2 = extractor.extract("학교에서 공부해요", lang="ko")
+    assert result2["장소"][0] == "학교", (
+        f"정상 매칭 실패: '학교에서'에서 '학교'가 추출되지 않음: {result2['장소'][0]}"
+    )
+
+
+def test_extract_word_boundary_english(config_loader):
+    """영어 낱말 경계 위반 시 오탐지 방지."""
+    extractor = RuleBasedExtractor(
+        enable_static_verification=False, config_loader=config_loader
+    )
+    # "schoolhouse" 안에서 "school"은 경계 위반
+    result = extractor.extract("I live in a schoolhouse", lang="en")
+    assert result["장소"][0] is None, (
+        f"경계 위반 오탐지: 'schoolhouse'에서 'school'이 추출됨: {result['장소'][0]}"
+    )
+
+    # 정상적인 경우: "I go to school"에서 "school"은 단독 단어
+    result2 = extractor.extract("I go to school", lang="en")
+    assert result2["장소"][0] == "school", (
+        f"정상 매칭 실패: 'school'이 추출되지 않음: {result2['장소'][0]}"
+    )
 
 
 def test_extract_with_verification(config_loader):

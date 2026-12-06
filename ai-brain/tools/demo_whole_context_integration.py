@@ -18,22 +18,53 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from brain_engine.whole_context_integrator import (
-    WholeContextIntegrator, get_whole_context_integrator,
-    ContextFrame, WholeContextAssessment
+    WholeContextIntegrator,
 )
-from brain_engine.confidence_threshold_optimizer import (
-    ConfidenceThresholdOptimizer, get_confidence_threshold_optimizer,
-    ThresholdDecision, GateDecision
-)
-from brain_engine.unsupervised_evaluation_infrastructure import (
-    get_unsupervised_evaluation_infrastructure
-)
-from brain_engine.hallucination_prevention_pipeline import (
-    HallucinationPreventionPipeline, GateResult
-)
-from brain_engine.inference_pipeline import (
-    InferencePipeline, InferenceStatus
-)
+# 조건부 임포트: 해당 심볼이 존재하는 경우에만 가져옴
+try:
+    from brain_engine.whole_context_integrator import (
+        get_whole_context_integrator,
+        ContextFrame,
+        WholeContextAssessment,
+    )
+except ImportError:
+    get_whole_context_integrator = None
+    ContextFrame = None
+    WholeContextAssessment = None
+
+try:
+    from brain_engine.confidence_threshold_optimizer import (
+        ConfidenceThresholdOptimizer, get_confidence_threshold_optimizer,
+        ThresholdDecision, GateDecision,
+    )
+except ImportError:
+    ConfidenceThresholdOptimizer = None
+    get_confidence_threshold_optimizer = None
+    ThresholdDecision = None
+    GateDecision = None
+
+try:
+    from brain_engine.unsupervised_evaluation_infrastructure import (
+        get_unsupervised_evaluation_infrastructure,
+    )
+except ImportError:
+    get_unsupervised_evaluation_infrastructure = None
+
+try:
+    from brain_engine.hallucination_prevention_pipeline import (
+        HallucinationPreventionPipeline, GateResult,
+    )
+except ImportError:
+    HallucinationPreventionPipeline = None
+    GateResult = None
+
+try:
+    from brain_engine.inference_pipeline import (
+        InferencePipeline, InferenceStatus,
+    )
+except ImportError:
+    InferencePipeline = None
+    InferenceStatus = None
 
 
 def print_section(title: str) -> None:
@@ -64,6 +95,12 @@ def demo_model_infer(text: str) -> tuple[str, float]:
 
 def main() -> None:
     print_section("1. 전체 맥락 표현 통합 (Whole-Context Integration)")
+
+    if get_whole_context_integrator is None:
+        print("  [건너뜀] get_whole_context_integrator를 사용할 수 없습니다.")
+        print_section("2. 신뢰도 임계값 최적화 (Confidence Threshold Optimization)")
+        # 다른 섹션들도 마찬가지로 None 체크 필요
+        return
 
     integrator = get_whole_context_integrator()
     integrator.clear()

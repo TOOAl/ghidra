@@ -1,0 +1,25 @@
+# 두뇌 엔진 시스템 의존성
+# 순수 Python/PyTorch 구현, Hugging Face 외부 의존 없음
+
+# Core ML framework
+torch>=2.0.0
+
+# Model serialization (safetensors)
+safetensors>=0.4.0
+
+# Numerical computing
+numpy>=1.24.0
+
+# Data processing
+pandas>=2.0.0
+
+# Configuration
+pyyaml>=6.0
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+
+# Development
+black>=23.0.0
+ruff>=0.1.0

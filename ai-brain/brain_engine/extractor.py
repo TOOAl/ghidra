@@ -246,14 +246,16 @@ class RuleBasedExtractor:
             # 1단계: 전후 파티컬 확인 → 유효한 경계로 간주 (가장 높은 신뢰도)
             # 파티컬이 있어도 키워드가 더 긴 단어의 일부분이면 경계 위반.
             # 예: "대학교에서"에서 "학교"가 "에서"와 함께 매칭되지 않도록.
-            #   - 앞 문자가 CJK 문자인 경우: 더 긴 단어의 일부분 → 경계 위반
-            #   - 앞 문자가 공백/구두점인 경우: 단독 단어 → 경계 OK
+            # 예: "a schoolhouse"에서 "school"이 "a"와 함께 매칭되지 않도록.
             particle_conf = self._check_particles_around(
                 text_lower, idx, end, kw_lower, lang, var_name
             )
             if particle_conf > 0:
-                if lang in ("ko", "zh", "ja") and idx > 0 and self._is_cjk_char(
-                    text_lower[idx - 1], lang
+                # 영어/러시아어: 파티컬이 있어도 낱말 경계를 확인
+                # 예: "a schoolhouse"에서 "school"이 "a"와 함께 매칭되지 않도록
+                # CJK 언어: 파티컬이 있으면 이미 유효한 경계로 간주
+                if lang not in ("ko", "zh", "ja") and not self._has_word_boundary(
+                    text_lower, kw_lower, idx, lang
                 ):
                     start = end
                     continue

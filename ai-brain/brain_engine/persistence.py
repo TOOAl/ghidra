@@ -277,6 +277,13 @@ class BrainPersistence:
         # 3. 토크나이저 저장
         if tokenizer is None:
             tokenizer = model.rule_generalizer.tokenizer
+        if tokenizer is None:
+            # 토크나이저가 없으면 기본 토크나이저 생성 (상태 손실 방지)
+            tokenizer = SubwordTokenizer(vocab_size=model.config.vocab_size)
+            tokenizer.vocab.update(tokenizer.special_tokens)
+            tokenizer.inv_vocab.update(
+                {v: k for k, v in tokenizer.special_tokens.items()}
+            )
         if tokenizer is not None:
             tok_data = {
                 "vocab_size": tokenizer.vocab_size,

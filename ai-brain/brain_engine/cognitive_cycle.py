@@ -894,7 +894,13 @@ class CognitiveCycleEngine:
             ResultAnalysisStage(kb, extractor, generalizer, verifier, lang),
         ]
 
-        # 실행 통계는 BrainState에 집중 관리
+        # 실행 통계는 BrainState에 집중 관리하며, 엔진 로컬 사본도 유지
+        self.stats = {
+            "total_cycles": 0,
+            "successful_cycles": 0,
+            "failed_cycles": 0,
+            "avg_stage_confidence": 0.0,
+        }
         self.brain_state.update_cognitive_cycle_stats(
             total_cycles=0,
             successful_cycles=0,

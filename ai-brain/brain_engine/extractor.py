@@ -68,9 +68,45 @@ class RuleBasedExtractor:
         self._patterns = self.config_loader.get_dict(
             "extractor", "patterns", {}
         )
+        # 설정 파일이 없어도 기본 지원 언어(ko, en)는 항상 인식 가능하도록 보강
+        for _lang in ("ko", "en"):
+            self._keywords.setdefault(_lang, {})
+            self._patterns.setdefault(_lang, {})
+        # 기본 한국어 키워드 사전 (설정 파일 누락 시에도 추출 작동 보장)
+        if not self._keywords["ko"]:
+            self._keywords["ko"] = {
+                "시간": ["오늘", "내일", "어제", "지금", "매일", "매주", "매달"],
+                "장소": ["학교", "도서관", "집", "사무실", "공원", "병원", "상점"],
+                "행위자": ["학생", "선생님", "의사", "직원", "친구", "가족", "사람"],
+                "목적": ["공부", "일", "운동", "휴식", "만남", "쇼핑", "치료"],
+                "수단": ["버스", "지하철", "도보", "자전거", "차", "전화", "이메일"],
+                "조건": ["만약", "만일", "그렇다면", "단", "다만", "단지", "오직"],
+                "결과": ["따라서", "그래서", "결과적으로", "그러므로", "그리하여"],
+            }
+        # 기본 영어 키워드 사전 (설정 파일 누락 시에도 추출 작동 보장)
+        if not self._keywords["en"]:
+            self._keywords["en"] = {
+                "시간": ["today", "tomorrow", "yesterday", "now", "daily", "weekly"],
+                "장소": ["school", "library", "home", "office", "park", "hospital", "store"],
+                "행위자": ["student", "teacher", "doctor", "employee", "friend", "family", "person"],
+                "목적": ["study", "work", "exercise", "rest", "meeting", "shopping", "treatment"],
+                "수단": ["bus", "subway", "walk", "bicycle", "car", "phone", "email"],
+                "조건": ["if", "when", "then", "only", "just", "but", "however"],
+                "결과": ["therefore", "thus", "so", "hence", "consequently", "accordingly"],
+            }
         self._lang_particles = self.config_loader.get_dict(
             "extractor", "particles", {}
         )
+        # 설정 파일이 없어도 기본 한국어 조사를 포함해 낱말 경계 판정 보장
+        if not self._lang_particles.get("ko"):
+            self._lang_particles["ko"] = {
+                "location": ["에서", "에", "까지", "로부터", "로", "으로"],
+                "subject": ["이", "가", "은", "는"],
+                "object": ["을", "를"],
+                "instrument": ["로", "으로", "를", "에게"],
+                "time": ["에", "부터", "까지", "때", "쯤"],
+                "condition": ["면", "라면", "만약", "만일"],
+            }
         self._phrase_keywords = self.config_loader.get_dict(
             "extractor", "phrase_keywords", {}
         )

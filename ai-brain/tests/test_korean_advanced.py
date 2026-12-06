@@ -20,6 +20,7 @@ import json
 import math
 import os
 import tempfile
+from pathlib import Path
 
 import pytest
 import torch
@@ -513,3 +514,53 @@ def test_platt_calibrator_generalization(config_loader):
     assert 0.0 <= ece_before <= 1.0
     assert 0.0 <= ece_after <= 1.0
     assert ece_after <= ece_before + 0.1  # 일반화 성능 저하 제한
+
+
+# ---------------------------------------------------------------------------
+# NLI 미세조정 검증
+# ---------------------------------------------------------------------------
+
+
+def test_nli_finetuned_model_exists():
+    """NLI 미세조정 모델 가중치 파일이 존재하고 필요한 키를 포함한다."""
+    model_path = Path("models/korean_encoder_nli.pt")
+    assert model_path.exists(), f"NLI 미세조정 모델이 없습니다: {model_path}"
+
+    ckpt = torch.load(model_path, map_location="cpu")
+    assert "encoder" in ckpt, "체크포인트에 encoder 가중치가 없음"
+    assert "nli_head" in ckpt, "체크포인트에 nli_head 가중치가 없음"
+    assert "config" in ckpt, "체크포인트에 config가 없음"
+
+
+def test_nli_finetune_result_exists():
+    """NLI 미세조정 결과 파일이 존재한다."""
+    result_path = Path("data/evaluation/results/nli_finetune_result.json")
+    assert result_path.exists(), f"NLI 미세조정 결과 파일이 없습니다: {result_path}"
+
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+    assert result["task"] == "korean_encoder_nli_finetuning"
+    assert "final_train_acc" in result
+    assert "final_val_acc" in result
+    assert "history" in result
+    assert "model_path" in result
+
+
+def test_load_nli_finetuned_weights(config_loader):
+    """미세조정된 NLI 가중치를 모델에 로드할 수 있다."""
+    config = HybridConfig(config_loader=config_loader)
+    model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
+
+    ckpt = torch.load("models/korean_encoder_nli.pt", map_location="cpu")
+    model.encoder.load_state_dict(ckpt["encoder"])
+    model.nli_head.load_state_dict(ckpt["nli_head"])
+
+    # 로드 후 forward가 정상 동작하는지 확인
+    import torch as _torch
+
+    input_ids = _torch.tensor([[1, 2, 3, 4, 5]], dtype=_torch.long)
+    mask = _torch.tensor([[1, 1, 1, 1, 1]], dtype=_torch.long)
+    with _torch.no_grad():
+        output = model(input_ids, mask, texts=["테스트"], langs=["ko"])
+
+    assert "nli_logits" in output
+    assert output["nli_logits"].shape == (1, config.nli_classes)

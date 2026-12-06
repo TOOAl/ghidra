@@ -666,14 +666,20 @@ def run_all_benchmarks(
     config = HybridConfig(config_loader=config_loader)
     model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
 
-    # 사전 학습 가중치 로드 (인코더 + sentiment_head)
+    # 사전 학습 / 미세조정 가중치 로드 (인코더 + sentiment_head + nli_head)
     if pretrained_path is not None:
         ckpt = torch.load(pretrained_path, map_location="cpu")
+        loaded_keys = []
         if "encoder" in ckpt:
             model.encoder.load_state_dict(ckpt["encoder"])
+            loaded_keys.append("encoder")
         if "sentiment_head" in ckpt:
             model.sentiment_head.load_state_dict(ckpt["sentiment_head"])
-        print(f"사전 학습 가중치 로드: {pretrained_path}")
+            loaded_keys.append("sentiment_head")
+        if "nli_head" in ckpt:
+            model.nli_head.load_state_dict(ckpt["nli_head"])
+            loaded_keys.append("nli_head")
+        print(f"사전 학습 가중치 로드: {pretrained_path} (키: {', '.join(loaded_keys)})")
 
     reasoner = LogicalReasoner()
 
@@ -748,7 +754,10 @@ def run_all_benchmarks(
 
 if __name__ == "__main__":
     _APP_ROOT = Path(__file__).resolve().parents[2]  # ai-brain
-    pretrained_model = _APP_ROOT / "models" / "korean_encoder_nsmc.pt"
+    # NLI 미세조정 모델 우선 사용, 없으면 NSMC 사전 학습 모델 사용
+    nli_model = _APP_ROOT / "models" / "korean_encoder_nli.pt"
+    nsmc_model = _APP_ROOT / "models" / "korean_encoder_nsmc.pt"
+    pretrained_model = nli_model if nli_model.exists() else nsmc_model
     run_all_benchmarks(
         pretrained_path=str(pretrained_model)
         if pretrained_model.exists()

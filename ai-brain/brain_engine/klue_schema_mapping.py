@@ -160,7 +160,111 @@ class KLUESchemaMapper:
         return '\n'.join(lines)
 
 
+# ---------------------------------------------------------------------------
+# KLUE-NNER 개체 타입 ↔ 우리 연구 7개 변수 매핑
+# ---------------------------------------------------------------------------
+
+# KLUE-NER가 정의하는 7개 개체 타입 (OG, PS, QT, LC, DT, TI, QN)
+KLUE_NER_TYPES = ("OG", "PS", "QT", "LC", "DT", "TI", "QN")
+
+# KLUE-NER 타입 → 우리 연구 변수 (시간, 장소, 행위자, 목적, 수단, 조건, 결과)
+# 값: (모델 변수명, 매핑 신뢰도). 조직·호칭은 행위자 유형으로,
+# 수량·기타 명사는 수단/결과로 근사 매핑한다(휴리스틱).
+KLUE_NER_TO_MODEL_VAR: dict[str, tuple[str, float]] = {
+    "DT": ("시간", 1.0),    # 날짜/시간 → 시간
+    "LC": ("장소", 1.0),    # 위치 → 장소
+    "PS": ("행위자", 1.0),  # 인물 → 행위자
+    "OG": ("행위자", 0.9),  # 조직 → 행위자 (주체)
+    "TI": ("행위자", 0.85),  # 타이틀/호칭 → 행위자
+    "QT": ("수단", 0.6),    # 수량 → 수단 (수단적 역할)
+    "QN": ("결과", 0.6),    # 기타 명사 → 결과
+}
+
+# 모델 변수 → 해당 KLUE-NER 타입들 (역방향 조회용)
+MODEL_VAR_TO_KLUE_NER_TYPES: dict[str, list[str]] = {
+    var: [] for var in ("시간", "장소", "행위자", "목적", "수단", "조건", "결과")
+}
+for _klue_type, (_var, _conf) in KLUE_NER_TO_MODEL_VAR.items():
+    MODEL_VAR_TO_KLUE_NER_TYPES[_var].append(_klue_type)
+
+
+def map_klue_ner_type(klue_type: str) -> tuple[str, float]:
+    """KLUE-NER 개체 타입을 우리 연구 변수로 매핑한다.
+
+    Args:
+        klue_type: KLUE-NER 태그 (예: 'LC', 'DT')
+
+    Returns:
+        (모델 변수명, 매핑 신뢰도). 매핑할 수 없으면 ('결과', 0.0).
+    """
+    return KLUE_NER_TO_MODEL_VAR.get(klue_type.upper(), ("결과", 0.0))
+
+
+@dataclass
+class MappedKLUENEREntity:
+    """매핑된 KLUE-NER 개체."""
+
+    text: str
+    klue_type: str
+    model_var: str
+    mapping_confidence: float
+
+
+class KLUENERMapper:
+    """KLUE-NER 개체를 우리 연구 7개 변수 스키마로 매핑한다."""
+
+    def __init__(self) -> None:
+        self.mapping_log: list[str] = []
+
+    def map_entity(self, text: str, klue_type: str) -> MappedKLUENEREntity:
+        model_var, confidence = map_klue_ner_type(klue_type)
+        self.mapping_log.append(
+            f'text="{text[:40]}" klue_type={klue_type} → model_var={model_var} '
+            f'(conf={confidence})'
+        )
+        return MappedKLUENEREntity(
+            text=text,
+            klue_type=klue_type,
+            model_var=model_var,
+            mapping_confidence=confidence,
+        )
+
+    def map_entities(
+        self, entities: list[tuple[str, str]]
+    ) -> list[MappedKLUENEREntity]:
+        """(텍스트, KLUE 타입) 리스트를 매핑된 엔티티 리스트로 변환한다."""
+        return [self.map_entity(text, klue_type) for text, klue_type in entities]
+
+    def map_batch(
+        self, samples: list[dict]
+    ) -> list[list[MappedKLUENEREntity]]:
+        """samples: [{'text': str, 'entities': [(text, type), ...]}, ...]"""
+        return [self.map_entities(s.get("entities", [])) for s in samples]
+
+    def get_mapping_stats(
+        self, mapped_samples: list[list[MappedKLUENEREntity]]
+    ) -> dict:
+        total = sum(len(items) for items in mapped_samples)
+        if total == 0:
+            return {"total": 0}
+        var_counts: dict[str, int] = {}
+        type_counts: dict[str, int] = {}
+        for items in mapped_samples:
+            for item in items:
+                var_counts[item.model_var] = var_counts.get(item.model_var, 0) + 1
+                type_counts[item.klue_type] = type_counts.get(item.klue_type, 0) + 1
+        return {
+            "total": total,
+            "model_var_distribution": var_counts,
+            "klue_type_distribution": type_counts,
+            "mapping_log_count": len(self.mapping_log),
+        }
+
+
 __all__ = [
     'KLUE_NLI_Item', 'MappedResearchItem', 'KLUESchemaMapper',
     'KLUE_TO_CLAIM_STATUS', 'KLUE_NLI_LABELS',
+    'KLUE_NER_TYPES', 'KLUE_NER_TO_MODEL_VAR',
+    'MODEL_VAR_TO_KLUE_NER_TYPES', 'map_klue_ner_type',
+    'MappedKLUENEREntity', 'KLUENERMapper',
 ]

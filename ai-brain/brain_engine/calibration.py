@@ -215,3 +215,44 @@ class RLVRCalibrator:
         self.reward_history = state.get("reward_history", [])
         if "base_state" in state:
             self.base.load_state(state["base_state"])
+
+
+# ---------------------------------------------------------------------------
+# 보정 품질 지표
+# ---------------------------------------------------------------------------
+
+
+def expected_calibration_error(
+    confidences: list[float], accuracies: list[float], n_bins: int = 10
+) -> float:
+    """예상 보정 오차(ECE, Expected Calibration Error)를 계산한다.
+
+    신뢰도 구간(bin)별로 '평균 신뢰도'와 '실제 정확도' 차이의 가중 합이다.
+    값이 0에 가까울수록 신뢰도가 실제 정확도와 잘 일치한다.
+
+    Args:
+        confidences: 예측 신뢰도 리스트 (0.0 ~ 1.0)
+        accuracies: 예측 정확도 리스트 (0.0 또는 1.0)
+        n_bins: 신뢰도 구간 수
+
+    Returns:
+        float: ECE (0.0 ~ 1.0, 낮을수록 잘 보정됨)
+    """
+    n = len(confidences)
+    if n == 0:
+        return 0.0
+
+    bins = [[] for _ in range(n_bins)]
+    for conf, acc in zip(confidences, accuracies):
+        bin_idx = min(int(conf * n_bins), n_bins - 1)
+        bins[bin_idx].append((conf, acc))
+
+    ece = 0.0
+    for bin_items in bins:
+        if not bin_items:
+            continue
+        bin_conf = sum(c for c, _ in bin_items) / len(bin_items)
+        bin_acc = sum(a for _, a in bin_items) / len(bin_items)
+        ece += (len(bin_items) / n) * abs(bin_conf - bin_acc)
+
+    return ece

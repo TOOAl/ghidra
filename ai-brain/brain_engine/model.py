@@ -66,6 +66,7 @@ class HybridConfig:
         similarity_threshold: Optional[float] = None,
         centroid_sim_threshold: Optional[float] = None,
         use_compact_index: Optional[bool] = None,
+        nli_classes: Optional[int] = None,
     ) -> None:
         if config_loader is None:
             raise ValueError(
@@ -102,6 +103,7 @@ class HybridConfig:
         self.similarity_threshold = similarity_threshold if similarity_threshold is not None else _get("model", "similarity_threshold", 0.75)
         self.centroid_sim_threshold = centroid_sim_threshold if centroid_sim_threshold is not None else _get("model", "centroid_sim_threshold", 0.3)
         self.use_compact_index = use_compact_index if use_compact_index is not None else _get("model", "use_compact_index", False)
+        self.nli_classes = nli_classes if nli_classes is not None else _get("model", "nli_classes", 3)
 
 
 class HybridRuleNeuralModel(nn.Module):
@@ -128,6 +130,9 @@ class HybridRuleNeuralModel(nn.Module):
         kb_manager: Optional[KnowledgeBaseManager] = None,
         rule_generalizer: Optional["NeuralRuleGeneralizer"] = None,
         config_loader: Optional[ConfigLoader] = None,
+        nli_head: Optional[nn.Module] = None,
+        qa_span_head: Optional[nn.Module] = None,
+        nli_calibrator: Optional[RuleConfidenceCalibrator] = None,
     ) -> None:
         if config_loader is None:
             raise ValueError(
@@ -227,6 +232,28 @@ class HybridRuleNeuralModel(nn.Module):
                 nn.Sigmoid(),
             )
         )
+        # NLI 분류 헤드 (entailment / contradiction / neutral)
+        self.nli_labels = ["entailment", "contradiction", "neutral"]
+        self.nli_head = (
+            nli_head
+            if nli_head is not None
+            else nn.Sequential(
+                nn.Linear(config.d_model, config.d_model // 2),
+                nn.ReLU(),
+                nn.Dropout(config.dropout),
+                nn.Linear(config.d_model // 2, config.nli_classes),
+            )
+        )
+        # QA span 추출 헤드 (인코더 시퀀스 출력 각 위치의 start/end 로짓)
+        self.qa_span_head = (
+            qa_span_head if qa_span_head is not None else nn.Linear(config.d_model, 2)
+        )
+        # NLI 출력 신뢰도 플랫 스케일링 보정기
+        self.nli_calibrator = (
+            nli_calibrator
+            if nli_calibrator is not None
+            else RuleConfidenceCalibrator(method="platt")
+        )
         # 정적 분석 검증 레이어 (OpenCodeReview 하이브리드 패턴)
         self.static_verifier = StaticVerificationLayer(
             enabled=True,
@@ -297,6 +324,7 @@ class HybridRuleNeuralModel(nn.Module):
         """
         return {
             "brain_state": self.brain_state.snapshot(),
+            "nli_calibrator": self.nli_calibrator.get_state(),
         }
 
     def load_extra_state(self, extra_state: dict) -> None:
@@ -304,6 +332,10 @@ class HybridRuleNeuralModel(nn.Module):
         brain_state_data = extra_state.get("brain_state")
         if brain_state_data is not None:
             self.brain_state.restore(brain_state_data)
+
+        nli_calibrator_state = extra_state.get("nli_calibrator")
+        if nli_calibrator_state is not None:
+            self.nli_calibrator.load_state(nli_calibrator_state)
 
             # 복원 후 모듈과 BrainState 동기화
             self.static_verifier._var_format_patterns = dict(
@@ -518,6 +550,8 @@ class HybridRuleNeuralModel(nn.Module):
         for i, head in enumerate(self.exist_heads):
             exist_logits[self.var_names[i]] = head(pooled)
         confidence = self.confidence_head(pooled)
+        nli_logits = self.nli_head(pooled)  # (batch, nli_classes)
+        qa_span_logits = self.qa_span_head(seq_output)  # (batch, seq_len, 2)
         rule_predictions = {}
         if texts is not None and langs is not None:
             for i in range(batch_size):
@@ -532,5 +566,24 @@ class HybridRuleNeuralModel(nn.Module):
             "variable_outputs": neural_logits,
             "exist_logits": exist_logits,
             "confidence": confidence,
+            "nli_logits": nli_logits,
+            "qa_span_logits": qa_span_logits,
             "rule_predictions": rule_predictions,
         }
+
+    # ------------------------------------------------------------------
+    # NLI 신뢰도 보정 (Platt Scaling)
+    # ------------------------------------------------------------------
+
+    def fit_nli_calibrator(self, raw_confidences: list[float], accuracies: list[float]) -> None:
+        """NLI 예측 신뢰도를 실제 정확도에 맞춰 플랫 스케일링으로 보정한다.
+
+        Args:
+            raw_confidences: 신경망 NLI 헤드의 최대 소프트맥스 신뢰도 리스트
+            accuracies: 각 예측의 정확도 (0.0 또는 1.0)
+        """
+        self.nli_calibrator.fit(raw_confidences, accuracies)
+
+    def calibrate_nli_confidence(self, raw_confidence: float) -> float:
+        """플랫 스케일링으로 보정된 NLI 신뢰도를 반환한다. 미학습 시 원본 값을 반환한다."""
+        return self.nli_calibrator.calibrate(float(raw_confidence))

@@ -59,6 +59,7 @@ from brain_engine.idle_trainer import (
     attach_idle_trainer,
 )
 from brain_engine.curiosity import CuriosityEngine
+from brain_engine.persistence import BrainPersistence, load_brain, save_brain
 from brain_engine.state import BrainState
 from brain_engine.io_utils import (
     find_optimal_weights,
@@ -110,6 +111,10 @@ __all__ = [
     "attach_idle_trainer",
     # curiosity
     "CuriosityEngine",
+    # persistence
+    "BrainPersistence",
+    "load_brain",
+    "save_brain",
     # state
     "BrainState",
     # social

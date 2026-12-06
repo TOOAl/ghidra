@@ -132,6 +132,101 @@ class OnlineLearner:
         self._cumulative_rewards: dict[str, float] = {}
         self._attempt_counts: dict[str, int] = {}
 
+        # 신경망 모델 적응 상태
+        self._neural_retrain_threshold = 10.0  # 누적 보상 임계값
+        self._neural_adaptation_history: list[dict] = []  # 적응 이벤트 기록
+        self._last_neural_training_reward = 0.0  # 마지막 신경망 학습 시점의 누적 보상
+
+    # ------------------------------------------------------------------
+    # 신경망 모델 적응 (피드백 루프 연결)
+    # ------------------------------------------------------------------
+
+    def should_retrain_neural_model(self) -> bool:
+        """
+        누적 보상 기반으로 신경망 모델 재학습 필요 여부를 판단한다.
+
+        Returns:
+            bool: 재학습이 필요하면 True
+        """
+        with self._lock:
+            total_reward = sum(self._cumulative_rewards.values())
+            total_attempts = sum(self._attempt_counts.values())
+            if total_attempts == 0:
+                return False
+
+            # 마지막 학습 이후 누적 보상이 임계값을 초과하면 재학습 필요
+            reward_since_last_training = total_reward - self._last_neural_training_reward
+            if reward_since_last_training >= self._neural_retrain_threshold:
+                return True
+
+            # 평균 보상이 낮게 유지되면 재학습 필요 (성능 저하 신호)
+            if total_attempts >= 10:
+                avg_reward = total_reward / total_attempts
+                if avg_reward < 0.4:
+                    return True
+
+            return False
+
+    def get_neural_adaptation_signal(self) -> dict:
+        """
+        신경망 모델 적응을 위한 신호를 반환한다.
+
+        Returns:
+            dict: 적응 권고사항 (should_retrain, recommended_params, reward_stats)
+        """
+        with self._lock:
+            total_reward = sum(self._cumulative_rewards.values())
+            total_attempts = sum(self._attempt_counts.values())
+
+            # 파라미터별 평균 보상
+            param_avg_rewards = {}
+            for name in self._cumulative_rewards:
+                count = self._attempt_counts.get(name, 1)
+                param_avg_rewards[name] = self._cumulative_rewards[name] / count
+
+            # 신뢰도 임계값 조정 권고
+            conf_threshold = self._parameters.get("confidence_threshold", 0.6)
+            if param_avg_rewards.get("confidence_threshold", 0.5) < 0.4:
+                conf_threshold = max(0.1, conf_threshold - 0.05)
+            elif param_avg_rewards.get("confidence_threshold", 0.5) > 0.7:
+                conf_threshold = min(0.9, conf_threshold + 0.05)
+
+            return {
+                "should_retrain": self.should_retrain_neural_model(),
+                "recommended_confidence_threshold": round(conf_threshold, 3),
+                "total_attempts": total_attempts,
+                "avg_reward": round(total_reward / max(total_attempts, 1), 4),
+                "reward_since_last_training": round(
+                    total_reward - self._last_neural_training_reward, 4
+                ),
+                "parameter_avg_rewards": {
+                    k: round(v, 4) for k, v in param_avg_rewards.items()
+                },
+            }
+
+    def record_neural_training_event(self, model_path: str, reward_at_training: float) -> None:
+        """
+        신경망 모델 학습 이벤트를 기록한다.
+
+        Args:
+            model_path: 학습된 모델 파일 경로
+            reward_at_training: 학습 시점의 누적 보상
+        """
+        with self._lock:
+            self._last_neural_training_reward = reward_at_training
+            self._neural_adaptation_history.append(
+                {
+                    "timestamp": time.time(),
+                    "model_path": model_path,
+                    "cumulative_reward": reward_at_training,
+                }
+            )
+
+    def get_adaptation_history(self) -> list[dict]:
+        """신경망 적응 이력을 반환한다."""
+        with self._lock:
+            return list(self._neural_adaptation_history)
+
     # ------------------------------------------------------------------
     # 파라미터 관리
     # ------------------------------------------------------------------

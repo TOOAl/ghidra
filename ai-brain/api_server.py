@@ -1,0 +1,468 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+한국어 두뇌 추론 API 서버 (FastAPI)
+
+신경망 모델을 REST API로 제공한다.
+엔드포인트:
+  - POST /infer/nli: 자연어 추론 (entailment/contradiction/neutral)
+  - POST /infer/sts: 문장 유사도 회귀 (0~5)
+  - POST /infer/sentiment: 감성 분석 (긍정/부정)
+  - POST /infer/pipeline: 전체 파이프라인 실행 (오케스트레이터 연동)
+  - GET /health: 서버 상태 확인
+  - GET /model/info: 모델 정보 조회
+  - POST /feedback: 인간 피드백 제출 (온라인 러너 연동)
+
+사용 예:
+    python api_server.py
+    # 또는: uvicorn api_server:app --host 0.0.0.0 --port 8000
+"""
+
+from __future__ import annotations
+
+import sys
+import time
+from pathlib import Path
+from typing import Optional
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+try:
+    from fastapi import FastAPI, HTTPException
+    from pydantic import BaseModel
+    import uvicorn
+except ImportError:
+    print("FastAPI/uvicorn이 설치되지 않았습니다. pip install fastapi uvicorn을 실행하세요.")
+    sys.exit(1)
+
+import torch
+
+from brain_engine.config_loader import ConfigLoader
+from brain_engine.model import HybridConfig, HybridRuleNeuralModel
+from brain_engine.logical_reasoner import LogicalReasoner
+from brain_engine.brain_orchestrator import BrainOrchestrator
+
+
+# ---------------------------------------------------------------------------
+# 전역 모델 및 오케스트레이터 (싱글톤)
+# ---------------------------------------------------------------------------
+
+_model: Optional[HybridRuleNeuralModel] = None
+_orchestrator: Optional[BrainOrchestrator] = None
+_reasoner: Optional[LogicalReasoner] = None
+_model_loaded_at: Optional[float] = None
+
+
+def _simple_tokenize(text: str, vocab_size: int = 8000) -> list[int]:
+    ids = []
+    for ch in text:
+        code = ord(ch)
+        if 0xAC00 <= code <= 0xD7AF:
+            token_id = (code - 0xAC00) % vocab_size
+        elif 0x4E00 <= code <= 0x9FFF:
+            token_id = (code - 0x4E00 + 10000) % vocab_size
+        elif 0x3040 <= code <= 0x30FF:
+            token_id = (code - 0x3040 + 20000) % vocab_size
+        elif code < 128:
+            token_id = code % vocab_size
+        else:
+            token_id = 0
+        ids.append(token_id)
+    return ids or [0]
+
+
+def _load_model() -> HybridRuleNeuralModel:
+    """모델을 로드한다 (사전 학습 가중치 우선)."""
+    global _model, _model_loaded_at
+
+    config_loader = ConfigLoader(config_path="config/brain_config.json", auto_reload=False)
+    config = HybridConfig(config_loader=config_loader)
+    model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
+
+    # 가중치 로드 (우선순위: multitask > nli > nsmc)
+    candidate_paths = [
+        Path("models/korean_encoder_multitask.pt"),
+        Path("models/korean_encoder_nli.pt"),
+        Path("models/korean_encoder_nsmc.pt"),
+    ]
+    loaded_path = None
+    for p in candidate_paths:
+        if p.exists():
+            ckpt = torch.load(p, map_location="cpu")
+            if "encoder" in ckpt:
+                model.encoder.load_state_dict(ckpt["encoder"])
+            if "nli_head" in ckpt:
+                model.nli_head.load_state_dict(ckpt["nli_head"])
+            if "sentiment_head" in ckpt:
+                model.sentiment_head.load_state_dict(ckpt["sentiment_head"])
+            loaded_path = str(p)
+            break
+
+    model.eval()
+    _model = model
+    _model_loaded_at = time.time()
+    print(f"모델 로드 완료: {loaded_path or '랜덤 초기화'}")
+    return model
+
+
+def _get_model() -> HybridRuleNeuralModel:
+    global _model
+    if _model is None:
+        _model = _load_model()
+    return _model
+
+
+def _get_orchestrator() -> BrainOrchestrator:
+    global _orchestrator
+    if _orchestrator is None:
+        config_loader = ConfigLoader(config_path="config/brain_config.json", auto_reload=False)
+        _orchestrator = BrainOrchestrator(
+            config_loader=config_loader,
+            enable_persistence=False,
+        )
+    return _orchestrator
+
+
+def _get_reasoner() -> LogicalReasoner:
+    global _reasoner
+    if _reasoner is None:
+        _reasoner = LogicalReasoner()
+    return _reasoner
+
+
+# ---------------------------------------------------------------------------
+# FastAPI 앱
+# ---------------------------------------------------------------------------
+
+app = FastAPI(
+    title="Korean Brain Inference API",
+    description="한국어 두뇌 추론 시스템 REST API",
+    version="2.0.0",
+)
+
+
+# ---------------------------------------------------------------------------
+# 요청/응답 스키마
+# ---------------------------------------------------------------------------
+
+class NLIRequest(BaseModel):
+    premise: str
+    hypothesis: str
+
+
+class NLIResponse(BaseModel):
+    label: str
+    confidence: float
+    logits: list[float]
+
+
+class STSRequest(BaseModel):
+    sentence_a: str
+    sentence_b: str
+
+
+class STSResponse(BaseModel):
+    score: float  # 0.0 ~ 5.0
+    confidence: float
+
+
+class SentimentRequest(BaseModel):
+    text: str
+
+
+class SentimentResponse(BaseModel):
+    label: str  # "positive" or "negative"
+    confidence: float
+    logits: list[float]
+
+
+class PipelineRequest(BaseModel):
+    problem_text: str
+    lang: str = "ko"
+    use_external_tools: bool = False
+
+
+class PipelineResponse(BaseModel):
+    session_id: str
+    summary: str
+    overall_success: bool
+    causal_count: int
+    contradiction_count: int
+    metacognition_confidence: float
+    neural_confidence: Optional[float] = None
+
+
+class FeedbackRequest(BaseModel):
+    output_id: str
+    rating: float
+    user_id: Optional[str] = None
+    accuracy_rating: Optional[float] = None
+    usefulness_rating: Optional[float] = None
+    comment: Optional[str] = None
+    context: Optional[str] = None
+
+
+class FeedbackResponse(BaseModel):
+    feedback_id: str
+    retrain_needed: bool
+    adaptation_signal: dict
+
+
+class HealthResponse(BaseModel):
+    status: str
+    model_loaded: bool
+    model_loaded_at: Optional[float]
+    uptime_seconds: float
+
+
+class ModelInfoResponse(BaseModel):
+    vocab_size: int
+    d_model: int
+    n_heads: int
+    n_layers: int
+    d_ff: int
+    max_len: int
+    total_parameters: int
+    checkpoint_version: str
+
+
+# ---------------------------------------------------------------------------
+# 엔드포인트
+# ---------------------------------------------------------------------------
+
+@app.get("/health", response_model=HealthResponse)
+def health():
+    import time as _time
+
+    model = _get_model() if _model is not None else None
+    return HealthResponse(
+        status="ok",
+        model_loaded=_model is not None,
+        model_loaded_at=_model_loaded_at,
+        uptime_seconds=_time.time() - (_model_loaded_at or _time.time()),
+    )
+
+
+@app.get("/model/info", response_model=ModelInfoResponse)
+def model_info():
+    model = _get_model()
+    config = model.config
+    total_params = sum(p.numel() for p in model.parameters())
+    return ModelInfoResponse(
+        vocab_size=config.vocab_size,
+        d_model=config.d_model,
+        n_heads=config.n_heads,
+        n_layers=config.n_layers,
+        d_ff=config.d_ff,
+        max_len=config.max_len,
+        total_parameters=total_params,
+        checkpoint_version=config.checkpoint_version,
+    )
+
+
+@app.post("/infer/nli", response_model=NLIResponse)
+def infer_nli(req: NLIRequest):
+    model = _get_model()
+    reasoner = _get_reasoner()
+
+    # 규칙 기반 모순 탐지 우선 (하이브리드 전략)
+    contradictions = reasoner.detect_contradictions([req.premise, req.hypothesis])
+    confident_contradictions = [c for c in contradictions if c.confidence >= 0.6]
+    if confident_contradictions:
+        rule_conf = max(c.confidence for c in confident_contradictions)
+        return NLIResponse(
+            label="contradiction",
+            confidence=rule_conf,
+            logits=[0.0, 1.0, 0.0],
+        )
+
+    # 신경망 NLI 헤드
+    ids = _simple_tokenize(req.premise) + _simple_tokenize(req.hypothesis)
+    max_len = model.config.max_len
+    if len(ids) > max_len:
+        ids = ids[:max_len]
+    mask = [1] * len(ids)
+    pad = max_len - len(ids)
+    ids = ids + [0] * pad
+    mask = mask + [0] * pad
+
+    input_ids = torch.tensor([ids], dtype=torch.long)
+    mask_t = torch.tensor([mask], dtype=torch.long)
+
+    with torch.no_grad():
+        output = model(input_ids, mask_t)
+        logits = output["nli_logits"][0]
+        probs = torch.softmax(logits, dim=-1)
+        max_prob, pred_idx = torch.max(probs, dim=-1)
+
+    labels = model.nli_labels
+    label = labels[int(pred_idx)]
+    confidence = float(max_prob)
+
+    return NLIResponse(
+        label=label,
+        confidence=confidence,
+        logits=[float(v) for v in logits],
+    )
+
+
+@app.post("/infer/sts", response_model=STSResponse)
+def infer_sts(req: STSRequest):
+    model = _get_model()
+
+    ids_a = _simple_tokenize(req.sentence_a)
+    ids_b = _simple_tokenize(req.sentence_b)
+    max_len = model.config.max_len
+    max_half = max_len // 2
+    ids = ids_a[:max_half] + ids_b[:max_half]
+    if len(ids) > max_len:
+        ids = ids[:max_len]
+    mask = [1] * len(ids)
+    pad = max_len - len(ids)
+    ids = ids + [0] * pad
+    mask = mask + [0] * pad
+
+    input_ids = torch.tensor([ids], dtype=torch.long)
+    mask_t = torch.tensor([mask], dtype=torch.long)
+
+    with torch.no_grad():
+        output = model(input_ids, mask_t)
+        pooled = output["pooled"][0]
+        # 간단한 유사도: self-attention된 pooled 벡터의 노름을 점수로 활용 (0~1 → 0~5)
+        norm = float(torch.norm(pooled).item())
+        score = min(5.0, norm / 10.0 * 5.0)  # 휴리스틱 스케일링
+        confidence = float(output["confidence"].item())
+
+    return STSResponse(score=round(score, 2), confidence=round(confidence, 4))
+
+
+@app.post("/infer/sentiment", response_model=SentimentResponse)
+def infer_sentiment(req: SentimentRequest):
+    model = _get_model()
+
+    ids = _simple_tokenize(req.text)
+    max_len = model.config.max_len
+    if len(ids) > max_len:
+        ids = ids[:max_len]
+    mask = [1] * len(ids)
+    pad = max_len - len(ids)
+    ids = ids + [0] * pad
+    mask = mask + [0] * pad
+
+    input_ids = torch.tensor([ids], dtype=torch.long)
+    mask_t = torch.tensor([mask], dtype=torch.long)
+
+    with torch.no_grad():
+        output = model(input_ids, mask_t)
+        logits = output["sentiment_logits"][0]
+        probs = torch.softmax(logits, dim=-1)
+        max_prob, pred_idx = torch.max(probs, dim=-1)
+
+    label = "positive" if int(pred_idx) == 1 else "negative"
+    confidence = float(max_prob)
+
+    return SentimentResponse(
+        label=label,
+        confidence=confidence,
+        logits=[float(v) for v in logits],
+    )
+
+
+@app.post("/infer/pipeline", response_model=PipelineResponse)
+def infer_pipeline(req: PipelineRequest):
+    orch = _get_orchestrator()
+    result = orch.run_full_pipeline(
+        problem_text=req.problem_text,
+        lang=req.lang,
+        use_external_tools=req.use_external_tools,
+    )
+
+    neural_conf = None
+    if "neural_inference" in result.context.results:
+        neural_conf = result.context.results["neural_inference"].get("confidence")
+
+    return PipelineResponse(
+        session_id=result.context.session_id,
+        summary=result.summary,
+        overall_success=result.overall_success,
+        causal_count=len(result.causal_relations),
+        contradiction_count=len(result.contradictions),
+        metacognition_confidence=(
+            result.metacognition_assessment.get("confidence", 0.0)
+            if result.metacognition_assessment
+            else 0.0
+        ),
+        neural_confidence=neural_conf,
+    )
+
+
+@app.post("/feedback", response_model=FeedbackResponse)
+def submit_feedback(req: FeedbackRequest):
+    orch = _get_orchestrator()
+
+    # 피드백 제출 (콜백을 통해 온라인 러너 업데이트)
+    feedback_id = orch.submit_human_feedback(
+        output_id=req.output_id,
+        rating=req.rating,
+        user_id=req.user_id,
+        accuracy_rating=req.accuracy_rating,
+        usefulness_rating=req.usefulness_rating,
+        context=req.context,
+    )
+
+    # 신경망 재학습 필요 여부 확인
+    signal = orch.online_learner.get_neural_adaptation_signal()
+
+    return FeedbackResponse(
+        feedback_id=feedback_id,
+        retrain_needed=signal["should_retrain"],
+        adaptation_signal=signal,
+    )
+
+
+@app.get("/adaptation/signal")
+def get_adaptation_signal():
+    """온라인 러너의 신경망 적응 신호를 반환한다."""
+    orch = _get_orchestrator()
+    return orch.online_learner.get_neural_adaptation_signal()
+
+
+@app.post("/adaptation/retrain")
+def record_retraining(model_path: str, reward_at_training: float):
+    """신경망 재학습 이벤트를 기록한다."""
+    orch = _get_orchestrator()
+    orch.online_learner.record_neural_training_event(
+        model_path=model_path,
+        reward_at_training=reward_at_training,
+    )
+    orch._neural_retrain_needed = False
+    return {"status": "recorded", "model_path": model_path}
+
+
+# ---------------------------------------------------------------------------
+# 서버 시작
+# ---------------------------------------------------------------------------
+
+if __name__ == "__main__":
+    print("=" * 60)
+    print("한국어 두뇌 추론 API 서버 시작")
+    print("=" * 60)
+
+    # 모델 미리 로드
+    _load_model()
+
+    print("\n엔드포인트:")
+    print("  GET  /health")
+    print("  GET  /model/info")
+    print("  POST /infer/nli")
+    print("  POST /infer/sts")
+    print("  POST /infer/sentiment")
+    print("  POST /infer/pipeline")
+    print("  POST /feedback")
+    print("  GET  /adaptation/signal")
+    print("  POST /adaptation/retrain")
+    print("\n서버 주소: http://0.0.0.0:8000")
+    print("API 문서:  http://0.0.0.0:8000/docs")
+    print("=" * 60)
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)

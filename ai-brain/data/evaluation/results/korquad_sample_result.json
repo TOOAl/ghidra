@@ -1,0 +1,208 @@
+{
+  "total_samples": 20,
+  "exact_match": 0.25,
+  "f1_qa": 0.275,
+  "avg_latency_ms": 7.529,
+  "predictions": [
+    {
+      "id": "korquad_sample_001",
+      "question": "누가 공부를 했나요?",
+      "context": "오늘 서울에서 김철수가 공부를 했어요.",
+      "gold": "김철수",
+      "pred": "공부",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 2.029
+    },
+    {
+      "id": "korquad_sample_002",
+      "question": "어디로 가나요?",
+      "context": "내일 부산으로 출장 간다.",
+      "gold": "부산",
+      "pred": "내일",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.084
+    },
+    {
+      "id": "korquad_sample_003",
+      "question": "어디에서 책을 읽나요?",
+      "context": "학생이 도서관에서 책을 읽고 있다.",
+      "gold": "도서관",
+      "pred": "도서관",
+      "exact_match": true,
+      "f1": 1.0,
+      "latency_ms": 0.463
+    },
+    {
+      "id": "korquad_sample_004",
+      "question": "어떤 수단으로 갔나요?",
+      "context": "버스를 타고 학교에 갔어요.",
+      "gold": "버스",
+      "pred": "버스",
+      "exact_match": true,
+      "f1": 1.0,
+      "latency_ms": 0.271
+    },
+    {
+      "id": "korquad_sample_005",
+      "question": "무엇을 했나요?",
+      "context": "공부를 해서 시험에 합격했다.",
+      "gold": "공부를",
+      "pred": "공부",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.095
+    },
+    {
+      "id": "korquad_sample_006",
+      "question": "왜 산책했나요?",
+      "context": "오늘 날씨가 좋아서 산책했다.",
+      "gold": "날씨가",
+      "pred": "오늘",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.066
+    },
+    {
+      "id": "korquad_sample_007",
+      "question": "무엇을 쓰나요?",
+      "context": "만약 비가 오면 우산을 쓴다.",
+      "gold": "우산을",
+      "pred": "만약",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.062
+    },
+    {
+      "id": "korquad_sample_008",
+      "question": "결과는 무엇인가요?",
+      "context": "따라서 프로젝트는 성공했다.",
+      "gold": "성공했다",
+      "pred": "성공했다",
+      "exact_match": true,
+      "f1": 1.0,
+      "latency_ms": 0.074
+    },
+    {
+      "id": "korquad_sample_009",
+      "question": "누가 간호를 하나요?",
+      "context": "김영희가 병원에서 간호를 하고 있다.",
+      "gold": "김영희",
+      "pred": "병원",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.685
+    },
+    {
+      "id": "korquad_sample_010",
+      "question": "어디에서 친구를 만났나요?",
+      "context": "지하철 역에서 친구를 만났다.",
+      "gold": "지하철 역",
+      "pred": "지하철 역",
+      "exact_match": true,
+      "f1": 1.0,
+      "latency_ms": 0.276
+    },
+    {
+      "id": "korquad_sample_011",
+      "question": "어떤 수단으로 작성했나요?",
+      "context": "컴퓨터로 보고서를 작성했다.",
+      "gold": "컴퓨터",
+      "pred": "컴퓨터",
+      "exact_match": true,
+      "f1": 1.0,
+      "latency_ms": 0.059
+    },
+    {
+      "id": "korquad_sample_012",
+      "question": "무엇을 했나요?",
+      "context": "운동을 해서 건강해졌다.",
+      "gold": "운동을",
+      "pred": "운동",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.058
+    },
+    {
+      "id": "korquad_sample_013",
+      "question": "무엇이 놓여 있나요?",
+      "context": "책상 위에 책이 놓여 있다.",
+      "gold": "책",
+      "pred": " ",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 114.095
+    },
+    {
+      "id": "korquad_sample_014",
+      "question": "언제 커피를 마셨나요?",
+      "context": "아침에 커피를 마셨다.",
+      "gold": "아침에",
+      "pred": " 커",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 7.081
+    },
+    {
+      "id": "korquad_sample_015",
+      "question": "왜 외출을 취소했나요?",
+      "context": "비가 와서 외출을 취소했다.",
+      "gold": "비가",
+      "pred": " ",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 7.139
+    },
+    {
+      "id": "korquad_sample_016",
+      "question": "어디에서 산책을 즐겼나요?",
+      "context": "공원에서 산책을 즐겼다.",
+      "gold": "공원에서",
+      "pred": "공원",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.139
+    },
+    {
+      "id": "korquad_sample_017",
+      "question": "무엇을 샀나요?",
+      "context": "새로운 휴대폰을 샀다.",
+      "gold": "휴대폰을",
+      "pred": " ",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 6.292
+    },
+    {
+      "id": "korquad_sample_018",
+      "question": "어디로 갔나요?",
+      "context": "영화를 보러 극장에 갔다.",
+      "gold": "극장에",
+      "pred": "극장",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 0.12
+    },
+    {
+      "id": "korquad_sample_019",
+      "question": "무엇을 썼나요?",
+      "context": "편지를 썼다.",
+      "gold": "편지를",
+      "pred": " ",
+      "exact_match": false,
+      "f1": 0.0,
+      "latency_ms": 5.018
+    },
+    {
+      "id": "korquad_sample_020",
+      "question": "결과는 무엇인가요?",
+      "context": "결과적으로 매출이 증가했다.",
+      "gold": "매출이",
+      "pred": "으로 매출이 증가했다",
+      "exact_match": false,
+      "f1": 0.5,
+      "latency_ms": 6.472
+    }
+  ]
+}

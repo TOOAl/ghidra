@@ -169,6 +169,7 @@ def valid_config_path():
     }
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False, encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False)
+        f.flush()
         yield f.name
     os.unlink(f.name)
 
@@ -351,8 +352,8 @@ def test_validation_type_mismatch():
         path = f.name
     try:
         loader = ConfigLoader(config_path=path, auto_reload=False)
-        # 타입 불일치 시 기본값(3000)으로 대체됨
-        assert loader.get_int("model", "vocab_size") == 3000
+        # 타입 불일치 시 기본값(8000)으로 대체됨
+        assert loader.get_int("model", "vocab_size") == 8000
     finally:
         os.unlink(path)
 

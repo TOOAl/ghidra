@@ -569,6 +569,7 @@ class HybridRuleNeuralModel(nn.Module):
             "variable_outputs": neural_logits,
             "exist_logits": exist_logits,
             "confidence": confidence,
+            "pooled": pooled,  # 인코더 풀링 출력 (멀티태스크 회귀 헤드 등에서 활용)
             "nli_logits": nli_logits,
             "qa_span_logits": qa_span_logits,
             "sentiment_logits": sentiment_logits,

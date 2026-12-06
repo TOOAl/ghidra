@@ -30,6 +30,27 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
+import torch
+
+
+def simple_tokenize_for_model(text: str, vocab_size: int = 8000) -> list[int]:
+    """문자 기반 토크나이저 (모델 입력용)."""
+    ids = []
+    for ch in text:
+        code = ord(ch)
+        if 0xAC00 <= code <= 0xD7AF:  # 한글
+            token_id = (code - 0xAC00) % vocab_size
+        elif 0x4E00 <= code <= 0x9FFF:  # 한자
+            token_id = (code - 0x4E00 + 10000) % vocab_size
+        elif 0x3040 <= code <= 0x30FF:  # 히라가나/카타카나
+            token_id = (code - 0x3040 + 20000) % vocab_size
+        elif code < 128:  # ASCII
+            token_id = code % vocab_size
+        else:
+            token_id = 0
+        ids.append(token_id)
+    return ids or [0]
+
 
 @dataclass
 class OrchestrationContext:
@@ -119,6 +140,11 @@ class BrainOrchestrator:
         self._brain_api: Optional[object] = None
         self._persistence: Optional[object] = None
         self._brain_state: Optional[object] = None
+
+        # 신경망 모델 (지연 생성)
+        self._neural_model: Optional[object] = None
+        self._neural_model_path: Optional[str] = None
+        self._neural_retrain_needed: bool = False
 
         # 실행 컨텍스트 저장소
         self._contexts: dict[str, OrchestrationContext] = {}
@@ -226,6 +252,64 @@ class BrainOrchestrator:
             )
         return self._code_modifier
 
+    @property
+    def neural_model(self):
+        """신경망 모델 인스턴스 (지연 생성).
+
+        사전 학습/미세조정된 가중치가 있으면 로드한다.
+        """
+        if self._neural_model is None:
+            from brain_engine.config_loader import ConfigLoader
+            from brain_engine.model import HybridConfig, HybridRuleNeuralModel
+
+            cl = self.config_loader or ConfigLoader(auto_reload=False)
+            config = HybridConfig(config_loader=cl)
+            self._neural_model = HybridRuleNeuralModel(
+                config=config, config_loader=cl
+            )
+
+            # 저장된 가중치 로드 (우선순위: multitask > nli > nsmc)
+            if self._neural_model_path is None:
+                from pathlib import Path
+
+                candidate_paths = [
+                    Path("models/korean_encoder_multitask.pt"),
+                    Path("models/korean_encoder_nli.pt"),
+                    Path("models/korean_encoder_nsmc.pt"),
+                ]
+                for p in candidate_paths:
+                    if p.exists():
+                        self._neural_model_path = str(p)
+                        break
+
+            if self._neural_model_path:
+                import torch
+
+                ckpt = torch.load(self._neural_model_path, map_location="cpu")
+                if "encoder" in ckpt:
+                    self._neural_model.encoder.load_state_dict(ckpt["encoder"])
+                if "nli_head" in ckpt:
+                    self._neural_model.nli_head.load_state_dict(
+                        ckpt["nli_head"]
+                    )
+                if "sentiment_head" in ckpt:
+                    self._neural_model.sentiment_head.load_state_dict(
+                        ckpt["sentiment_head"]
+                    )
+
+        return self._neural_model
+
+    def bind_neural_model(self, model: object, model_path: Optional[str] = None) -> None:
+        """외부에서 신경망 모델을 주입한다.
+
+        Args:
+            model: HybridRuleNeuralModel 인스턴스
+            model_path: 가중치 파일 경로 (메타 정보용)
+        """
+        with self._lock:
+            self._neural_model = model
+            self._neural_model_path = model_path
+
     # ------------------------------------------------------------------
     # 기존 코드베이스 연동 주입
     # ------------------------------------------------------------------
@@ -330,9 +414,41 @@ class BrainOrchestrator:
                 verification = self.reasoner.verify_hypothesis(hypothesis, premises)
                 context.results["hypothesis_verification"] = verification.to_dict()
 
-            # 3단계: 메타인지 평가
-            confidence = (
+            # 2.5단계: 신경망 추론 (인코더 + NLI/감성 헤드)
+            neural_result = None
+            try:
+                model = self.neural_model
+                model.eval()
+                import torch as _torch
+
+                with _torch.no_grad():
+                    ids = _torch.tensor(
+                        [simple_tokenize_for_model(problem_text, config.vocab_size)],
+                        dtype=_torch.long,
+                    )
+                    mask = _torch.tensor([[1] * ids.size(1)], dtype=_torch.long)
+                    output = model(ids, mask, texts=[problem_text], langs=[lang])
+                    neural_result = {
+                        "nli_logits": output["nli_logits"].tolist()[0],
+                        "sentiment_logits": output["sentiment_logits"].tolist()[0],
+                        "confidence": float(output["confidence"].item()),
+                    }
+                    context.results["neural_inference"] = neural_result
+            except Exception as exc:  # pragma: no cover - 방어 코드
+                context.results["neural_inference_error"] = str(exc)
+
+            # 신경망 신뢰도를 메타인지 신뢰도에 보정 (가중 평균)
+            neural_confidence = (
+                neural_result["confidence"] if neural_result else 0.0
+            )
+            base_confidence = (
                 cycle_result.final_confidence if cycle_result else 0.7
+            )
+            # 신경망 신뢰도가 있으면 30% 반영, 없으면 기존 값 사용
+            confidence = (
+                0.7 * base_confidence + 0.3 * neural_confidence
+                if neural_result
+                else base_confidence
             )
             evidence = [r.cause for r in causal_relations] if causal_relations else []
             assessment = self.metacognition.assess(
@@ -509,6 +625,10 @@ class BrainOrchestrator:
             str: 생성된 피드백 ID
         """
         with self._lock:
+            # 피드백 → 온라인 러너 콜백 연결 (최초 1회)
+            if self.human_feedback.on_feedback_callback is None:
+                self.human_feedback.on_feedback_callback = self._on_human_feedback
+
             return self.human_feedback.submit_feedback(
                 output_id=output_id,
                 rating=rating,
@@ -519,6 +639,37 @@ class BrainOrchestrator:
                 correction=correction,
                 context=context,
             )
+
+    def _on_human_feedback(
+        self,
+        feedback_id: str,
+        rating: float,
+        accuracy_rating: Optional[float],
+        usefulness_rating: Optional[float],
+        context: Optional[str],
+    ) -> None:
+        """
+        인간 피드백이 제출될 때 호출되는 콜백.
+        온라인 러너에 보상을 기록하고, 신경망 재학습 필요 여부를 확인한다.
+        """
+        # 평점을 0~1 범위의 보상으로 변환
+        reward = max(0.0, min(1.0, (rating - 1.0) / 4.0))
+
+        # 정확도 평점이 있으면 가중 반영
+        if accuracy_rating is not None:
+            reward = 0.6 * reward + 0.4 * max(0.0, min(1.0, (accuracy_rating - 1.0) / 4.0))
+
+        # 온라인 러너에 보상 기록
+        self.online_learner.update_with_reward(
+            parameter_name="confidence_threshold",
+            reward=reward,
+            context=context or f"feedback:{feedback_id}",
+        )
+
+        # 신경망 재학습 필요 여부 확인
+        signal = self.online_learner.get_neural_adaptation_signal()
+        if signal["should_retrain"]:
+            self._neural_retrain_needed = True
 
     # ------------------------------------------------------------------
     # 외부 도구 연동

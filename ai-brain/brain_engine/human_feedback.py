@@ -142,6 +142,9 @@ class HumanFeedbackSystem:
         self._total_feedback = 0
         self._average_rating = 0.0
 
+        # 피드백 제출 시 호출될 콜백 (온라인 러너 연동용)
+        self.on_feedback_callback: Optional[callable] = None
+
     # ------------------------------------------------------------------
     # 피드백 수집
     # ------------------------------------------------------------------
@@ -210,6 +213,19 @@ class HumanFeedbackSystem:
 
             # 보상 모델 업데이트
             self._update_reward_model_from_feedback(entry)
+
+            # 콜백 호출 (온라인 러너 연동)
+            if self.on_feedback_callback is not None:
+                try:
+                    self.on_feedback_callback(
+                        feedback_id=feedback_id,
+                        rating=entry.rating,
+                        accuracy_rating=entry.accuracy_rating,
+                        usefulness_rating=entry.usefulness_rating,
+                        context=entry.context,
+                    )
+                except Exception:  # pragma: no cover - 콜백 실패는 파이프라인에 영향 없음
+                    pass
 
             return feedback_id
 

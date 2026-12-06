@@ -113,6 +113,7 @@ def config_loader():
         json.dump(config, f, ensure_ascii=False)
         path = f.name
     loader = ConfigLoader(config_path=path, auto_reload=False)
+    loader.config_data = config  # 테스트 전용: 설정 딕셔너리 노출
     yield loader
     os.unlink(path)
 
@@ -238,7 +239,7 @@ def test_verify_negation(config_loader):
 def test_verify_cross_variable_consistency(config_loader):
     """같은 값이 두 변수에 추출되면 둘 다 신뢰도 하향."""
     # var_format_patterns를 .*로 설정해 모든 값이 형식 검증을 통과하도록
-    config = dict(config_loader._config)
+    config = dict(config_loader.config_data)
     config["static_verifier"]["var_format_patterns"] = {
         "장소": [".*"],
         "행위자": [".*"],

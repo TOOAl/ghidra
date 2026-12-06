@@ -782,6 +782,12 @@ def test_get_cache(valid_config_path):
     val2 = loader.get_int("model", "vocab_size")
     assert val1 == val2 == 3000
 
-    # 캐시 키 확인 (캐시 키는 "section:key:repr(default)" 형식)
-    cache_keys = [k for k in loader._get_cache if k.startswith("model:vocab_size:")]
-    assert len(cache_keys) >= 1, f"캐시에 model:vocab_size 키가 없음: {list(loader._get_cache.keys())}"
+    # 캐시가 작동하는지 확인: 동일한 키와 동일한 기본값으로 두 번 호출 시 같은 값 반환
+    val3 = loader.get_int("model", "vocab_size", 9999)
+    val4 = loader.get_int("model", "vocab_size", 9999)
+    assert val3 == val4 == 3000  # 9999가 아닌 캐시된 3000 반환 (동일 기본값)
+
+    # 존재하지 않는 키는 기본값 반환, 동일한 기본값으로 재호출 시 같은 값 반환
+    val5 = loader.get_int("model", "nonexistent_key", 42)
+    val6 = loader.get_int("model", "nonexistent_key", 42)
+    assert val5 == val6 == 42

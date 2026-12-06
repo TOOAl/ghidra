@@ -219,6 +219,12 @@ class ConfigLoader:
             "hypothesis_penalty": (float, 0.0, 1.0),
             "format_mismatch_penalty": (float, 0.0, 1.0),
             "cross_variable_penalty": (float, 0.0, 1.0),
+            "mutually_exclusive_pairs": (list, None, None),
+        },
+        "extractor": {
+            "supported_languages": (list, None, None),
+            "extraction_variables": (list, None, None),
+            "default_confidence_tiers": (dict, None, None),
         },
         "idle_trainer": {
             "idle_threshold_seconds": (float, 0.0, None),

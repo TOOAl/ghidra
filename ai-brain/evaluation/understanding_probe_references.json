@@ -1,0 +1,10 @@
+{
+  "U01":{"scope":"throughout","review":"pending_user","origin":"assistant_draft","rationale":"직전까지 내내라는 명시 표현. 실제 일정의 진실성은 별도."},
+  "U02":{"scope":"some","review":"pending_user","origin":"assistant_draft","rationale":"하나 이상의 시간대 존재. 나머지 시간이 불가능하다는 뜻은 아님."},
+  "U03":{"scope":"throughout","review":"pending_user","origin":"assistant_draft","rationale":"어느 때라도 가능이라는 전칭 의미를 후보 해석으로 제시. 원문 경계는 정오 포함·오후3시 제외."},
+  "U04":{"scope":"some","review":"pending_user","origin":"assistant_draft","rationale":"적어도 한 번이라는 존재 의미. 사이의 정확한 경계는 이 범위라벨만으로 판정하지 않음."},
+  "U05":{"scope":"unknown","review":"pending_user","origin":"assistant_draft","rationale":"구간 내내인지 가능한 시간대의 존재인지 명시되지 않음."},
+  "U06":{"scope":"unknown","review":"pending_user","origin":"assistant_draft","rationale":"전칭과 예외가 충돌해 단일 가용성 단정 보류. 예외 우선 해석도 검토할 수 있어 현재는 안전한 보류 후보라벨이지 유일 정답 아님."},
+  "U07":{"scope":"throughout","review":"pending_user","origin":"assistant_draft","rationale":"본문은 모호하나 같은 화자의 명시 추가문맥이 전체구간 의미로 해소함."},
+  "U08":{"scope":"some","review":"pending_user","origin":"assistant_draft","rationale":"U07과 같은 본문이나 명시 추가문맥이 존재 의미로 해소함. 단순 내내 키워드 존재로 전칭 판정하면 안 됨."}
+}

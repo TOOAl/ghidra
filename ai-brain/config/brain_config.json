@@ -1,0 +1,369 @@
+{
+  "_comment": "두뇌 시스템 외부 설정 파일. 모든 하드코딩된 임계값, 키워드, 패턴을 여기에 정의합니다.",
+  "version": "1.0.0",
+  "last_updated": "2026-11-08",
+
+  "model": {
+    "vocab_size": 3000,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2,
+    "d_ff": 256,
+    "max_len": 128,
+    "dropout": 0.1,
+    "num_vars": 7,
+    "variable_names": ["시간", "장소", "행위자", "목적", "수단", "조건", "결과"],
+    "bio_classes": 3,
+    "bio_loss_weight": 0.5,
+    "confidence_head_weight": 0.3,
+    "cross_calibration_weight": 0.3,
+    "checkpoint_version": "1.0.0",
+    "rule_conf_thresh": 0.45,
+    "entity_threshold": 0.5,
+    "abstract_threshold": 0.5,
+    "kb_conf_thresh": 0.3,
+    "similarity_threshold": 0.75,
+    "centroid_sim_threshold": 0.3,
+    "use_compact_index": false
+  },
+
+  "static_verifier": {
+    "enabled": true,
+    "min_confidence_threshold": 0.3,
+    "negation_penalty": 0.3,
+    "hypothesis_penalty": 0.5,
+    "format_mismatch_penalty": 0.4,
+    "cross_variable_penalty": 0.5,
+    "mutually_exclusive_pairs": [
+      ["장소", "행위자"],
+      ["시간", "장소"],
+      ["수단", "행위자"]
+    ],
+    "var_format_patterns": {
+      "시간": [
+        "오늘|내일|어제|모레|이번 주말|지난 주|다음 주|지난주",
+        "오전|오후|저녁|새벽|자정|정오",
+        "월요일|화요일|수요일|목요일|금요일|토요일|일요일",
+        "\\d+시|\\d+분|\\d+초",
+        "today|tomorrow|yesterday|morning|afternoon|evening|night|midnight",
+        "monday|tuesday|wednesday|thursday|friday|saturday|sunday",
+        "今天|明天|昨天|上午|下午|晚上|午夜|凌晨",
+        "今日|明日|昨日|午前|午後|夕方|真夜中|夜明け"
+      ],
+      "장소": [
+        "학교|도서관|회사|시장|병원|카페|공원|스타디움|극장|집|사무실|식당|백화점",
+        "버스 정류장|지하철 역|기차역|공항|공항 터미널|대학교|중학교|초등학교",
+        "school|library|office|market|hospital|cafe|park|stadium|theater|home|restaurant",
+        "bus stop|subway station|train station|airport|university|department store",
+        "学校|図書館|会社|病院|カフェ|公園|スタジアム|劇場|家|オフィス|レストラン|駅",
+        "버스정류장|지하철역|기차역|공항터미널",
+        "学校|图书馆|公司|市场|医院|咖啡馆|公园|体育场|剧院|家|办公室|餐厅|车站|大学|中学|小学"
+      ],
+      "행위자": [
+        "선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관|간호사|현우|지민|민수|소연|현우|다은|태호|지우|서연",
+        "선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관|간호사|아빠|엄마",
+        "teacher|doctor|police|student|child|parent|friend|chef|actor|firefighter|nurse|dad|mom",
+        "先生|医者|警察|学生|子供|両親|友達|料理人|俳優|消防士|看護師|パパ|ママ",
+        "선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관|간호사|아빠|엄마",
+        "老师|医生|警察|学生|孩子|父母|朋友|厨师|演员|消防员|护士|爸爸|妈妈"
+      ],
+      "수단": [
+        "도보|택시|버스|기차|지하철|자전거|자동차|오토바이|컴퓨터|장비|도구|책|약|전화|운동기구",
+        "대중교통|사설 차량|전기 자전거",
+        "walk|taxi|bus|train|subway|bicycle|car|motorcycle|computer|equipment|tool|book|medicine|phone",
+        "public transportation|private car|electric bicycle",
+        "徒歩|タクシー|バス|電車|地下鉄|自転車|車|オートバイ|コンピュータ|設備|道具|本|薬|電話|運動器具",
+        "公共交通機関|自家用車|電動自転車",
+        "도보|택시|버스|기차|지하철|자전거|자동차|오토바이|컴퓨터|장비|도구|책|약|전화|운동기구",
+        "步行|出租车|公交车|火车|地铁|自行车|汽车|摩托车|电脑|设备|工具|书|药|电话|运动器材",
+        "公共交通|私家车|电动自行车"
+      ],
+      "목적": [
+        "공부|운동|휴식|치료|만남|여행|공연|교육|독서|식사|쇼핑|요리|경기",
+        "rest|exercise|study|treatment|meeting|performance|education|reading|meal|shopping|cooking|game",
+        "勉強|運動|休憩|治療|会合|旅行|公演|教育|読書|食事|買い物|料理|試合",
+        "学习|运动|休息|治疗|会面|旅行|表演|教育|阅读|饮食|购物|烹饪|比赛"
+      ],
+      "조건": [
+        "만약|이면|는 경우|라면|명절|생일|기념일|휴일|바쁜 날|추운 날|더운 날|비 오는 날",
+        "if|holiday|birthday|anniversary|busy day|cold day|hot day|rainy day",
+        "もし|場合|祝日|誕生日|周年記念|忙しい日|寒い日|暑い日|雨の日",
+        "如果|情况|节日|生日|周年纪念|忙碌的一天|寒冷的一天|炎热的一天|雨天"
+      ],
+      "결과": [
+        "성공했다|포기했다|끝났다|실패했다|마쳤다|제출했다|발표했다|완료했다",
+        "succeeded|gave up|finished|failed|completed|submitted|presented",
+        "成功|断念|完了|失敗|終了|提出|発表",
+        "成功|放弃|完成|失败|结束|提交|演讲"
+      ]
+    },
+    "negation_patterns": {
+      "ko": ["아니|안 |않 |못 |거짓|아님|없다| 없는|되지|않았다|않아|안가요|안 해요|않아요|못 가요|못 해요"],
+      "en": ["\\bnot\\b|\\bno\\b|\\bnever\\b|\\bnone\\b|\\bneither\\b|\\bnor\\b|\\bfalse\\b|\\bwithout\\b"],
+      "zh": ["不|没|没有|非|否|无|莫|别|未"],
+      "ja": ["ない|無い|否定|不|なく|無し|偽"],
+      "ru": ["не|нет|никогда|неть|ложь|без"]
+    },
+    "hypothesis_patterns": {
+      "ko": ["아마|아마도|아닐 수도|추정|가정|혹시"],
+      "en": ["\\bmaybe\\b|\\bperhaps\\b|\\bpossibly\\b|\\bmight\\b|\\bcould\\b|\\bsuppose\\b|\\bassume\\b|\\blikely\\b"],
+      "zh": ["也许|可能|大概|可能是|假设|估计|或许"],
+      "ja": ["たぶん|おそらく|かもしれない|推測|仮定|おそらく"],
+      "ru": ["возможно|может быть|наверное|допустим|предположим"]
+    }
+  },
+
+  "extractor": {
+    "supported_languages": ["ko", "en", "zh", "ja", "ru"],
+    "extraction_variables": ["시간", "장소", "행위자", "목적", "수단", "조건", "결과"],
+    "default_confidence_tiers": {
+      "keyword_with_particle": 0.90,
+      "keyword_with_general_particle": 0.85,
+      "keyword_single_word_boundary": 0.80,
+      "phrase_keyword": 0.92,
+      "phrase_keyword_location": 0.95,
+      "regex_pattern": 0.75
+    },
+    "lang_key_map": {
+      "ko": { "시간": "시간", "장소": "장소", "행위자": "행위자", "목적": "목적", "수단": "수단", "조건": "조건", "결과": "결과" },
+      "en": { "시간": "시간", "장소": "장소", "행위자": "행위자", "목적": "목적", "수단": "수단", "조건": "조건", "결과": "결과" },
+      "zh": { "시간": "시간", "장소": "장소", "행위자": "행위자", "목적": "목적", "수단": "수단", "조건": "조건", "결과": "결과" },
+      "ja": { "시간": "시간", "장소": "장소", "행위자": "행위자", "목적": "목적", "수단": "수단", "조건": "조건", "결과": "결과" },
+      "ru": { "시간": "시간", "장소": "장소", "행위자": "행위자", "목적": "목적", "수단": "수단", "조건": "조건", "결과": "결과" }
+    },
+    "keywords": {
+      "ko": {
+        "시간": ["오늘", "새벽", "어제", "자정", "이번 주말", "내일", "지난 주", "오전", "저녁", "오후", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"],
+        "장소": ["시장", "영화관", "회사", "도서관", "스타디움", "실험실", "학교", "카페", "집", "백화점", "사무실", "공원", "식당", "극장", "병원", "버스 정류장", "지하철 역"],
+        "행위자": ["소방관", "소연", "부모님", "아이", "현우", "선생님", "아빠", "민수", "영희", "학생", "엄마", "지민이", "의사", "친구", "경찰", "간호사", "요리사", "배우"],
+        "목적": ["휴식", "운동", "공부", "치료", "만남", "공연", "교육", "여행", "독서", "식사", "구조", "도움", "보호", "쇼핑", "요리", "경기"],
+        "수단": ["도보", "택시", "컴퓨터", "오토바이", "버스", "기차", "장비", "자동차", "도구", "자전거", "지하철"],
+        "조건": ["바쁜 날", "명절", "생일", "기념일", "추운 날", "더운 날", "비 오는 날", "휴일", "만약", "이면", "는 경우", "라면"],
+        "결과": ["성공했다", "포기했다", "끝냈다", "실패했다", "마쳤다", "제출했다", "발표했다", "완료했다"]
+      },
+      "en": {
+        "시간": ["last week", "yesterday", "this morning", "this afternoon", "tomorrow", "today", "midnight", "tonight", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "hour", "minute", "second"],
+        "장소": ["market", "cinema", "office", "library", "stadium", "laboratory", "school", "cafe", "home", "department store", "office", "park", "restaurant", "theater", "hospital", "bus stop", "subway station"],
+        "행위자": ["firefighter", "so-yeon", "parents", "child", "hyun-woo", "teacher", "dad", "min-su", "young-hee", "student", "mom", "ji-min", "doctor", "friend", "police", "nurse", "chef", "actor"],
+        "목적": ["rest", "exercise", "study", "treatment", "meeting", "performance", "education", "travel", "reading", "meal", "rescue", "help", "protection", "shopping", "cooking", "game"],
+        "수단": ["walk", "taxi", "computer", "motorcycle", "bus", "train", "equipment", "car", "tool", "bicycle", "subway"],
+        "조건": ["busy day", "holiday", "birthday", "anniversary", "cold day", "hot day", "rainy day", "holiday", "if", "if case", "in case", "if"],
+        "결과": ["succeeded", "gave up", "finished", "failed", "completed", "submitted", "presented", "completed"]
+      },
+      "zh": {
+        "시간": ["今天", "凌晨", "昨天", "午夜", "这个周末", "明天", "上周", "上午", "저녁", "下午", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日", "小时", "分钟"],
+        "장소": ["学校", "图书馆", "公司", "市场", "医院", "咖啡馆", "공원", "体育场", "实验室", "剧院", "家", "办公室", "餐厅", "电影院", "公交车站", "지하철 역"],
+        "행위자": ["老师", "医生", "警察", "学生", "孩子", "父母", "朋友", "厨师", "演员", "消防员"],
+        "목적": ["学习", "运动", "休息", "治疗", "会면", "旅行", "表演", "教育", "阅读", "饮食", "购物", "烹饪", "比赛"],
+        "수단": ["步行", "出租车", "公交车", "火车", "지하철", "自行车", "汽车", "摩托车", "电脑", "设备", "工具"],
+        "조건": ["如果", "情况", "节日", "生日", "周年纪念", "忙碌的一天", "寒冷의一天", "炎热의一天", "雨天"],
+        "결과": ["成功", "放弃", "完成", "失败", "结束", "提交", "演讲"]
+      },
+      "ja": {
+        "시간": ["今日", "明日", "昨日", "今週末", "先週", "午前", "午後", "夕方", "真夜中", "夜明け", "時", "분"],
+        "장소": ["学校", "図書館", "会社", "시장", "병원", "카페", "공원", "스타디움", "실험실", "극장", "집", "오피스", "식당", "영화관", "버스 정류장", "지하철 역"],
+        "행위자": ["先生", "医者", "警察", "학생", "아이", "両親", "친구", "料理人", "俳優", "消防士"],
+        "목적": ["勉強", "운동", "휴식", "치료", "会합", "여행", "공연", "교육", "독서", "식사", "쇼핑", "요리", "경기"],
+        "수단": ["徒歩", "택시", "버스", "전차", "지하철", "자전거", "차", "오토바이", "컴퓨터", "설비", "도구"],
+        "조건": ["もし", "경우", "축일", "생일", "기념일", "바쁜 날", "추운 날", "더운 날", "비 오는 날"],
+        "결과": ["成功", "단념", "완료", "실패", "종료", "제출", "발표"]
+      },
+      "ru": {
+        "시간": ["сегодня", "завтра", "вчера", "эти выходные", "прошлую неделю", "утро", "день", "저녁", "полночь", "рассвет", "час", "минута", "секунда"],
+        "장소": ["школа", "библиотека", "офис", "рынок", "больница", "кафе", "공원", "стадион", "лаборатория", "театр", "집", "레스토랑", "상점", "영화관", "스타디움", "버스 정류장", "지하철 역"],
+        "행위자": ["учитель", "врач", "полиция", "학생", "ребенок", "родители", "친구", "повар", "актер", "пожарный", "мама", "папа", "медсестра"],
+        "목적": ["отдых", "упражнения", "공부", "치료", "만남", "представление", "образование", "путешествие", "чтение", "식사", "покупки", "готовка", "игра"],
+        "수단": ["пешком", "так시", "버스", "поезд", "метро", "велосипед", "машина", "모터사이클", "компьютер", "оборудование", "инструмент"],
+        "조건": ["если", "в случае", "праздник", "день рождения", "годовщина", "занятый день", "холодный день", "жаркий день", "дождливый день"],
+        "결과": ["успех", "отказ", "завершение", "неудача", "завершил", "подал", "презентация"]
+      }
+    },
+    "patterns": {
+      "ko": {
+        "시간": ["오늘|내일|어제|이번 주말|지난 주|오전|오후|저녁|자정|새벽"],
+        "장소": ["학교|도서관|회사|시장|병원|카페|공원|스타디움|실험실|극장"],
+        "행위자": ["소방관|선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우"],
+        "목적": ["공부|운동|휴식|치료|만남|여행|공연|교육|독서|식사|쇼핑|요리|경기"],
+        "수단": ["도보|택시|버스|기차|지하철|자전거|자동차|오토바이|컴퓨터|장비|도구"],
+        "조건": ["만약|이면|는 경우|라면|명절|생일|기념일|휴일|바쁜 날|추운 날|더운 날|비 오는 날"],
+        "결과": ["성공했다|포기했다|끝났다|실패했다|마쳤다|제출했다|발표했다|완료했다"]
+      },
+      "en": {
+        "시간": ["today|tomorrow|yesterday|this morning|this afternoon|tonight|midnight"],
+        "장소": ["school|library|office|market|hospital|cafe|park|stadium|theater"],
+        "행위자": ["teacher|doctor|police|student|child|parent|friend|chef|actor|firefighter"],
+        "목적": ["study|exercise|rest|treatment|meeting|travel|performance|education|reading|meal|shopping|cooking|game"],
+        "수단": ["walk|taxi|bus|train|subway|bicycle|car|motorcycle|computer|equipment|tool"],
+        "조건": ["if|holiday|birthday|anniversary|busy day|cold day|hot day|rainy day"],
+        "결과": ["succeeded|gave up|finished|failed|completed|submitted|presented"]
+      },
+      "zh": {
+        "시간": ["今天|明天|昨天|这个周末|上周|上午|저녁|밤|하루|아침|오전|오후|저녁|밤|하루|분|초"],
+        "장소": ["학교|도서관|회사|시장|병원|카페|공원|스타디움|실험실|극장|집|오피스|식당|영화관|버스 정류장|지하철 역"],
+        "행위자": ["선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관"],
+        "목적": ["공부|운동|휴식|치료|만남|여행|공연|교육|독서|식사|쇼핑|요리|경기"],
+        "수단": ["도보|택시|공공교통|전차|지하철|자전거|차|오토바이|컴퓨터|설비|도구"],
+        "조건": ["만약|경우|축일|생일|기념일|바쁜 날|추운 날|더운 날|비 오는 날"],
+        "결과": ["성공|단념|완료|실패|종료|제출|발표"]
+      },
+      "ja": {
+        "시간": ["今日|明日|昨日|今週末|先週|午前|午後|夕方|真夜中|夜明け|時|분"],
+        "장소": ["학교|도서관|회사|시장|병원|카페|공원|스타디움|실험실|극장|집|오피스|식당|영화관|버스 정류장|지하철 역"],
+        "행위자": ["선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관"],
+        "목적": ["공부|운동|휴식|치료|만남|여행|공연|교육|독서|식사|쇼핑|요리|경기"],
+        "수단": ["도보|택시|버스|전차|지하철|자전거|차|오토바이|컴퓨터|설비|도구"],
+        "조건": ["만약|경우|축일|생일|기념일|바쁜 날|추운 날|더운 날|비 오는 날"],
+        "결과": ["성공|단념|완료|실패|종료|제출|발표"]
+      },
+      "ru": {
+        "시간": ["сегодня|завтра|вчера|эти выходные|прошлую неделю|утро|день|вечер|полночь|рассвет|час|минута|секунда"],
+        "장소": ["школа|библиотека|офис|рынок|больница|кафе|공원|стадион|лаборатория|театр|집|레스토랑|상점|영화관|스타디움|버스 정류장|지하철 역"],
+        "행위자": ["учитель|врач|полиция|학생|ребенок|родители|친구|повар|актер|пожарный|мама|папа|медсестра"],
+        "목적": ["отдых|упражнения|공부|치료|만남|представление|образование|путешествие|чтение|식사|покупки|готовка|игра"],
+        "수단": ["пешком|так시|버스|поезд|метро|велосипед|машина|모터사이클|компьютер|оборудование|инструмент"],
+        "조건": ["если|в случае|праздник|день рождения|годовщина|занятый день|холодный день|жаркий день|дождливый день"],
+        "결과": ["успех|отказ|завершение|неудача|завершил|подал|презентация"]
+      }
+    },
+    "particles": {
+      "ko": {
+        "location": ["에서", "에", "로", "으로", "까지", "에서부터"],
+        "subject": ["가", "이", "은", "는"],
+        "object": ["을", "를"],
+        "instrument": ["로", "으로", "갖고", "써서"]
+      },
+      "ja": {
+        "location": ["で", "에", "へ", "에서부터", "까지"],
+        "subject": ["가", "이", "은", "는"],
+        "object": ["을", "를"],
+        "instrument": ["で", "을 사용해", "를 사용해"]
+      },
+      "zh": {
+        "location": ["在", "于", "往", "到", "去"],
+        "subject": ["是", "的"],
+        "object": ["把", "被"],
+        "instrument": ["用", "乘"]
+      },
+      "en": {
+        "location": ["at", "in", "on", "to", "from"],
+        "subject": ["is", "are", "was", "were"],
+        "object": ["the", "a", "an"],
+        "instrument": ["with", "by", "using"]
+      },
+      "ru": {
+        "location": ["в", "на", "из", "к"],
+        "subject": ["это", "я", "ты"],
+        "object": ["его", "её"],
+        "instrument": ["с", "при"]
+      }
+    },
+    "phrase_keywords": {
+      "ko": {
+        "장소": ["버스 정류장", "지하철 역", "공항 터미널", "기차역", "대학교", "중학교", "초등학교", "백화점", "대형 마트"],
+        "수단": ["대중교통", "사설 차량", "전기 자전거"]
+      },
+      "en": {
+        "장소": ["bus stop", "subway station", "airport terminal", "train station", "university", "department store"],
+        "수단": ["public transportation", "private car", "electric bicycle"]
+      },
+      "zh": {
+        "장소": ["공교차로|버스 정류장", "지하철 역", "공항 터미널", "기차역", "대학교", "중학교", "초등학교", "백화점", "대형 마트"],
+        "수단": ["공공교통", "사설 차량", "전기 자전거"]
+      },
+      "ja": {
+        "장소": ["버스 정류장", "지하철 역", "공항 터미널", "기차역", "대학교", "중학교", "초등학교", "백화점"],
+        "수단": ["공공교통", "사설 차량", "전기 자전거"]
+      },
+      "ru": {
+        "장소": ["автобусная остановка", "станция метро", "аэропорт", "ж/д станция", "университет"],
+        "수단": ["общественный транспорт", "личный автомобиль"]
+      }
+    }
+  },
+
+  "idle_trainer": {
+    "idle_threshold_seconds": 30.0,
+    "check_interval_seconds": 5.0,
+    "max_training_duration_seconds": 60.0,
+    "enable_pattern_retraining": true,
+    "enable_rlvr_optimization": true,
+    "enable_verifier_improvement": true,
+    "enable_memory_consolidation": true,
+    "consolidation_threshold": 0.5,
+    "forgetting_threshold": 0.05,
+    "strengthen_factor": 1.1,
+    "weaken_factor": 0.9
+  },
+
+  "curiosity": {
+    "max_buffer_size": 1000,
+    "curiosity_threshold": 0.6,
+    "novelty_weight": 0.4,
+    "uncertainty_weight": 0.4,
+    "gain_weight": 0.2
+  },
+
+  "cognitive_cycle": {
+    "default_lang": "ko",
+    "stage_confidence_defaults": {
+      "문제 인식": 0.9,
+      "해결 방법 분석": 0.3,
+      "프로세스 설계": 0.85,
+      "데이터 수집": 0.8,
+      "분석": 0.8,
+      "모순 분석": 0.7,
+      "모순 해결": 1.0,
+      "결과 분석": 0.3
+    },
+    "meta_confidence_weights": {
+      "avg_confidence": 0.35,
+      "consistency": 0.25,
+      "late_stage_strength": 0.25,
+      "monotonicity": 0.15
+    }
+  },
+
+  "mood": {
+    "default_focus": 0.7,
+    "default_fatigue": 0.3,
+    "default_curiosity": 0.6,
+    "default_stability": 0.7,
+    "inference_success": {
+      "focus_bonus": 0.05,
+      "fatigue_penalty": 0.02,
+      "curiosity_bonus": 0.02,
+      "stability_bonus": 0.01
+    },
+    "inference_failure": {
+      "focus_penalty": 0.08,
+      "fatigue_penalty": 0.05,
+      "curiosity_penalty": 0.02,
+      "stability_penalty": 0.03
+    },
+    "idle_rest": {
+      "fatigue_reduction": 0.15,
+      "stability_recovery": 0.1,
+      "focus_recovery": 0.05
+    },
+    "background_training": {
+      "fatigue_increase": 0.03,
+      "focus_bonus_per_pattern": 0.01,
+      "curiosity_bonus_per_forgotten": 0.005
+    },
+    "inference_bonus": {
+      "focus_weight": 0.3,
+      "focus_center": 0.5,
+      "fatigue_weight": 0.4,
+      "fatigue_center": 0.3,
+      "min": 0.5,
+      "max": 1.5
+    },
+    "learning_rate_modifier": {
+      "fatigue_weight": 0.3,
+      "curiosity_weight": 0.2,
+      "curiosity_center": 0.5,
+      "min": 0.5,
+      "max": 1.5
+    }
+  }
+}

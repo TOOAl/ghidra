@@ -1,0 +1,65 @@
+{
+  "status": "assistant_source_rechecked_not_independently_semantically_approved",
+  "item": "2026_korean_odd_common_1",
+  "purpose": "study_only",
+  "model_inference": false,
+  "weight_updates": 0,
+  "answer_already_seen": true,
+  "choice": "3",
+  "sources": {
+    "passage": {
+      "path": "ai-brain/state/external_exams/2026/korean_first_page_plain.txt",
+      "sha256": "3251bc587080fa7de71a75779287a3a456a3a257ccb12b5a1829a03da0aa8d76",
+      "verbatim_spans": [
+        {
+          "quote": "단순 관점에 따르면 해독 발달에는 글자와 글자 소리에 대한 \n학습이 필수적이므로 글 읽기 경험과 말소리 듣기 경험이 모두 \n필요하다.",
+          "start_character": 367,
+          "end_character_exclusive": 441
+        },
+        {
+          "quote": "③ 단순 관점에 따르면 독해 능력이 발달되기 위해서는 말소리 \n듣기 경험에 앞서 독서 경험이 필요하다.",
+          "start_character": 1228,
+          "end_character_exclusive": 1285
+        }
+      ]
+    },
+    "explanation": {
+      "path": "ai-brain/state/external_exams/2026/supplement/2026학년도 수능_국어(화작) 정답,해설.txt",
+      "sha256": "e50e2e617f5e8b6cf06c73e24c13facfc89bad10073734d992ff477a7d77c88b",
+      "verbatim_spans": [
+        {
+          "quote": "그러므로 독서 경험이 말소리 듣기 경험",
+          "start_character": 628,
+          "end_character_exclusive": 649
+        },
+        {
+          "quote": "정답 ③",
+          "start_character": 667,
+          "end_character_exclusive": 671
+        }
+      ]
+    }
+  },
+  "question_polarity": "내용과 일치하지 않는 보기 선택",
+  "claim_under_review": "독해 발달에 독서 경험이 말소리 듣기 경험보다 먼저 필요하다는 선후 제약",
+  "supported": "지문은 해독 발달에 두 경험 모두가 필요하다고 설명한다.",
+  "unsupported_addition": "두 경험 사이의 특정 시간적 선후를 필요조건으로 추가한다.",
+  "scope_cautions": [
+    "해독 발달과 독해 능력 발달은 같은 개념이 아니다. 선택지는 독해를, 직접 인용한 필요조건은 해독을 다룬다. 해독이 독해를 구성한다는 문맥과 함께 읽되 단어를 바꿔 인용하지 않는다.",
+    "독서가 먼저라는 지문상 근거 부족을 듣기가 반드시 먼저라는 주장으로 바꾸지 않는다.",
+    "불일치 선택지라는 평가와 모든 가능한 세계에서의 논리적 모순은 구별한다."
+  ],
+  "countermodel": "두 경험이 함께 누적된 뒤 해독이 발달하는 가상 경우는 둘 다 필요라는 조건과 양립하면서 독서가 반드시 먼저라는 제약을 만족하지 않을 수 있다. 지문에 실제 관찰된 사례가 아닌 논리 검토용 가정이다.",
+  "explanation_comparison": "제공 해설의 ③ 및 선후 추가 지적과 일치. 해설의 독립적 권위/최종 정정 여부는 미인증.",
+  "learning_candidate": "공동 필요조건에서 시간적 선후를 추가하지 않기",
+  "transfer_design_not_executed": [
+    "다른 어휘와 문맥의 공동필요 조건에서 선후 미정 구별",
+    "반대로 선후가 명시된 문맥에서는 그 조건을 누락하지 않기",
+    "둘 다 필요와 어느 하나면 충분의 구별"
+  ],
+  "limitations": [
+    "자체 검토와 해설 대조이지 독립 의미 검증 아님",
+    "모델의 실제 오류가 아닌 학습 후보",
+    "출처 문자열 및 해시 검증은 해석의 타당성을 보증하지 않음"
+  ]
+}

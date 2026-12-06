@@ -67,3 +67,6 @@ skip 해요. "무엇이든 craft" 가 아니라 "검증 가능한 만큼만 craf
 - [[🌀 곱셈·나눗셈 자가복제 — craft 가 magic reciprocal 과 절삭 나눗셈을 배우다 (Stage N4)]]
 - [[자가 복제 공작 루프 — craft-anything 두뇌 판 (clean-room)]]
 - [[자가 종합 감사 — 4기준 기계 재감사와 부채 원장 (audit_brain)]]
+- [[불변식 게이트와 변이 테스트 — 게이트가 그린인데 결함이 있던 이유 (audit automation)]]
+- [[자가 치유 끈기 원장 — kill -9 를 견디는 퀘스트 기억 (quest_ledger)]]
+- [[증거 사슬 다홉 추론 — 인용되거나 침묵하거나 (chain_reasoner)]]

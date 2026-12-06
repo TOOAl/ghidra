@@ -1,0 +1,78 @@
+{
+  "version": "v4.5.4",
+  "date": "2026-11-22",
+  "dataset": "TREK test.json (CC BY 4.0)",
+  "total_records": 354,
+  "unique_documents": 353,
+  "processing_time_seconds": 87.16,
+  "avg_time_per_doc_ms": 246.9,
+  "results": {
+    "total_ekg_nodes": 14180,
+    "total_ekg_edges": 209379,
+    "total_time_relations_etc": 101127,
+    "total_causal_relations_ecc": 101114,
+    "time_relation_types": {
+      "before": 93040,
+      "overlap": 7362,
+      "unknown": 725
+    },
+    "causal_relation_confidence": {
+      "high": 85658,
+      "medium": 15456
+    },
+    "confidence_distribution": {
+      "high": 346,
+      "medium": 6,
+      "low": 1
+    },
+    "context_expression": {
+      "avg_score": 9.83,
+      "min_score": 5.80,
+      "max_score": 10.00,
+      "docs_score_ge_6": 352,
+      "docs_score_ge_8": 348,
+      "docs_total": 353
+    }
+  },
+  "comparison_v453": {
+    "time_relations": "2,580 -> 101,127",
+    "causal_relations": "2,580 -> 101,114",
+    "avg_context_score": "6.30 -> 9.83",
+    "confidence_distribution": "high=213/medium=26/low=114 -> high=346/medium=6/low=1",
+    "docs_score_ge_6": "220/353 -> 352/353 (99.7%)"
+  },
+  "improvements_v454": [
+    "1단계: 행위자·술어 추출 정확도 개선 - 다중 어절 행위자 지원 (최대 40자), 공백 포함 구절 허용, 시간 표현 false positive 필터, 술어 추출에 공백 토큰화 텍스트 지원 (정규화+역매핑)",
+    "2단계: 신뢰도 임계값 동적 조정 - 관계_추출 임계값을 문서 특성에 따라 0.50~0.85로 동적 조정 (시간 변수, 행위자/술어 수, 명시적 마커 기반)",
+    "3단계: 실패 학습 루프 연동 - 저신뢰 문서에 대한 원인 분석, 논문 기반 해결 방법 모색, 설계 개선 사항 notes 반영",
+    "한국어 어미 변형 감지 - '했지만' 등 연결 어미 모순 표현 인식 유지",
+    "시간 변수 중복 제거 - 절대 시간 패턴과 마커 기반 패턴 중복 해결 유지"
+  ],
+  "limitations": [
+    "처리 시간 증가 (19초 -> 87초): 모든 이벤트 쌍 간 관계 생성으로 O(n²) 복잡도 증가",
+    "EKG 에지 과다 (209K개): 모든 이벤트 쌍 간 관계 생성으로 에지 수 급증",
+    "잔여 저신뢰 문서 1건 (점수 5.80): 행위자·술어 추출 실패",
+    "NSMC polarity 모델 정확도 한계 (평가 정확도 0.5563)",
+    "저사양 환경 (GPU 없음, 메모리 3.4Gi, 디스크 13Gi)로 대용량 모델 학습 제한",
+    "KLUE 데이터(CC BY-SA 4.0)는 권리 동의서 전 학습·훈련·운영 승격 금지"
+  ],
+  "next_steps": [
+    "EKG 에지 수 최적화 (모든 쌍 대신 인접 쌍 또는 임계값 기반 필터링)",
+    "처리 시간 단축 (배치 처리, 병렬 처리 최적화)",
+    "잔여 저신뢰 문서에 대한 추가 개선",
+    "독립 검토자 모집",
+    "KLUE 데이터 사용 검토 (사용자 승인 후)"
+  ],
+  "license_compliance": {
+    "trek": "CC BY 4.0 (출처 표기만 필요, ShareAlike 의무 없음) ✅",
+    "nsmc": "CC0 1.0 (퍼블릭 도메인, ShareAlike 의무 없음) ✅",
+    "klue": "CC BY-SA 4.0 (권리 동의서 전 사용 금지) - 미사용"
+  },
+  "hallucination_prevention": {
+    "abstain_on_low_confidence": true,
+    "abstain_on_blank_vars": true,
+    "abstain_on_contradiction_vars": true,
+    "hallucinations_detected": 0,
+    "honest_unknown_expression": true
+  }
+}

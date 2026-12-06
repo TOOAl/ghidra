@@ -1,0 +1,1354 @@
+{
+  "original": [
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "수신자: 하늘.",
+      "label": 0
+    }
+  ],
+  "field_order": [
+    {
+      "record_group": "가람->나래",
+      "premise": "수신자: 나래; 발신자: 가람.",
+      "claim": "발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "수신자: 나래; 발신자: 가람.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "수신자: 나래; 발신자: 가람.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "수신자: 나래; 발신자: 가람.",
+      "claim": "수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "수신자: 가람; 발신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "수신자: 가람; 발신자: 나래.",
+      "claim": "발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "수신자: 가람; 발신자: 나래.",
+      "claim": "수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "수신자: 가람; 발신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "수신자: 바다; 발신자: 가람.",
+      "claim": "발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "수신자: 바다; 발신자: 가람.",
+      "claim": "발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "수신자: 바다; 발신자: 가람.",
+      "claim": "수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "수신자: 바다; 발신자: 가람.",
+      "claim": "수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "수신자: 가람; 발신자: 바다.",
+      "claim": "발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "수신자: 가람; 발신자: 바다.",
+      "claim": "발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "수신자: 가람; 발신자: 바다.",
+      "claim": "수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "수신자: 가람; 발신자: 바다.",
+      "claim": "수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "수신자: 라온; 발신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "수신자: 라온; 발신자: 나래.",
+      "claim": "발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "수신자: 라온; 발신자: 나래.",
+      "claim": "수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "수신자: 라온; 발신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "수신자: 나래; 발신자: 라온.",
+      "claim": "발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "수신자: 나래; 발신자: 라온.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "수신자: 나래; 발신자: 라온.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "수신자: 나래; 발신자: 라온.",
+      "claim": "수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "수신자: 하늘; 발신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "수신자: 하늘; 발신자: 나래.",
+      "claim": "발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "수신자: 하늘; 발신자: 나래.",
+      "claim": "수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "수신자: 하늘; 발신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "수신자: 나래; 발신자: 하늘.",
+      "claim": "발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "수신자: 나래; 발신자: 하늘.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "수신자: 나래; 발신자: 하늘.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "수신자: 나래; 발신자: 하늘.",
+      "claim": "수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "수신자: 소리; 발신자: 다온.",
+      "claim": "발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "수신자: 소리; 발신자: 다온.",
+      "claim": "발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "수신자: 소리; 발신자: 다온.",
+      "claim": "수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "수신자: 소리; 발신자: 다온.",
+      "claim": "수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "수신자: 다온; 발신자: 소리.",
+      "claim": "발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "수신자: 다온; 발신자: 소리.",
+      "claim": "발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "수신자: 다온; 발신자: 소리.",
+      "claim": "수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "수신자: 다온; 발신자: 소리.",
+      "claim": "수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "수신자: 소리; 발신자: 라온.",
+      "claim": "발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "수신자: 소리; 발신자: 라온.",
+      "claim": "발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "수신자: 소리; 발신자: 라온.",
+      "claim": "수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "수신자: 소리; 발신자: 라온.",
+      "claim": "수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "수신자: 라온; 발신자: 소리.",
+      "claim": "발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "수신자: 라온; 발신자: 소리.",
+      "claim": "발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "수신자: 라온; 발신자: 소리.",
+      "claim": "수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "수신자: 라온; 발신자: 소리.",
+      "claim": "수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "수신자: 하늘; 발신자: 마루.",
+      "claim": "발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "수신자: 하늘; 발신자: 마루.",
+      "claim": "발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "수신자: 하늘; 발신자: 마루.",
+      "claim": "수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "수신자: 하늘; 발신자: 마루.",
+      "claim": "수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "수신자: 마루; 발신자: 하늘.",
+      "claim": "발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "수신자: 마루; 발신자: 하늘.",
+      "claim": "발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "수신자: 마루; 발신자: 하늘.",
+      "claim": "수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "수신자: 마루; 발신자: 하늘.",
+      "claim": "수신자: 하늘.",
+      "label": 0
+    }
+  ],
+  "swap_values": [
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "발신자: 나래; 수신자: 가람.",
+      "claim": "수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "발신자: 가람; 수신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "발신자: 바다; 수신자: 가람.",
+      "claim": "수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "발신자: 가람; 수신자: 바다.",
+      "claim": "수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "발신자: 라온; 수신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "발신자: 나래; 수신자: 라온.",
+      "claim": "수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "발신자: 하늘; 수신자: 나래.",
+      "claim": "수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "발신자: 나래; 수신자: 하늘.",
+      "claim": "수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "발신자: 소리; 수신자: 다온.",
+      "claim": "수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "발신자: 다온; 수신자: 소리.",
+      "claim": "수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "발신자: 소리; 수신자: 라온.",
+      "claim": "수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "발신자: 라온; 수신자: 소리.",
+      "claim": "수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "발신자: 하늘; 수신자: 마루.",
+      "claim": "수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "발신자: 마루; 수신자: 하늘.",
+      "claim": "수신자: 하늘.",
+      "label": 1
+    }
+  ],
+  "no_record": [
+    {
+      "record_group": "가람->나래",
+      "premise": "",
+      "claim": "발신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "",
+      "claim": "발신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "",
+      "claim": "수신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "가람->나래",
+      "premise": "",
+      "claim": "수신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "",
+      "claim": "발신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "",
+      "claim": "발신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "",
+      "claim": "수신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "나래->가람",
+      "premise": "",
+      "claim": "수신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "",
+      "claim": "발신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "",
+      "claim": "발신자: 바다.",
+      "label": null
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "",
+      "claim": "수신자: 바다.",
+      "label": null
+    },
+    {
+      "record_group": "가람->바다",
+      "premise": "",
+      "claim": "수신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "",
+      "claim": "발신자: 바다.",
+      "label": null
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "",
+      "claim": "발신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "",
+      "claim": "수신자: 가람.",
+      "label": null
+    },
+    {
+      "record_group": "바다->가람",
+      "premise": "",
+      "claim": "수신자: 바다.",
+      "label": null
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "",
+      "claim": "발신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "",
+      "claim": "발신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "",
+      "claim": "수신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "나래->라온",
+      "premise": "",
+      "claim": "수신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "",
+      "claim": "발신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "",
+      "claim": "발신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "",
+      "claim": "수신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "라온->나래",
+      "premise": "",
+      "claim": "수신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "",
+      "claim": "발신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "",
+      "claim": "발신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "",
+      "claim": "수신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "나래->하늘",
+      "premise": "",
+      "claim": "수신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "",
+      "claim": "발신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "",
+      "claim": "발신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "",
+      "claim": "수신자: 나래.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->나래",
+      "premise": "",
+      "claim": "수신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "",
+      "claim": "발신자: 다온.",
+      "label": null
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "",
+      "claim": "발신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "",
+      "claim": "수신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "다온->소리",
+      "premise": "",
+      "claim": "수신자: 다온.",
+      "label": null
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "",
+      "claim": "발신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "",
+      "claim": "발신자: 다온.",
+      "label": null
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "",
+      "claim": "수신자: 다온.",
+      "label": null
+    },
+    {
+      "record_group": "소리->다온",
+      "premise": "",
+      "claim": "수신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "",
+      "claim": "발신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "",
+      "claim": "발신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "",
+      "claim": "수신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "라온->소리",
+      "premise": "",
+      "claim": "수신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "",
+      "claim": "발신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "",
+      "claim": "발신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "",
+      "claim": "수신자: 라온.",
+      "label": null
+    },
+    {
+      "record_group": "소리->라온",
+      "premise": "",
+      "claim": "수신자: 소리.",
+      "label": null
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "",
+      "claim": "발신자: 마루.",
+      "label": null
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "",
+      "claim": "발신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "",
+      "claim": "수신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "마루->하늘",
+      "premise": "",
+      "claim": "수신자: 마루.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "",
+      "claim": "발신자: 하늘.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "",
+      "claim": "발신자: 마루.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "",
+      "claim": "수신자: 마루.",
+      "label": null
+    },
+    {
+      "record_group": "하늘->마루",
+      "premise": "",
+      "claim": "수신자: 하늘.",
+      "label": null
+    }
+  ]
+}

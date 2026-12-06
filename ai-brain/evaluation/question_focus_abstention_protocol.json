@@ -1,0 +1,13 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"question_focus_abstention01",
+ "seeds":[7,11,19],
+ "arms":["answerable_only","mixed_missing"],
+ "model":"unchanged16512parameter QuestionFocusLearner; six candidates now: five text sentences plus fixed null-candidate text '이 글에서 해당 근거를 찾을 수 없음'; no threshold tuning",
+ "data":"same original24documents and96question rows; absent variant replaces target sentence with new assistant-authored irrelevant historical-description sentence at same position; target index5. Candidate count6 in all conditions",
+ "training":{"steps":1000,"batch":32,"rate":0.003,"seed_offset":39000,"sampling":"same original64row indices and independent Bernoulli missing mask per seed; answerable_only ignores mask,mixed uses half absent in expectation","loss":"six-candidate CE"},
+ "evaluation":"development32rows each as answerable and missing variant; additionally same dev text with corresponding train question wording, holding evidence constant",
+ "metrics":["answerable exact","false abstention on answerable","missing correct abstention","false evidence selection on missing","paired present-correct and missing-abstain","all-four-question document exact"],
+ "selection":"last step only,no confidence threshold or seed selection",
+ "limits":["assistant synthetic text and missing-evidence labels,not externally approved","absence variant uses a distractor style that can become a shortcut","same row tested in multiple views,not independent observations","null candidate is a supervised convention,not evidence of world-truth uncertainty","statement absence is not world-level falsity or conflict detection","no exam training/external-model calls","answerable_only versus mixed changes supervised distribution and per-view exposure"]
+}

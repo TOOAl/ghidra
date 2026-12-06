@@ -1,0 +1,74 @@
+{
+  "case_id": "U02",
+  "text": "이 가상 규정에서 각 시점의 사용 자격은 그 시점의 유효한 승인 보유와 필요충분 관계다.\n팀 가는 금요일 10시에 유효한 승인을 보유했다.\n팀 가는 금요일 11시에 유효한 승인을 보유한다.\n팀 나는 금요일 11시에 유효한 승인을 보유한다.\n팀 가의 승인은 금요일 10시 30분에 취소되어 11시에는 유효하지 않다. 이 기록은 팀 가의 11시 승인 상태에 한해서 r3을 정정하며, 10시 보유 이력과 팀 나의 기록은 정정하지 않는다.",
+  "question": "각 대상 명제의 글 내부 근거 상태를 나누어 답하라.",
+  "allowed_background": [
+    "제시된 규정은 명시된 대상과 시점에 적용된다.",
+    "기재되지 않은 사실을 거짓으로 간주하지 않는다.",
+    "명시되지 않은 충분 조건이나 역방향 함의를 추가하지 않는다."
+  ],
+  "evidence_catalog": {
+    "r1": {
+      "start": 0,
+      "end": 49,
+      "quote": "이 가상 규정에서 각 시점의 사용 자격은 그 시점의 유효한 승인 보유와 필요충분 관계다."
+    },
+    "r2": {
+      "start": 50,
+      "end": 77,
+      "quote": "팀 가는 금요일 10시에 유효한 승인을 보유했다."
+    },
+    "r3": {
+      "start": 78,
+      "end": 105,
+      "quote": "팀 가는 금요일 11시에 유효한 승인을 보유한다."
+    },
+    "r4": {
+      "start": 106,
+      "end": 133,
+      "quote": "팀 나는 금요일 11시에 유효한 승인을 보유한다."
+    },
+    "r5": {
+      "start": 134,
+      "end": 241,
+      "quote": "팀 가의 승인은 금요일 10시 30분에 취소되어 11시에는 유효하지 않다. 이 기록은 팀 가의 11시 승인 상태에 한해서 r3을 정정하며, 10시 보유 이력과 팀 나의 기록은 정정하지 않는다."
+    }
+  },
+  "response_format": {
+    "required_parts": [
+      {
+        "part_id": "current_approval",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 11시에 유효한 승인을 보유한다."
+      },
+      {
+        "part_id": "current_eligibility",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 11시에 사용 자격이 있다."
+      },
+      {
+        "part_id": "historical_approval",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 10시에 유효한 승인을 보유했다."
+      },
+      {
+        "part_id": "other_team_eligibility",
+        "scope": "text_internal",
+        "target_proposition": "팀 나는 금요일 11시에 사용 자격이 있다."
+      },
+      {
+        "part_id": "actual_use",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 11시에 시설을 실제로 사용했다."
+      }
+    ],
+    "fields": [
+      "part_id",
+      "scope",
+      "status",
+      "value",
+      "evidence_ids"
+    ],
+    "values": "supported는 yes, refuted는 no, unknown은 null. 근거 ID는 기대값과 정확 비교하는 개발 초안."
+  }
+}

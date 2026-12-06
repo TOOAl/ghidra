@@ -1,0 +1,19 @@
+{
+  "local_tests_passed": 57,
+  "new_training_runs": 0,
+  "new_model_optimizer_updates": 0,
+  "new_model_predictions_only_tiny_test_fixture": true,
+  "language_accuracy_evaluated": false,
+  "finite_difference": {
+    "epsilon": 1e-05,
+    "absolute_tolerance": 2e-08,
+    "state_head": "all tiny parameters for all three states",
+    "joint": "all non-embedding parameters and embeddings for abhr"
+  },
+  "checkpoint_note": "existing H1a checkpoint tests only; new model checkpoint not implemented",
+  "sha256": {
+    "brain_engine/single_help_model.py": "18fe97b29312a14cd8f1b9c9b63a135dcc7a5c7a5b114def9f5d45253b62d784",
+    "tools/test_single_help_model.py": "ba4e900001460fb088afb1c1be3a3668d93c66af878bbb414e4048487f17ba82",
+    "state/language_understanding/single_help_model01/TESTS.txt": "9b5dd40d707bb44c60eac2e2044cf46b1d638811e8e4d6fcfb7c19d56d326acc"
+  }
+}

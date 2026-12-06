@@ -1,0 +1,8 @@
+mean_bag first8 sgd fit 0.5 train 0.5 audit 0.5
+mean_bag first8 adam fit 0.5 train 0.5 audit 0.5
+mean_bag full sgd fit 0.5 train 0.5 audit 0.5
+mean_bag full adam fit 0.5 train 0.5 audit 0.5
+position_bins first8 sgd fit 0.5 train 0.5 audit 0.5
+position_bins first8 adam fit 0.5 train 0.5 audit 0.5
+position_bins full sgd fit 0.5 train 0.5 audit 0.5
+position_bins full adam fit 0.5 train 0.5 audit 0.5

@@ -1,0 +1,326 @@
+[
+  {
+    "review_id": "R0001",
+    "case_id": "N_positive_only_positive_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0002",
+    "case_id": "N_positive_only_positive_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0003",
+    "case_id": "N_positive_only_negative_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0004",
+    "case_id": "N_positive_only_negative_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0005",
+    "case_id": "N_positive_only_conditional_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0006",
+    "case_id": "N_positive_only_conditional_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0007",
+    "case_id": "N_negative_only_positive_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0008",
+    "case_id": "N_negative_only_positive_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0009",
+    "case_id": "N_negative_only_negative_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "나래",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0010",
+    "case_id": "N_negative_only_negative_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0011",
+    "case_id": "N_negative_only_conditional_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0012",
+    "case_id": "N_negative_only_conditional_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0013",
+    "case_id": "N_conditional_only_positive_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0014",
+    "case_id": "N_conditional_only_positive_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0015",
+    "case_id": "N_conditional_only_negative_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0016",
+    "case_id": "N_conditional_only_negative_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0017",
+    "case_id": "N_conditional_only_conditional_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0018",
+    "case_id": "N_conditional_only_conditional_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "나래",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0019",
+    "case_id": "N_mixed_positive_helper",
+    "author_span": [
+      36,
+      38
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0020",
+    "case_id": "N_mixed_positive_recipient",
+    "author_span": [
+      40,
+      42
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0021",
+    "case_id": "N_mixed_negative_helper",
+    "author_span": [
+      20,
+      22
+    ],
+    "author_answer": "나래",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0022",
+    "case_id": "N_mixed_negative_recipient",
+    "author_span": [
+      24,
+      26
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0023",
+    "case_id": "N_mixed_conditional_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  },
+  {
+    "review_id": "R0024",
+    "case_id": "N_mixed_conditional_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "나래",
+    "author_assumptions": [
+      "문장의 관계 논항을 묻는다. 관계가 현실에서 성립했다는 확인은 묻지 않는다.",
+      "부정된 관계에도 언어적으로 언급된 주체와 대상이 있다.",
+      "요청 범위의 관계가 원문에 없을 때만 이 초안의 NULL 후보로 둔다.",
+      "주체/대상이라는 용어가 실제 검토자에게 명료한지는 미확인이다."
+    ]
+  }
+]

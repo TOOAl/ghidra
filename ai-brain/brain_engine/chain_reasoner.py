@@ -81,6 +81,19 @@ def _best(focus: set, notes: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any
 
 def reason(question: str, notes: Sequence[Dict[str, Any]],
            max_hops: int = 3) -> Dict[str, Any]:
+    from .availability_guard import input_clarification, guard_response
+    clarification = input_clarification(question)
+    if clarification is not None:
+        return {**clarification, "chain": [], "evidence": [], "hops": 0, "known": False}
+    result = guard_response(_reason(question, notes, max_hops))
+    if any(r.get("status") == "needs_clarification" for r in
+           result.get("availability_output_guard", {}).get("fields", {}).values()):
+        result["known"] = False
+    return result
+
+
+def _reason(question: str, notes: Sequence[Dict[str, Any]],
+           max_hops: int = 3) -> Dict[str, Any]:
     """질문의 두 초점 기억을 증거 사슬로 잇어요. 못 이으면 정직하게 몰라요."""
     foci = _foci(question)
     if len(foci) < 2:

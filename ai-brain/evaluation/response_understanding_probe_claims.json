@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "draft_text": "이번에는 새 예외 규칙을 추가하는 대신, **현재 코어에 실제 문장을 넣어 어디에서 이해가 멈추는지 측정했습니다.**\n\n입력과 예상 답을 분리하고, 코어에는 문장·문맥만 전달했습니다. 결과는 다음과 같습니다.\n\n| 사례 | 현재 코어의 실제 출력 |\n|---|---|\n| 기존에 지원한 명시적 문형 2개 | 전체 범위·존재 범위를 구별 |\n| 같은 의미를 다른 말로 표현한 2개 | 모두 해석 보류 |\n| 같은 본문에 서로 다른 의미를 명시한 문맥 2개 | 문맥을 사용하지 못하고 모두 해석 보류 |\n| 모호한 표현·상충 예외 2개 | 해석 보류 |\n\n**해석할 근거가 있는 문장도 계속 보류한다는 점이 현재의 중요한 실패입니다.** 잘못 단정하지 않는 것과 제대로 이해하는 것은 다릅니다.\n\n예상 답은 제가 작성한 검토 전 초안이므로, 이 결과를 확정된 정확도나 독립 평가로 부르지 않았습니다. 목적 파악·계획 생성·학습 효과도 아직 측정하지 못했습니다. 이번 성과는 **능력 향상이 아니라 실제 실패 기준선을 확보한 것**입니다. 결과는 `UNDERSTANDING_PROBE_BASELINE.json`에 보존했습니다.\n\n첫 개선 사례는 다음 문장입니다.\n\n> 정오부터 오후 세 시 전까지는 어느 때라도 시간이 돼요.\n\n현재 코어는 이 문장을 해석하지 못합니다. 후보 해석은 **‘정오를 포함해 오후 3시 전까지, 그 구간 내내 시간이 된다’**입니다. 여기서 ‘어느 때라도’를 전체 범위로 읽는 것이 타당한지부터 한 문항씩 검토하고, 이후 문맥 결합과 새 문제 적용을 구분해 개선하겠습니다.",
+  "claims": [
+    {
+      "claim_text": "문맥을 사용하지 못하고",
+      "source_path": "evaluation/UNDERSTANDING_PROBE_BASELINE.json",
+      "source_sha256": "1d20bc8483c79ff247ed808afa0f5bcfaa2c4bb7b502c9fc1b9012cb43ddce7a",
+      "source_quote": "\"context_used\": false",
+      "review": {
+        "status": "reviewed",
+        "support": "U07/U08같은본문/반대문맥둘다unknown.",
+        "conditions": "공개scope진단8문항한정",
+        "limits": "독립/정답승인/범용인지개선평가아님"
+      }
+    },
+    {
+      "claim_text": "문장·문맥만 전달",
+      "source_path": "tools/run_understanding_probe.py",
+      "source_sha256": "4b1dcb751eb0b04b43a2f839aa77b5504725710aecfc25ffcf988e881710d848",
+      "source_quote": "for k in ('id', 'text', 'context')",
+      "review": {
+        "status": "reviewed",
+        "support": "predictor하위프로세스에id/text/context만전달/참조는부모평가만로딩.",
+        "conditions": "공개scope진단8문항한정",
+        "limits": "독립/정답승인/범용인지개선평가아님"
+      }
+    },
+    {
+      "claim_text": "능력 향상이 아니라",
+      "source_path": "evaluation/UNDERSTANDING_PROBE_BASELINE.json",
+      "source_sha256": "1d20bc8483c79ff247ed808afa0f5bcfaa2c4bb7b502c9fc1b9012cb43ddce7a",
+      "source_quote": "\"ability_improvement_proven\": false",
+      "review": {
+        "status": "reviewed",
+        "support": "공개예상라벨/미승인/학습없음/성능향상실험아님.",
+        "conditions": "공개scope진단8문항한정",
+        "limits": "독립/정답승인/범용인지개선평가아님"
+      }
+    }
+  ]
+}

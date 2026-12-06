@@ -1,0 +1,291 @@
+{
+  "status": "author_supplied_question_branch_diagnostic",
+  "candidates": [
+    {
+      "candidate_id": "instrument",
+      "attachment": "seeing_event",
+      "explanation": "with the telescope specifies the instrument used for seeing",
+      "claims": {
+        "saw_man": "supported",
+        "speaker_used_telescope": "supported",
+        "man_had_telescope": "unknown",
+        "man_owned_telescope": "unknown"
+      }
+    },
+    {
+      "candidate_id": "noun_modifier",
+      "attachment": "man",
+      "explanation": "with the telescope modifies the man",
+      "claims": {
+        "saw_man": "supported",
+        "speaker_used_telescope": "unknown",
+        "man_had_telescope": "supported",
+        "man_owned_telescope": "unknown"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "repeat_seen",
+      "kind": "interpretation",
+      "text": "이 문장에서 화자가 그 남자를 보았다는 내용을 말한 것인가?",
+      "supplied_answers": {
+        "instrument": "yes",
+        "noun_modifier": "yes"
+      }
+    },
+    {
+      "question_id": "attachment",
+      "kind": "interpretation",
+      "text": "with the telescope는 보는 데 쓴 도구를 뜻하나, 그 남자를 꾸미나? 둘 다·다른 뜻·불명확이면 그 점을 알려 달라.",
+      "supplied_answers": {
+        "instrument": "seeing_instrument",
+        "noun_modifier": "man_modifier"
+      }
+    },
+    {
+      "question_id": "ownership_evidence",
+      "kind": "world_verification",
+      "text": "현실의 망원경 소유자가 누구인지 뒷받침하는 근거가 있는가?",
+      "supplied_answers": null
+    }
+  ],
+  "analyses": [
+    {
+      "question_id": "repeat_seen",
+      "target": "saw_man",
+      "baseline_status": "supported",
+      "question": "이 문장에서 화자가 그 남자를 보았다는 내용을 말한 것인가?",
+      "question_kind": "interpretation",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "hypothetical_partition_only",
+      "branches": [
+        {
+          "hypothetical_answer": "yes",
+          "remaining_candidate_ids": [
+            "instrument",
+            "noun_modifier"
+          ],
+          "target_status": "supported",
+          "target_polarity_resolved": true
+        }
+      ],
+      "distinguishes_supplied_readings": false,
+      "all_listed_branches_resolve_target": true,
+      "unmodeled_answer_handling": "both_other_unclear_or_no_reply_requires_reassessment_not_forced_selection",
+      "recommendation": "no_clarification_needed_for_this_target_within_supplied_readings"
+    },
+    {
+      "question_id": "attachment",
+      "target": "saw_man",
+      "baseline_status": "supported",
+      "question": "with the telescope는 보는 데 쓴 도구를 뜻하나, 그 남자를 꾸미나? 둘 다·다른 뜻·불명확이면 그 점을 알려 달라.",
+      "question_kind": "interpretation",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "hypothetical_partition_only",
+      "branches": [
+        {
+          "hypothetical_answer": "seeing_instrument",
+          "remaining_candidate_ids": [
+            "instrument"
+          ],
+          "target_status": "supported",
+          "target_polarity_resolved": true
+        },
+        {
+          "hypothetical_answer": "man_modifier",
+          "remaining_candidate_ids": [
+            "noun_modifier"
+          ],
+          "target_status": "supported",
+          "target_polarity_resolved": true
+        }
+      ],
+      "distinguishes_supplied_readings": true,
+      "all_listed_branches_resolve_target": true,
+      "unmodeled_answer_handling": "both_other_unclear_or_no_reply_requires_reassessment_not_forced_selection",
+      "recommendation": "no_clarification_needed_for_this_target_within_supplied_readings"
+    },
+    {
+      "question_id": "ownership_evidence",
+      "target": "saw_man",
+      "baseline_status": "supported",
+      "question": "현실의 망원경 소유자가 누구인지 뒷받침하는 근거가 있는가?",
+      "question_kind": "world_verification",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "requires_separate_world_evidence_protocol",
+      "branches": [],
+      "recommendation": "do_not_treat_interpretation_filtering_as_fact_checking"
+    },
+    {
+      "question_id": "repeat_seen",
+      "target": "speaker_used_telescope",
+      "baseline_status": "interpretation_sensitive",
+      "question": "이 문장에서 화자가 그 남자를 보았다는 내용을 말한 것인가?",
+      "question_kind": "interpretation",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "hypothetical_partition_only",
+      "branches": [
+        {
+          "hypothetical_answer": "yes",
+          "remaining_candidate_ids": [
+            "instrument",
+            "noun_modifier"
+          ],
+          "target_status": "interpretation_sensitive",
+          "target_polarity_resolved": false
+        }
+      ],
+      "distinguishes_supplied_readings": false,
+      "all_listed_branches_resolve_target": false,
+      "unmodeled_answer_handling": "both_other_unclear_or_no_reply_requires_reassessment_not_forced_selection",
+      "recommendation": "does_not_resolve_target_in_any_listed_branch"
+    },
+    {
+      "question_id": "attachment",
+      "target": "speaker_used_telescope",
+      "baseline_status": "interpretation_sensitive",
+      "question": "with the telescope는 보는 데 쓴 도구를 뜻하나, 그 남자를 꾸미나? 둘 다·다른 뜻·불명확이면 그 점을 알려 달라.",
+      "question_kind": "interpretation",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "hypothetical_partition_only",
+      "branches": [
+        {
+          "hypothetical_answer": "seeing_instrument",
+          "remaining_candidate_ids": [
+            "instrument"
+          ],
+          "target_status": "supported",
+          "target_polarity_resolved": true
+        },
+        {
+          "hypothetical_answer": "man_modifier",
+          "remaining_candidate_ids": [
+            "noun_modifier"
+          ],
+          "target_status": "unknown",
+          "target_polarity_resolved": false
+        }
+      ],
+      "distinguishes_supplied_readings": true,
+      "all_listed_branches_resolve_target": false,
+      "unmodeled_answer_handling": "both_other_unclear_or_no_reply_requires_reassessment_not_forced_selection",
+      "recommendation": "may_help_but_some_answers_can_leave_target_unresolved"
+    },
+    {
+      "question_id": "ownership_evidence",
+      "target": "speaker_used_telescope",
+      "baseline_status": "interpretation_sensitive",
+      "question": "현실의 망원경 소유자가 누구인지 뒷받침하는 근거가 있는가?",
+      "question_kind": "world_verification",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "requires_separate_world_evidence_protocol",
+      "branches": [],
+      "recommendation": "do_not_treat_interpretation_filtering_as_fact_checking"
+    },
+    {
+      "question_id": "repeat_seen",
+      "target": "man_owned_telescope",
+      "baseline_status": "unknown",
+      "question": "이 문장에서 화자가 그 남자를 보았다는 내용을 말한 것인가?",
+      "question_kind": "interpretation",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "hypothetical_partition_only",
+      "branches": [
+        {
+          "hypothetical_answer": "yes",
+          "remaining_candidate_ids": [
+            "instrument",
+            "noun_modifier"
+          ],
+          "target_status": "unknown",
+          "target_polarity_resolved": false
+        }
+      ],
+      "distinguishes_supplied_readings": false,
+      "all_listed_branches_resolve_target": false,
+      "unmodeled_answer_handling": "both_other_unclear_or_no_reply_requires_reassessment_not_forced_selection",
+      "recommendation": "does_not_resolve_target_in_any_listed_branch"
+    },
+    {
+      "question_id": "attachment",
+      "target": "man_owned_telescope",
+      "baseline_status": "unknown",
+      "question": "with the telescope는 보는 데 쓴 도구를 뜻하나, 그 남자를 꾸미나? 둘 다·다른 뜻·불명확이면 그 점을 알려 달라.",
+      "question_kind": "interpretation",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "hypothetical_partition_only",
+      "branches": [
+        {
+          "hypothetical_answer": "seeing_instrument",
+          "remaining_candidate_ids": [
+            "instrument"
+          ],
+          "target_status": "unknown",
+          "target_polarity_resolved": false
+        },
+        {
+          "hypothetical_answer": "man_modifier",
+          "remaining_candidate_ids": [
+            "noun_modifier"
+          ],
+          "target_status": "unknown",
+          "target_polarity_resolved": false
+        }
+      ],
+      "distinguishes_supplied_readings": true,
+      "all_listed_branches_resolve_target": false,
+      "unmodeled_answer_handling": "both_other_unclear_or_no_reply_requires_reassessment_not_forced_selection",
+      "recommendation": "does_not_resolve_target_in_any_listed_branch"
+    },
+    {
+      "question_id": "ownership_evidence",
+      "target": "man_owned_telescope",
+      "baseline_status": "unknown",
+      "question": "현실의 망원경 소유자가 누구인지 뒷받침하는 근거가 있는가?",
+      "question_kind": "world_verification",
+      "actual_question_sent": false,
+      "action_authorized": false,
+      "global_guarantee": false,
+      "answer_probabilities": null,
+      "analysis_status": "requires_separate_world_evidence_protocol",
+      "branches": [],
+      "recommendation": "do_not_treat_interpretation_filtering_as_fact_checking"
+    }
+  ],
+  "new_training_runs": 0,
+  "model_calls": 0,
+  "evaluation_ready": false,
+  "limits": [
+    "Candidate readings, question choices and branch answers are supplied by the author.",
+    "No natural-language question generation, answer understanding or probability estimation.",
+    "Distinguishing readings does not necessarily establish a target claim.",
+    "Clarifying intended meaning does not verify real-world truth."
+  ],
+  "source_sha256": "006d19a4bee7bdbb821180462ae670a859923718250899edeb44da93959eacac",
+  "candidate_code_sha256": "aee18102453966fc0362eeeda99cef9cedd2de2e70ca3abbd9ad718b7bbd3c1c"
+}

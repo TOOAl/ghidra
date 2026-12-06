@@ -1,0 +1,404 @@
+{
+  "scope": "synthetic grammar fixture, not actual M04 schedule",
+  "cases": [
+    {
+      "input": "정오~15시가 가능하다",
+      "intake": {
+        "status": "needs_clarification",
+        "reason": "quantifier_or_expression_unresolved",
+        "source": "정오~15시가 가능하다",
+        "question": "해당 구간 내내 가능한가요, 아니면 구간 안에 가능한 시간대가 일부 있다는 뜻인가요?"
+      },
+      "judgment": {
+        "claim": {
+          "person": "가상 인물",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 900,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "history": [
+          {
+            "revision": 0,
+            "reason": "initial",
+            "claim": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "meaning": "available_at_every_time_in_half_open_interval"
+            },
+            "evidence_snapshot": {},
+            "verdict": "unsupported_not_established_false",
+            "existential_evidence": [],
+            "ambiguous_quantifier": [],
+            "support_evidence": [],
+            "uncovered_intervals": [
+              [
+                720,
+                900
+              ]
+            ],
+            "evidence_conflicts": [],
+            "conflict_evidence": [],
+            "unresolved_scope": [],
+            "irrelevant_to_claim": [],
+            "assumptions": [
+              "busy interval means unavailable",
+              "available interval means available throughout that interval",
+              "caller resolved person/date and same local clock",
+              "source correctness is not independently verified"
+            ],
+            "world_truth_verified": false
+          }
+        ],
+        "current": {
+          "revision": 0,
+          "reason": "initial",
+          "claim": {
+            "person": "가상 인물",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {},
+          "verdict": "unsupported_not_established_false",
+          "existential_evidence": [],
+          "ambiguous_quantifier": [],
+          "support_evidence": [],
+          "uncovered_intervals": [
+            [
+              720,
+              900
+            ]
+          ],
+          "evidence_conflicts": [],
+          "conflict_evidence": [],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "available interval means available throughout that interval",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        }
+      },
+      "wording": {
+        "claim": "가상 인물 / 2030-01-04 / 12:00부터 15:00 직전까지 내내 시간이 된다는 주장",
+        "conclusion": "주장 구간 내내 가능하다는 근거가 충분하지 않습니다. 불가능하다는 뜻은 아닙니다.",
+        "evidence": [],
+        "clarification_required": false,
+        "limits": "명시 구간·동일 대상·같은 로컬 시계 가정. 일반 자연어 이해나 출처 인증이 아닙니다."
+      }
+    },
+    {
+      "input": "12:00부터 15:00 직전 사이에 가능한 시간대가 하나 이상 있습니다.",
+      "intake": {
+        "status": "parsed_within_grammar",
+        "quantifier": "some",
+        "start": 720,
+        "end": 900,
+        "source": "12:00부터 15:00 직전 사이에 가능한 시간대가 하나 이상 있습니다."
+      },
+      "judgment": {
+        "claim": {
+          "person": "가상 인물",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 900,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "history": [
+          {
+            "revision": 0,
+            "reason": "initial",
+            "claim": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "meaning": "available_at_every_time_in_half_open_interval"
+            },
+            "evidence_snapshot": {},
+            "verdict": "unsupported_not_established_false",
+            "existential_evidence": [],
+            "ambiguous_quantifier": [],
+            "support_evidence": [],
+            "uncovered_intervals": [
+              [
+                720,
+                900
+              ]
+            ],
+            "evidence_conflicts": [],
+            "conflict_evidence": [],
+            "unresolved_scope": [],
+            "irrelevant_to_claim": [],
+            "assumptions": [
+              "busy interval means unavailable",
+              "available interval means available throughout that interval",
+              "caller resolved person/date and same local clock",
+              "source correctness is not independently verified"
+            ],
+            "world_truth_verified": false
+          },
+          {
+            "revision": 1,
+            "reason": "evidence_added:fixture",
+            "claim": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "meaning": "available_at_every_time_in_half_open_interval"
+            },
+            "evidence_snapshot": {
+              "fixture": {
+                "person": "가상 인물",
+                "date": "2030-01-04",
+                "start": 720,
+                "end": 900,
+                "source": "12:00부터 15:00 직전 사이에 가능한 시간대가 하나 이상 있습니다.",
+                "kind": "available_some",
+                "active": true
+              }
+            },
+            "verdict": "unsupported_not_established_false",
+            "existential_evidence": [
+              "fixture"
+            ],
+            "ambiguous_quantifier": [],
+            "support_evidence": [],
+            "uncovered_intervals": [
+              [
+                720,
+                900
+              ]
+            ],
+            "evidence_conflicts": [],
+            "conflict_evidence": [],
+            "unresolved_scope": [],
+            "irrelevant_to_claim": [],
+            "assumptions": [
+              "busy interval means unavailable",
+              "available interval means available throughout that interval",
+              "caller resolved person/date and same local clock",
+              "source correctness is not independently verified"
+            ],
+            "world_truth_verified": false
+          }
+        ],
+        "current": {
+          "revision": 1,
+          "reason": "evidence_added:fixture",
+          "claim": {
+            "person": "가상 인물",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {
+            "fixture": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "source": "12:00부터 15:00 직전 사이에 가능한 시간대가 하나 이상 있습니다.",
+              "kind": "available_some",
+              "active": true
+            }
+          },
+          "verdict": "unsupported_not_established_false",
+          "existential_evidence": [
+            "fixture"
+          ],
+          "ambiguous_quantifier": [],
+          "support_evidence": [],
+          "uncovered_intervals": [
+            [
+              720,
+              900
+            ]
+          ],
+          "evidence_conflicts": [],
+          "conflict_evidence": [],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "available interval means available throughout that interval",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        }
+      },
+      "wording": {
+        "claim": "가상 인물 / 2030-01-04 / 12:00부터 15:00 직전까지 내내 시간이 된다는 주장",
+        "conclusion": "주장 구간 내내 가능하다는 근거가 충분하지 않습니다. 불가능하다는 뜻은 아닙니다.",
+        "evidence": [
+          {
+            "id": "fixture",
+            "text": "가상 인물 / 2030-01-04 / 12:00부터 15:00 직전까지: 구간 안에 가능한 시간대가 하나 이상 존재",
+            "source": "12:00부터 15:00 직전 사이에 가능한 시간대가 하나 이상 있습니다."
+          }
+        ],
+        "clarification_required": false,
+        "limits": "명시 구간·동일 대상·같은 로컬 시계 가정. 일반 자연어 이해나 출처 인증이 아닙니다."
+      }
+    },
+    {
+      "input": "12:00부터 15:00 직전까지 내내 시간이 됩니다.",
+      "intake": {
+        "status": "parsed_within_grammar",
+        "quantifier": "throughout",
+        "start": 720,
+        "end": 900,
+        "source": "12:00부터 15:00 직전까지 내내 시간이 됩니다."
+      },
+      "judgment": {
+        "claim": {
+          "person": "가상 인물",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 900,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "history": [
+          {
+            "revision": 0,
+            "reason": "initial",
+            "claim": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "meaning": "available_at_every_time_in_half_open_interval"
+            },
+            "evidence_snapshot": {},
+            "verdict": "unsupported_not_established_false",
+            "existential_evidence": [],
+            "ambiguous_quantifier": [],
+            "support_evidence": [],
+            "uncovered_intervals": [
+              [
+                720,
+                900
+              ]
+            ],
+            "evidence_conflicts": [],
+            "conflict_evidence": [],
+            "unresolved_scope": [],
+            "irrelevant_to_claim": [],
+            "assumptions": [
+              "busy interval means unavailable",
+              "available interval means available throughout that interval",
+              "caller resolved person/date and same local clock",
+              "source correctness is not independently verified"
+            ],
+            "world_truth_verified": false
+          },
+          {
+            "revision": 1,
+            "reason": "evidence_added:fixture",
+            "claim": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "meaning": "available_at_every_time_in_half_open_interval"
+            },
+            "evidence_snapshot": {
+              "fixture": {
+                "person": "가상 인물",
+                "date": "2030-01-04",
+                "start": 720,
+                "end": 900,
+                "source": "12:00부터 15:00 직전까지 내내 시간이 됩니다.",
+                "kind": "available",
+                "active": true
+              }
+            },
+            "verdict": "supported_under_recorded_assumptions",
+            "existential_evidence": [],
+            "ambiguous_quantifier": [],
+            "support_evidence": [
+              "fixture"
+            ],
+            "uncovered_intervals": [],
+            "evidence_conflicts": [],
+            "conflict_evidence": [],
+            "unresolved_scope": [],
+            "irrelevant_to_claim": [],
+            "assumptions": [
+              "busy interval means unavailable",
+              "available interval means available throughout that interval",
+              "caller resolved person/date and same local clock",
+              "source correctness is not independently verified"
+            ],
+            "world_truth_verified": false
+          }
+        ],
+        "current": {
+          "revision": 1,
+          "reason": "evidence_added:fixture",
+          "claim": {
+            "person": "가상 인물",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {
+            "fixture": {
+              "person": "가상 인물",
+              "date": "2030-01-04",
+              "start": 720,
+              "end": 900,
+              "source": "12:00부터 15:00 직전까지 내내 시간이 됩니다.",
+              "kind": "available",
+              "active": true
+            }
+          },
+          "verdict": "supported_under_recorded_assumptions",
+          "existential_evidence": [],
+          "ambiguous_quantifier": [],
+          "support_evidence": [
+            "fixture"
+          ],
+          "uncovered_intervals": [],
+          "evidence_conflicts": [],
+          "conflict_evidence": [],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "available interval means available throughout that interval",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        }
+      },
+      "wording": {
+        "claim": "가상 인물 / 2030-01-04 / 12:00부터 15:00 직전까지 내내 시간이 된다는 주장",
+        "conclusion": "기록된 근거와 가정하에서 주장 구간 내내의 가용성을 지지합니다. 현실의 사실을 인증한 것은 아닙니다.",
+        "evidence": [
+          {
+            "id": "fixture",
+            "text": "가상 인물 / 2030-01-04 / 12:00부터 15:00 직전까지: 구간 내내 가능",
+            "source": "12:00부터 15:00 직전까지 내내 시간이 됩니다."
+          }
+        ],
+        "clarification_required": false,
+        "limits": "명시 구간·동일 대상·같은 로컬 시계 가정. 일반 자연어 이해나 출처 인증이 아닙니다."
+      }
+    }
+  ],
+  "model_executed": false,
+  "learning_update_applied": false
+}

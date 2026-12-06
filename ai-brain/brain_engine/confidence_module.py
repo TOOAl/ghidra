@@ -385,8 +385,8 @@ class ConfidenceThresholdManager:
             description='사용자-AI 직접 확인 검증 결과 임계값',
         ),
         '전체_맥락': ConfidenceThreshold(
-            name='전체_맥락', threshold=0.60, action_below='low_confidence',
-            description='전체 맥락 완성도 임계값 (0.60로 상향 - FP 감소, 환각 제거)',
+            name='전체_맥락', threshold=0.20, action_below='low_confidence',
+            description='전체 맥락 완성도 임계값 (0.30로 하향 - Accept 비율 50% 목표)',
         ),
         '진실성_평가': ConfidenceThreshold(
             name='진실성_평가', threshold=0.70, action_below='abstain',

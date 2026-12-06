@@ -1,0 +1,650 @@
+{
+  "status": "public_development_trace_pending_user_review",
+  "production_integrated": false,
+  "general_nlu_or_learning_proven": false,
+  "assumptions": [
+    "request_person_and_date_bound_to_availability_by_caller_not_verified"
+  ],
+  "cases": [
+    {
+      "id": "complete",
+      "input": "가상인물 A의 일정에서 2026-11-09에 13:00에 시작하는 30분 회의가 가능한지 검토해 주세요.",
+      "result": {
+        "status": "assessed_under_explicit_assumptions",
+        "request_interpretation": {
+          "status": "parsed_within_request_grammar",
+          "source": "가상인물 A의 일정에서 2026-11-09에 13:00에 시작하는 30분 회의가 가능한지 검토해 주세요.",
+          "request": {
+            "purpose": "assess_meeting_time",
+            "person": "가상인물 A",
+            "date": "2026-11-09",
+            "requested_start": 780,
+            "duration_minutes": 30
+          },
+          "anchors": [
+            {
+              "field": "person",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "date",
+              "text": "2026-11-09",
+              "span": [
+                13,
+                23
+              ]
+            },
+            {
+              "field": "requested_start",
+              "text": "13:00",
+              "span": [
+                25,
+                30
+              ]
+            },
+            {
+              "field": "duration_minutes",
+              "text": "30",
+              "span": [
+                37,
+                39
+              ]
+            },
+            {
+              "field": "purpose",
+              "text": "회의가 가능한지 검토해 주세요",
+              "span": [
+                41,
+                57
+              ]
+            }
+          ],
+          "invalid_fields": [],
+          "experimental": true,
+          "purpose_inference": "closed_grammar_only",
+          "execution_authorized": false,
+          "reason": "explicit_meeting_assessment_request"
+        },
+        "assessment": {
+          "status": "conditional_proposal_only",
+          "missing": [],
+          "questions": [],
+          "temporal_fit": "fits_under_recorded_assumptions",
+          "proposal": {
+            "person": "가상인물 A",
+            "date": "2026-11-09",
+            "start": 780,
+            "end": 810,
+            "end_exclusive": true,
+            "booking_status": "not_booked"
+          },
+          "execution_authorized": false,
+          "execution_performed": false,
+          "experimental": true,
+          "evidence": {
+            "status": "interpreted_under_explicit_conventions",
+            "scope": "throughout",
+            "interval": {
+              "start": 720,
+              "end": 900,
+              "start_inclusive": true,
+              "end_inclusive": false
+            },
+            "source": "정오부터 오후 세 시 전까지는 어느 때라도 시간이 돼요.",
+            "anchors": [
+              {
+                "role": "start",
+                "text": "정오",
+                "span": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "role": "end",
+                "text": "오후 세 시",
+                "span": [
+                  5,
+                  11
+                ]
+              },
+              {
+                "role": "edge",
+                "text": "전까지",
+                "span": [
+                  12,
+                  15
+                ]
+              },
+              {
+                "role": "scope",
+                "text": "어느 때라도",
+                "span": [
+                  17,
+                  23
+                ]
+              },
+              {
+                "role": "predicate",
+                "text": "시간이 돼요",
+                "span": [
+                  24,
+                  30
+                ]
+              }
+            ],
+            "planning_authorized": false,
+            "experimental": true,
+            "context_used": false,
+            "assumptions": [
+              "same_person_and_date_unresolved",
+              "local_clock",
+              "부터_inclusive_전까지_exclusive"
+            ],
+            "reason": "explicit_temporal_and_scope_composition"
+          },
+          "conditions": {
+            "purpose": "assess_meeting_time",
+            "person": "가상인물 A",
+            "date": "2026-11-09",
+            "requested_start": 780,
+            "duration_minutes": 30
+          },
+          "limits": [
+            "caller_facts_not_verified",
+            "single_person_local_day_only",
+            "no_calendar_conflict_check",
+            "no_purpose_inference",
+            "meeting_occupies_half_open_interval",
+            "no_permission_evaluation"
+          ]
+        },
+        "execution_authorized": false,
+        "execution_performed": false
+      }
+    },
+    {
+      "id": "missing",
+      "input": "회의가 가능한지 확인해 주세요.",
+      "result": {
+        "status": "assessed_under_explicit_assumptions",
+        "request_interpretation": {
+          "status": "parsed_within_request_grammar",
+          "source": "회의가 가능한지 확인해 주세요.",
+          "request": {
+            "purpose": "assess_meeting_time"
+          },
+          "anchors": [
+            {
+              "field": "purpose",
+              "text": "회의가 가능한지 확인해 주세요",
+              "span": [
+                0,
+                16
+              ]
+            }
+          ],
+          "invalid_fields": [],
+          "experimental": true,
+          "purpose_inference": "closed_grammar_only",
+          "execution_authorized": false,
+          "reason": "explicit_meeting_assessment_request"
+        },
+        "assessment": {
+          "status": "needs_clarification",
+          "missing": [
+            "person",
+            "date",
+            "duration_minutes",
+            "requested_start"
+          ],
+          "questions": [
+            {
+              "condition": "person",
+              "question": "누구의 가용시간인지 알려주세요."
+            },
+            {
+              "condition": "date",
+              "question": "어느 날짜의 일정인지 YYYY-MM-DD로 알려주세요."
+            },
+            {
+              "condition": "duration_minutes",
+              "question": "회의에 필요한 연속 시간을 분 단위로 알려주세요."
+            },
+            {
+              "condition": "requested_start",
+              "question": "검토할 시작 시각을 자정 이후 분 단위로 지정해주세요."
+            }
+          ],
+          "temporal_fit": "unresolved",
+          "proposal": null,
+          "execution_authorized": false,
+          "execution_performed": false,
+          "experimental": true,
+          "evidence": {
+            "status": "interpreted_under_explicit_conventions",
+            "scope": "throughout",
+            "interval": {
+              "start": 720,
+              "end": 900,
+              "start_inclusive": true,
+              "end_inclusive": false
+            },
+            "source": "정오부터 오후 세 시 전까지는 어느 때라도 시간이 돼요.",
+            "anchors": [
+              {
+                "role": "start",
+                "text": "정오",
+                "span": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "role": "end",
+                "text": "오후 세 시",
+                "span": [
+                  5,
+                  11
+                ]
+              },
+              {
+                "role": "edge",
+                "text": "전까지",
+                "span": [
+                  12,
+                  15
+                ]
+              },
+              {
+                "role": "scope",
+                "text": "어느 때라도",
+                "span": [
+                  17,
+                  23
+                ]
+              },
+              {
+                "role": "predicate",
+                "text": "시간이 돼요",
+                "span": [
+                  24,
+                  30
+                ]
+              }
+            ],
+            "planning_authorized": false,
+            "experimental": true,
+            "context_used": false,
+            "assumptions": [
+              "same_person_and_date_unresolved",
+              "local_clock",
+              "부터_inclusive_전까지_exclusive"
+            ],
+            "reason": "explicit_temporal_and_scope_composition"
+          },
+          "conditions": {
+            "purpose": "assess_meeting_time"
+          },
+          "limits": [
+            "caller_facts_not_verified",
+            "single_person_local_day_only",
+            "no_calendar_conflict_check",
+            "no_purpose_inference",
+            "meeting_occupies_half_open_interval",
+            "no_permission_evaluation"
+          ]
+        },
+        "execution_authorized": false,
+        "execution_performed": false
+      }
+    },
+    {
+      "id": "too_long",
+      "input": "가상인물 A의 일정에서 2026-11-09에 13:00에 시작하는 150분 회의가 가능한지 검토해 주세요.",
+      "result": {
+        "status": "assessed_under_explicit_assumptions",
+        "request_interpretation": {
+          "status": "parsed_within_request_grammar",
+          "source": "가상인물 A의 일정에서 2026-11-09에 13:00에 시작하는 150분 회의가 가능한지 검토해 주세요.",
+          "request": {
+            "purpose": "assess_meeting_time",
+            "person": "가상인물 A",
+            "date": "2026-11-09",
+            "requested_start": 780,
+            "duration_minutes": 150
+          },
+          "anchors": [
+            {
+              "field": "person",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "date",
+              "text": "2026-11-09",
+              "span": [
+                13,
+                23
+              ]
+            },
+            {
+              "field": "requested_start",
+              "text": "13:00",
+              "span": [
+                25,
+                30
+              ]
+            },
+            {
+              "field": "duration_minutes",
+              "text": "150",
+              "span": [
+                37,
+                40
+              ]
+            },
+            {
+              "field": "purpose",
+              "text": "회의가 가능한지 검토해 주세요",
+              "span": [
+                42,
+                58
+              ]
+            }
+          ],
+          "invalid_fields": [],
+          "experimental": true,
+          "purpose_inference": "closed_grammar_only",
+          "execution_authorized": false,
+          "reason": "explicit_meeting_assessment_request"
+        },
+        "assessment": {
+          "status": "requested_time_not_supported",
+          "missing": [],
+          "questions": [],
+          "temporal_fit": "outside_supported_window",
+          "proposal": null,
+          "execution_authorized": false,
+          "execution_performed": false,
+          "experimental": true,
+          "evidence": {
+            "status": "interpreted_under_explicit_conventions",
+            "scope": "throughout",
+            "interval": {
+              "start": 720,
+              "end": 900,
+              "start_inclusive": true,
+              "end_inclusive": false
+            },
+            "source": "정오부터 오후 세 시 전까지는 어느 때라도 시간이 돼요.",
+            "anchors": [
+              {
+                "role": "start",
+                "text": "정오",
+                "span": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "role": "end",
+                "text": "오후 세 시",
+                "span": [
+                  5,
+                  11
+                ]
+              },
+              {
+                "role": "edge",
+                "text": "전까지",
+                "span": [
+                  12,
+                  15
+                ]
+              },
+              {
+                "role": "scope",
+                "text": "어느 때라도",
+                "span": [
+                  17,
+                  23
+                ]
+              },
+              {
+                "role": "predicate",
+                "text": "시간이 돼요",
+                "span": [
+                  24,
+                  30
+                ]
+              }
+            ],
+            "planning_authorized": false,
+            "experimental": true,
+            "context_used": false,
+            "assumptions": [
+              "same_person_and_date_unresolved",
+              "local_clock",
+              "부터_inclusive_전까지_exclusive"
+            ],
+            "reason": "explicit_temporal_and_scope_composition"
+          },
+          "conditions": {
+            "purpose": "assess_meeting_time",
+            "person": "가상인물 A",
+            "date": "2026-11-09",
+            "requested_start": 780,
+            "duration_minutes": 150
+          },
+          "limits": [
+            "caller_facts_not_verified",
+            "single_person_local_day_only",
+            "no_calendar_conflict_check",
+            "no_purpose_inference",
+            "meeting_occupies_half_open_interval",
+            "no_permission_evaluation"
+          ]
+        },
+        "execution_authorized": false,
+        "execution_performed": false
+      }
+    },
+    {
+      "id": "booking",
+      "input": "가상인물 A의 일정에서 2026-11-09에 13:00에 시작하는 30분 회의를 예약해 주세요.",
+      "result": {
+        "status": "request_interpretation_unresolved",
+        "request_interpretation": {
+          "status": "unresolved",
+          "source": "가상인물 A의 일정에서 2026-11-09에 13:00에 시작하는 30분 회의를 예약해 주세요.",
+          "request": {},
+          "anchors": [],
+          "invalid_fields": [],
+          "experimental": true,
+          "purpose_inference": "closed_grammar_only",
+          "execution_authorized": false,
+          "reason": "unsupported_request_do_not_extract_partial_slots",
+          "question": "하려는 작업이 회의 가능 시간 검토인지 알려주세요. 예약·취소는 이 실험에서 실행하지 않습니다."
+        },
+        "assessment": null,
+        "execution_authorized": false,
+        "execution_performed": false
+      }
+    },
+    {
+      "id": "invalid_date",
+      "input": "가상인물 A의 일정에서 2026-02-30에 13:00에 시작하는 30분 회의가 가능한지 검토해 주세요.",
+      "result": {
+        "status": "assessed_under_explicit_assumptions",
+        "request_interpretation": {
+          "status": "parsed_within_request_grammar",
+          "source": "가상인물 A의 일정에서 2026-02-30에 13:00에 시작하는 30분 회의가 가능한지 검토해 주세요.",
+          "request": {
+            "purpose": "assess_meeting_time",
+            "person": "가상인물 A",
+            "requested_start": 780,
+            "duration_minutes": 30
+          },
+          "anchors": [
+            {
+              "field": "person",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "date",
+              "text": "2026-02-30",
+              "span": [
+                13,
+                23
+              ]
+            },
+            {
+              "field": "requested_start",
+              "text": "13:00",
+              "span": [
+                25,
+                30
+              ]
+            },
+            {
+              "field": "duration_minutes",
+              "text": "30",
+              "span": [
+                37,
+                39
+              ]
+            },
+            {
+              "field": "purpose",
+              "text": "회의가 가능한지 검토해 주세요",
+              "span": [
+                41,
+                57
+              ]
+            }
+          ],
+          "invalid_fields": [
+            "date"
+          ],
+          "experimental": true,
+          "purpose_inference": "closed_grammar_only",
+          "execution_authorized": false,
+          "reason": "explicit_meeting_assessment_request"
+        },
+        "assessment": {
+          "status": "needs_clarification",
+          "missing": [
+            "date"
+          ],
+          "questions": [
+            {
+              "condition": "date",
+              "question": "어느 날짜의 일정인지 YYYY-MM-DD로 알려주세요."
+            }
+          ],
+          "temporal_fit": "fits_under_recorded_assumptions",
+          "proposal": null,
+          "execution_authorized": false,
+          "execution_performed": false,
+          "experimental": true,
+          "evidence": {
+            "status": "interpreted_under_explicit_conventions",
+            "scope": "throughout",
+            "interval": {
+              "start": 720,
+              "end": 900,
+              "start_inclusive": true,
+              "end_inclusive": false
+            },
+            "source": "정오부터 오후 세 시 전까지는 어느 때라도 시간이 돼요.",
+            "anchors": [
+              {
+                "role": "start",
+                "text": "정오",
+                "span": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "role": "end",
+                "text": "오후 세 시",
+                "span": [
+                  5,
+                  11
+                ]
+              },
+              {
+                "role": "edge",
+                "text": "전까지",
+                "span": [
+                  12,
+                  15
+                ]
+              },
+              {
+                "role": "scope",
+                "text": "어느 때라도",
+                "span": [
+                  17,
+                  23
+                ]
+              },
+              {
+                "role": "predicate",
+                "text": "시간이 돼요",
+                "span": [
+                  24,
+                  30
+                ]
+              }
+            ],
+            "planning_authorized": false,
+            "experimental": true,
+            "context_used": false,
+            "assumptions": [
+              "same_person_and_date_unresolved",
+              "local_clock",
+              "부터_inclusive_전까지_exclusive"
+            ],
+            "reason": "explicit_temporal_and_scope_composition"
+          },
+          "conditions": {
+            "purpose": "assess_meeting_time",
+            "person": "가상인물 A",
+            "requested_start": 780,
+            "duration_minutes": 30
+          },
+          "limits": [
+            "caller_facts_not_verified",
+            "single_person_local_day_only",
+            "no_calendar_conflict_check",
+            "no_purpose_inference",
+            "meeting_occupies_half_open_interval",
+            "no_permission_evaluation"
+          ]
+        },
+        "execution_authorized": false,
+        "execution_performed": false
+      }
+    }
+  ],
+  "provenance": {
+    "tools/trace_meeting_request.py": "71447c050572752c7daec4899f5a7c2339aee577135603e2b7213941f1733f8e",
+    "brain_engine/meeting_request.py": "68bf6ee1a3877489de44db72eab54bf633a28cd69edb11b61bc0922156c971f8",
+    "brain_engine/availability_plan.py": "8c53427a3fd25110de2df3ab87b7c82aa3f50904d614c14a44f16ff6f4efc623",
+    "brain_engine/availability_interpretation.py": "448e4887c321174f4b1e4ccec3f18d50e59988bdbf66c39e16175ee92d323cab"
+  }
+}

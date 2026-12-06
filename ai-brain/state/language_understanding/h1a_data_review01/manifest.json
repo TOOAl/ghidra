@@ -1,0 +1,10 @@
+{
+  "status": "draft_not_training_authorization",
+  "case_count": 72,
+  "document_count": 24,
+  "family_count": 4,
+  "semantic_review": "not_independent",
+  "new_training_runs": 0,
+  "generator_sha256": "31c42601fbcfd26450690a862f4403dcbb7d7e80641c67665f9f839573a0cbf3",
+  "cases_sha256": "5de85584002e931dbe1c30ec3d71f49ec0e808931ebf9a7193603fec5618b815"
+}

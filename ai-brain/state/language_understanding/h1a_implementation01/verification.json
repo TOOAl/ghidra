@@ -1,0 +1,43 @@
+{
+  "status": "implementation_checks_not_language_learning",
+  "tests_run": 18,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "model_status": "random_initialization",
+  "parameter_count": 62147,
+  "dtype": "float64",
+  "parameter_array_bytes": 497176,
+  "limits": {
+    "max_text_bytes": 256,
+    "max_question_bytes": 128
+  },
+  "microcheck": {
+    "description": "repeated meaningless character fixture, no semantic target claim",
+    "text_bytes": 96,
+    "text_codepoints": 32,
+    "question_bytes": 7,
+    "forward_backward_seconds": [
+      0.02099360399915895,
+      0.016792139000244788,
+      0.01620428699970944,
+      0.017297656000664574,
+      0.018784185998811154
+    ],
+    "loss_finite": true,
+    "all_gradients_finite": true,
+    "parameters_unchanged": true,
+    "note": "five local calls, no warmup exclusion, not a throughput or peak-memory benchmark"
+  },
+  "capability_limits": [
+    "No trained understanding or transfer claim.",
+    "Unicode code-point boundaries, not grapheme boundaries.",
+    "No H1 candidate generation.",
+    "No optimizer/checkpoint/training runner or production integration."
+  ],
+  "source_sha256": {
+    "brain_engine/h1a_span.py": "87239c487c06d1b43b4668b1ce3f0ae6a70c5a15bef20ff5a7cc51a7268e753d",
+    "tools/test_h1a_span.py": "f5b147d0411e836abdcbd7813659cdd3dd0abc206950b01222e1da56ee6d353d",
+    "tools/h1_io_contract.py": "e22fc1d8962028ddd743c7bb42ae74bec6e4c593f91c0ff092ff494daf559868",
+    "tools/test_h1_io_contract.py": "0de1967c9439b4c3036cf89a3272cc031ec2a5f60c68e85c3557582168488c2a"
+  }
+}

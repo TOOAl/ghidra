@@ -1,0 +1,2 @@
+# Optional isolated dependency for the experimental character-weight learner only.
+numpy==2.4.6

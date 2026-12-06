@@ -1,0 +1,26 @@
+🌀 Stage N3 — SLM online 합성경로 기계증명 (mock 로컬 LLM 127.0.0.1:8080)
+
+[1] online 탐지
+  ✅ mock 엔진 online 감지(llama_cpp)
+
+[2] 올바른 합성 → 차분 게이트 통과
+  ✅ LLM 응답에서 def fn(x) 추출(via=llm)
+  ✅ 올바른 합성 → 차분 100% (385벡터)
+
+[3] ★ 환각 → 차분 게이트 거부 (이 테스트의 핵심)
+  ✅ 환각은 '유효 파이썬'이라 정적 안전검증은 통과(=차분 게이트가 유일한 방어)
+  ✅ ★환각(xor+7) → 차분 검증이 잡아냄 match=0.0%<100%
+  ✅ ★환각 → vault 기록 0건(발명 금지, 구조적 차단)
+
+[4] unsafe LLM 출력 → 정적 거부
+  ✅ 본문 import → safe_synth_source 거부(source=None)
+
+[5] 통합 라우팅 — 규칙 기반 정직 실패(dw do-while)에서 SLM 상담
+  ✅ dw(do-while) → 규칙 기반 합성 정직 실패(None)
+  ✅ dw oracle==native 121/121 (차분 검증의 oracle 신뢰성)
+  ✅ synth_for 가 SLM 상담(via=slm:llama_cpp)
+  ✅ SLM 올바른 dw 합성 → 차분 100% (385벡터) = 규칙기반이 못 하던 것
+  ✅ ★SLM 환각 dw(do-while 오역) → 차분 거부 match=33.51%<100%
+  ✅ SLM 없으면 dw 정직 skip(규칙기반 grounded 폴백은 발명 안 함)
+
+✅ N3 SLM ONLINE PASSED — 13 passed / 0 failed

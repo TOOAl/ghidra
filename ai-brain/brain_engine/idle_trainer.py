@@ -31,6 +31,7 @@ from typing import Optional
 
 import torch
 
+from brain_engine.config_loader import ConfigLoader
 from brain_engine.state import BrainState
 
 
@@ -47,6 +48,56 @@ class IdleTrainerConfig:
     enable_memory_consolidation: bool = True
     consolidation_threshold: float = 0.5
     forgetting_threshold: float = 0.05
+    strengthen_factor: float = 1.1
+    weaken_factor: float = 0.9
+
+    def __post_init__(self, config_loader: Optional[ConfigLoader] = None) -> None:
+        """설정 로더에서 값을 주입받아 하드코딩된 기본값을 대체한다."""
+        if config_loader is None:
+            raise ValueError(
+                "IdleTrainerConfig requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
+        self.idle_threshold_seconds = config_loader.get_float(
+            "idle_trainer", "idle_threshold_seconds", self.idle_threshold_seconds
+        )
+        self.check_interval_seconds = config_loader.get_float(
+            "idle_trainer", "check_interval_seconds", self.check_interval_seconds
+        )
+        self.max_training_duration_seconds = config_loader.get_float(
+            "idle_trainer", "max_training_duration_seconds",
+            self.max_training_duration_seconds,
+        )
+        self.enable_pattern_retraining = config_loader.get_bool(
+            "idle_trainer", "enable_pattern_retraining",
+            self.enable_pattern_retraining,
+        )
+        self.enable_rlvr_optimization = config_loader.get_bool(
+            "idle_trainer", "enable_rlvr_optimization",
+            self.enable_rlvr_optimization,
+        )
+        self.enable_verifier_improvement = config_loader.get_bool(
+            "idle_trainer", "enable_verifier_improvement",
+            self.enable_verifier_improvement,
+        )
+        self.enable_memory_consolidation = config_loader.get_bool(
+            "idle_trainer", "enable_memory_consolidation",
+            self.enable_memory_consolidation,
+        )
+        self.consolidation_threshold = config_loader.get_float(
+            "idle_trainer", "consolidation_threshold",
+            self.consolidation_threshold,
+        )
+        self.forgetting_threshold = config_loader.get_float(
+            "idle_trainer", "forgetting_threshold",
+            self.forgetting_threshold,
+        )
+        self.strengthen_factor = config_loader.get_float(
+            "idle_trainer", "strengthen_factor", self.strengthen_factor
+        )
+        self.weaken_factor = config_loader.get_float(
+            "idle_trainer", "weaken_factor", self.weaken_factor
+        )
 
 
 class IdleDetector:
@@ -86,7 +137,14 @@ class BackgroundPatternTrainer:
         rlvr_calibrator=None,
         static_verifier=None,
         config: Optional[IdleTrainerConfig] = None,
+        config_loader=None,
     ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "BackgroundPatternTrainer requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
+        self.config_loader = config_loader
         self.brain_state = brain_state
         self.rule_generalizer = rule_generalizer
         self.rlvr_calibrator = rlvr_calibrator
@@ -95,13 +153,14 @@ class BackgroundPatternTrainer:
         self._lock = threading.RLock()
 
         # 장기 기억 통합기
-        from brain_engine.curiosity import CuriosityEngine
-
         self.consolidator = LongTermMemoryConsolidator(
             brain_state=brain_state,
             rule_generalizer=rule_generalizer,
             consolidation_threshold=self.config.consolidation_threshold,
             forgetting_threshold=self.config.forgetting_threshold,
+            strengthen_factor=self.config.strengthen_factor,
+            weaken_factor=self.config.weaken_factor,
+            config_loader=self.config_loader,
         )
 
         self.stats = {
@@ -343,17 +402,48 @@ class LongTermMemoryConsolidator:
         self,
         brain_state: BrainState,
         rule_generalizer=None,
-        consolidation_threshold: float = 0.5,
-        forgetting_threshold: float = 0.05,
-        strengthen_factor: float = 1.1,
-        weaken_factor: float = 0.9,
+        consolidation_threshold: Optional[float] = None,
+        forgetting_threshold: Optional[float] = None,
+        strengthen_factor: Optional[float] = None,
+        weaken_factor: Optional[float] = None,
+        config_loader=None,
     ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "LongTermMemoryConsolidator requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
+        self.config_loader = config_loader
         self.brain_state = brain_state
         self.rule_generalizer = rule_generalizer
-        self.consolidation_threshold = consolidation_threshold
-        self.forgetting_threshold = forgetting_threshold
-        self.strengthen_factor = strengthen_factor
-        self.weaken_factor = weaken_factor
+        self.consolidation_threshold = (
+            consolidation_threshold
+            if consolidation_threshold is not None
+            else self.config_loader.get_float(
+                "idle_trainer", "consolidation_threshold", 0.5
+            )
+        )
+        self.forgetting_threshold = (
+            forgetting_threshold
+            if forgetting_threshold is not None
+            else self.config_loader.get_float(
+                "idle_trainer", "forgetting_threshold", 0.05
+            )
+        )
+        self.strengthen_factor = (
+            strengthen_factor
+            if strengthen_factor is not None
+            else self.config_loader.get_float(
+                "idle_trainer", "strengthen_factor", 1.1
+            )
+        )
+        self.weaken_factor = (
+            weaken_factor
+            if weaken_factor is not None
+            else self.config_loader.get_float(
+                "idle_trainer", "weaken_factor", 0.9
+            )
+        )
         self._lock = threading.RLock()
 
         # 장기 기억은 BrainState.social_shared_patterns에 저장 (var_name -> list)
@@ -561,8 +651,14 @@ class IdleTrainer:
         static_verifier=None,
         config: Optional[IdleTrainerConfig] = None,
     ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "IdleTrainer requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
         self.config = config or IdleTrainerConfig()
         self.brain_state = brain_state
+        self.config_loader = config_loader
         self.idle_detector = IdleDetector(
             threshold_seconds=self.config.idle_threshold_seconds
         )
@@ -572,6 +668,7 @@ class IdleTrainer:
             rlvr_calibrator=rlvr_calibrator,
             static_verifier=static_verifier,
             config=self.config,
+            config_loader=self.config_loader,
         )
         self._thread: Optional[threading.Thread] = None
         self._stop_event = threading.Event()
@@ -666,6 +763,7 @@ def attach_idle_trainer(
     brain_state: BrainState,
     model,
     idle_threshold_seconds: float = 30.0,
+    config_loader: Optional[ConfigLoader] = None,
 ) -> IdleTrainer:
     """모델에 유휴 시간 배경 훈련기를 연결한다.
 
@@ -673,10 +771,16 @@ def attach_idle_trainer(
         brain_state: 통합 상태 객체
         model: HybridRuleNeuralModel 인스턴스
         idle_threshold_seconds: 유휴 상태로 간주할 시간 (초)
+        config_loader: 설정 로더 인스턴스 (필수)
 
     Returns:
         IdleTrainer 인스턴스
     """
+    if config_loader is None:
+        raise ValueError(
+            "attach_idle_trainer requires a config_loader instance. "
+            "Pass config_loader=ConfigLoader(...)."
+        )
     trainer = IdleTrainer(
         brain_state=brain_state,
         rule_generalizer=getattr(model, "rule_generalizer", None),
@@ -685,6 +789,7 @@ def attach_idle_trainer(
         config=IdleTrainerConfig(
             idle_threshold_seconds=idle_threshold_seconds,
         ),
+        config_loader=config_loader,
     )
     trainer.start()
     return trainer

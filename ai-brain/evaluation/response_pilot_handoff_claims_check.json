@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "039411032544ae49b0a9dcb8305daf9b15bd416d5f993bda1957385c2b86d229",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "evaluation/response_delivery_followup_delivery_check.json",
+      "source_sha256": "c123301ff7eef567a397e495fdd5e5f2494958abee06c3099209bde3ca306e00"
+    },
+    {
+      "index": 1,
+      "source_path": "research/LOCAL_PILOT_HANDOFF_PREFLIGHT.json",
+      "source_sha256": "cf85f35a6f690626466c87bb7f939840978406ebcc6683875f1cbc3ff557ec73"
+    },
+    {
+      "index": 2,
+      "source_path": "research/LOCAL_PILOT_HANDOFF_PREFLIGHT.json",
+      "source_sha256": "cf85f35a6f690626466c87bb7f939840978406ebcc6683875f1cbc3ff557ec73"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

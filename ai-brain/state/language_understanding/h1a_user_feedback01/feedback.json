@@ -1,0 +1,98 @@
+{
+  "status": "actual_user_multiple_choice_feedback_not_completed_semantic_review",
+  "provenance": "functions.ask_user result in this conversation; two selections, no custom response; not an independently authenticated reviewer identity",
+  "packet_manifest_sha256": "c39f4d0d7369b4898862a80233054ed1dbb184d4e8a47bdd53f232ef00fa51d7",
+  "packet_cases_sha256": "9c497577ec3650e9db8f7c65875b9310071a15dcc831e7e8600079a075caca3c",
+  "items": [
+    {
+      "tool_question_id": "negative_relation_subject",
+      "case_id": "N_negative_only_negative_helper",
+      "review_id": "R0009",
+      "text": "나래가 민수를 돕지 않았다.",
+      "question": "글에서 부정한 ‘돕다’ 관계의 주체는 누구인가요?",
+      "presented_options": [
+        {
+          "id": "narae",
+          "label": "나래",
+          "description": "부정된 문장에서 돕는 행동의 주체로 언급된 사람을 묻는 것으로 읽힌다."
+        },
+        {
+          "id": "minsu",
+          "label": "민수",
+          "description": "민수를 묻는 것으로 읽힌다."
+        },
+        {
+          "id": "unsupported",
+          "label": "답을 정할 수 없다",
+          "description": "도움이 발생하지 않았다고 서술하므로 참여자를 답하기 어렵다."
+        },
+        {
+          "id": "unclear",
+          "label": "질문이 모호하거나 부자연스럽다",
+          "description": "‘부정한 관계의 주체’가 무엇을 뜻하는지 명료하지 않거나 여러 해석이 가능하다."
+        }
+      ],
+      "custom_response_allowed": true,
+      "selected_option_id": "narae",
+      "selected_answer_text": "나래",
+      "custom_response": null,
+      "user_supplied_span": null,
+      "user_supplied_rationale": null,
+      "matches_author_answer_text": true,
+      "naturalness_explicitly_endorsed": false
+    },
+    {
+      "tool_question_id": "mixed_positive_subject",
+      "case_id": "N_mixed_positive_helper",
+      "review_id": "R0019",
+      "text": "지수가 나래를 도우면 종이 울린다. 나래가 민수를 돕지 않았다. 민수가 지수를 도왔다.",
+      "question": "글이 조건 없이 긍정한 ‘돕다’ 관계의 주체는 누구인가요?",
+      "presented_options": [
+        {
+          "id": "minsu",
+          "label": "민수",
+          "description": "마지막 문장의 도움 관계를 묻는 것으로 읽힌다."
+        },
+        {
+          "id": "jisoo",
+          "label": "지수",
+          "description": "첫 문장의 도움 관계를 묻는 것으로 읽힌다."
+        },
+        {
+          "id": "narae",
+          "label": "나래",
+          "description": "둘째 문장의 도움 관계를 묻는 것으로 읽힌다."
+        },
+        {
+          "id": "unclear",
+          "label": "질문이 모호하거나 부자연스럽다",
+          "description": "‘조건 없이 긍정한 관계’가 무엇을 가리키는지 명료하지 않거나 여러 해석이 가능하다."
+        }
+      ],
+      "custom_response_allowed": true,
+      "selected_option_id": "minsu",
+      "selected_answer_text": "민수",
+      "custom_response": null,
+      "user_supplied_span": null,
+      "user_supplied_rationale": null,
+      "matches_author_answer_text": true,
+      "naturalness_explicitly_endorsed": false
+    }
+  ],
+  "unique_items_answered": 2,
+  "packet_total_items": 24,
+  "author_answer_text_matches": 2,
+  "full_reviews_completed": 0,
+  "independence_verified": false,
+  "semantic_certified": false,
+  "evaluation_ready": false,
+  "training_authorized": false,
+  "new_training_runs": 0,
+  "limitations": [
+    "Options included explanatory cues and were authored with knowledge of the proposed key.",
+    "User was exposed to related examples earlier in the conversation; not blind.",
+    "No free-form rationale, explicit naturalness judgment or character offsets supplied.",
+    "Not a model score, not a population estimate, not approval of the other 22 packet items.",
+    "Not converted to accept verdicts in the stricter review schema."
+  ]
+}

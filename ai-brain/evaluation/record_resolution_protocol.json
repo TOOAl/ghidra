@@ -1,0 +1,15 @@
+{
+ "status":"fixed_before_execution",
+ "seeds":[7,11,19],
+ "bins":[8,16],
+ "cases":"record_pair_split01/cases.json unchanged; already inspected development split",
+ "initialization":"scratch shared-seed random role interaction ->3state ->4state ->record minmax; no trained weights. bins differ so same seed does not imply identical parameter arrays",
+ "steps":2000,
+ "batch":64,
+ "rate":0.01,
+ "schedule_seed_offset":5700,
+ "sampling":"16 per class, replacement, exact same example-index schedule across bins per seed and previous split run",
+ "endpoints":"fixed initial/final, no best checkpoint",
+ "diagnostics":"by condition/pair/role/event, parameter count, exact canonical encoded conflicts/overlap, per-character within-bin location descriptor on TRAIN strings only",
+ "limits":["finer bins change capacity and computation as well as positional resolution","one split and fixed budget; development only","no pretrained model, replay or CSAT training","no general language understanding or hallucination prevention guarantee"]
+}

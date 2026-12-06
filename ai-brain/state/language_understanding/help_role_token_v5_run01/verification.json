@@ -1,0 +1,146 @@
+{
+  "status": "audited",
+  "cases_sha256": "a95c91dab5d1950cebb26319162816db803901e7a4b3ad342f2d5a8ffe4800d2",
+  "conditions": {
+    "V5-Role": {
+      "updates": 80,
+      "exposures": 320,
+      "train_role_pair": 48,
+      "dev_role_pair": 17,
+      "dev_same_role_spans": 0,
+      "dev_surface_role_pair": {
+        "0": [
+          12,
+          12
+        ],
+        "1": [
+          5,
+          12
+        ]
+      },
+      "dev_helper": 23,
+      "dev_recipient": 18,
+      "dev_state": 8,
+      "dev_joint": 6,
+      "initial_parameter_sha256": "418f608e3cf7fa1a1a22545fcc261ebf4a16ea3d337a7955a91b09aa5e49f065",
+      "final_parameter_sha256": "2ef3084eb32fdc79b4b811a88c0a019fdaeee802a59d48d70d8bceb300fe84ab",
+      "role_token_norms": [
+        2.2764553846169875,
+        2.022764212402766
+      ],
+      "dev_surface_role_counts": {
+        "0": {
+          "helper": "12/12",
+          "recipient": "12/12",
+          "pair": "12/12"
+        },
+        "1": {
+          "helper": "11/12",
+          "recipient": "6/12",
+          "pair": "5/12"
+        }
+      }
+    },
+    "V5-Joint": {
+      "updates": 80,
+      "exposures": 320,
+      "train_role_pair": 48,
+      "dev_role_pair": 19,
+      "dev_same_role_spans": 0,
+      "dev_surface_role_pair": {
+        "0": [
+          12,
+          12
+        ],
+        "1": [
+          7,
+          12
+        ]
+      },
+      "dev_helper": 24,
+      "dev_recipient": 19,
+      "dev_state": 21,
+      "dev_joint": 17,
+      "initial_parameter_sha256": "418f608e3cf7fa1a1a22545fcc261ebf4a16ea3d337a7955a91b09aa5e49f065",
+      "final_parameter_sha256": "a89bda29ec0c275c7323a8e9c3ffd11df54ae4f9b7f6beafbb95ddf9b8f71615",
+      "role_token_norms": [
+        2.263747154458296,
+        2.0381377090183856
+      ],
+      "dev_surface_role_counts": {
+        "0": {
+          "helper": "12/12",
+          "recipient": "12/12",
+          "pair": "12/12"
+        },
+        "1": {
+          "helper": "12/12",
+          "recipient": "7/12",
+          "pair": "7/12"
+        }
+      }
+    }
+  },
+  "checks": [
+    "V5-Role initial: exact 72-case snapshot prediction replay",
+    "V5-Role final: exact 72-case snapshot prediction replay",
+    "V5-Joint initial: exact 72-case snapshot prediction replay",
+    "V5-Joint final: exact 72-case snapshot prediction replay",
+    "execution source hashes match result manifest",
+    "v2 dataset hash matches manifest",
+    "paired identical initialization confirmed",
+    "budget: 160 updates / 640 training exposures; no development updates"
+  ],
+  "source_sha256": {
+    "tools/run_help_role_token_v5.py": "f761f01fb98e38e050258da16428228ecfe00ca94d0a1e1b6c974c8336a1e16a",
+    "tools/run_single_help_trial.py": "6a105a7472d5592ad78c970bf11dd41647afe0891e98f39cfd0a50e0f89555f3",
+    "tools/analyze_single_help_role_collapse.py": "e4e82e5487bde4c15f6f6b9647f96f8911377882d92edaa27c873c9ce4b1668d",
+    "state/language_understanding/single_help_trial02/cases.json": "a95c91dab5d1950cebb26319162816db803901e7a4b3ad342f2d5a8ffe4800d2",
+    "brain_engine/gradient_updates.py": "746573c8a6a3e7bc5a63ef8a41b0b01fd5b44123ee6db09b672143905a5b9860",
+    "brain_engine/help_role_token_film_model.py": "98674c81361b37679845feb67edb7598bb3c4f1c8b5801a4f5f070d9f8ce1774",
+    "brain_engine/help_meanq_film_model.py": "1e05f38a8dc4cc65678814ebb910d9806152c0b3b63bde294ca390a5f8f8ab92",
+    "brain_engine/help_film_model.py": "c2cf471d43484222400aedfdfdb6743c5b0fe4ad135f29643c9697e1a6ea27df"
+  },
+  "snapshots": {
+    "V5-Role": {
+      "initial": {
+        "path": "ai-brain/state/language_understanding/help_role_token_v5_run01/V5-Role_initial.npz",
+        "sha256": "613d166d357628945db287301855a39b35cf74c5d2c94ad5540b1ac2b06d6b82",
+        "inference_roundtrip_exact_on_probe": true
+      },
+      "final": {
+        "path": "ai-brain/state/language_understanding/help_role_token_v5_run01/V5-Role_final.npz",
+        "sha256": "d198faf0e98dc1540d631d42677f647f4fa041ee181705cd528389f685046004",
+        "inference_roundtrip_exact_on_probe": true
+      }
+    },
+    "V5-Joint": {
+      "initial": {
+        "path": "ai-brain/state/language_understanding/help_role_token_v5_run01/V5-Joint_initial.npz",
+        "sha256": "70ef5981cd4eb8df3e91e660b5294f025303afede1093e6fe472bac4f8a0af1c",
+        "inference_roundtrip_exact_on_probe": true
+      },
+      "final": {
+        "path": "ai-brain/state/language_understanding/help_role_token_v5_run01/V5-Joint_final.npz",
+        "sha256": "9870cca46ff080a59f98eddd3d32ee323cf5894603b6ffab9889dd1338db541a",
+        "inference_roundtrip_exact_on_probe": true
+      }
+    }
+  },
+  "role_context_zero_ablation": {
+    "scope": "post-training inference-only intervention on the 24 observed-development cases; not a new training run",
+    "V5-Role": {
+      "normal_pair": 17,
+      "zeroed_pair": 0,
+      "normal_same_role": 0,
+      "zeroed_same_role": 24
+    },
+    "V5-Joint": {
+      "normal_pair": 19,
+      "zeroed_pair": 1,
+      "normal_same_role": 0,
+      "zeroed_same_role": 23
+    },
+    "interpretation": "The trained role-context vectors causally affect these predictions in this implementation. This does not establish semantic understanding or transfer to paraphrased prompts."
+  }
+}

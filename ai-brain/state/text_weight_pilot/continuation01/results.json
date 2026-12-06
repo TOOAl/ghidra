@@ -1,0 +1,290 @@
+{
+  "status": "executed_matched_budget_character_continuation",
+  "protocol": {
+    "status": "development_protocol_written_before_run",
+    "parent": "state/text_weight_pilot/run01/step400_resumed.npz",
+    "task": "character_distribution_adaptation_not_semantic_correction",
+    "arms": [
+      "old_only",
+      "new_only",
+      "half_old_half_new"
+    ],
+    "training": {
+      "steps_per_arm": 200,
+      "batch": 64,
+      "learning_rate": 0.08,
+      "replay_old_per_batch": 32,
+      "replay_new_per_batch": 32,
+      "initialization": "same parent weights and RNG state for every arm",
+      "vocabulary": "frozen parent vocabulary, unseen characters map to UNK"
+    },
+    "data": "Prior authored corpus plus new authored generic distinction sentences in runner; no exam originals or supplied solution text",
+    "metrics": [
+      "mean_cross_entropy",
+      "next_character_accuracy",
+      "known_target_cross_entropy",
+      "unknown_fraction",
+      "delta_from_parent_on_each_set"
+    ],
+    "measurement_sets": [
+      "old_train",
+      "old_audit",
+      "new_train",
+      "new_audit"
+    ],
+    "controls": "equal total gradient steps and batch sizes; per-dataset exposures deliberately differ; no checkpoint selection by audit results",
+    "claims_excluded": [
+      "CSAT comprehension",
+      "semantic error correction",
+      "independent generalization",
+      "universal replay superiority",
+      "continual learning solved"
+    ],
+    "retention": "Parent is immutable; every arm saved separately; no deployed runtime changes"
+  },
+  "parent_checkpoint_sha256": "bbb3d0485a541c3bd2329036f35ee653f4f27c2b5aa2ab8d90aa4e450c5028a7",
+  "parent_unchanged": true,
+  "parent_metrics": {
+    "old_train": {
+      "characters": 899,
+      "mean_cross_entropy": 3.4806563777041526,
+      "next_character_accuracy": 0.22914349276974416,
+      "unknown_fraction": 0.0,
+      "known_target_characters": 899,
+      "known_target_cross_entropy": 3.4806563777041526
+    },
+    "old_audit": {
+      "characters": 331,
+      "mean_cross_entropy": 3.714814509751211,
+      "next_character_accuracy": 0.20241691842900303,
+      "unknown_fraction": 0.027190332326283987,
+      "known_target_characters": 322,
+      "known_target_cross_entropy": 3.6333684300755165
+    },
+    "new_train": {
+      "characters": 529,
+      "mean_cross_entropy": 3.775005462176378,
+      "next_character_accuracy": 0.2003780718336484,
+      "unknown_fraction": 0.04914933837429111,
+      "known_target_characters": 503,
+      "known_target_cross_entropy": 3.6336676692631404
+    },
+    "new_audit": {
+      "characters": 227,
+      "mean_cross_entropy": 3.856677105091888,
+      "next_character_accuracy": 0.18502202643171806,
+      "unknown_fraction": 0.06167400881057269,
+      "known_target_characters": 213,
+      "known_target_cross_entropy": 3.6835613053409926
+    }
+  },
+  "arms": {
+    "old_only": {
+      "checkpoint": "old_only.npz",
+      "sha256": "8061143e202f90647d9330f96139fb78d279803b96602fee29cb62d22374e7eb",
+      "total_updates": 600,
+      "added_updates": 200,
+      "sampled_old_targets": 12800,
+      "sampled_new_targets": 0,
+      "metrics": {
+        "old_train": {
+          "characters": 899,
+          "mean_cross_entropy": 2.981103734363174,
+          "next_character_accuracy": 0.3081201334816463,
+          "unknown_fraction": 0.0,
+          "known_target_characters": 899,
+          "known_target_cross_entropy": 2.981103734363174
+        },
+        "old_audit": {
+          "characters": 331,
+          "mean_cross_entropy": 3.4889063348499643,
+          "next_character_accuracy": 0.2084592145015106,
+          "unknown_fraction": 0.027190332326283987,
+          "known_target_characters": 322,
+          "known_target_cross_entropy": 3.405566905166265
+        },
+        "new_train": {
+          "characters": 529,
+          "mean_cross_entropy": 3.562921148898537,
+          "next_character_accuracy": 0.22873345935727787,
+          "unknown_fraction": 0.04914933837429111,
+          "known_target_characters": 503,
+          "known_target_cross_entropy": 3.417684964007594
+        },
+        "new_audit": {
+          "characters": 227,
+          "mean_cross_entropy": 3.5988826637574283,
+          "next_character_accuracy": 0.2290748898678414,
+          "unknown_fraction": 0.06167400881057269,
+          "known_target_characters": 213,
+          "known_target_cross_entropy": 3.421338588975239
+        }
+      },
+      "deltas_from_parent": {
+        "old_train": {
+          "mean_cross_entropy": -0.4995526433409787,
+          "next_character_accuracy": 0.07897664071190214,
+          "known_target_cross_entropy": -0.4995526433409787
+        },
+        "old_audit": {
+          "mean_cross_entropy": -0.22590817490124682,
+          "next_character_accuracy": 0.006042296072507558,
+          "known_target_cross_entropy": -0.22780152490925154
+        },
+        "new_train": {
+          "mean_cross_entropy": -0.21208431327784094,
+          "next_character_accuracy": 0.028355387523629483,
+          "known_target_cross_entropy": -0.2159827052555463
+        },
+        "new_audit": {
+          "mean_cross_entropy": -0.2577944413344597,
+          "next_character_accuracy": 0.04405286343612336,
+          "known_target_cross_entropy": -0.2622227163657538
+        }
+      }
+    },
+    "new_only": {
+      "checkpoint": "new_only.npz",
+      "sha256": "9a5d110b21ea9b1c4e474d0043549e1adb8acbaf5d1af700a138190fa153fadf",
+      "total_updates": 600,
+      "added_updates": 200,
+      "sampled_old_targets": 0,
+      "sampled_new_targets": 12800,
+      "metrics": {
+        "old_train": {
+          "characters": 899,
+          "mean_cross_entropy": 3.416490282554215,
+          "next_character_accuracy": 0.22246941045606228,
+          "unknown_fraction": 0.0,
+          "known_target_characters": 899,
+          "known_target_cross_entropy": 3.416490282554215
+        },
+        "old_audit": {
+          "characters": 331,
+          "mean_cross_entropy": 3.4007359800273633,
+          "next_character_accuracy": 0.2326283987915408,
+          "unknown_fraction": 0.027190332326283987,
+          "known_target_characters": 322,
+          "known_target_cross_entropy": 3.4282105867785013
+        },
+        "new_train": {
+          "characters": 529,
+          "mean_cross_entropy": 2.770649973940539,
+          "next_character_accuracy": 0.3553875236294896,
+          "unknown_fraction": 0.04914933837429111,
+          "known_target_characters": 503,
+          "known_target_cross_entropy": 2.826038408970966
+        },
+        "new_audit": {
+          "characters": 227,
+          "mean_cross_entropy": 3.133757507351544,
+          "next_character_accuracy": 0.2599118942731278,
+          "unknown_fraction": 0.06167400881057269,
+          "known_target_characters": 213,
+          "known_target_cross_entropy": 3.2177882875144284
+        }
+      },
+      "deltas_from_parent": {
+        "old_train": {
+          "mean_cross_entropy": -0.06416609514993743,
+          "next_character_accuracy": -0.006674082313681884,
+          "known_target_cross_entropy": -0.06416609514993743
+        },
+        "old_audit": {
+          "mean_cross_entropy": -0.31407852972384775,
+          "next_character_accuracy": 0.030211480362537763,
+          "known_target_cross_entropy": -0.20515784329701514
+        },
+        "new_train": {
+          "mean_cross_entropy": -1.0043554882358388,
+          "next_character_accuracy": 0.15500945179584122,
+          "known_target_cross_entropy": -0.8076292602921744
+        },
+        "new_audit": {
+          "mean_cross_entropy": -0.722919597740344,
+          "next_character_accuracy": 0.07488986784140972,
+          "known_target_cross_entropy": -0.4657730178265642
+        }
+      }
+    },
+    "half_old_half_new": {
+      "checkpoint": "half_old_half_new.npz",
+      "sha256": "8ffdb0a959d364165547f7eba26792ed79dbe826d371370afe8b5a76ee623e43",
+      "total_updates": 600,
+      "added_updates": 200,
+      "sampled_old_targets": 6400,
+      "sampled_new_targets": 6400,
+      "metrics": {
+        "old_train": {
+          "characters": 899,
+          "mean_cross_entropy": 3.1572012594979246,
+          "next_character_accuracy": 0.26028921023359286,
+          "unknown_fraction": 0.0,
+          "known_target_characters": 899,
+          "known_target_cross_entropy": 3.1572012594979246
+        },
+        "old_audit": {
+          "characters": 331,
+          "mean_cross_entropy": 3.349424078376315,
+          "next_character_accuracy": 0.2084592145015106,
+          "unknown_fraction": 0.027190332326283987,
+          "known_target_characters": 322,
+          "known_target_cross_entropy": 3.3481521943932946
+        },
+        "new_train": {
+          "characters": 529,
+          "mean_cross_entropy": 3.0316803732919206,
+          "next_character_accuracy": 0.32325141776937616,
+          "unknown_fraction": 0.04914933837429111,
+          "known_target_characters": 503,
+          "known_target_cross_entropy": 3.041064272861462
+        },
+        "new_audit": {
+          "characters": 227,
+          "mean_cross_entropy": 3.2407614644336573,
+          "next_character_accuracy": 0.2599118942731278,
+          "unknown_fraction": 0.06167400881057269,
+          "known_target_characters": 213,
+          "known_target_cross_entropy": 3.2584993344481408
+        }
+      },
+      "deltas_from_parent": {
+        "old_train": {
+          "mean_cross_entropy": -0.32345511820622797,
+          "next_character_accuracy": 0.0311457174638487,
+          "known_target_cross_entropy": -0.32345511820622797
+        },
+        "old_audit": {
+          "mean_cross_entropy": -0.3653904313748959,
+          "next_character_accuracy": 0.006042296072507558,
+          "known_target_cross_entropy": -0.2852162356822219
+        },
+        "new_train": {
+          "mean_cross_entropy": -0.7433250888844571,
+          "next_character_accuracy": 0.12287334593572777,
+          "known_target_cross_entropy": -0.5926033964016786
+        },
+        "new_audit": {
+          "mean_cross_entropy": -0.6159156406582307,
+          "next_character_accuracy": 0.07488986784140972,
+          "known_target_cross_entropy": -0.4250619708928518
+        }
+      }
+    }
+  },
+  "provenance": {
+    "runner_sha256": "48aea66aa5e9ede50704582e2210755cfd90e81301ca2c1ca2d8789a3c146d6b",
+    "protocol_sha256": "ae3a456d4b6f884993652d762c189e21849cac96ebcf001fb16487d53125f950",
+    "module_sha256": "65ba24c91f48fb86b5f2cecba42fe7839e0823fce4f9dfeb7bfe7ab7f83cf237",
+    "corpus_sha256": "c7c0cd385c91d116d6cc956b91b042daff45e23647ba018f1b2838c4c042edb0",
+    "parent_corpus_sha256": "80d79a7fb216dbf67f0d40e92b96bf295fd89c71312979fb05d5b0f7d7b725d9",
+    "numpy_version": "2.4.6"
+  },
+  "limits": [
+    "One seed, one order, authored tiny datasets; not statistically independent generalization",
+    "Frozen vocabulary with UNK; even known-target loss can use UNK in its context",
+    "Equal compute budgets, not equal new-data or old-data exposure across arms",
+    "Training text distribution is not semantic error correction",
+    "No exam originals/answers/solution text; no deployed core replacement"
+  ]
+}

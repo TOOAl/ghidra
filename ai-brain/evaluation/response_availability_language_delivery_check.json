@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "draft_sha256": "cc7e9ec70ee7b8296f1391508a23c6918e26b04c6558963351335dcb916740fe",
+  "observed_sha256": "cc7e9ec70ee7b8296f1391508a23c6918e26b04c6558963351335dcb916740fe",
+  "exact_match": true,
+  "source_note": "직전 실제final 수동전사; 자동캡처/플랫폼인증아님.",
+  "source_authenticated": false,
+  "state": "matches_supplied_observation",
+  "observed_language_check": {
+    "schema": 1,
+    "draft_sha256": "cc7e9ec70ee7b8296f1391508a23c6918e26b04c6558963351335dcb916740fe",
+    "status": "draft_checks_passed",
+    "blockers": [],
+    "review_notes": [],
+    "exemptions": [],
+    "delivery_status": "not_observed",
+    "semantic_truth_verified": false,
+    "automatic_chat_gate": false
+  },
+  "automatic_chat_capture": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "draft_text": "말씀하신 원칙을 설계 문서에 반영하고, **근거를 추가하거나 철회하면 판단을 다시 계산하면서 이전 판단도 보존하는 작은 모듈**을 구현했습니다.\n\nM04에서 이야기한 상황을 **가상의 사람·날짜**로 구조화해 다음 흐름을 실행했습니다.\n\n| 들어온 정보 | 판단 |\n|---|---|\n| 오후 전체가 가능하다는 주장만 있음 | 근거 부족. 거짓이라고 확정하지 않음 |\n| 오후 2시 불가 정보가 있지만 누구인지 미확인 | 동일인 여부가 미해결이므로 충돌 확정 보류 |\n| 같은 사람·같은 날짜의 오후 2~3시 불가 정보 추가 | 그 근거와 가정하에서는 오후 전체 가용 주장과 충돌 |\n| 해당 근거를 철회 | 남은 근거로 재계산. 충돌이 사라져도 참으로 확정하지 않음 |\n\n각 단계에 **사용한 근거·가정·미확인 사항·변경 이유**를 남겼습니다. 다른 사람이나 다른 날짜의 정보를 해당 주장에 대한 반례로 쓰지 않는 것도 검사했습니다.\n\n신규 **9개 테스트**, 이번 관련 검사까지 **총 48개 테스트가 통과**했습니다. 다만 현재는 사람·날짜·시간과 ‘해당 시간에 불가’라는 정보를 구조화해 입력하는 제한된 추론입니다. **자연어에서 이를 스스로 알아내거나 근거의 진실성을 검증하는 능력까지 구현한 것은 아닙니다.** 대화 서버와의 통합도 남아 있습니다.\n\n다음에는 이 판단 기록을 기존 계획·검토 흐름과 연결해, **판단이 바뀌면 어떤 계획을 다시 검토해야 하는지** 추적하도록 진행하겠습니다. 상세 내용은 `CONDITIONAL_JUDGMENT.md`에 보존했습니다.",
+  "claims": [
+    {
+      "claim_text": "총 48개 테스트가 통과",
+      "source_path": "research/CONDITIONAL_JUDGMENT_TEST_RESULTS.txt",
+      "source_sha256": "8fd55b9138077f68b45c7eaa4bbb603099147fc3030c88bfa6b92987a37ef94a",
+      "source_quote": "Ran 9 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "9+8+8+13+10=48 각OK.",
+        "conditions": "구조화구간추론한정",
+        "limits": "자연어/근거진실검증아님"
+      }
+    },
+    {
+      "claim_text": "이전 판단도 보존",
+      "source_path": "brain_engine/conditional_judgment.py",
+      "source_sha256": "ca536cd34403c75fc17105dd9a0d85e4704e505b15342eff719434d5d687a973",
+      "source_quote": "self._history.append(",
+      "review": {
+        "status": "reviewed",
+        "support": "개정마다근거snapshot/가정/사유추가하고철회후재계산,deepcopy조회.",
+        "conditions": "구조화구간추론한정",
+        "limits": "자연어/근거진실검증아님"
+      }
+    },
+    {
+      "claim_text": "해당 근거를 철회",
+      "source_path": "evaluation/M04_CONDITIONAL_JUDGMENT_TRACE.json",
+      "source_sha256": "6d18fc3918b99ddd30f481e6b399ea08013c17b4c2255be70234f8dfdbaebf69",
+      "source_quote": "hypothetical source corrected",
+      "review": {
+        "status": "reviewed",
+        "support": "가상반례추가/철회후unsupported이력확인.",
+        "conditions": "구조화구간추론한정",
+        "limits": "자연어/근거진실검증아님"
+      }
+    }
+  ]
+}

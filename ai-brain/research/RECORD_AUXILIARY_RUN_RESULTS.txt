@@ -1,0 +1,7 @@
+7 main_twice train 1.0 aux 0.885 dev 0.89 single 0.8125 false_conflict 0.025
+7 record_auxiliary train 1.0 aux 1.0 dev 0.7733 single 0.75 false_conflict 0.0
+11 main_twice train 1.0 aux 0.8467 dev 0.8933 single 0.775 false_conflict 0.1125
+11 record_auxiliary train 1.0 aux 1.0 dev 0.78 single 0.775 false_conflict 0.0
+19 main_twice train 1.0 aux 0.9443 dev 0.9183 single 0.8875 false_conflict 0.0
+19 record_auxiliary train 1.0 aux 1.0 dev 0.7317 single 0.7 false_conflict 0.0
+{'unique_auxiliary_rows': 1148, 'blocked_literal_pairs': 0, 'canonical_encoded_development_overlap': 0}

@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"question_focus_learning01",
+ "data_origin":"assistant-authored synthetic Korean mini-passages, NOT supplied exams, NOT observed user failures",
+ "documents":{"train":16,"development":8,"sentences":5,"question_types":["purpose","reason","time","place"],"split":"different authorship templates, names, activity terms; inspected synthetic development, no independent validation claim"},
+ "model":"shared per-sentence scorer tanh(sentence character1/2gram hash128 projection + question same128 projection +bias) -> scalar; softmax over5sentences; hidden64; no position embedding",
+ "arms":["question_present","question_masked"],
+ "control_limits":"same allocated params but question projection receives zeros and is inactive in masked arm; not equal active capacity comparison",
+ "training":{"seeds":[7,11,19],"steps":1000,"batch":32,"rate":0.003,"seed_offset":36000,"loss":"sentence-index CE","sampling":"same full example stream per seed"},
+ "features":"deterministic blake2b character unigrams and bigrams, no spaces, counts L2 normalized; not pretrained tokenization",
+ "metrics":["train/dev sentence accuracy","all4questions-per-document exact","prediction-changes across question types","per-question accuracy","candidate-position baseline"],
+ "selection":"last step only; no confidence threshold tuning, no best seed or checkpoint",
+ "limits":["synthetic templates and rule-assigned supervision, no independent semantic approval","only extractive sentence selection, no generated answer or general reasoning","questions always answerable during training; no abstention capability","full selected sentence retained by extraction code, not proof of learned condition preservation","four questions over same document are correlated","all original artifacts and earlier work preserved"]
+}

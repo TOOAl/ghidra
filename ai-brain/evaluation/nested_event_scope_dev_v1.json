@@ -1,0 +1,234 @@
+{
+  "schema": "nested_event_scope_dev_v1",
+  "origin": "authored_graph_not_extracted",
+  "cases": [
+    {
+      "id": "matrix_actor",
+      "utterance": "선배가 친구가 도왔다는 말을 듣고 동생을 도왔다.",
+      "events": [
+        {
+          "id": "matrix",
+          "span": [
+            0,
+            27
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "source": "author_case"
+        },
+        {
+          "id": "embedded",
+          "span": [
+            4,
+            12
+          ],
+          "actor_span": [
+            4,
+            7
+          ],
+          "source": "author_case"
+        }
+      ],
+      "relations": [
+        {
+          "child": "embedded",
+          "parent": "matrix",
+          "type": "embedded_in"
+        }
+      ],
+      "target_event_id": "matrix",
+      "gold": {
+        "status": "described_under_supplied_graph",
+        "surface_actor": "선배가"
+      }
+    },
+    {
+      "id": "embedded_actor",
+      "utterance": "선배가 친구가 도왔다는 말을 듣고 동생을 도왔다.",
+      "events": [
+        {
+          "id": "matrix",
+          "span": [
+            0,
+            27
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "source": "author_case"
+        },
+        {
+          "id": "embedded",
+          "span": [
+            4,
+            12
+          ],
+          "actor_span": [
+            4,
+            7
+          ],
+          "source": "author_case"
+        }
+      ],
+      "relations": [
+        {
+          "child": "embedded",
+          "parent": "matrix",
+          "type": "embedded_in"
+        }
+      ],
+      "target_event_id": "embedded",
+      "gold": {
+        "status": "described_under_supplied_graph",
+        "surface_actor": "친구가"
+      }
+    },
+    {
+      "id": "wrong_matrix_actor",
+      "utterance": "선배가 친구가 도왔다는 말을 듣고 동생을 도왔다.",
+      "events": [
+        {
+          "id": "matrix",
+          "span": [
+            0,
+            27
+          ],
+          "actor_span": [
+            4,
+            7
+          ],
+          "source": "author_case"
+        },
+        {
+          "id": "embedded",
+          "span": [
+            4,
+            12
+          ],
+          "actor_span": [
+            4,
+            7
+          ],
+          "source": "author_case"
+        }
+      ],
+      "relations": [
+        {
+          "child": "embedded",
+          "parent": "matrix",
+          "type": "embedded_in"
+        }
+      ],
+      "target_event_id": "matrix",
+      "gold": {
+        "status": "held",
+        "surface_actor": null
+      }
+    },
+    {
+      "id": "missing_relation",
+      "utterance": "선배가 친구가 도왔다는 말을 듣고 동생을 도왔다.",
+      "events": [
+        {
+          "id": "matrix",
+          "span": [
+            0,
+            27
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "source": "author_case"
+        },
+        {
+          "id": "embedded",
+          "span": [
+            4,
+            12
+          ],
+          "actor_span": [
+            4,
+            7
+          ],
+          "source": "author_case"
+        }
+      ],
+      "relations": [],
+      "target_event_id": "matrix",
+      "gold": {
+        "status": "held",
+        "surface_actor": null
+      }
+    },
+    {
+      "id": "other_names",
+      "utterance": "민지가 지훈이 도왔다는 말을 듣고 선배를 도왔다.",
+      "events": [
+        {
+          "id": "matrix",
+          "span": [
+            0,
+            27
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "source": "author_case"
+        },
+        {
+          "id": "embedded",
+          "span": [
+            4,
+            12
+          ],
+          "actor_span": [
+            4,
+            7
+          ],
+          "source": "author_case"
+        }
+      ],
+      "relations": [
+        {
+          "child": "embedded",
+          "parent": "matrix",
+          "type": "embedded_in"
+        }
+      ],
+      "target_event_id": "matrix",
+      "gold": {
+        "status": "described_under_supplied_graph",
+        "surface_actor": "민지가"
+      }
+    },
+    {
+      "id": "simple",
+      "utterance": "선배가 동생을 도왔다.",
+      "events": [
+        {
+          "id": "matrix",
+          "span": [
+            0,
+            12
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "source": "author_case"
+        }
+      ],
+      "relations": [],
+      "target_event_id": "matrix",
+      "gold": {
+        "status": "described_under_supplied_graph",
+        "surface_actor": "선배가"
+      }
+    }
+  ]
+}

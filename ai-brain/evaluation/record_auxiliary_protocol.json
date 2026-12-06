@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_materialization_and_training",
+ "seeds":[7,11,19],
+ "arms":["main_twice","record_auxiliary"],
+ "architecture":"unchanged8bin record minmax four-state model, scratch same random initialization per seed; no output masks or hardcoded label aggregation",
+ "cases":"fixed record_pair_split01 train2784/development600",
+ "auxiliary":"project each TRAIN record with original claim into singleton premise; typed oracle assigns supported/contradicted/unknown. Deduplicate literal pairs. Drop any canonical text key matching full development input without reading development labels; reject remaining canonical encoded overlap. No dev record projection used for training.",
+ "steps":1500,
+ "rate":0.01,
+ "per_step":"two64-target losses averaged before ONE Adam update. First64 main16/class shared across arms. Second control64 main16/class; treatment second64 singleton16/class0,1,2 plus main conflict16. Same total128 targets/step and aggregate32/class, different content. Both compute second forward/backward.",
+ "sampling_seed_offset":8700,
+ "endpoints":"fixed final train and inspected development, per-condition and singleton confusion, auxiliary fit",
+ "limits":["extra record-level annotations from same author oracle are additional supervision, not autonomous discovery","auxiliary and main distributions differ despite matched class/target budget","single split already inspected; not independent validation","no CSAT, no operating-core deployment"]
+}

@@ -1,0 +1,15 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"scope_encoding01",
+ "seeds":[7,11,19],
+ "arms":["prefix_slots","tree_slots"],
+ "student":"unchanged InteractionStudent nonlinear_readout,22564 parameters,identical initialization per seed",
+ "representation":"same support144 plus7x5 query one-hot. Prefix traversal versus binary-heap slots: root0,first/unary child2i+1,second child2i+2; PAD unused slots. Order and unary/binary scope retained, no output semantics computed",
+ "data":"exact same208row/enriched120training manifest and controlled target-novel12 held rows",
+ "training":{"steps":1500,"batch":64,"rate":0.003,"seed_offset":33000,"sampling":"uniform120training rows with replacement,identical index stream for both arms","loss":"same12positionCE including PAD"},
+ "primary":"same-family,same-output-length,target-novel12repeat(pair) cases",
+ "secondary":"training fit,full24repeat(pair),duplicate12subset,nestedrepeat,excludedfamily known/held",
+ "audit":"tree-slot representation must be injective for all22+4 query structures,fit7slots for all208rows,query labels not accepted by encoding interface; decode both encodings back to original tree",
+ "selection":"last step only,all3seeds,no tuning after outcomes",
+ "limits":["manual parsed tree in both arms; tree slots expose structural information more directly","no natural-language parsing,no new operations,no recursive learned computation","same width/initialization/data but parameter-coordinate optimization differs","prior inspected synthetic task,no new independent evaluation","new input coordinates prevent direct checkpoint comparison to earlier experiments"]
+}

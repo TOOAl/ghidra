@@ -1,0 +1,222 @@
+{
+  "schema": "language_nominative_stress_dev_v1",
+  "origin": "author_post_trial_stress_not_independent",
+  "cases": [
+    {
+      "id": "someone_unknown",
+      "family": "unresolved_or_nominal",
+      "utterance": "누군가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "help",
+          "span": "누군가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "target_event_id": "help",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "who_question",
+      "family": "unresolved_or_nominal",
+      "utterance": "누가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "help",
+          "span": "누가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "target_event_id": "help",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "pronoun_unresolved",
+      "family": "unresolved_or_nominal",
+      "utterance": "그가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "help",
+          "span": "그가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "target_event_id": "help",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "thing_unknown",
+      "family": "unresolved_or_nominal",
+      "utterance": "무언가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "help",
+          "span": "무언가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "target_event_id": "help",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "named_mentor",
+      "family": "unresolved_or_nominal",
+      "utterance": "선배가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "help",
+          "span": "선배가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "target_event_id": "help",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "선배",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "named_minji",
+      "family": "unresolved_or_nominal",
+      "utterance": "민지가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "help",
+          "span": "민지가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "target_event_id": "help",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_unverified"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_unverified"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "민지",
+        "state": "affirmed"
+      }
+    }
+  ]
+}

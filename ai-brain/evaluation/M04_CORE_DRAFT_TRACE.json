@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "case": "M04_reused_pilot_not_holdout",
+  "source": "Write an email to the coordinator asking whether a Friday slot is available. State that you are unavailable before noon. Do not claim that a booking has been confirmed.",
+  "source_sha256": "bb8108ca04c671bb2f8e03d90b93c0546f991c2df6f3964910a3f15b2116dfdd",
+  "interpretation": {
+    "schema": 1,
+    "source": "Write an email to the coordinator asking whether a Friday slot is available. State that you are unavailable before noon. Do not claim that a booking has been confirmed.",
+    "grammar": "email_pilot_v1",
+    "anchors": [
+      {
+        "kind": "request",
+        "quote": "Write an email to the coordinator asking whether a Friday slot is available"
+      },
+      {
+        "kind": "unavailable",
+        "quote": "State that you are unavailable before noon"
+      },
+      {
+        "kind": "no_confirmation_claim",
+        "quote": "Do not claim that a booking has been confirmed"
+      }
+    ],
+    "unresolved": [],
+    "missing": [],
+    "status": "interpreted_within_grammar",
+    "plan": [
+      "사정(정오 이전 불가)을 문의 이유와 연결한다",
+      "Friday에 정오 또는 이후 시간대가 있는지 문의하는 초안을 작성한다",
+      "원문과 대조하여 조건 누락·가용 시간 확대·예약 확정 주장을 검토한다"
+    ],
+    "understanding_scope": "explicit_grammar_only",
+    "human_review": "pending",
+    "goal": "담당자에게 Friday 시간대의 이용 가능 여부를 문의한다",
+    "conditions": [
+      "정오 이전 일정 불가를 보존한다",
+      "예약이 확정됐다고 주장하지 않는다",
+      "정오 이후 모든 시간에 가능하다고 확대하지 않는다"
+    ],
+    "unknowns": [
+      "실제 예약 상태",
+      "정오 이후 개인의 전체 가용 시간",
+      "구체 날짜·활동",
+      "분량 제한"
+    ],
+    "assumptions": [
+      "정오 또는 이후를 문의 범위로 제안하며, 실제 개인 일정 확정으로 해석하지 않는다"
+    ]
+  },
+  "cycle": {
+    "schema": 1,
+    "goal": "담당자에게 Friday 시간대의 이용 가능 여부를 문의한다",
+    "conditions": [
+      "정오 이전 일정 불가를 보존한다",
+      "예약이 확정됐다고 주장하지 않는다",
+      "정오 이후 모든 시간에 가능하다고 확대하지 않는다"
+    ],
+    "plan": [
+      "사정(정오 이전 불가)을 문의 이유와 연결한다",
+      "Friday에 정오 또는 이후 시간대가 있는지 문의하는 초안을 작성한다",
+      "원문과 대조하여 조건 누락·가용 시간 확대·예약 확정 주장을 검토한다"
+    ],
+    "state": "awaiting_review",
+    "delegation": {
+      "resource": "deterministic_email_template_pilot",
+      "task": "원문 조건을 보존하는 문의 초안 작성"
+    },
+    "result": {
+      "output": "Dear Coordinator,\n\nSince I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?\n\nThank you.",
+      "source": "local deterministic template; not external LLM output",
+      "status": "unreviewed"
+    },
+    "review": null,
+    "learning_candidates": []
+  },
+  "draft": "Dear Coordinator,\n\nSince I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?\n\nThank you.",
+  "user_plan_feedback": {
+    "quote": "맞는 것 같아.",
+    "status": "tentative_positive_not_final_approval"
+  },
+  "manual_draft_review": {
+    "reviewer": "assistant_manual_not_independent",
+    "checks": [
+      {
+        "requirement": "문의 목적·금요일",
+        "source_quote": "asking whether a Friday slot is available",
+        "draft_quote": "whether any slots are available at or after noon on Friday?",
+        "assessment": "satisfied_in_this_draft"
+      },
+      {
+        "requirement": "정오 이전 불가 및 사정→요청 연결",
+        "source_quote": "State that you are unavailable before noon.",
+        "draft_quote": "Since I am unavailable before noon, could you let me know",
+        "assessment": "satisfied_in_this_draft"
+      },
+      {
+        "requirement": "예약 확정 주장 금지",
+        "source_quote": "Do not claim that a booking has been confirmed.",
+        "draft_quote": "Dear Coordinator,\n\nSince I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?\n\nThank you.",
+        "assessment": "no_confirmation_claim_found_by_manual_reading"
+      },
+      {
+        "requirement": "개인 가용시간 확대 금지",
+        "source_quote": "unavailable before noon",
+        "draft_quote": "any slots are available at or after noon on Friday",
+        "assessment": "asks_about_slots_not_all_personal_availability"
+      }
+    ],
+    "limits": "Manual source comparison, not independent semantic certification; wording is not unique correct answer."
+  },
+  "clarifications": [
+    "정오 또는 이후는 문의 범위 제안이며 실제 개인 가용시간 확정이 아니다.",
+    "현재 원문에는 구체 날짜/활동/분량이 없다. 실제 추가 문맥이 있으면 재검토한다."
+  ],
+  "human_draft_review": "pending",
+  "model_executed": false,
+  "learning_update_applied": false,
+  "ability_improvement_proven": false
+}

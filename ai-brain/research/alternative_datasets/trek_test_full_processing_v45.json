@@ -1,0 +1,18 @@
+{
+  "total_documents": 354,
+  "elapsed_seconds": 0.3857426643371582,
+  "total_nodes": 1290,
+  "total_edges": 281,
+  "total_time_relations": 0,
+  "total_causal_relations": 0,
+  "confidence_distribution": {
+    "high": 0,
+    "medium": 0,
+    "low": 354
+  },
+  "total_unresolved": 59,
+  "context_expression_score": 5.44,
+  "context_expression_score_normalized": 0.544,
+  "context_expression_grade": "C",
+  "threshold_06_met": false
+}

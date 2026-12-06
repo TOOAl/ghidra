@@ -1,0 +1,1699 @@
+====================================================================================================
+### KO
+--- [결과] 조건문 포함
+    TEXT: 비가 오면 집에 머물고 책을 읽는다.
+    GT:   ['머물다']
+    PRED: ['읽는다', '책을 읽는다']
+    FN:   ['머물다']
+    FP:   ['읽는다', '책을 읽는다']
+--- [장소] 시간과 장소, 목적이 포함된 비즈니스 문장
+    TEXT: 오전 9시에 회사에서 회의가 열리고 프로젝트 계획을 논의했다.
+    GT:   ['회사']
+    PRED: ['9시', '회사']
+    FP:   ['9시']
+--- [결과] 시간과 장소, 목적이 포함된 비즈니스 문장
+    TEXT: 오전 9시에 회사에서 회의가 열리고 프로젝트 계획을 논의했다.
+    GT:   ['회의가 열리다']
+    PRED: ['논의했다', '계획을 논의했다']
+    FN:   ['회의가 열리다']
+    FP:   ['논의했다', '계획을 논의했다']
+--- [장소] 시간과 장소가 포함된 일상 문장
+    TEXT: 지난주에 박지민이 학교에서 친구를 만나서 함께 공부했다.
+    GT:   ['학교']
+    PRED: ['지난주', '학교']
+    FP:   ['지난주']
+--- [결과] 시간과 장소가 포함된 일상 문장
+    TEXT: 지난주에 박지민이 학교에서 친구를 만나서 함께 공부했다.
+    GT:   ['만나다', '공부하다']
+    PRED: ['공부했다', '함께 공부했다']
+    FN:   ['만나다']
+    FP:   ['함께 공부했다']
+--- [결과] 조건과 수단이 포함된 짧은 문장
+    TEXT: 바쁘면 전화로 보고서를 제출한다.
+    GT:   ['제출하다']
+    PRED: ['제출한다', '보고서를 제출한다']
+    FP:   ['보고서를 제출한다']
+--- [시간] 시간과 장소가 포함된 일상 문장
+    TEXT: 오늘 저녁에 서울에서 친구들과 함께 식사를 했다.
+    GT:   ['오늘 저녁']
+    PRED: ['오늘', '저녁', '저녁에']
+    FP:   ['저녁에']
+--- [장소] 시간과 장소가 포함된 일상 문장
+    TEXT: 오늘 저녁에 서울에서 친구들과 함께 식사를 했다.
+    GT:   ['서울']
+    PRED: ['저녁', '서울']
+    FP:   ['저녁']
+--- [결과] 시간과 장소가 포함된 일상 문장
+    TEXT: 오늘 저녁에 서울에서 친구들과 함께 식사를 했다.
+    GT:   ['식사하다']
+    PRED: ['했다', '식사를 했다']
+    FN:   ['식사하다']
+    FP:   ['했다', '식사를 했다']
+--- [결과] 조건과 장소가 포함된 문장
+    TEXT: 시간이 있으면 도서관에서 공부한다.
+    GT:   ['공부하다']
+    PRED: ['공부한다', '도서관에서 공부한다']
+    FP:   ['도서관에서 공부한다']
+--- [장소] 시간·행위자·장소 모두 포함
+    TEXT: 지난 토요일 오후에 민수가 집에서 도서관으로 걸어갔다.
+    GT:   ['집', '도서관']
+    PRED: ['오후', '집', '도서관']
+    FP:   ['오후']
+--- [목적] 시간·행위자·장소 모두 포함
+    TEXT: 지난 토요일 오후에 민수가 집에서 도서관으로 걸어갔다.
+    GT:   []
+    PRED: ['걸어갔다', '도서관으로 걸어갔다']
+    FP:   ['걸어갔다', '도서관으로 걸어갔다']
+--- [수단] 시간·행위자·장소 모두 포함
+    TEXT: 지난 토요일 오후에 민수가 집에서 도서관으로 걸어갔다.
+    GT:   ['걸어서']
+    PRED: []
+    FN:   ['걸어서']
+--- [목적] 복수 행위자 포함
+    TEXT: 김민수와 이영희가 함께 서울에서 만났다.
+    GT:   []
+    PRED: ['만났다', '서울에서 만났다']
+    FP:   ['만났다', '서울에서 만났다']
+--- [결과] 모든 변수가 포함된 복잡한 문장
+    TEXT: 어제 비가 오면 김민수가 버스를 타고 도서관에 가서 책을 빌리고 공부하기로 했다.
+    GT:   ['빌렸다', '공부하기로 했다']
+    PRED: ['했다', '공부하기로 했다']
+    FN:   ['빌렸다']
+--- [목적] 부정 조건문
+    TEXT: 시간이 없으면 도서관에 갈 수 없다.
+    GT:   []
+    PRED: ['수 없다']
+    FP:   ['수 없다']
+--- [장소] 과거 서사문 (중복 검증)
+    TEXT: 지난주에 박지민이 학교에서 친구를 만나서 함께 공부했다.
+    GT:   ['학교']
+    PRED: ['지난주', '학교']
+    FP:   ['지난주']
+--- [결과] 과거 서사문 (중복 검증)
+    TEXT: 지난주에 박지민이 학교에서 친구를 만나서 함께 공부했다.
+    GT:   ['만났다', '공부했다']
+    PRED: ['공부했다', '함께 공부했다']
+    FN:   ['만났다']
+--- [장소] 미래 의도 문장
+    TEXT: 내일 오전 9시에 회사에서 회의를 할 예정이다.
+    GT:   ['회사']
+    PRED: ['9시', '회사']
+    FP:   ['9시']
+--- [결과] 비즈니스 회의
+    TEXT: 내일 부산에서 회의가 열리고 프로젝트 마감일을 논의한다.
+    GT:   ['논의하다']
+    PRED: ['논의한다', '마감일을 논의한다']
+    FP:   ['마감일을 논의한다']
+--- [시간] 일상 식사 장면
+    TEXT: 오늘 아침에 서울에서 친구를 만나서 함께 점심을 먹다.
+    GT:   ['오전']
+    PRED: ['오늘', '아침', '아침에']
+    FN:   ['오전']
+    FP:   ['오늘', '아침', '아침에']
+--- [장소] 일상 식사 장면
+    TEXT: 오늘 아침에 서울에서 친구를 만나서 함께 점심을 먹다.
+    GT:   ['서울']
+    PRED: ['아침', '서울']
+    FP:   ['아침']
+--- [행위자] 일상 식사 장면
+    TEXT: 오늘 아침에 서울에서 친구를 만나서 함께 점심을 먹다.
+    GT:   ['친구']
+    PRED: []
+    FN:   ['친구']
+--- [결과] 조건문 포함
+    TEXT: 비가 오면 집에 머물고 영화를 보다.
+    GT:   ['머물다']
+    PRED: ['보다', '영화를 보다']
+    FN:   ['머물다']
+    FP:   ['보다', '영화를 보다']
+--- [장소] 출장과 결정
+    TEXT: 지난주에 부산에서 회의를 가졌고 중요한 결정을 내리다.
+    GT:   ['부산']
+    PRED: ['지난주', '부산']
+    FP:   ['지난주']
+--- [목적] 업무 문서 처리
+    TEXT: 컴퓨터로 보고서를 작성하고 이메일로 전송하다.
+    GT:   ['작성하다']
+    PRED: ['전송하다', '이메일로 전송하다']
+    FN:   ['작성하다']
+    FP:   ['전송하다', '이메일로 전송하다']
+--- [장소] 이동과 배치
+    TEXT: 책상 위에 책을 놓고 도서관으로 향하다.
+    GT:   ['책상', '도서관']
+    PRED: ['도서관']
+    FN:   ['책상']
+--- [결과] 이동과 배치
+    TEXT: 책상 위에 책을 놓고 도서관으로 향하다.
+    GT:   ['놓다']
+    PRED: ['향하다', '도서관으로 향하다']
+    FN:   ['놓다']
+    FP:   ['향하다', '도서관으로 향하다']
+--- [목적] 학생 일상
+    TEXT: 어제 박지수가 학교에서 숙제를 마치고 집으로 돌아오다.
+    GT:   ['마치다']
+    PRED: ['돌아오다', '집으로 돌아오다']
+    FN:   ['마치다']
+    FP:   ['돌아오다', '집으로 돌아오다']
+--- [시간] 문화 활동
+    TEXT: 지난달에 서울에서 김철수가 영화를 보고 감상을 쓰다.
+    GT:   ['지난달']
+    PRED: []
+    FN:   ['지난달']
+--- [장소] 문화 활동
+    TEXT: 지난달에 서울에서 김철수가 영화를 보고 감상을 쓰다.
+    GT:   ['서울']
+    PRED: ['지난달', '서울']
+    FP:   ['지난달']
+--- [장소] 비즈니스 미팅
+    TEXT: 오후 3시에 카페에서 미팅을 하고 업무를 논의하다.
+    GT:   ['카페']
+    PRED: ['3시', '카페']
+    FP:   ['3시']
+--- [장소] 시간과 장소가 포함된 일상 문장
+    TEXT: 지난주에 박지민이 학교에서 친구를 만나서 함께 공부하다.
+    GT:   ['학교']
+    PRED: ['지난주', '학교']
+    FP:   ['지난주']
+--- [결과] 시간과 장소가 포함된 일상 문장
+    TEXT: 지난주에 박지민이 학교에서 친구를 만나서 함께 공부하다.
+    GT:   ['만나다', '공부하다']
+    PRED: ['공부하다', '함께 공부하다']
+    FN:   ['만나다']
+--- [장소] 문화 행사
+    TEXT: 토요일에 서울에서 콘서트를 보러 가다.
+    GT:   ['서울']
+    PRED: ['토요일', '서울']
+    FP:   ['토요일']
+--- [목적] 병원 방문
+    TEXT: 어제 김민수가 병원에서 약을 타서 집으로 돌아오다.
+    GT:   ['타다']
+    PRED: ['돌아오다', '집으로 돌아오다']
+    FN:   ['타다']
+    FP:   ['돌아오다', '집으로 돌아오다']
+--- [장소] 업무 일정
+    TEXT: 월요일에 회사에서 보고서를 제출하고 회의를 하다.
+    GT:   ['회사']
+    PRED: ['월요일', '회사']
+    FP:   ['월요일']
+--- [목적] 업무 일정
+    TEXT: 월요일에 회사에서 보고서를 제출하고 회의를 하다.
+    GT:   ['제출하다']
+    PRED: ['회의를 하다']
+    FN:   ['제출하다']
+    FP:   ['회의를 하다']
+--- [결과] 업무 일정
+    TEXT: 월요일에 회사에서 보고서를 제출하고 회의를 하다.
+    GT:   ['회의하다']
+    PRED: ['회의를 하다']
+    FN:   ['회의하다']
+    FP:   ['회의를 하다']
+--- [장소] 가족 모임
+    TEXT: 저녁에 집에서 가족과 함께 식사를 하다.
+    GT:   ['집']
+    PRED: ['저녁', '집']
+    FP:   ['저녁']
+--- [결과] 가족 모임
+    TEXT: 저녁에 집에서 가족과 함께 식사를 하다.
+    GT:   ['식사하다']
+    PRED: ['식사를 하다']
+    FN:   ['식사하다']
+    FP:   ['식사를 하다']
+--- [수단] 조건과 수단
+    TEXT: 비가 오면 우산을 들고 외출하다.
+    GT:   ['우산']
+    PRED: []
+    FN:   ['우산']
+--- [시간] 여행
+    TEXT: 지난해에 제주도에서 여행을 다니다.
+    GT:   ['지난해']
+    PRED: []
+    FN:   ['지난해']
+--- [장소] 여행
+    TEXT: 지난해에 제주도에서 여행을 다니다.
+    GT:   ['제주도']
+    PRED: ['지난해', '제주도']
+    FP:   ['지난해']
+--- [장소] 시간과 장소, 목적이 포함된 비즈니스 문장
+    TEXT: 오전 9시에 회사에서 회의가 열리고 프로젝트 계획을 논의하다.
+    GT:   ['회사']
+    PRED: ['9시', '회사']
+    FP:   ['9시']
+--- [결과] 시간과 장소, 목적이 포함된 비즈니스 문장
+    TEXT: 오전 9시에 회사에서 회의가 열리고 프로젝트 계획을 논의하다.
+    GT:   ['회의가 열리다']
+    PRED: ['논의하다', '계획을 논의하다']
+    FN:   ['회의가 열리다']
+    FP:   ['논의하다', '계획을 논의하다']
+--- [시간] 취미 활동
+    TEXT: 주말에 친구들과 등산을 가다.
+    GT:   ['주말']
+    PRED: []
+    FN:   ['주말']
+--- [장소] 취미 활동
+    TEXT: 주말에 친구들과 등산을 가다.
+    GT:   []
+    PRED: ['주말']
+    FP:   ['주말']
+====================================================================================================
+### EN
+--- [장소] Simple daily sentence
+    TEXT: Yesterday, Minsoo Kim went to the library in Seoul by bus to borrow a book.
+    GT:   ['Seoul', 'library']
+    PRED: ['Seoul', 'borrow', 'library']
+    FP:   ['borrow']
+--- [행위자] Simple daily sentence
+    TEXT: Yesterday, Minsoo Kim went to the library in Seoul by bus to borrow a book.
+    GT:   ['Minsoo Kim']
+    PRED: ['Minsoo', 'Minsoo Kim', 'Yesterday', 'Kim']
+    FP:   ['Yesterday']
+--- [결과] Simple daily sentence
+    TEXT: Yesterday, Minsoo Kim went to the library in Seoul by bus to borrow a book.
+    GT:   ['borrowed a book']
+    PRED: ['went', 'borrow']
+    FP:   ['went']
+--- [행위자] Conditional sentence
+    TEXT: If it rains, stay at home and read a book.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [결과] Conditional sentence
+    TEXT: If it rains, stay at home and read a book.
+    GT:   ['stay']
+    PRED: ['stay', 'read']
+    FP:   ['read']
+--- [장소] Time and place and purpose in business sentence
+    TEXT: At 9 AM, a meeting was held at the office to discuss the project plan.
+    GT:   ['office']
+    PRED: ['discuss', 'office']
+    FP:   ['discuss']
+--- [행위자] Time and place and purpose in business sentence
+    TEXT: At 9 AM, a meeting was held at the office to discuss the project plan.
+    GT:   []
+    PRED: ['AM']
+    FP:   ['AM']
+--- [결과] Time and place and purpose in business sentence
+    TEXT: At 9 AM, a meeting was held at the office to discuss the project plan.
+    GT:   ['meeting was held']
+    PRED: ['held', 'discuss']
+    FP:   ['discuss']
+--- [행위자] Condition and means and actor
+    TEXT: If the train is delayed, Lee Young-hee hurriedly arrived at the airport by taxi.
+    GT:   ['Lee Young-hee']
+    PRED: ['Lee', 'Lee Young-hee', 'If', 'Young-hee']
+    FP:   ['If']
+--- [목적] Condition and means and actor
+    TEXT: If the train is delayed, Lee Young-hee hurriedly arrived at the airport by taxi.
+    GT:   ['arrive at the airport']
+    PRED: []
+    FN:   ['arrive at the airport']
+--- [시간] Time and place included daily sentence
+    TEXT: Last week, Park Ji-min met a friend at school and studied together.
+    GT:   ['Last week']
+    PRED: []
+    FN:   ['Last week']
+--- [행위자] Time and place included daily sentence
+    TEXT: Last week, Park Ji-min met a friend at school and studied together.
+    GT:   ['Park Ji-min']
+    PRED: ['Park', 'Last', 'Ji-min']
+    FP:   ['Last']
+--- [행위자] Condition and means included short sentence
+    TEXT: If busy, submit the report by phone.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [행위자] Condition and place included sentence
+    TEXT: If time permits, study at the library.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [행위자] time+agent+place all present
+    TEXT: Last Saturday afternoon, Minsoo walked from home to the library.
+    GT:   ['Minsoo']
+    PRED: ['Minsoo', 'Last', 'Saturday']
+    FP:   ['Last', 'Saturday']
+--- [목적] time+agent+place all present
+    TEXT: Last Saturday afternoon, Minsoo walked from home to the library.
+    GT:   []
+    PRED: ['walked']
+    FP:   ['walked']
+--- [수단] time+agent+place all present
+    TEXT: Last Saturday afternoon, Minsoo walked from home to the library.
+    GT:   ['walked']
+    PRED: []
+    FN:   ['walked']
+--- [결과] time+agent+place all present
+    TEXT: Last Saturday afternoon, Minsoo walked from home to the library.
+    GT:   ['walked']
+    PRED: []
+    FN:   ['walked']
+--- [장소] purpose and result only
+    TEXT: He decided to study at the library.
+    GT:   ['library']
+    PRED: ['study', 'library']
+    FP:   ['study']
+--- [장소] all variables complex sentence
+    TEXT: If it rained yesterday, Minsoo took the bus to the library to borrow a book and study.
+    GT:   ['library']
+    PRED: ['borrow', 'library']
+    FP:   ['borrow']
+--- [행위자] all variables complex sentence
+    TEXT: If it rained yesterday, Minsoo took the bus to the library to borrow a book and study.
+    GT:   ['Minsoo']
+    PRED: ['Minsoo', 'If']
+    FP:   ['If']
+--- [조건] all variables complex sentence
+    TEXT: If it rained yesterday, Minsoo took the bus to the library to borrow a book and study.
+    GT:   ['If it rained']
+    PRED: ['it rained yesterday']
+    FN:   ['If it rained']
+    FP:   ['it rained yesterday']
+--- [결과] all variables complex sentence
+    TEXT: If it rained yesterday, Minsoo took the bus to the library to borrow a book and study.
+    GT:   ['took', 'study']
+    PRED: ['took', 'borrow', 'study']
+    FP:   ['borrow']
+--- [행위자] negative conditional
+    TEXT: If there is no time, he cannot go to the library.
+    GT:   ['he']
+    PRED: ['He', 'If']
+    FP:   ['If']
+--- [시간] past narrative
+    TEXT: Last week, Park Ji-min met a friend at school and studied together.
+    GT:   ['Last week']
+    PRED: []
+    FN:   ['Last week']
+--- [행위자] past narrative
+    TEXT: Last week, Park Ji-min met a friend at school and studied together.
+    GT:   ['Park Ji-min']
+    PRED: ['Park', 'Last', 'Ji-min']
+    FP:   ['Last']
+--- [행위자] future intention
+    TEXT: He plans to have a meeting at the office at 9 AM tomorrow.
+    GT:   ['He']
+    PRED: ['He', 'AM']
+    FP:   ['AM']
+--- [행위자] Business meeting
+    TEXT: Tomorrow in Busan, a meeting will be held and the project deadline will be discussed.
+    GT:   []
+    PRED: ['Tomorrow']
+    FP:   ['Tomorrow']
+--- [결과] Business meeting
+    TEXT: Tomorrow in Busan, a meeting will be held and the project deadline will be discussed.
+    GT:   ['discuss']
+    PRED: ['held', 'discussed']
+    FP:   ['held']
+--- [행위자] Daily routine
+    TEXT: Yesterday in Seoul, Minsoo Kim took the bus to the library and borrowed a book.
+    GT:   ['Minsoo Kim']
+    PRED: ['Minsoo', 'Minsoo Kim', 'Yesterday', 'Kim']
+    FP:   ['Yesterday']
+--- [결과] Daily routine
+    TEXT: Yesterday in Seoul, Minsoo Kim took the bus to the library and borrowed a book.
+    GT:   ['borrowed a book']
+    PRED: ['took', 'borrowed']
+    FP:   ['took']
+--- [행위자] Conditional
+    TEXT: If it rains, stay at home and read a book.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [결과] Conditional
+    TEXT: If it rains, stay at home and read a book.
+    GT:   ['stay']
+    PRED: ['stay', 'read']
+    FP:   ['read']
+--- [시간] Business trip
+    TEXT: Last week in Busan, a meeting was held and an important decision was made.
+    GT:   ['Last week']
+    PRED: []
+    FN:   ['Last week']
+--- [행위자] Business trip
+    TEXT: Last week in Busan, a meeting was held and an important decision was made.
+    GT:   []
+    PRED: ['Last']
+    FP:   ['Last']
+--- [결과] Business trip
+    TEXT: Last week in Busan, a meeting was held and an important decision was made.
+    GT:   ['made']
+    PRED: ['held', 'made']
+    FP:   ['held']
+--- [시간] Document processing
+    TEXT: Write a report on the computer and send it by email.
+    GT:   []
+    PRED: ['the computer']
+    FP:   ['the computer']
+--- [행위자] Document processing
+    TEXT: Write a report on the computer and send it by email.
+    GT:   []
+    PRED: ['Write']
+    FP:   ['Write']
+--- [수단] Document processing
+    TEXT: Write a report on the computer and send it by email.
+    GT:   ['computer', 'email']
+    PRED: ['by email']
+    FN:   ['computer']
+--- [결과] Document processing
+    TEXT: Write a report on the computer and send it by email.
+    GT:   ['send']
+    PRED: []
+    FN:   ['send']
+--- [시간] Movement
+    TEXT: Put the book on the desk and head to the library.
+    GT:   []
+    PRED: ['the desk']
+    FP:   ['the desk']
+--- [장소] Movement
+    TEXT: Put the book on the desk and head to the library.
+    GT:   ['desk', 'library']
+    PRED: ['library']
+    FN:   ['desk']
+--- [행위자] Movement
+    TEXT: Put the book on the desk and head to the library.
+    GT:   []
+    PRED: ['Put']
+    FP:   ['Put']
+--- [행위자] Negative conditional
+    TEXT: If it does not rain, take a walk in the park.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [수단] Negative conditional
+    TEXT: If it does not rain, take a walk in the park.
+    GT:   []
+    PRED: ['take a walk']
+    FP:   ['take a walk']
+--- [결과] Negative conditional
+    TEXT: If it does not rain, take a walk in the park.
+    GT:   ['walk']
+    PRED: ['take', 'walk']
+    FP:   ['take']
+--- [행위자] Student daily life
+    TEXT: Yesterday Ji-soo Park finished homework at school and returned home.
+    GT:   ['Ji-soo Park']
+    PRED: ['Yesterday', 'Ji-soo']
+    FP:   ['Yesterday']
+--- [결과] Student daily life
+    TEXT: Yesterday Ji-soo Park finished homework at school and returned home.
+    GT:   ['return']
+    PRED: ['finished homework']
+    FN:   ['return']
+    FP:   ['finished homework']
+--- [행위자] Shopping
+    TEXT: Take the bus to the market and buy fruits.
+    GT:   []
+    PRED: ['Take']
+    FP:   ['Take']
+--- [결과] Shopping
+    TEXT: Take the bus to the market and buy fruits.
+    GT:   ['buy']
+    PRED: ['Take', 'buy fruits']
+    FP:   ['Take']
+--- [행위자] Condition and means
+    TEXT: If it rains, take a taxi and hurry to the airport.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [결과] Condition and means
+    TEXT: If it rains, take a taxi and hurry to the airport.
+    GT:   ['arrive']
+    PRED: ['take', 'hurry']
+    FN:   ['arrive']
+    FP:   ['take', 'hurry']
+--- [행위자] Cultural activity
+    TEXT: Last month in Seoul, Chul-soo Kim watched a movie and wrote a review.
+    GT:   ['Chul-soo Kim']
+    PRED: ['Chul-soo Kim', 'Last', 'Chul-soo', 'Kim']
+    FP:   ['Last']
+--- [시간] Condition and habit
+    TEXT: On cold days, drink warm tea.
+    GT:   []
+    PRED: ['cold days']
+    FP:   ['cold days']
+--- [장소] Condition and habit
+    TEXT: On cold days, drink warm tea.
+    GT:   []
+    PRED: ['cold']
+    FP:   ['cold']
+--- [조건] Condition and habit
+    TEXT: On cold days, drink warm tea.
+    GT:   ['On cold days']
+    PRED: []
+    FN:   ['On cold days']
+--- [시간] Business meeting
+    TEXT: At 3 PM, have a meeting at the cafe and discuss work.
+    GT:   ['3 PM']
+    PRED: ['3 PM', 'the cafe']
+    FP:   ['the cafe']
+--- [장소] Business meeting
+    TEXT: At 3 PM, have a meeting at the cafe and discuss work.
+    GT:   ['cafe']
+    PRED: []
+    FN:   ['cafe']
+--- [행위자] Business meeting
+    TEXT: At 3 PM, have a meeting at the cafe and discuss work.
+    GT:   []
+    PRED: ['PM']
+    FP:   ['PM']
+--- [결과] Business meeting
+    TEXT: At 3 PM, have a meeting at the cafe and discuss work.
+    GT:   ['discuss']
+    PRED: ['discuss work', 'work']
+    FP:   ['work']
+--- [행위자] Condition, means, agent
+    TEXT: If the train is delayed, Young-hee Lee takes a taxi and hurries to the airport.
+    GT:   ['Young-hee Lee']
+    PRED: ['Young-hee Lee', 'If', 'Young-hee', 'Lee']
+    FP:   ['If']
+--- [목적] Condition, means, agent
+    TEXT: If the train is delayed, Young-hee Lee takes a taxi and hurries to the airport.
+    GT:   ['hurry']
+    PRED: []
+    FN:   ['hurry']
+--- [수단] Condition, means, agent
+    TEXT: If the train is delayed, Young-hee Lee takes a taxi and hurries to the airport.
+    GT:   ['taxi']
+    PRED: []
+    FN:   ['taxi']
+--- [결과] Condition, means, agent
+    TEXT: If the train is delayed, Young-hee Lee takes a taxi and hurries to the airport.
+    GT:   ['arrive']
+    PRED: ['delayed Young-hee Lee takes']
+    FN:   ['arrive']
+    FP:   ['delayed Young-hee Lee takes']
+--- [시간] Time and place
+    TEXT: Last week Ji-min Park met a friend at school and studied together.
+    GT:   ['Last week']
+    PRED: []
+    FN:   ['Last week']
+--- [행위자] Time and place
+    TEXT: Last week Ji-min Park met a friend at school and studied together.
+    GT:   ['Ji-min Park']
+    PRED: ['Last', 'Ji-min']
+    FP:   ['Last']
+--- [결과] Time and place
+    TEXT: Last week Ji-min Park met a friend at school and studied together.
+    GT:   ['met', 'study']
+    PRED: ['met', 'studied together']
+    FN:   ['study']
+    FP:   ['studied together']
+--- [행위자] Condition and means
+    TEXT: If busy, submit a report by phone.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [장소] Cultural event
+    TEXT: On Saturday, go to Seoul to see a concert.
+    GT:   ['Seoul']
+    PRED: ['Seoul', 'see']
+    FP:   ['see']
+--- [행위자] Cultural event
+    TEXT: On Saturday, go to Seoul to see a concert.
+    GT:   []
+    PRED: ['Saturday']
+    FP:   ['Saturday']
+--- [목적] Cultural event
+    TEXT: On Saturday, go to Seoul to see a concert.
+    GT:   ['go']
+    PRED: []
+    FN:   ['go']
+--- [결과] Cultural event
+    TEXT: On Saturday, go to Seoul to see a concert.
+    GT:   ['go']
+    PRED: []
+    FN:   ['go']
+--- [장소] Condition and indoor activity
+    TEXT: If it rains, read a book indoors.
+    GT:   ['indoors']
+    PRED: []
+    FN:   ['indoors']
+--- [행위자] Condition and indoor activity
+    TEXT: If it rains, read a book indoors.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [행위자] Hospital visit
+    TEXT: Yesterday Min-soo Kim got medicine at the hospital and returned home.
+    GT:   ['Min-soo Kim']
+    PRED: ['Yesterday', 'Min-soo', 'Kim']
+    FP:   ['Yesterday']
+--- [결과] Hospital visit
+    TEXT: Yesterday Min-soo Kim got medicine at the hospital and returned home.
+    GT:   ['return']
+    PRED: []
+    FN:   ['return']
+--- [행위자] Work schedule
+    TEXT: On Monday, submit a report at the company and have a meeting.
+    GT:   []
+    PRED: ['Monday']
+    FP:   ['Monday']
+--- [결과] Work schedule
+    TEXT: On Monday, submit a report at the company and have a meeting.
+    GT:   ['meeting']
+    PRED: ['submit']
+    FN:   ['meeting']
+    FP:   ['submit']
+--- [목적] Family gathering
+    TEXT: In the evening, have dinner with family at home.
+    GT:   ['dinner']
+    PRED: []
+    FN:   ['dinner']
+--- [행위자] Condition and means
+    TEXT: If it rains, go out with an umbrella.
+    GT:   []
+    PRED: ['If']
+    FP:   ['If']
+--- [목적] Condition and means
+    TEXT: If it rains, go out with an umbrella.
+    GT:   ['go out']
+    PRED: []
+    FN:   ['go out']
+--- [수단] Condition and means
+    TEXT: If it rains, go out with an umbrella.
+    GT:   ['umbrella']
+    PRED: []
+    FN:   ['umbrella']
+--- [장소] Travel
+    TEXT: Last year, travel around Jeju Island.
+    GT:   ['Jeju Island']
+    PRED: []
+    FN:   ['Jeju Island']
+--- [행위자] Travel
+    TEXT: Last year, travel around Jeju Island.
+    GT:   []
+    PRED: ['Jeju Island', 'Last', 'Jeju', 'Island']
+    FP:   ['Jeju Island', 'Last', 'Jeju', 'Island']
+--- [목적] Travel
+    TEXT: Last year, travel around Jeju Island.
+    GT:   ['travel']
+    PRED: []
+    FN:   ['travel']
+--- [행위자] Time, place, purpose
+    TEXT: At 9 AM, a meeting is held at the company and project plans are discussed.
+    GT:   []
+    PRED: ['AM']
+    FP:   ['AM']
+--- [결과] Time, place, purpose
+    TEXT: At 9 AM, a meeting is held at the company and project plans are discussed.
+    GT:   ['meeting']
+    PRED: ['held', 'discussed']
+    FN:   ['meeting']
+    FP:   ['held', 'discussed']
+--- [행위자] Hobby
+    TEXT: Go hiking with friends on the weekend.
+    GT:   ['friends']
+    PRED: ['Go', 'friends']
+    FP:   ['Go']
+--- [목적] Hobby
+    TEXT: Go hiking with friends on the weekend.
+    GT:   ['go']
+    PRED: []
+    FN:   ['go']
+====================================================================================================
+### ZH
+--- [목적] 简单日常句子
+    TEXT: 昨天，金民秀在首尔坐巴士去图书馆借书。
+    GT:   ['借书']
+    PRED: ['借书', '去']
+    FP:   ['去']
+--- [목적] 时间和地点和目的
+    TEXT: 上午9点，在办公室召开会议讨论项目计划。
+    GT:   ['讨论项目计划']
+    PRED: ['讨论', '开会']
+    FP:   ['开会']
+--- [결과] 时间和地点和目的
+    TEXT: 上午9点，在办公室召开会议讨论项目计划。
+    GT:   ['召开会议']
+    PRED: ['召开会议', '讨论', '开会', '会议']
+    FP:   ['讨论']
+--- [결과] 时间和地점
+    TEXT: 上周，朴智旻在学校遇见朋友一起学习。
+    GT:   ['遇见', '学习']
+    PRED: ['遇见']
+    FN:   ['学习']
+--- [목적] 条件和手段
+    TEXT: 如果忙，打电话提交报告。
+    GT:   ['제출']
+    PRED: ['提交']
+    FN:   ['제출']
+    FP:   ['提交']
+--- [행위자] 时间과 장소
+    TEXT: 今天晚上，在首尔和朋友一起吃饭。
+    GT:   ['友朋人介']
+    PRED: []
+    FN:   ['友朋人介']
+--- [목적] 时间과 장소
+    TEXT: 今天晚上，在首尔和朋友一起吃饭。
+    GT:   ['식사']
+    PRED: ['吃']
+    FN:   ['식사']
+    FP:   ['吃']
+--- [결과] 조건과 장소
+    TEXT: 如果有时间，在图书馆学习。
+    GT:   ['学习']
+    PRED: []
+    FN:   ['学习']
+--- [장소] 時間·行為者·場所すべて
+    TEXT: 上周六下午，민수从家步行去了图书馆。
+    GT:   ['家', '图书馆']
+    PRED: ['图书馆']
+    FN:   ['家']
+--- [목적] 時間·行為者·場所すべて
+    TEXT: 上周六下午，민수从家步行去了图书馆。
+    GT:   []
+    PRED: ['去']
+    FP:   ['去']
+--- [결과] 時間·行為者·場所すべて
+    TEXT: 上周六下午，민수从家步行去了图书馆。
+    GT:   ['走了']
+    PRED: ['去']
+    FN:   ['走了']
+    FP:   ['去']
+--- [목적] 目的と結果のみ
+    TEXT: 他决定在图书馆学习。
+    GT:   ['在图书馆学习']
+    PRED: ['学习', '决定']
+    FP:   ['决定']
+--- [결과] 目的と結果のみ
+    TEXT: 他决定在图书馆学习。
+    GT:   ['决定学习']
+    PRED: []
+    FN:   ['决定学习']
+--- [결과] 複数行為者
+    TEXT: 민수와 영희가 함께 서울에서 만났다.
+    GT:   ['만났다']
+    PRED: []
+    FN:   ['만났다']
+--- [목적] すべての変数を含む複雑な文
+    TEXT: 昨天如果下雨，민수坐巴士去图书馆借书并学习。
+    GT:   ['借书并学习']
+    PRED: ['学习', '借书', '去']
+    FP:   ['去']
+--- [결과] すべての変数を含む複雑な文
+    TEXT: 昨天如果下雨，민수坐巴士去图书馆借书并学习。
+    GT:   ['借书', '学习']
+    PRED: ['借书']
+    FN:   ['学习']
+--- [목적] 否定条件文
+    TEXT: 如果没有时间，他不能去图书馆。
+    GT:   []
+    PRED: ['去']
+    FP:   ['去']
+--- [결과] 過去叙述文
+    TEXT: 上周，朴智旻在学校遇见朋友一起学习。
+    GT:   ['遇见', '学习']
+    PRED: ['遇见']
+    FN:   ['学习']
+--- [결과] 商务会议
+    TEXT: 明天在釜山举行会议并讨论项目截止日期。
+    GT:   ['讨论']
+    PRED: ['讨论', '会议']
+    FP:   ['会议']
+--- [목적] 日常
+    TEXT: 昨天在首尔，金民秀坐公交车去图书馆借书。
+    GT:   ['借书']
+    PRED: ['借书', '去']
+    FP:   ['去']
+--- [수단] 日常
+    TEXT: 昨天在首尔，金民秀坐公交车去图书馆借书。
+    GT:   ['公交车']
+    PRED: []
+    FN:   ['公交车']
+--- [목적] 出差
+    TEXT: 上周在釜山开会并做出重要决定。
+    GT:   ['决定']
+    PRED: ['决定', '开会']
+    FP:   ['开会']
+--- [결과] 出差
+    TEXT: 上周在釜山开会并做出重要决定。
+    GT:   ['做出']
+    PRED: ['做出', '开会']
+    FP:   ['开会']
+--- [수단] 文档处理
+    TEXT: 用电脑写报告并通过电邮发送。
+    GT:   ['电脑', '电邮']
+    PRED: []
+    FN:   ['电脑', '电邮']
+--- [장소] 移动
+    TEXT: 把书放在桌子上，然后去图书馆。
+    GT:   ['桌子', '图书馆']
+    PRED: ['图书馆']
+    FN:   ['桌子']
+--- [결과] 移动
+    TEXT: 把书放在桌子上，然后去图书馆。
+    GT:   ['放']
+    PRED: ['放', '去']
+    FP:   ['去']
+--- [목적] 否定条件
+    TEXT: 如果不下雨，去公园散步。
+    GT:   ['散步']
+    PRED: ['散步', '去']
+    FP:   ['去']
+--- [장소] 学生生活
+    TEXT: 昨天朴志洙在学校做完作业回家。
+    GT:   ['学校', '家']
+    PRED: ['学校']
+    FN:   ['家']
+--- [행위자] 学生生活
+    TEXT: 昨天朴志洙在学校做完作业回家。
+    GT:   ['朴志洙']
+    PRED: []
+    FN:   ['朴志洙']
+--- [목적] 学生生活
+    TEXT: 昨天朴志洙在学校做完作业回家。
+    GT:   ['做完']
+    PRED: ['回家', '做完']
+    FP:   ['回家']
+--- [장소] 购物
+    TEXT: 坐公交车去市场买水果。
+    GT:   ['市场']
+    PRED: []
+    FN:   ['市场']
+--- [목적] 购物
+    TEXT: 坐公交车去市场买水果。
+    GT:   ['买']
+    PRED: ['去', '买']
+    FP:   ['去']
+--- [수단] 购物
+    TEXT: 坐公交车去市场买水果。
+    GT:   ['公交车']
+    PRED: []
+    FN:   ['公交车']
+--- [결과] 购物
+    TEXT: 坐公交车去市场买水果。
+    GT:   ['买']
+    PRED: ['买', '去']
+    FP:   ['去']
+--- [수단] 条件和手段
+    TEXT: 如果下雨，坐出租车快点去机场。
+    GT:   ['出租车']
+    PRED: []
+    FN:   ['出租车']
+--- [결과] 条件和手段
+    TEXT: 如果下雨，坐出租车快点去机场。
+    GT:   ['到达']
+    PRED: ['去']
+    FN:   ['到达']
+    FP:   ['去']
+--- [시간] 文化活动
+    TEXT: 上个月在首尔，金哲洙看电影并写观后感。
+    GT:   ['上个月']
+    PRED: []
+    FN:   ['上个月']
+--- [행위자] 文化活动
+    TEXT: 上个月在首尔，金哲洙看电影并写观后感。
+    GT:   ['金哲洙']
+    PRED: []
+    FN:   ['金哲洙']
+--- [결과] 文化活动
+    TEXT: 上个月在首尔，金哲洙看电影并写观后感。
+    GT:   ['写']
+    PRED: ['写', '看']
+    FP:   ['看']
+--- [조건] 条件和习惯
+    TEXT: 寒天喝热茶。
+    GT:   ['寒天']
+    PRED: []
+    FN:   ['寒天']
+--- [시간] 商务会议
+    TEXT: 下午3点在咖啡厅开会讨论工作。
+    GT:   ['下午3点']
+    PRED: []
+    FN:   ['下午3点']
+--- [장소] 商务会议
+    TEXT: 下午3点在咖啡厅开会讨论工作。
+    GT:   ['咖啡厅']
+    PRED: []
+    FN:   ['咖啡厅']
+--- [목적] 商务会议
+    TEXT: 下午3点在咖啡厅开会讨论工作。
+    GT:   ['讨论']
+    PRED: ['工作', '讨论', '开会']
+    FP:   ['工作', '开会']
+--- [결과] 商务会议
+    TEXT: 下午3点在咖啡厅开会讨论工作。
+    GT:   ['讨论']
+    PRED: ['讨论', '开会']
+    FP:   ['开会']
+--- [수단] 条件和手段
+    TEXT: 如果火车延误，李英熙坐出租车快点去机场。
+    GT:   ['出租车']
+    PRED: []
+    FN:   ['出租车']
+--- [결과] 条件和手段
+    TEXT: 如果火车延误，李英熙坐出租车快点去机场。
+    GT:   ['到达']
+    PRED: ['去']
+    FN:   ['到达']
+    FP:   ['去']
+--- [행위자] 时间和地点
+    TEXT: 上周朴智珉在学校见朋友并一起学习。
+    GT:   ['朴智珉']
+    PRED: []
+    FN:   ['朴智珉']
+--- [결과] 时间和地点
+    TEXT: 上周朴智珉在学校见朋友并一起学习。
+    GT:   ['见', '学习']
+    PRED: ['见']
+    FN:   ['学习']
+--- [수단] 条件和手段
+    TEXT: 如果很忙，用电话提交报告。
+    GT:   ['电话']
+    PRED: []
+    FN:   ['电话']
+--- [시간] 文化活动
+    TEXT: 星期六去首尔看音乐会。
+    GT:   ['星期六']
+    PRED: []
+    FN:   ['星期六']
+--- [결과] 文化活动
+    TEXT: 星期六去首尔看音乐会。
+    GT:   ['去']
+    PRED: ['去', '看']
+    FP:   ['看']
+--- [장소] 医院
+    TEXT: 昨天金民秀在医院拿药回家。
+    GT:   ['医院', '家']
+    PRED: ['医院']
+    FN:   ['家']
+--- [목적] 医院
+    TEXT: 昨天金民秀在医院拿药回家。
+    GT:   ['拿']
+    PRED: ['回家', '拿']
+    FP:   ['回家']
+--- [시간] 工作日程
+    TEXT: 星期一在公司提交报告并开会。
+    GT:   ['星期一']
+    PRED: []
+    FN:   ['星期一']
+--- [목적] 工作日程
+    TEXT: 星期一在公司提交报告并开会。
+    GT:   ['提交']
+    PRED: ['提交', '开会']
+    FP:   ['开会']
+--- [결과] 工作日程
+    TEXT: 星期一在公司提交报告并开会。
+    GT:   ['开会']
+    PRED: ['提交', '开会']
+    FP:   ['提交']
+--- [시간] 家庭聚会
+    TEXT: 晚上在家和家人一起吃晚饭。
+    GT:   ['晚上']
+    PRED: []
+    FN:   ['晚上']
+--- [장소] 家庭聚会
+    TEXT: 晚上在家和家人一起吃晚饭。
+    GT:   ['家']
+    PRED: []
+    FN:   ['家']
+--- [행위자] 家庭聚会
+    TEXT: 晚上在家和家人一起吃晚饭。
+    GT:   ['家人']
+    PRED: []
+    FN:   ['家人']
+--- [수단] 条件和手段
+    TEXT: 如果下雨，带伞外出。
+    GT:   ['伞']
+    PRED: []
+    FN:   ['伞']
+--- [시간] 旅行
+    TEXT: 去년去济南岛旅行。
+    GT:   ['去年']
+    PRED: ['년']
+    FN:   ['去年']
+    FP:   ['년']
+--- [장소] 旅行
+    TEXT: 去년去济南岛旅行。
+    GT:   ['济南岛']
+    PRED: []
+    FN:   ['济南岛']
+--- [목적] 旅行
+    TEXT: 去년去济南岛旅行。
+    GT:   ['旅行']
+    PRED: ['旅行', '去']
+    FP:   ['去']
+--- [시간] 时间和地점
+    TEXT: 上午9점在公司开会讨论项目计划。
+    GT:   ['上午9点']
+    PRED: []
+    FN:   ['上午9点']
+--- [목적] 时间和地점
+    TEXT: 上午9점在公司开会讨论项目计划。
+    GT:   ['讨论']
+    PRED: ['讨论', '开会']
+    FP:   ['开会']
+--- [결과] 时间和地점
+    TEXT: 上午9점在公司开会讨论项目计划。
+    GT:   ['开会']
+    PRED: ['讨论', '开会']
+    FP:   ['讨论']
+--- [시간] 爱好
+    TEXT: 周末和朋友一起去远足。
+    GT:   ['周末']
+    PRED: []
+    FN:   ['周末']
+--- [행위자] 爱好
+    TEXT: 周末和朋友一起去远足。
+    GT:   ['朋友']
+    PRED: []
+    FN:   ['朋友']
+====================================================================================================
+### JA
+--- [결과] 条件文
+    TEXT: 雨が降れば家に留まって本を読む。
+    GT:   ['留まる']
+    PRED: ['に留まって本を読む']
+    FN:   ['留まる']
+    FP:   ['に留まって本を読む']
+--- [장소] 時間と場所と目的
+    TEXT: 午前9時にオフィスで会議が開かれプロジェクト計画を話し合った。
+    GT:   ['オフィス']
+    PRED: []
+    FN:   ['オフィス']
+--- [결과] 時間と場所と目的
+    TEXT: 午前9時にオフィスで会議が開かれプロジェクト計画を話し合った。
+    GT:   ['会議が開かれた']
+    PRED: ['ト計画を話し合った']
+    FN:   ['会議が開かれた']
+    FP:   ['ト計画を話し合った']
+--- [행위자] 時間と場所
+    TEXT: 先週、学校で友達に会って一緒に勉強した。
+    GT:   []
+    PRED: ['友達']
+    FP:   ['友達']
+--- [결과] 時間と場所
+    TEXT: 先週、学校で友達に会って一緒に勉強した。
+    GT:   ['会った', '勉強した']
+    PRED: ['勉強した']
+    FN:   ['会った']
+--- [수단] 条件と手段
+    TEXT: 忙しければ電話でレポートを提出する。
+    GT:   ['電話で']
+    PRED: []
+    FN:   ['電話で']
+--- [조건] 時間と場所
+    TEXT: 今夜、ソウルで友達と夕食を食べた。
+    GT:   []
+    PRED: ['今夜、ソウルで友達と']
+    FP:   ['今夜、ソウルで友達と']
+--- [행위자] 時間·行為者·場所すべて
+    TEXT: 先週土曜日の午後、ミンスが家から図書館まで歩いた。
+    GT:   ['ミンス']
+    PRED: []
+    FN:   ['ミンス']
+--- [목적] 時間·行為者·場所すべて
+    TEXT: 先週土曜日の午後、ミンスが家から図書館まで歩いた。
+    GT:   []
+    PRED: ['ら図書館まで歩いた']
+    FP:   ['ら図書館まで歩いた']
+--- [수단] 時間·行為者·場所すべて
+    TEXT: 先週土曜日の午後、ミンスが家から図書館まで歩いた。
+    GT:   ['歩いた']
+    PRED: []
+    FN:   ['歩いた']
+--- [조건] 目的と結果のみ
+    TEXT: 図書館で勉強することに決めた。
+    GT:   []
+    PRED: ['図書館で勉強すること']
+    FP:   ['図書館で勉強すること']
+--- [목적] 複数行為者
+    TEXT: キムミンスとイヨンヒがソウルで会った。
+    GT:   []
+    PRED: ['ヒがソウルで会った']
+    FP:   ['ヒがソウルで会った']
+--- [조건] 複数行為者
+    TEXT: キムミンスとイヨンヒがソウルで会った。
+    GT:   []
+    PRED: ['キムミンスと']
+    FP:   ['キムミンスと']
+--- [결과] 否定条件文
+    TEXT: 時間がなければ図書館に行けない。
+    GT:   ['行けない']
+    PRED: []
+    FN:   ['行けない']
+--- [행위자] 過去叙述文
+    TEXT: 先週、学校で友達に会って一緒に勉強した。
+    GT:   []
+    PRED: ['友達']
+    FP:   ['友達']
+--- [결과] 過去叙述文
+    TEXT: 先週、学校で友達に会って一緒に勉強した。
+    GT:   ['会った', '勉強した']
+    PRED: ['勉強した']
+    FN:   ['会った']
+--- [장소] 将来意図文
+    TEXT: 明日の午前9時にオフィスで会議をする予定だ。
+    GT:   ['オフィ스']
+    PRED: []
+    FN:   ['オフィ스']
+--- [시간] ビジネス会議
+    TEXT: 明日、プサンで会議が開かれプロジェクト締切を議論する。
+    GT:   ['明日']
+    PRED: []
+    FN:   ['明日']
+--- [장소] ビジネス会議
+    TEXT: 明日、プサンで会議が開かれプロジェクト締切を議論する。
+    GT:   ['プサン']
+    PRED: []
+    FN:   ['プサン']
+--- [결과] 条件
+    TEXT: 雨なら家にいて本を読む。
+    GT:   ['いる']
+    PRED: ['ら家にいて本を読む']
+    FN:   ['いる']
+    FP:   ['ら家にいて本を読む']
+--- [장소] 出張
+    TEXT: 先週プサンで会議が開かれ重要な決定が下された。
+    GT:   ['プサン']
+    PRED: []
+    FN:   ['プサン']
+--- [목적] 文書処理
+    TEXT: コンピュータでレポートを書きメールで送信する。
+    GT:   ['書き']
+    PRED: ['きメールで送信する']
+    FN:   ['書き']
+    FP:   ['きメールで送信する']
+--- [수단] 文書処理
+    TEXT: コンピュータでレポートを書きメールで送信する。
+    GT:   ['コンピュータ', 'メール']
+    PRED: []
+    FN:   ['コンピュータ', 'メール']
+--- [장소] 移動
+    TEXT: 机の上に本を置き図書館へ向かう。
+    GT:   ['机', '図書館']
+    PRED: ['図書館']
+    FN:   ['机']
+--- [목적] 移動
+    TEXT: 机の上に本を置き図書館へ向かう。
+    GT:   ['向かう']
+    PRED: []
+    FN:   ['向かう']
+--- [결과] 移動
+    TEXT: 机の上に本を置き図書館へ向かう。
+    GT:   ['置く']
+    PRED: []
+    FN:   ['置く']
+--- [행위자] 学生生活
+    TEXT: 昨日パクジスが学校で宿題を終え家に帰った。
+    GT:   ['パクジス']
+    PRED: []
+    FN:   ['パクジス']
+--- [장소] 買い物
+    TEXT: バスで市場に行き果物を買う。
+    GT:   ['市場']
+    PRED: []
+    FN:   ['市場']
+--- [목적] 買い物
+    TEXT: バスで市場に行き果物を買う。
+    GT:   ['買う']
+    PRED: []
+    FN:   ['買う']
+--- [결과] 買い物
+    TEXT: バスで市場に行き果物を買う。
+    GT:   ['買う']
+    PRED: []
+    FN:   ['買う']
+--- [시간] 文化活動
+    TEXT: 先月ソウルでキムチョルスが映画を見て感想を書く。
+    GT:   ['先月']
+    PRED: []
+    FN:   ['先月']
+--- [행위자] 文化活動
+    TEXT: 先月ソウルでキムチョルスが映画を見て感想を書く。
+    GT:   ['キムチョルス']
+    PRED: []
+    FN:   ['キムチョルス']
+--- [조건] 条件と習慣
+    TEXT: 寒い日は温かいお茶を飲む。
+    GT:   ['寒い日は']
+    PRED: []
+    FN:   ['寒い日は']
+--- [시간] ビジネス会議
+    TEXT: 午後3時にカフェで会議を開き仕事を議論する。
+    GT:   ['午後3時']
+    PRED: []
+    FN:   ['午後3時']
+--- [행위자] 時間と場所
+    TEXT: 先週パクジミンが学校で友達に会い一緒に勉強する。
+    GT:   ['パクジミン']
+    PRED: ['友達']
+    FN:   ['パクジミン']
+    FP:   ['友達']
+--- [결과] 時間と場所
+    TEXT: 先週パクジミンが学校で友達に会い一緒に勉強する。
+    GT:   ['会う', '勉強する']
+    PRED: ['勉強する']
+    FN:   ['会う']
+--- [수단] 条件と手段
+    TEXT: 忙しければ電話でレポートを提出する。
+    GT:   ['電話']
+    PRED: []
+    FN:   ['電話']
+--- [시간] 文化行事
+    TEXT: 土曜日にソウルへコンサートを見に行く。
+    GT:   ['土曜日']
+    PRED: []
+    FN:   ['土曜日']
+--- [장소] 条件と室内活動
+    TEXT: 雨なら室内で本を読む。
+    GT:   ['室内']
+    PRED: []
+    FN:   ['室内']
+--- [시간] 仕事スケジュール
+    TEXT: 月曜日に会社でレポートを提出し会議をする。
+    GT:   ['月曜日']
+    PRED: []
+    FN:   ['月曜日']
+--- [시간] 家族の集まり
+    TEXT: 夜に家で家族と一緒に夕食を食べる。
+    GT:   ['夜']
+    PRED: []
+    FN:   ['夜']
+--- [행위자] 家族の集まり
+    TEXT: 夜に家で家族と一緒に夕食を食べる。
+    GT:   ['家族']
+    PRED: []
+    FN:   ['家族']
+--- [조건] 家族の集まり
+    TEXT: 夜に家で家族と一緒に夕食を食べる。
+    GT:   []
+    PRED: ['夜に家で家族と']
+    FP:   ['夜に家で家族と']
+--- [수단] 条件と手段
+    TEXT: 雨なら傘を持って外出する。
+    GT:   ['傘']
+    PRED: ['持って']
+    FN:   ['傘']
+    FP:   ['持って']
+--- [시간] 旅行
+    TEXT: 去年済州島を旅行する。
+    GT:   ['去年']
+    PRED: []
+    FN:   ['去年']
+--- [장소] 旅行
+    TEXT: 去年済州島を旅行する。
+    GT:   ['済州島']
+    PRED: []
+    FN:   ['済州島']
+--- [결과] 時間と場所
+    TEXT: 午前9時に会社で会議が開かれプロジェクト計画を議論する。
+    GT:   ['会議が開かれる']
+    PRED: ['クト計画を議論する']
+    FN:   ['会議が開かれる']
+    FP:   ['クト計画を議論する']
+--- [시간] 趣味
+    TEXT: 週末に友達とハイキングに行く。
+    GT:   ['週末']
+    PRED: []
+    FN:   ['週末']
+--- [조건] 趣味
+    TEXT: 週末に友達とハイキングに行く。
+    GT:   []
+    PRED: ['週末に友達と']
+    FP:   ['週末に友達と']
+====================================================================================================
+### RU
+--- [장소] Простое предложение
+    TEXT: Вчера в Сеуле Ким Минсу на автобусе пошел в библиотеку взять книгу.
+    GT:   ['Сеуле', 'библиотеку']
+    PRED: ['библиотеку']
+    FN:   ['Сеуле']
+--- [결과] Простое предложение
+    TEXT: Вчера в Сеуле Ким Минсу на автобусе пошел в библиотеку взять книгу.
+    GT:   ['взять книгу']
+    PRED: ['пошел', 'взять']
+    FP:   ['пошел']
+--- [장소] Условное предложение
+    TEXT: Если идет дождь, оставайся дома и читай книгу.
+    GT:   ['дома']
+    PRED: []
+    FN:   ['дома']
+--- [목적] Условное предложение
+    TEXT: Если идет дождь, оставайся дома и читай книгу.
+    GT:   ['читать книгу']
+    PRED: ['читай']
+    FN:   ['читать книгу']
+    FP:   ['читай']
+--- [결과] Условное предложение
+    TEXT: Если идет дождь, оставайся дома и читай книгу.
+    GT:   ['оставаться']
+    PRED: ['оставайся']
+    FN:   ['оставаться']
+    FP:   ['оставайся']
+--- [목적] Время и место и цель
+    TEXT: В 9 утра в офисе состоялась встреча для обсуждения проекта.
+    GT:   ['обсудить проект']
+    PRED: ['обсуждения проекта', 'обсужден']
+    FN:   ['обсудить проект']
+    FP:   ['обсуждения проекта', 'обсужден']
+--- [목적] Условие и способ и актер
+    TEXT: Если поезд задерживается, Ли Ёнхи на такси поспела в аэропорт.
+    GT:   ['прибыть в аэропорт']
+    PRED: []
+    FN:   ['прибыть в аэропорт']
+--- [행위자] Время и место
+    TEXT: На прошлой неделе Парк Чжи민 в школе встретился с другом и вместе учился.
+    GT:   ['Парк Чжи민']
+    PRED: []
+    FN:   ['Парк Чжи민']
+--- [목적] Время и место
+    TEXT: На прошлой неделе Парк Чжи민 в школе встретился с другом и вместе учился.
+    GT:   ['учился']
+    PRED: ['учился', 'встретился']
+    FP:   ['встретился']
+--- [수단] Время и место
+    TEXT: На прошлой неделе Парк Чжи민 в школе встретился с другом и вместе учился.
+    GT:   []
+    PRED: ['с другом']
+    FP:   ['с другом']
+--- [목적] Условие и способ
+    TEXT: Если занят, отправьте отчет по телефону.
+    GT:   ['отправить отчет']
+    PRED: []
+    FN:   ['отправить отчет']
+--- [결과] Условие и способ
+    TEXT: Если занят, отправьте отчет по телефону.
+    GT:   ['отправить']
+    PRED: ['отправьте']
+    FN:   ['отправить']
+    FP:   ['отправьте']
+--- [장소] Время и место
+    TEXT: Сегодня вечером в Сеуле с друзьями поужинал.
+    GT:   ['Сеуле']
+    PRED: []
+    FN:   ['Сеуле']
+--- [수단] Время и место
+    TEXT: Сегодня вечером в Сеуле с друзьями поужинал.
+    GT:   []
+    PRED: ['с друзьями']
+    FP:   ['с друзьями']
+--- [행위자] Условие и место
+    TEXT: Если есть время, в библиотеке учиться.
+    GT:   []
+    PRED: ['Если']
+    FP:   ['Если']
+--- [결과] Условие и место
+    TEXT: Если есть время, в библиотеке учиться.
+    GT:   ['учиться']
+    PRED: ['учиться', 'время']
+    FP:   ['время']
+--- [시간] время·агент·место все presentes
+    TEXT: В прошедшую субботу днём Минсу пошёл из дома в библиотеку.
+    GT:   ['В прошедшую субботу днём']
+    PRED: []
+    FN:   ['В прошедшую субботу днём']
+--- [행위자] время·агент·место все presentes
+    TEXT: В прошедшую субботу днём Минсу пошёл из дома в библиотеку.
+    GT:   ['Минсу']
+    PRED: []
+    FN:   ['Минсу']
+--- [목적] время·агент·место все presentes
+    TEXT: В прошедшую субботу днём Минсу пошёл из дома в библиотеку.
+    GT:   []
+    PRED: ['пошёл']
+    FP:   ['пошёл']
+--- [수단] время·агент·место все presentes
+    TEXT: В прошедшую субботу днём Минсу пошёл из дома в библиотеку.
+    GT:   ['пошёл']
+    PRED: []
+    FN:   ['пошёл']
+--- [행위자] цель и результат только
+    TEXT: Он решил учиться в библиотеке.
+    GT:   ['Он']
+    PRED: []
+    FN:   ['Он']
+--- [결과] цель и результат только
+    TEXT: Он решил учиться в библиотеке.
+    GT:   ['решил']
+    PRED: ['решил', 'учиться']
+    FP:   ['учиться']
+--- [장소] множественные агенты
+    TEXT: Ким Минсу и Ли Ёнхи встретились в Сеуле.
+    GT:   ['Сеуле']
+    PRED: []
+    FN:   ['Сеуле']
+--- [결과] все переменные в сложном предложении
+    TEXT: Вчера если шел дождь, Ким Минсу на автобусе пошел в библиотеку взять книгу и учиться.
+    GT:   ['пошел', 'учиться']
+    PRED: ['пошел', 'взять', 'учиться']
+    FP:   ['взять']
+--- [행위자] отрицательное условие
+    TEXT: Если нет времени, он не может пойти в библиотеку.
+    GT:   ['он']
+    PRED: []
+    FN:   ['он']
+--- [행위자] прошлое повествование
+    TEXT: На прошлой неделе Парк Чжи민 в школе встретился с другом и вместе учился.
+    GT:   ['Парк Чжи민']
+    PRED: []
+    FN:   ['Парк Чжи민']
+--- [목적] прошлое повествование
+    TEXT: На прошлой неделе Парк Чжи민 в школе встретился с другом и вместе учился.
+    GT:   ['вместе учился']
+    PRED: ['учился', 'встретился']
+    FP:   ['встретился']
+--- [수단] прошлое повествование
+    TEXT: На прошлой неделе Парк Чжи민 в школе встретился с другом и вместе учился.
+    GT:   []
+    PRED: ['с другом']
+    FP:   ['с другом']
+--- [행위자] будущее намерение
+    TEXT: Он планирует завтра в 9 утра в офисе провести совещание.
+    GT:   ['Он']
+    PRED: []
+    FN:   ['Он']
+--- [결과] будущее намерение
+    TEXT: Он планирует завтра в 9 утра в офисе провести совещание.
+    GT:   ['планирует']
+    PRED: ['планирует', 'провести']
+    FP:   ['провести']
+--- [장소] Деловая встреча
+    TEXT: Завтра в Пусане состоится совещание и будет обсужден срок проекта.
+    GT:   ['Пусане']
+    PRED: []
+    FN:   ['Пусане']
+--- [장소] Повседневность
+    TEXT: Вчера в Сеуле Ким Минсу поехал на автобусе в библиотеку и взял книгу.
+    GT:   ['Сеуле', 'библиотеку']
+    PRED: ['библиотеку']
+    FN:   ['Сеуле']
+--- [목적] Повседневность
+    TEXT: Вчера в Сеуле Ким Минсу поехал на автобусе в библиотеку и взял книгу.
+    GT:   ['взял']
+    PRED: ['поехал', 'взял']
+    FP:   ['поехал']
+--- [결과] Повседневность
+    TEXT: Вчера в Сеуле Ким Минсу поехал на автобусе в библиотеку и взял книгу.
+    GT:   ['взял']
+    PRED: ['поехал', 'взял']
+    FP:   ['поехал']
+--- [장소] Условие
+    TEXT: Если идет дождь, оставайтесь дома и читайте книгу.
+    GT:   ['дома']
+    PRED: []
+    FN:   ['дома']
+--- [결과] Условие
+    TEXT: Если идет дождь, оставайтесь дома и читайте книгу.
+    GT:   ['оставайтесь']
+    PRED: ['оставайтесь', 'читайте']
+    FP:   ['читайте']
+--- [장소] Командировка
+    TEXT: На прошлой неделе в Пусане состоялось совещание и было принято важное решение.
+    GT:   ['Пусане']
+    PRED: []
+    FN:   ['Пусане']
+--- [결과] Командировка
+    TEXT: На прошлой неделе в Пусане состоялось совещание и было принято важное решение.
+    GT:   ['принято']
+    PRED: ['принято', 'состоялось']
+    FP:   ['состоялось']
+--- [수단] Документы
+    TEXT: Напишите отчет на компьютере и отправьте по электронной почте.
+    GT:   ['компьютере', 'электронной почте']
+    PRED: ['на компьютере', 'по электронной', 'электронной']
+    FP:   ['по электронной']
+--- [장소] Движение
+    TEXT: Положите книгу на стол и идите в библиотеку.
+    GT:   ['стол', 'библиотеку']
+    PRED: ['библиотеку']
+    FN:   ['стол']
+--- [수단] Движение
+    TEXT: Положите книгу на стол и идите в библиотеку.
+    GT:   []
+    PRED: ['на стол']
+    FP:   ['на стол']
+--- [결과] Движение
+    TEXT: Положите книгу на стол и идите в библиотеку.
+    GT:   ['Положите']
+    PRED: ['Положите', 'идите']
+    FP:   ['идите']
+--- [장소] Отрицание условия
+    TEXT: Если не идет дождь, гуляйте в парке.
+    GT:   ['парке']
+    PRED: []
+    FN:   ['парке']
+--- [장소] Школьная жизнь
+    TEXT: Вчера Пак Чису закончил уроки в школе и пошел домой.
+    GT:   ['школе', 'домой']
+    PRED: ['школе']
+    FN:   ['домой']
+--- [행위자] Школьная жизнь
+    TEXT: Вчера Пак Чису закончил уроки в школе и пошел домой.
+    GT:   ['Пак Чису']
+    PRED: []
+    FN:   ['Пак Чису']
+--- [목적] Школьная жизнь
+    TEXT: Вчера Пак Чису закончил уроки в школе и пошел домой.
+    GT:   ['закончил']
+    PRED: ['закончил', 'пошел']
+    FP:   ['пошел']
+--- [결과] Школьная жизнь
+    TEXT: Вчера Пак Чису закончил уроки в школе и пошел домой.
+    GT:   ['пошел']
+    PRED: ['закончил', 'пошел']
+    FP:   ['закончил']
+--- [목적] Покупки
+    TEXT: Поезжайте на автобусе на рынок и купите фрукты.
+    GT:   ['купите']
+    PRED: ['поезжайте']
+    FN:   ['купите']
+    FP:   ['поезжайте']
+--- [수단] Покупки
+    TEXT: Поезжайте на автобусе на рынок и купите фрукты.
+    GT:   ['автобусе']
+    PRED: ['на автобусе', 'на рынок']
+    FP:   ['на рынок']
+--- [장소] Культура
+    TEXT: В прошлом месяце в Сеуле Ким Чхольсу смотрел фильм и написал отзыв.
+    GT:   ['Сеуле']
+    PRED: []
+    FN:   ['Сеуле']
+--- [행위자] Культура
+    TEXT: В прошлом месяце в Сеуле Ким Чхольсу смотрел фильм и написал отзыв.
+    GT:   ['Ким Чхольсу']
+    PRED: []
+    FN:   ['Ким Чхольсу']
+--- [목적] Культура
+    TEXT: В прошлом месяце в Сеуле Ким Чхольсу смотрел фильм и написал отзыв.
+    GT:   ['написал']
+    PRED: ['смотрел', 'написал']
+    FP:   ['смотрел']
+--- [결과] Культура
+    TEXT: В прошлом месяце в Сеуле Ким Чхольсу смотрел фильм и написал отзыв.
+    GT:   ['написал']
+    PRED: ['смотрел', 'написал']
+    FP:   ['смотрел']
+--- [조건] Условие и привычка
+    TEXT: В холодные дни пейте горячий чай.
+    GT:   ['В холодные дни']
+    PRED: []
+    FN:   ['В холодные дни']
+--- [장소] Деловая встреча
+    TEXT: В 3 часа дня в кафе проведите совещание и обсудите работу.
+    GT:   ['кафе']
+    PRED: []
+    FN:   ['кафе']
+--- [목적] Деловая встреча
+    TEXT: В 3 часа дня в кафе проведите совещание и обсудите работу.
+    GT:   ['обсудите']
+    PRED: []
+    FN:   ['обсудите']
+--- [결과] Деловая встреча
+    TEXT: В 3 часа дня в кафе проведите совещание и обсудите работу.
+    GT:   ['обсудите']
+    PRED: ['обсудите', 'проведите']
+    FP:   ['проведите']
+--- [행위자] Условие и средство
+    TEXT: Если поезд задержится, Лиёнхи едет на такси и поспешит в аэропорт.
+    GT:   ['Лиёнхи']
+    PRED: []
+    FN:   ['Лиёнхи']
+--- [결과] Условие и средство
+    TEXT: Если поезд задержится, Лиёнхи едет на такси и поспешит в аэропорт.
+    GT:   ['приедет']
+    PRED: []
+    FN:   ['приедет']
+--- [행위자] Время и место
+    TEXT: На прошлой неделе Пак Чжимин встретил друга в школе и 함께 учился.
+    GT:   ['Пак Чжимин']
+    PRED: []
+    FN:   ['Пак Чжимин']
+--- [목적] Условие и средство
+    TEXT: Если заняты, отправьте отчет по телефону.
+    GT:   ['отправьте']
+    PRED: []
+    FN:   ['отправьте']
+--- [시간] Культурное событие
+    TEXT: В субботу поезжайте в Сеул на концерт.
+    GT:   ['субботу']
+    PRED: []
+    FN:   ['субботу']
+--- [장소] Культурное событие
+    TEXT: В субботу поезжайте в Сеул на концерт.
+    GT:   ['Сеул']
+    PRED: []
+    FN:   ['Сеул']
+--- [수단] Культурное событие
+    TEXT: В субботу поезжайте в Сеул на концерт.
+    GT:   []
+    PRED: ['на концерт']
+    FP:   ['на концерт']
+--- [장소] Условие и помещение
+    TEXT: Если идет дождь, читайте книгу в помещении.
+    GT:   ['помещении']
+    PRED: []
+    FN:   ['помещении']
+--- [장소] Больница
+    TEXT: Вчера Ким Минсу получил лекарство в больнице и пошел домой.
+    GT:   ['больнице', 'домой']
+    PRED: ['больнице']
+    FN:   ['домой']
+--- [목적] Больница
+    TEXT: Вчера Ким Минсу получил лекарство в больнице и пошел домой.
+    GT:   ['получил']
+    PRED: ['получил', 'пошел']
+    FP:   ['пошел']
+--- [결과] Больница
+    TEXT: Вчера Ким Минсу получил лекарство в больнице и пошел домой.
+    GT:   ['пошел']
+    PRED: ['получил', 'пошел']
+    FP:   ['получил']
+--- [결과] Рабочий график
+    TEXT: В понедельник в компании сдайте отчет и проведите совещание.
+    GT:   ['проведите']
+    PRED: ['проведите', 'сдайте']
+    FP:   ['сдайте']
+--- [장소] Семья
+    TEXT: Вечером дома поужинайте с семьей.
+    GT:   ['дома']
+    PRED: []
+    FN:   ['дома']
+--- [행위자] Семья
+    TEXT: Вечером дома поужинайте с семьей.
+    GT:   ['семьей']
+    PRED: []
+    FN:   ['семьей']
+--- [수단] Семья
+    TEXT: Вечером дома поужинайте с семьей.
+    GT:   []
+    PRED: ['с семьей']
+    FP:   ['с семьей']
+--- [장소] Путешествие
+    TEXT: В прошлом году путешествуйте по Чеджудо.
+    GT:   ['Чеджудо']
+    PRED: []
+    FN:   ['Чеджудо']
+--- [결과] Время и место
+    TEXT: В 9 часов утра в компании состоялось совещание и был обсужден план проекта.
+    GT:   ['состоялось']
+    PRED: ['обсужден', 'состоялось']
+    FP:   ['обсужден']
+--- [시간] Хобби
+    TEXT: В выходные идите в горы с друзьями.
+    GT:   ['выходные']
+    PRED: []
+    FN:   ['выходные']
+--- [수단] Хобби
+    TEXT: В выходные идите в горы с друзьями.
+    GT:   []
+    PRED: ['с друзьями']
+    FP:   ['с друзьями']

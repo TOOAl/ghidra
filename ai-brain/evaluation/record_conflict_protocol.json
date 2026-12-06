@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_execution",
+ "seeds":[7,11,19],
+ "arms":["uniform","hard_conflict"],
+ "parent":"record_set01 seed_record_minmax.npz and matching Adam state",
+ "steps":1000,
+ "batch":64,
+ "schedule_seed_offset":2700,
+ "sampling":"classes0/1/2 each8 new +8 old; conflict16 new. Uniform samples all conflict; hard_conflict samples8 uniform +8 from highest parent-loss quartile of TRAIN conflict only. Frozen hard pool per seed. Replacement throughout.",
+ "optimizer":"resume identical parent moments and hyperparameters; no reset",
+ "probes":"audit-derived one-claimed-role-only change conflict and consistent bijection of event IDs 가/나 on entire audit; never train on probes",
+ "endpoints":"fixed final, no best checkpoint selection or deployment",
+ "limits":["adaptive hard pool is additional training-label supervision, not model autonomy","same inspected synthetic audit; probes are development only","no CSAT training, no general hallucination prevention claim"]
+}

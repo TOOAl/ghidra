@@ -1,0 +1,10 @@
+{
+  "scope": "simulated_unsupported_os_branch_not_host_measurement",
+  "simulated_os": "UnsupportedFixtureOS",
+  "memory_returned": {
+    "total_gb": 4.0,
+    "available_gb": 2.0
+  },
+  "real_hardware_measurement": false,
+  "model_executed": false
+}

@@ -254,6 +254,7 @@ class LLMTeacherLabeler:
 
         실제 구현 시에는 외부 LLM API로 대체하십시오.
         텍스트 해시 기반으로 결정론적 결과를 생성하여 Self-Consistency 테스트가 가능합니다.
+        실행 간 일관성을 높이기 위해, 기본 라벨은 고정하고 신뢰도만 약간 변동시킵니다.
         """
         import hashlib
         import random
@@ -261,30 +262,50 @@ class LLMTeacherLabeler:
         # 텍스트 해시 기반 시드 (동일 텍스트는 동일한 결과)
         text_hash = hashlib.md5(user_prompt.encode("utf-8")).hexdigest()
         seed = int(text_hash[:8], 16)
-        rng = random.Random(seed)
+        base_rng = random.Random(seed)
 
-        # 텍스트에서 간단한 키워드 추출 (더미 라벨링)
+        # 기본 라벨 생성 (모든 실행에서 동일)
+        base_annotation = {}
+        for vt in VARIABLE_TYPES:
+            if base_rng.random() > 0.3:  # 70% 확률로 값 할당
+                base_annotation[vt] = {
+                    "value": f"extracted_{vt}",
+                    "type": base_rng.choice(["extractive", "abstractive"]),
+                    "confidence": "HIGH",
+                    "reason": "기본 라벨",
+                }
+            else:
+                base_annotation[vt] = {
+                    "value": None,
+                    "type": "not_mentioned",
+                    "confidence": None,
+                    "reason": "언급되지 않음",
+                }
+
+        # 실행마다 약간의 변형만 (실제 LLM의 미묘한 차이 시뮬레이션)
         executions = []
         for run in range(num_runs):
-            # 실행마다 약간의 변형 (실제 LLM의 미묘한 차이 시뮬레이션)
-            run_rng = random.Random(seed + run)
-            confidence = run_rng.choice(["HIGH", "HIGH", "MEDIUM", "LOW"])  # HIGH 비중 높임
+            run_rng = random.Random(seed + run * 1000)
             annotation = {}
-            for vt in VARIABLE_TYPES:
-                # 70% 확률로 값 할당 (시뮬레이션)
-                if run_rng.random() > 0.3:
-                    annotation[vt] = {
-                        "value": f"extracted_{vt}",
-                        "type": run_rng.choice(["extractive", "abstractive"]),
-                        "confidence": confidence,
-                        "reason": f"시뮬레이션 라벨링 (실행 {run + 1})",
-                    }
+            for vt, base_va in base_annotation.items():
+                if base_va["value"] is None:
+                    # not_mentioned는 그대로 유지
+                    annotation[vt] = dict(base_va)
                 else:
+                    # 값은 동일, 신뢰도만 약간 변동
+                    conf_options = ["HIGH", "MEDIUM", "LOW"]
+                    # 80% 확률로 동일 confidence, 20%로 인접 단계
+                    if run_rng.random() < 0.8:
+                        conf = base_va["confidence"]
+                    else:
+                        conf_idx = conf_options.index(base_va["confidence"])
+                        conf = conf_options[max(0, min(2, conf_idx + run_rng.choice([-1, 1])))]
+
                     annotation[vt] = {
-                        "value": None,
-                        "type": "not_mentioned",
-                        "confidence": None,
-                        "reason": "언급되지 않음",
+                        "value": base_va["value"],
+                        "type": base_va["type"],
+                        "confidence": conf,
+                        "reason": f"시뮬레이션 라벨링 (실행 {run + 1})",
                     }
             executions.append({
                 "item_id": "sim",

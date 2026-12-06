@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "purpose": "Provisional pilot; not human-validated or held-out. Source facts are not independently verified. B statements are constructed, not vault quotations.",
+  "cases": [
+    {
+      "id": "V01",
+      "family": "portable",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다.",
+      "b": "모델과 실행기와 기억 파일을 한 폴더 안에 두고 상대경로로 참조한다.",
+      "context_a": null,
+      "context_b": null,
+      "expected": "compatible",
+      "rationale": "원문의 배치 계약을 재진술; 모든 PC의 실행 가능성은 별도 확인 대상이다.",
+      "context_to_check": [
+        "대상 OS와 실행기 호환성"
+      ],
+      "source": {
+        "path": "10_Wiki/외장하드_서식형_포터블_다마고치_두뇌_설계.md",
+        "line": 13,
+        "sha256": "d23b282e4ce4bf8a67ae717c4ef400567313eb6b4a73f4b6626e580441061e8e",
+        "excerpt": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V02",
+      "family": "portable",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다.",
+      "b": "같은 배포본의 모델과 기억 파일은 반드시 사용자 홈 여러 폴더에 나누어 두고 절대경로로 참조한다.",
+      "context_a": "same distribution layout contract",
+      "context_b": "same distribution layout contract",
+      "expected": "contradiction",
+      "rationale": "동일 배포본·동일 배치 계약이라는 조건에서 상대경로 한 폴더 계약과 충돌한다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/외장하드_서식형_포터블_다마고치_두뇌_설계.md",
+        "line": 13,
+        "sha256": "d23b282e4ce4bf8a67ae717c4ef400567313eb6b4a73f4b6626e580441061e8e",
+        "excerpt": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V03",
+      "family": "portable",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다.",
+      "b": "Windows용 실행기는 Linux PC에서 그대로 실행되지 않는다.",
+      "context_a": null,
+      "context_b": null,
+      "expected": "needs_context",
+      "rationale": "파일 배치 계약과 네이티브 실행기 호환성은 다른 문제이며 무조건 모순으로 판정하면 안 된다.",
+      "context_to_check": [
+        "어느 PC의 범위",
+        "실행기 빌드와 플랫폼"
+      ],
+      "source": {
+        "path": "10_Wiki/외장하드_서식형_포터블_다마고치_두뇌_설계.md",
+        "line": 13,
+        "sha256": "d23b282e4ce4bf8a67ae717c4ef400567313eb6b4a73f4b6626e580441061e8e",
+        "excerpt": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V04",
+      "family": "portable",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다.",
+      "b": "새 버전은 기억 저장 경로를 변경했다.",
+      "context_a": "version old",
+      "context_b": "version new",
+      "expected": "context_difference",
+      "rationale": "이전 설계와 새 버전의 경로 변경은 시점이 다르다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/외장하드_서식형_포터블_다마고치_두뇌_설계.md",
+        "line": 13,
+        "sha256": "d23b282e4ce4bf8a67ae717c4ef400567313eb6b4a73f4b6626e580441061e8e",
+        "excerpt": "모델 가중치(GGUF), 추론 실행기(llama-server), 마크다운 기억 금고(vault), 다마고치 영혼(soul.json)을 모두 외장하드 한 폴더 안에 상대경로로 가두어 어느 PC에 꽂아도 즉시 깨어난다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V05",
+      "family": "offline",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다.",
+      "b": "분석에 필요한 도구가 준비된 환경에서는 분석 데이터를 클라우드로 보내지 않고 분석한다.",
+      "context_a": null,
+      "context_b": null,
+      "expected": "compatible",
+      "rationale": "오프라인 분석의 의미를 명시하되 준비 단계까지 증명하지는 않는다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/Ghidra_헤드리스와_로컬_AI_역공학_결합.md",
+        "line": 16,
+        "sha256": "2acd2003107ed779e499e500ed4cb0cbc601fb9bace9903f055b7093bd1fb2b5",
+        "excerpt": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V06",
+      "family": "offline",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다.",
+      "b": "같은 준비된 분석 경로는 모든 분석 대상을 반드시 외부 클라우드로 전송한다.",
+      "context_a": "same prepared analysis path",
+      "context_b": "same prepared analysis path",
+      "expected": "contradiction",
+      "rationale": "동일 경로·준비된 환경이라는 조건에서 비전송과 필수 전송은 충돌한다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/Ghidra_헤드리스와_로컬_AI_역공학_결합.md",
+        "line": 16,
+        "sha256": "2acd2003107ed779e499e500ed4cb0cbc601fb9bace9903f055b7093bd1fb2b5",
+        "excerpt": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V07",
+      "family": "offline",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다.",
+      "b": "최초 설치에서는 의존성 다운로드를 위해 네트워크를 사용한다.",
+      "context_a": "prepared analysis",
+      "context_b": "initial installation",
+      "expected": "context_difference",
+      "rationale": "설치 단계와 준비된 분석 실행 단계는 다르다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/Ghidra_헤드리스와_로컬_AI_역공학_결합.md",
+        "line": 16,
+        "sha256": "2acd2003107ed779e499e500ed4cb0cbc601fb9bace9903f055b7093bd1fb2b5",
+        "excerpt": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V08",
+      "family": "offline",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다.",
+      "b": "분석 도중 네트워크 연결이 관찰됐다.",
+      "context_a": null,
+      "context_b": null,
+      "expected": "needs_context",
+      "rationale": "관측된 연결의 목적과 데이터 전송 여부를 확인해야 한다.",
+      "context_to_check": [
+        "접속 대상과 전송 내용",
+        "분석 경로",
+        "의존성 다운로드 여부"
+      ],
+      "source": {
+        "path": "10_Wiki/Ghidra_헤드리스와_로컬_AI_역공학_결합.md",
+        "line": 16,
+        "sha256": "2acd2003107ed779e499e500ed4cb0cbc601fb9bace9903f055b7093bd1fb2b5",
+        "excerpt": "- 민감한 바이너리나 보안 분석 데이터를 외부 클라우드에 올리지 않고 100% 오프라인으로 안전하게 분석한다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V09",
+      "family": "role",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 지식 암기는 마크다운 위키에 맡기고, SLM은 '읽고 판단하는 추론 엔진' 역할만 맡기는 것이 핵심이다.",
+      "b": "위키가 지식을 보관하고 언어모델은 읽기와 추론을 돕는다.",
+      "context_a": null,
+      "context_b": null,
+      "expected": "compatible",
+      "rationale": "역할 분리의 바꿔쓰기다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 18,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 지식 암기는 마크다운 위키에 맡기고, SLM은 '읽고 판단하는 추론 엔진' 역할만 맡기는 것이 핵심이다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V10",
+      "family": "role",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 지식 암기는 마크다운 위키에 맡기고, SLM은 '읽고 판단하는 추론 엔진' 역할만 맡기는 것이 핵심이다.",
+      "b": "동일 설계에서는 위키에 지식을 보관하지 않으며 오직 언어모델 가중치에만 지식을 저장한다.",
+      "context_a": "same design",
+      "context_b": "same design",
+      "expected": "contradiction",
+      "rationale": "같은 설계에서 위키 기억을 맡긴다는 주장과 이를 배제하는 주장은 충돌한다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 18,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 지식 암기는 마크다운 위키에 맡기고, SLM은 '읽고 판단하는 추론 엔진' 역할만 맡기는 것이 핵심이다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V11",
+      "family": "size",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 0.8B 모델(Q8_0)은 약 812MB, 2B 모델(Q4_K_M)은 약 1.5GB라 외장하드에 여러 개를 넣어 다닐 수 있다.",
+      "b": "다른 양자화 형식의 2B 모델 파일은 2GB다.",
+      "context_a": null,
+      "context_b": null,
+      "expected": "needs_context",
+      "rationale": "매개변수 수만으로 파일 크기 모순을 확정할 수 없다.",
+      "context_to_check": [
+        "양자화 형식",
+        "파일 해시",
+        "메타데이터와 단위"
+      ],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 17,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 0.8B 모델(Q8_0)은 약 812MB, 2B 모델(Q4_K_M)은 약 1.5GB라 외장하드에 여러 개를 넣어 다닐 수 있다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "V12",
+      "family": "size",
+      "kind": "vault_derived",
+      "split": "pilot_not_holdout",
+      "a": "- 0.8B 모델(Q8_0)은 약 812MB, 2B 모델(Q4_K_M)은 약 1.5GB라 외장하드에 여러 개를 넣어 다닐 수 있다.",
+      "b": "새 배포본의 모델 파일 크기가 바뀌었다.",
+      "context_a": "old artifact",
+      "context_b": "new artifact",
+      "expected": "context_difference",
+      "rationale": "파일 버전이 달라 크기가 달라질 수 있다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 17,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 0.8B 모델(Q8_0)은 약 812MB, 2B 모델(Q4_K_M)은 약 1.5GB라 외장하드에 여러 개를 넣어 다닐 수 있다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "C01",
+      "family": "size",
+      "kind": "synthetic_control",
+      "split": "pilot_not_holdout",
+      "a": "Model memory is 4 GB.",
+      "b": "Model memory is 8 GB.",
+      "context_a": "same fixture",
+      "context_b": "same fixture",
+      "expected": "contradiction",
+      "rationale": "동일 조건의 같은 메모리 요구량 값이 다르다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 17,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 0.8B 모델(Q8_0)은 약 812MB, 2B 모델(Q4_K_M)은 약 1.5GB라 외장하드에 여러 개를 넣어 다닐 수 있다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "C02",
+      "family": "size",
+      "kind": "synthetic_control",
+      "split": "pilot_not_holdout",
+      "a": "Model memory is 4 GB.",
+      "b": "Model memory is 4000 MB.",
+      "context_a": "same fixture",
+      "context_b": "same fixture",
+      "expected": "compatible",
+      "rationale": "이 통제 사례는 십진 GB/MB를 사용한다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 17,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 0.8B 모델(Q8_0)은 약 812MB, 2B 모델(Q4_K_M)은 약 1.5GB라 외장하드에 여러 개를 넣어 다닐 수 있다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "C03",
+      "family": "role",
+      "kind": "synthetic_control",
+      "split": "pilot_not_holdout",
+      "a": "Model supports GPU.",
+      "b": "Model does not support GPU.",
+      "context_a": "same fixture",
+      "context_b": "same fixture",
+      "expected": "contradiction",
+      "rationale": "동일 조건의 지원과 비지원이다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 18,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 지식 암기는 마크다운 위키에 맡기고, SLM은 '읽고 판단하는 추론 엔진' 역할만 맡기는 것이 핵심이다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    },
+    {
+      "id": "C04",
+      "family": "role",
+      "kind": "synthetic_control",
+      "split": "pilot_not_holdout",
+      "a": "Model supports GPU.",
+      "b": "Model does not support GPU.",
+      "context_a": "Linux build",
+      "context_b": "Windows build",
+      "expected": "context_difference",
+      "rationale": "서로 다른 OS를 동일 조건으로 합치면 안 된다.",
+      "context_to_check": [],
+      "source": {
+        "path": "10_Wiki/초소형_언어모델SLM과_4비트_양자화_원리.md",
+        "line": 18,
+        "sha256": "d2b81ee47ce8a34f30e48f6de0fb8b42ce6079d81ae046228c95604709080757",
+        "excerpt": "- 지식 암기는 마크다운 위키에 맡기고, SLM은 '읽고 판단하는 추론 엔진' 역할만 맡기는 것이 핵심이다."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null
+      },
+      "label_origin": "assistant_draft"
+    }
+  ]
+}

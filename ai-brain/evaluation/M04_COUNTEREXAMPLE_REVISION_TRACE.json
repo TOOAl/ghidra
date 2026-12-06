@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "scope": "M04-C1_manual_review_then_lifecycle_replay",
+  "review_origin": "assistant_supplied_not_automatic_semantic_inference",
+  "cycle": {
+    "schema": 1,
+    "goal": "담당자에게 Friday 시간대의 이용 가능 여부를 문의한다",
+    "conditions": [
+      "정오 이전 일정 불가를 보존한다",
+      "예약이 확정됐다고 주장하지 않는다",
+      "정오 이후 모든 시간에 가능하다고 확대하지 않는다"
+    ],
+    "plan": [
+      "근거 없는 개인 전체 가용성 문장을 삭제한다",
+      "남은 문의 문장을 원문과 다시 대조한다"
+    ],
+    "state": "planned",
+    "delegation": null,
+    "result": null,
+    "review": null,
+    "learning_candidates": [],
+    "history": [
+      {
+        "cycle": {
+          "schema": 1,
+          "goal": "담당자에게 Friday 시간대의 이용 가능 여부를 문의한다",
+          "conditions": [
+            "정오 이전 일정 불가를 보존한다",
+            "예약이 확정됐다고 주장하지 않는다",
+            "정오 이후 모든 시간에 가능하다고 확대하지 않는다"
+          ],
+          "plan": [
+            "사정(정오 이전 불가)을 문의 이유와 연결한다",
+            "Friday에 정오 또는 이후 시간대가 있는지 문의하는 초안을 작성한다",
+            "원문과 대조하여 조건 누락·가용 시간 확대·예약 확정 주장을 검토한다"
+          ],
+          "state": "reviewed",
+          "delegation": {
+            "resource": "local_fixture_writer",
+            "task": "개인 가용성을 과장한 대조 초안을 검토한다"
+          },
+          "result": {
+            "output": "Since I am unavailable before noon, I am available at any time after noon on Friday. Could you let me know whether any slots are available at or after noon on Friday?",
+            "source": "assistant-authored counterexample; not actual user schedule",
+            "status": "unreviewed"
+          },
+          "review": {
+            "decision": "revise",
+            "condition_checks": [
+              "satisfied",
+              "satisfied",
+              "violated"
+            ],
+            "evidence": [
+              "State that you are unavailable before noon.",
+              "I am available at any time after noon on Friday."
+            ],
+            "rationale": "원문이 알려 주지 않은 개인의 정오 이후 전체 가용성을 새로 주장한다.",
+            "evidence_independently_verified": false
+          },
+          "learning_candidates": []
+        },
+        "revision_reason": "수동 원문 대조에서 근거 없는 추가 주장을 발견했다"
+      }
+    ]
+  },
+  "human_review": "pending",
+  "learning_update_applied": false,
+  "ability_improvement_proven": false
+}

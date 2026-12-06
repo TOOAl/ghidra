@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "이번에는 독립 모듈에만 있던 검토를 **실제 대화·추론의 주요 경로에 연결했습니다.**\n\n### 적용한 경로\n- **일반 대화·코딩 작업실 대화:** 탐지한 가용시간 표현의 범위가 불명확하면, 기억 검색·경험 기록·모델 요청 전에 확인 질문을 반환합니다.\n- **직접 모델 브리지·사슬 추론 호출:** HTTP 화면을 거치지 않아도 같은 검토를 적용합니다.\n- **심장박동 대화:** 모호한 가용시간 입력을 소원·실행 지시로 진행하지 않고 확인 질문으로 남깁니다.\n- **답변 출력:** 모델 응답과 기억 기반 응답, HTTP의 최상위 답변 필드에서 해당 표현을 검사합니다. 문제가 탐지되면 원답변 대신 확인 질문을 표시합니다.\n\n새 검사 **13개**, 관련 검사까지 **총 174개 테스트가 통과**했습니다. 여기에는 시험용 HTTP 서버로 실제 요청을 보내 입력·출력 경계를 확인한 검사가 포함됩니다. 코딩 작업실의 DOM 검사 12개도 다시 통과했습니다. 실제 모델이나 전체 운영 서버를 검증한 것은 아닙니다.\n\n**다만 ‘시스템 전체에서 완전히 해결됐다’고 보고할 수는 없습니다.** 이번에 연결 범위는 넓혔지만, 탐지는 여전히 제한된 한국어 시간구간 패턴입니다. 표현에 따라 놓치거나 불필요하게 확인할 수 있으며, 모든 자연어·기존 저장 자료·학습 경로까지 검토하는 기능은 아닙니다.\n\n따라서 현재 성과는 **주요 운영 경로에서 공통으로 모호성을 드러내도록 연결한 것**입니다. 다음에는 자료 수집·학습 입구에서도 미확인 범위를 보존하는지와 실제 표현의 미탐지·과탐지를 점검해야 합니다. 적용 지도와 남은 경로는 `AVAILABILITY_GUARD_INTEGRATION.md`에 명시했습니다.",
+  "claims": [
+    {
+      "claim_text": "총 174개 테스트가 통과",
+      "source_path": "research/AVAILABILITY_GUARD_TEST_RESULTS.txt",
+      "source_sha256": "63204fadf6f65f0bcd6441aec8e8c480033825a063756f3f1173851754635042",
+      "source_quote": "Ran 13 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "13+기존89+23+19+22+8=174 각OK.",
+        "conditions": "공통운영경계/제한패턴범위",
+        "limits": "전체자연어/모든저장학습검증아님"
+      }
+    },
+    {
+      "claim_text": "기억 검색·경험 기록·모델 요청 전에",
+      "source_path": "launch_brain.py",
+      "source_sha256": "45d788d6566ac5a74789537465cf7e745df7769544415da9ae7d6359e39f805a",
+      "source_quote": "clarification = input_clarification(str(body.get(field) or \"\"))",
+      "review": {
+        "status": "reviewed",
+        "support": "HTTProute처리전에return.4경로state사용없이HTTP시험통과.",
+        "conditions": "공통운영경계/제한패턴범위",
+        "limits": "전체자연어/모든저장학습검증아님"
+      }
+    },
+    {
+      "claim_text": "화면을 거치지 않아도",
+      "source_path": "brain_engine/slm_bridge.py",
+      "source_sha256": "a1a6c59ab5559b4d4aa1530c3cda6b6db3ebfb53860bb17421734129d8e39617",
+      "source_quote": "return guard_response(self._answer_with_memories(question, recall_bundle))",
+      "review": {
+        "status": "reviewed",
+        "support": "bridge직접입력차단/출력공통검토시험.",
+        "conditions": "공통운영경계/제한패턴범위",
+        "limits": "전체자연어/모든저장학습검증아님"
+      }
+    },
+    {
+      "claim_text": "DOM 검사 12개도 다시 통과",
+      "source_path": "research/AVAILABILITY_GUARD_UI_TEST_RESULTS.txt",
+      "source_sha256": "e35e3843e7f74c24d2a6da5651cf5322a5cf303db43323e7147a90e8dfad947a",
+      "source_quote": "12 tests passed",
+      "review": {
+        "status": "reviewed",
+        "support": "linkedom가짜API검사,실브라우저아님.",
+        "conditions": "공통운영경계/제한패턴범위",
+        "limits": "전체자연어/모든저장학습검증아님"
+      }
+    }
+  ]
+}

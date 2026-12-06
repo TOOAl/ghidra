@@ -1,0 +1,29 @@
+{
+  "status": "research_design_not_training_protocol",
+  "goal": "learn relations and composition, not surface-label memorization",
+  "training_authorized_by_this_file": false,
+  "gates_before_training": [
+    "freeze architecture seeds budget sampling and loss",
+    "declare finite candidate grammar space and assumptions",
+    "check support examples distinguish query outputs within declared space",
+    "audit surface overlap separately from renamed structural and operator-family overlap",
+    "preserve argument order repetition counts scope and event time",
+    "report copy-task supervision separately from generalization targets",
+    "freeze atomic and constant-output baselines",
+    "freeze untouched evaluation manifests before observing outputs"
+  ],
+  "evaluation_strata": [
+    "new symbol assignments with familiar operator families",
+    "new compositions of familiar operators",
+    "excluded operator families with identifiable query targets",
+    "length and depth extrapolation",
+    "natural-language transfer measured separately"
+  ],
+  "resource_independence_axis": {
+    "hold_fixed": ["task meaning", "evidence meaning", "event time", "completion criteria", "learner version"],
+    "perturb": ["provider label", "arrival order", "duplicate transport", "delay and resume"],
+    "not_a_success": "constant answers invariant under both irrelevant and meaning-changing interventions"
+  },
+  "current_new_training_runs": 0,
+  "current_paper_reproductions": 0
+}

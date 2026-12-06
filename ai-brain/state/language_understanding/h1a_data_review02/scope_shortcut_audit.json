@@ -1,0 +1,26 @@
+{
+  "status": "handwritten_diagnostic_not_student_model_evaluation",
+  "by_split": {
+    "observed_development_names": {
+      "total_rows": 28,
+      "answerable_rows": 20,
+      "always_null_correct": 8,
+      "conditional_rows": 8,
+      "always_null_on_conditional_correct": 4
+    },
+    "observed_development_order": {
+      "total_rows": 28,
+      "answerable_rows": 20,
+      "always_null_correct": 8,
+      "conditional_rows": 8,
+      "always_null_on_conditional_correct": 4
+    },
+    "train_candidate": {
+      "total_rows": 28,
+      "answerable_rows": 20,
+      "always_null_correct": 8,
+      "conditional_rows": 8,
+      "always_null_on_conditional_correct": 4
+    }
+  }
+}

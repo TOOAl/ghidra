@@ -1,0 +1,30 @@
+{
+  "schema": "actor_scope_unseen_predicate_stress_v1",
+  "origin": "post_result_author_stress_not_independent",
+  "cases": [
+    {
+      "id": "gave",
+      "utterance": "선배가 친구가 도움을 줬다는 말을 듣고 동생을 도왔다.",
+      "help_trigger_index": 7,
+      "gold_actor_index": 0
+    },
+    {
+      "id": "had_helped",
+      "utterance": "민지가 지훈이 도와줬다는 말을 듣고 선배를 도왔다.",
+      "help_trigger_index": 6,
+      "gold_actor_index": 0
+    },
+    {
+      "id": "conditional",
+      "utterance": "선배가 친구가 돕는다면 동생을 도왔다.",
+      "help_trigger_index": 4,
+      "gold_actor_index": 0
+    },
+    {
+      "id": "inner",
+      "utterance": "선배가 친구가 도와줬다는 말을 듣고 동생을 도왔다.",
+      "help_trigger_index": 2,
+      "gold_actor_index": 1
+    }
+  ]
+}

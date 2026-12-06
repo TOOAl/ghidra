@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "draft_sha256": "3ef0639a9cad8d7d7c5d8fd6c198db412a7dd4203e92960c236d490fb3c56b43",
+  "observed_sha256": "3ef0639a9cad8d7d7c5d8fd6c198db412a7dd4203e92960c236d490fb3c56b43",
+  "exact_match": true,
+  "source_note": "실제 직전 final 수동 전사; 자동 캡처/플랫폼 인증 아님.",
+  "source_authenticated": false,
+  "state": "matches_supplied_observation",
+  "observed_language_check": {
+    "schema": 1,
+    "draft_sha256": "3ef0639a9cad8d7d7c5d8fd6c198db412a7dd4203e92960c236d490fb3c56b43",
+    "status": "draft_checks_passed",
+    "blockers": [],
+    "review_notes": [],
+    "exemptions": [],
+    "delivery_status": "not_observed",
+    "semantic_truth_verified": false,
+    "automatic_chat_gate": false
+  },
+  "automatic_chat_capture": false
+}

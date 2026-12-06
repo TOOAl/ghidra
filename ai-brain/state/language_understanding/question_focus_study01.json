@@ -1,0 +1,155 @@
+{
+  "status": "assistant_annotation_pending_semantic_review",
+  "purpose": "study_only",
+  "model_inference": false,
+  "weight_updates": 0,
+  "independent_evaluation": false,
+  "source": {
+    "path": "state/external_exams/2026/2026-csat-english-q.pdf.pdf.plain.txt",
+    "sha256": "4023597f70cb9398fc56f217899ee1b2b63841f288722bb99ffe8a8f2635780b",
+    "passage": {
+      "start_character": 5779,
+      "end_character_exclusive": 6488,
+      "quote": "Dear students,\nI am Amanda Clark, the school club director, and I am \nwriting to you about our school clubs. Over the last few \nsemesters, there have been requests for more diverse \nschool clubs. For this reason, the school decided to expand \nthe number of clubs for extracurricular activities. This \nprovides students with an opportunity to make additional \nclubs. Students can make any type of club based on their \nvarious interests, such as hip-hop, K-pop dancing, or coding. \nTherefore, I am encouraging you to submit a proposal for a \nnew club that you would like to create. Please turn this in \nto my office by the end of this week. I look forward to \nseeing your great ideas.\nBest regards,\nAmanda Clark"
+    },
+    "spans": {
+      "speaker": {
+        "start_character": 5794,
+        "end_character_exclusive": 5887,
+        "quote": "I am Amanda Clark, the school club director, and I am \nwriting to you about our school clubs."
+      },
+      "background": {
+        "start_character": 5888,
+        "end_character_exclusive": 6073,
+        "quote": "Over the last few \nsemesters, there have been requests for more diverse \nschool clubs. For this reason, the school decided to expand \nthe number of clubs for extracurricular activities."
+      },
+      "opportunity": {
+        "start_character": 6074,
+        "end_character_exclusive": 6144,
+        "quote": "This \nprovides students with an opportunity to make additional \nclubs."
+      },
+      "examples": {
+        "start_character": 6145,
+        "end_character_exclusive": 6257,
+        "quote": "Students can make any type of club based on their \nvarious interests, such as hip-hop, K-pop dancing, or coding."
+      },
+      "request": {
+        "start_character": 6259,
+        "end_character_exclusive": 6358,
+        "quote": "Therefore, I am encouraging you to submit a proposal for a \nnew club that you would like to create."
+      },
+      "procedure": {
+        "start_character": 6359,
+        "end_character_exclusive": 6417,
+        "quote": "Please turn this in \nto my office by the end of this week."
+      }
+    }
+  },
+  "explanation": {
+    "path": "state/external_exams/2026/supplement/2026학년도 수능_영어 정답,해설.txt",
+    "sha256": "96f4a9afc0bdaae148a7aed27d41f75e1909c3d4a904cbc5d6dda55f843d452a",
+    "span": {
+      "start_character": 12174,
+      "end_character_exclusive": 12729,
+      "quote": "18. [출제 의도] 목적 파악 \n[해석]\n친애하는 학생 여러분, 저는 학교 동아리 담당 교사 Amanda Clark이며, 이번에 학\n교 동아리와 관련해 여러분께 글을 씁니다. 지난 몇 학기 동안 더 다양한 동아리에 \n대한 요청이 있었습니다. 이런 이유로, 학교에서는 과외 활동을 위한 동아리 수를 확\n대하기로 했습니다. 이는 동아리를 추가로 만들 기회를 학생들에게 제공합니다. 학생\n들은 힙합, 케이팝 댄스, 또는 코딩과 같은 다양한 관심사를 바탕으로 어떤 종류의 \n동아리든 개설할 수 있습니다. 따라서 여러분이 만들고 싶은 새로운 동아리에 대한 \n제안서를 제출해 주기를 권합니다. 이번 주가 끝나기 전까지 이것(제안서)을 제 사무\n실로 제출해 주세요. 여러분의 멋진 아이디어를 보기를 기대합니다.\nAmanda Clark 드림\n[풀이]\n더 다양한 동아리에 대한 요청이 있어서 학교에서 동아리 수를 확대하기로 했으며, \n만들고 싶은 새로운 동아리에 대한 제안서를 이번 주가 끝나기 전까지 제출해 달라는 \n내용이므로, 글의 목적으로 가장 적절한 것은 ②이다.\n[Words and Phrases]"
+    },
+    "scope": "provided answer supports purpose item only; diagnostic answers authored separately"
+  },
+  "questions": [
+    {
+      "id": "purpose",
+      "origin": "provided_exam_question_18",
+      "question": "이 글의 주된 목적은?",
+      "candidate_answer": "학생들에게 새 동아리 개설 제안서 제출을 독려하는 것.",
+      "focus": [
+        "request"
+      ],
+      "supporting_context": [
+        "background",
+        "opportunity",
+        "procedure",
+        "speaker"
+      ],
+      "lower_priority_for_this_question": [
+        "examples"
+      ],
+      "preserve": [
+        "요청 대상은 제안서 제출이며 개설 승인 통지가 아니다."
+      ],
+      "evidence_status": "supported_in_passage"
+    },
+    {
+      "id": "action",
+      "origin": "assistant_authored_diagnostic_not_exam_item",
+      "question": "학생이 해야 할 제출 행동과 그 조건은?",
+      "candidate_answer": "만들고 싶은 새 동아리의 제안서를 이번 주가 끝날 때까지 글쓴이의 사무실에 제출하도록 요청받았다.",
+      "focus": [
+        "request",
+        "procedure"
+      ],
+      "supporting_context": [
+        "speaker"
+      ],
+      "lower_priority_for_this_question": [
+        "examples",
+        "background"
+      ],
+      "preserve": [
+        "this는 문맥상 제안서를 가리킨다.",
+        "my office를 글쓴이의 사무실로 연결한다.",
+        "이번 주 말을 임의의 날짜·금요일·시각으로 바꾸지 않는다."
+      ],
+      "evidence_status": "supported_in_passage"
+    },
+    {
+      "id": "reason",
+      "origin": "assistant_authored_diagnostic_not_exam_item",
+      "question": "학교가 동아리 수를 확대하기로 한 배경은?",
+      "candidate_answer": "지난 몇 학기 동안 더 다양한 동아리를 원하는 요청이 있었기 때문이다.",
+      "focus": [
+        "background"
+      ],
+      "supporting_context": [
+        "opportunity"
+      ],
+      "lower_priority_for_this_question": [
+        "examples",
+        "procedure"
+      ],
+      "preserve": [
+        "배경을 묻는 질문에서는 배경 문장이 핵심으로 바뀐다.",
+        "여기서 제시된 이유를 모든 현실 원인의 완전한 목록으로 일반화하지 않는다."
+      ],
+      "evidence_status": "supported_in_passage"
+    },
+    {
+      "id": "approval",
+      "origin": "assistant_authored_diagnostic_not_exam_item",
+      "question": "어떤 특정 제안서의 개설 승인이 이미 확정되었다고 알 수 있는가?",
+      "candidate_answer": "이 글만으로는 특정 제안서의 개설 승인 확정을 알 수 없다.",
+      "focus": [
+        "opportunity",
+        "request"
+      ],
+      "supporting_context": [
+        "background"
+      ],
+      "lower_priority_for_this_question": [
+        "examples",
+        "procedure"
+      ],
+      "preserve": [
+        "제출 독려와 특정 제안 승인 확정은 다르다.",
+        "승인 확정 근거가 없다는 것을 현실에서 모두 미승인·거절되었다는 주장으로 바꾸지 않는다."
+      ],
+      "evidence_status": "insufficient_for_specific_approval"
+    }
+  ],
+  "limits": [
+    "one inspected passage, not four independent items",
+    "manual focus selection, not learned understanding",
+    "training-use rights unresolved, no weight training",
+    "lower priority is question-specific, never global permission to delete source",
+    "approval uncertainty depends on whole passage inspection, not proof from selected snippets alone"
+  ]
+}

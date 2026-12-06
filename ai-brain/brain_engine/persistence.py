@@ -294,7 +294,19 @@ class BrainPersistence:
                 tok_path.read_bytes()
             )
 
-        # 4. 매니페스트 작성
+        # 4. 설정 파일 저장 (포터블 두뇌를 위해 설정도 함께 저장)
+        config_path = self.brain_dir / "config.json"
+        if hasattr(model, "config_loader") and model.config_loader is not None:
+            config_data = model.config_loader._config
+        else:
+            config_data = {}
+        with open(config_path, "w", encoding="utf-8") as f:
+            json.dump(config_data, f, ensure_ascii=False, indent=2)
+        saved_files["config.json"] = self._compute_checksum(
+            config_path.read_bytes()
+        )
+
+        # 5. 매니페스트 작성
         self._write_manifest(
             files=saved_files,
             metadata={
@@ -400,6 +412,16 @@ class BrainPersistence:
         model.rule_generalizer.tokenizer = tokenizer
         if model.kb_manager:
             model.kb_manager.tokenizer = tokenizer
+
+        # 4. 설정 파일 로드 (포터블 두뇌를 위해 설정도 함께 복원)
+        config_json_path = self.brain_dir / "config.json"
+        if config_json_path.exists():
+            with open(config_json_path, "r", encoding="utf-8") as f:
+                saved_config = json.load(f)
+            # 저장된 설정을 모델의 config_loader에 적용
+            if hasattr(model, "config_loader") and model.config_loader is not None:
+                model.config_loader._config = saved_config
+                model.config_loader._get_cache.clear()
 
         # 3. BrainState는 load_extra_state에서 이미 복원됨
         # (model.load_extra_state가 brain_state.restore를 호출함)

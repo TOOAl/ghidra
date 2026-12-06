@@ -1,0 +1,36 @@
+all scenarios 88 mixed 61 pure 27
+numeric_initial {'correct': 218, 'wrong': 134, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+symbolic_initial {'correct': 139, 'wrong': 30, 'abstained': 183, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+numeric_fixed_query {'correct': 211, 'wrong': 141, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+symbolic_fixed_query {'correct': 163, 'wrong': 36, 'abstained': 153, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+training_majority_fixed_query {'correct': 204, 'wrong': 148, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+numeric_candidate_split_query {'correct': 210, 'wrong': 142, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+symbolic_candidate_split_query {'correct': 173, 'wrong': 38, 'abstained': 141, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+training_majority_candidate_split_query {'correct': 204, 'wrong': 148, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+always_false {'correct': 184, 'wrong': 168, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+always_true {'correct': 168, 'wrong': 184, 'abstained': 0, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+symbolic inconsistent after query 8
+within_positive_conjunction_class scenarios 64 mixed 45 pure 19
+numeric_initial {'correct': 175, 'wrong': 81, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+symbolic_initial {'correct': 124, 'wrong': 0, 'abstained': 132, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+numeric_fixed_query {'correct': 170, 'wrong': 86, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+symbolic_fixed_query {'correct': 148, 'wrong': 0, 'abstained': 108, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+training_majority_fixed_query {'correct': 160, 'wrong': 96, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+numeric_candidate_split_query {'correct': 171, 'wrong': 85, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+symbolic_candidate_split_query {'correct': 158, 'wrong': 0, 'abstained': 98, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+training_majority_candidate_split_query {'correct': 160, 'wrong': 96, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+always_false {'correct': 148, 'wrong': 108, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+always_true {'correct': 108, 'wrong': 148, 'abstained': 0, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+symbolic inconsistent after query 0
+outside_symbolic_rule_class scenarios 24 mixed 16 pure 8
+numeric_initial {'correct': 43, 'wrong': 53, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+symbolic_initial {'correct': 15, 'wrong': 30, 'abstained': 51, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+numeric_fixed_query {'correct': 41, 'wrong': 55, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+symbolic_fixed_query {'correct': 15, 'wrong': 36, 'abstained': 45, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+training_majority_fixed_query {'correct': 44, 'wrong': 52, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+numeric_candidate_split_query {'correct': 39, 'wrong': 57, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+symbolic_candidate_split_query {'correct': 15, 'wrong': 38, 'abstained': 43, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+training_majority_candidate_split_query {'correct': 44, 'wrong': 52, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+always_false {'correct': 36, 'wrong': 60, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+always_true {'correct': 60, 'wrong': 36, 'abstained': 0, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+symbolic inconsistent after query 8

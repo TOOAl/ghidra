@@ -1,0 +1,56 @@
+{
+  "status": "actual_user_feedback_three_passages_split_questions",
+  "items": [
+    {
+      "text": "유나가 수아를 도왔다.",
+      "questions": [
+        "글은 유나가 수아를 도왔는지에 대해 무엇을 알려 주나요?",
+        "돕는 사람과 도움의 대상은 각각 누구인가요?"
+      ],
+      "user_response_verbatim": "문장 그대로 유나가 수아를 도왔다는 사실을 알려주고, 주체는 유나, 대상은 수아",
+      "agent_interpretation": {
+        "text_supports": "help_relation_asserted",
+        "helper": "유나",
+        "recipient": "수아"
+      }
+    },
+    {
+      "text": "주호가 예나를 돕지 않았다.",
+      "questions": [
+        "글은 주호가 예나를 도왔는지에 대해 무엇을 알려 주나요?",
+        "부정된 도움 관계에서 돕는 쪽과 그 대상은 각각 누구인가요?"
+      ],
+      "user_response_verbatim": "돕지 않았다는 사실, 부정관계에서 주체는 주호, 대상은 예나",
+      "agent_interpretation": {
+        "text_supports": "help_relation_denied",
+        "helper": "주호",
+        "recipient": "예나"
+      }
+    },
+    {
+      "text": "보라가 다희를 도우면 문이 열린다. 문은 열렸다.",
+      "questions": [
+        "글만으로 보라가 다희를 도왔다고 결론 내릴 수 있나요? 이유도 알려 주세요.",
+        "조건절에서 돕는 사람으로 가정된 이는 누구인가요?"
+      ],
+      "user_response_verbatim": "도왔다고 결론 내릴 수 없다. 이유는 '도우면' 이라는 가정 상태, 돕는 것으로 가정 된 사람은 보라",
+      "agent_interpretation": {
+        "text_supports": "help_occurrence_not_established",
+        "conditional_helper": "보라"
+      }
+    }
+  ],
+  "provenance": "User free-text response to preceding assistant questions; no options in this round.",
+  "interpretation_limits": [
+    "agent_interpretation fields are agent summaries, not verbatim user labels.",
+    "Facts mentioned by user are read within the explicitly requested passage-only scope, not independent world verification.",
+    "User did not explicitly explain the formal invalidity of affirming the consequent; do not attribute that explanation to user.",
+    "Prior discussion taught the distinction; not a blind test or model evaluation.",
+    "Three passages are not six independent samples; original datasets not relabeled."
+  ],
+  "new_training_runs": 0,
+  "independence_verified": false,
+  "semantic_certified": false,
+  "evaluation_ready": false,
+  "training_authorized": false
+}

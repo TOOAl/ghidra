@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "draft_sha256": "980e060e7510aa63325e78229c1306e319099c95346724444aeb966ba48d5310",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/RUNTIME_VALIDATION_TEST_RESULTS.txt",
+      "source_sha256": "957862d504c52876d91f57a07158d0b17ba943d278ac84253019799fa26c0696"
+    },
+    {
+      "index": 1,
+      "source_path": "brain_engine/runtime_validation.py",
+      "source_sha256": "a6152c0091fabd16533e523b227d90c1a7a7285bf77bab9b641e31a0926697dd"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/runtime_validation.py",
+      "source_sha256": "a6152c0091fabd16533e523b227d90c1a7a7285bf77bab9b641e31a0926697dd"
+    },
+    {
+      "index": 3,
+      "source_path": "brain_engine/runtime_validation.py",
+      "source_sha256": "a6152c0091fabd16533e523b227d90c1a7a7285bf77bab9b641e31a0926697dd"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

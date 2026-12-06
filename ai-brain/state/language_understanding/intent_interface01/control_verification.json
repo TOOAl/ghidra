@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "seed": 7,
+      "same_initial_arrays_and_frozen_classifier": true,
+      "same_main_exposures_and_question_stream": true,
+      "classifier_remained_frozen": true
+    },
+    {
+      "seed": 11,
+      "same_initial_arrays_and_frozen_classifier": true,
+      "same_main_exposures_and_question_stream": true,
+      "classifier_remained_frozen": true
+    },
+    {
+      "seed": 19,
+      "same_initial_arrays_and_frozen_classifier": true,
+      "same_main_exposures_and_question_stream": true,
+      "classifier_remained_frozen": true
+    }
+  ]
+}

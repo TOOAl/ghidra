@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "draft_sha256": "0c386f5f4fb48ef0c324dead27ab41bc2cb291148e9af9ee119cdb643d4edbea",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/JOURNAL_METADATA_REGRESSION.md",
+      "source_sha256": "038d0b36e533b380b511f8a5c70b402756b26ac284930f1e2010d74c11b5067f"
+    },
+    {
+      "index": 1,
+      "source_path": "research/SAVE_JOURNAL_VALIDATION_RESULTS.txt",
+      "source_sha256": "f3e669c1f42c477ae9513fd956d4c4c1c2fb7c09d3e9b60109fa3d7dad183c0f"
+    },
+    {
+      "index": 2,
+      "source_path": "research/M11_JOURNAL_VALIDATED_RESTORE.json",
+      "source_sha256": "0d49dd8a913632a5ab89662bc9167de1edcd6879c16c94384c52cb4484b98568"
+    },
+    {
+      "index": 3,
+      "source_path": "tools/atomic_save_probe.py",
+      "source_sha256": "2224238bc1ad85a2963056dcfc426502ed7046459f45f895e0475ce90c58c9ef"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

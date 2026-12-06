@@ -1,0 +1,19 @@
+{
+  "total_records": 7893,
+  "total_time_seconds": 304.8255662918091,
+  "max_memory_mb": 204.03,
+  "verified_count": 0,
+  "abstained_count": 1190,
+  "hallucinated_count": 0,
+  "documents_tracked": 99,
+  "entity_tracks": 823,
+  "event_chains": 119,
+  "ekg_nodes": 850,
+  "ekg_edges": 144,
+  "relation_distribution": {
+    "argument": 70,
+    "temporal": 73,
+    "contradiction": 1
+  },
+  "avg_chain_coherence": 0.194764705882353
+}

@@ -1,0 +1,17 @@
+{
+  "status": "post_run_exact_encoding_collision_diagnostic_no_training",
+  "datasets": {
+    "train": {
+      "examples": 1344,
+      "distinct_representations": 1124,
+      "conflicting_groups": 0,
+      "maximum_deterministic_accuracy": 1.0
+    },
+    "audit": {
+      "examples": 448,
+      "distinct_representations": 396,
+      "conflicting_groups": 0,
+      "maximum_deterministic_accuracy": 1.0
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "status": "retrospective_claim_scope_review_not_new_experiment",
+  "definitions": "research/LANGUAGE_LEARNING_FOUNDATIONS.md",
+  "schema": "T_P_E_S_D_C_review_v1",
+  "new_training_runs": 0,
+  "entries": [
+    {
+      "id": "shared_local_certificate",
+      "artifact": "state/language_understanding/shared_local_expressivity01/results.json",
+      "kind": "architecture_counterexample",
+      "task": "고정문법의위치별가산logit으로학습정답표현",
+      "performance": "정확유리수증명서의산술적검증",
+      "experience": "학습아님;기존학습자료와구조를분석",
+      "state": "모델상태변화없음",
+      "distribution": "유한합성문법과기존학습행",
+      "external_information": "사람이정한구문과문법정답으로감사",
+      "supports": [
+        "특정shared_local구조의반례존재"
+      ],
+      "does_not_support": [
+        "일반신경망불가능성",
+        "일반언어이해",
+        "유익한학습"
+      ],
+      "artifact_sha256_at_review": "45f01afb44056f8cfcb8b6e7eaec8d6ad46c3e9e7d2e7184a152fb93834769f8"
+    },
+    {
+      "id": "intent_aux",
+      "artifact": "state/language_understanding/question_intent_aux01/results.json",
+      "kind": "synthetic_supervised_learning",
+      "task": "질문4유형분류와6후보근거선택",
+      "performance": "질문분류/근거선택/과잉보류각각",
+      "experience": "추가의도라벨감독과같은합성문구pool",
+      "state": "질문투영과보조head등가중치갱신",
+      "distribution": "자체작성24글과고유질문소수;이미본개발군",
+      "external_information": "유형정답은훈련에만;평가에는질문과후보문장만",
+      "supports": [
+        "보조분류성공과주선택성공의분리"
+      ],
+      "does_not_support": [
+        "질문분류가곧전체이해",
+        "새독립언어평가",
+        "근거사용의완전한인과설명"
+      ],
+      "artifact_sha256_at_review": "04b0735252819573312d92082fad0ea0daa76e0086e79078c1dafa4675006395"
+    },
+    {
+      "id": "intent_interface",
+      "artifact": "state/language_understanding/intent_interface01/results.json",
+      "kind": "synthetic_two_stage_learning",
+      "task": "고정질문분류기에서근거선택으로의전달",
+      "performance": "새문구존재부재짝정답과과잉보류",
+      "experience": "질문분류3학습+후보선택6학습",
+      "state": "분류기학습후고정;주모델과adapter학습",
+      "distribution": "같은합성8개개발글/4개보류문구;독립아님",
+      "external_information": "author종류라벨은1단계학습에만사용",
+      "supports": [
+        "명시적대조안에서제한적인선택회복"
+      ],
+      "does_not_support": [
+        "범용언어이해",
+        "안전한운영채택",
+        "모든과거모델보다우수",
+        "순수동용량인과효과"
+      ],
+      "artifact_sha256_at_review": "b893da8c21515ce4931760a9e421cc20d7f35e8554b60ee8035eaf649504c9bf"
+    },
+    {
+      "id": "attention_partition",
+      "artifact": "tools/test_attention_execution_contract.py",
+      "kind": "execution_contract_test",
+      "task": "고정QKV의단일head causal attention분할",
+      "performance": "허용오차내수치동등성/오류거부",
+      "experience": "학습경험없음",
+      "state": "시험용배열만;가중치학습없음",
+      "distribution": "고정난수배열과선언분할",
+      "external_information": "고정수식과입력",
+      "supports": [
+        "제한된실행분할의수치동등성"
+      ],
+      "does_not_support": [
+        "외부모델교체불변성",
+        "언어의미보존",
+        "Gemma재현"
+      ],
+      "artifact_sha256_at_review": "9e0b12c29884ab4212e63ba30c083ec0632313754c5a242260ea9570395e84d7"
+    },
+    {
+      "id": "exam_focus_annotation",
+      "artifact": "state/language_understanding/question_focus_study01.json",
+      "kind": "source_annotation",
+      "task": "하나의실제편지에서질문별핵심검토",
+      "performance": "원문offset/출처추적,의미인증아님",
+      "experience": "학생모델경험없음",
+      "state": "주석파일만추가",
+      "distribution": "기출1질문+assistant진단3질문;단일지문",
+      "external_information": "이미본정답/제공해설/assistant해석",
+      "supports": [
+        "출처연결된학습후보주석존재"
+      ],
+      "does_not_support": [
+        "가중치학습",
+        "독립평가",
+        "의미정답인증"
+      ],
+      "artifact_sha256_at_review": "fd8e4271d00fdeb0941300898ca51d5aae7905dc65cc97568d41007ad7827cbf"
+    }
+  ],
+  "global_limits": [
+    "not automatic semantic certification",
+    "no general-language-understanding claim",
+    "working definitions revisable by counterevidence",
+    "resource independence remains a design and test goal"
+  ]
+}

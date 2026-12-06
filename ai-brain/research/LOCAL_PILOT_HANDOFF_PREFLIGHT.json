@@ -1,0 +1,8 @@
+{
+  "command": "python ai-brain/tools/run_local_model_pilot.py",
+  "exit_code": 2,
+  "stdout": "Receipt: state/local_model_runs/20261113T154800Z-050e90a421\nBLOCKED: No model/runtime manifest selected\n",
+  "stderr": "",
+  "execute_requested": false,
+  "model_execution_performed": false
+}

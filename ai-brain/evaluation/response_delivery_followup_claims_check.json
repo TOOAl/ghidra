@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "draft_sha256": "1ba8404f8f9a4e53dc7f3d82745a1ec4c855dd4e689fbf2ac58f58c5761bc00f",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "evaluation/response_journal_delivery_check.json",
+      "source_sha256": "415e38c857a4e4d443cb7e42896f0e1dff3b3d7722e23c49cddbe10ab6eb4feb"
+    },
+    {
+      "index": 1,
+      "source_path": "evaluation/response_journal_delivery_check.json",
+      "source_sha256": "415e38c857a4e4d443cb7e42896f0e1dff3b3d7722e23c49cddbe10ab6eb4feb"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

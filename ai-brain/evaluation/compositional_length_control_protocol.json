@@ -1,0 +1,18 @@
+{
+  "status":"fixed_before_training",
+  "experiment":"compositional_length_control01",
+  "seeds":[7,11,19],
+  "arms":["original_queries","length_enriched_queries"],
+  "student":"unchanged 27684-parameter compositional_student.Student; variable XY/YX mapping in both arms",
+  "training_families":[[2,"LR"],[2,"RL"],[3,"LR"]],
+  "original_queries":"same16 as compositional_student01",
+  "enrichment":"four pair(repeat(atom),repeat(atom)) queries, all a/b arguments; 20 query structures total",
+  "held":"repeat(pair(atom,atom)) four cases and repeat(repeat(atom)) two cases remain untrained",
+  "training":{"steps":1500,"batch":64,"rate":0.003,"seed_offset":24000,"sampling":"same independent uniform random arrays for family/query-quantile/mapping; floor quantile*16 or *20 selects query","loss":"unchanged mean12-position CE with PAD"},
+  "audit":"for every held row separately record training lengths in same family, exact query overlap, exact target-sequence overlap in same family; known-family repeat(pair) must match enriched length but not original length",
+  "primary":"known-family held repeat(pair), length-matched and target-novel subset; output-duplicate subset reported separately",
+  "secondary":"all prior groups plus training fit and nested-repeat unmatched subset",
+  "selection":"final step only, no tuning based on new results",
+  "artifacts":"full case manifest,audit,initial/final weights,Adam states,exposures,stream SHA256,per-row predictions,source and artifact hashes",
+  "limits":["post-hoc motivated new training on previously inspected task families, not new blind test","enrichment changes training structure and length together, not pure length causal effect","different unique row count and per-row exposure under fixed budget","no natural-language parsing or understanding claim","same target content can occur under different queries","no resource-independence validation or quantization"]
+}

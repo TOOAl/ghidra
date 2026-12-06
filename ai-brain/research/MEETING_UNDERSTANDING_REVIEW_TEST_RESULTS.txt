@@ -1,0 +1,25 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.004s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK
+Changed facts: ['date_under_supplied_reference']
+Newly invalidated notes: ['date_note', 'downstream_note']
+date_note needs_reassessment
+time_note recorded_not_verified
+downstream_note needs_reassessment

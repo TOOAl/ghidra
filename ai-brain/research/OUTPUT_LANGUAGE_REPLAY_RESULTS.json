@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "draft_sha256": "1165134e5309a5033e5b8cd4f68bd1e187ff111aec5340336ab76b8f57e40bb7",
+  "observed_sha256": "a767efe38512f4476d5d02bce8e11f393d12d1798bbbe9b8a3d4d29029599ada",
+  "exact_match": false,
+  "source_note": "대화에서 사후 보존한 저장 ③ 전송문과 사전 작성본의 수동 제공 기록",
+  "source_authenticated": false,
+  "state": "delivery_mismatch",
+  "observed_language_check": {
+    "schema": 1,
+    "draft_sha256": "a767efe38512f4476d5d02bce8e11f393d12d1798bbbe9b8a3d4d29029599ada",
+    "status": "blocked",
+    "blockers": [
+      "segment 0: unexpected Japanese kana in Korean body"
+    ],
+    "review_notes": [
+      "meaning: human/assistant evidence review missing",
+      "conditions: human/assistant evidence review missing",
+      "evidence_scope: human/assistant evidence review missing",
+      "uncertainty: human/assistant evidence review missing"
+    ],
+    "exemptions": [],
+    "delivery_status": "not_observed",
+    "semantic_truth_verified": false,
+    "automatic_chat_gate": false
+  },
+  "automatic_chat_capture": false
+}

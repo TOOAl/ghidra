@@ -1,0 +1,13 @@
+{
+  "local_tests_passed": 26,
+  "proposal_budget_checks_passed": true,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "sha256": {
+    "tools/analyze_single_help_role_collapse.py": "e4e82e5487bde4c15f6f6b9647f96f8911377882d92edaa27c873c9ce4b1668d",
+    "tools/test_single_help_role_diagnostic.py": "3a35b312905faf18edac714a27bc2d43affe39476e1d6f515af66fda5e347a09",
+    "evaluation/single_help_role_isolation_proposal.json": "07987825f9d014a0950039bf03234c65b7835e49ba2a4dee9e25efc6b564b2ce",
+    "state/language_understanding/single_help_role_diagnostic01/observations.json": "15316269c048e5b2e4f1cd58e01aa677b07e5bdca8e49e3c295458ebdf661165",
+    "state/language_understanding/single_help_role_diagnostic01/TESTS.txt": "6b6727d0fe8eb4757bef7166f14ae4fa61bd78dbdad280a6dfe56759f32599e6"
+  }
+}

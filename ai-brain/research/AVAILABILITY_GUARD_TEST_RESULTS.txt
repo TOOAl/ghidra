@@ -1,0 +1,100 @@
+=== test_availability_guard.py ===
+......[ai-brain] 127.0.0.1 - "POST /api/chat HTTP/1.1" 200 -
+[ai-brain] 127.0.0.1 - "POST /api/reason HTTP/1.1" 200 -
+[ai-brain] 127.0.0.1 - "POST /api/evo/trace-chat HTTP/1.1" 200 -
+[ai-brain] 127.0.0.1 - "POST /api/quests HTTP/1.1" 200 -
+.[ai-brain] 127.0.0.1 - "POST /api/reason HTTP/1.1" 200 -
+......
+----------------------------------------------------------------------
+Ran 13 tests in 1.026s
+
+OK
+=== test_availability_language.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+=== test_availability_reasoning.py ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.012s
+
+OK
+=== test_grounded_review.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+=== test_delegation_identity.py ===
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+=== test_judgment_plan_link.py ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK
+=== test_conditional_judgment.py ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+=== test_cognitive_cycle.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+=== test_email_task_interpreter.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+=== test_response_contract.py ===
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+=== test_claim_evidence.py ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.007s
+
+OK
+=== test_evidence_monitor.py ===
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.247s
+
+OK
+=== test_runtime_audit.py ===
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.546s
+
+OK
+=== test_local_model_pilot.py ===
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.032s
+
+OK
+Receipt: state/local_model_runs/20261114T125438Z-3b0fd9a9c1
+BLOCKED: No model/runtime manifest selected
+Receipt: state/local_model_runs/20261114T125438Z-15838a98f6
+Preflight passed. No server started; no model request made.
+Receipt: state/local_model_runs/20261114T125438Z-273a121053
+=== test_portability.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.010s
+
+OK

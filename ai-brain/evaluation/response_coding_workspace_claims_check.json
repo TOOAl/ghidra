@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "3cc9f899aafd2162727420e7f833ac75f8dbabe78c264ca369d4b08fb33a0629",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "web/index.html",
+      "source_sha256": "53df3993c5d07b9cddfd23a6f7a2fe59f0541d16ea144f8e83a165b36d5df88e"
+    },
+    {
+      "index": 1,
+      "source_path": "research/CODING_WORKSPACE_TEST_RESULTS.txt",
+      "source_sha256": "e35e3843e7f74c24d2a6da5651cf5322a5cf303db43323e7147a90e8dfad947a"
+    },
+    {
+      "index": 2,
+      "source_path": "web/coding-workspace.js",
+      "source_sha256": "30ab9f032f22f4d3892ad9a782f8ee04b92d683d350189c3d135b3b31e7bb8b9"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

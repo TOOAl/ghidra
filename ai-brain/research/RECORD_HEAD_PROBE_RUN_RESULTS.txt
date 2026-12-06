@@ -1,0 +1,6 @@
+7 head_only train 1.0 multi 0.8839 legacy 0.8964 one 0.75 composed 0.6786
+7 full train 1.0 multi 0.9152 legacy 0.9107 one 0.6429 composed 0.6607
+11 head_only train 1.0 multi 0.8482 legacy 0.8714 one 0.5893 composed 0.6429
+11 full train 1.0 multi 0.8348 legacy 0.8857 one 0.4821 composed 0.5357
+19 head_only train 1.0 multi 0.7857 legacy 0.8643 one 0.4643 composed 0.4107
+19 full train 1.0 multi 0.7857 legacy 0.8786 one 0.4464 composed 0.4107

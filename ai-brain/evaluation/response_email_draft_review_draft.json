@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "expected_language": "ko",
+  "segments": [
+    {
+      "role": "body",
+      "text": "계획에 따라 다음 초안을 만들었습니다.\n\n> Dear Coordinator,\n>\n> Since I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?\n>\n> Thank you.\n\n의미는 “정오 전에는 시간이 안 되므로, 금요일 정오 또는 이후에 이용 가능한 시간대가 있는지 알려주실 수 있을까요?”입니다.\n\n### 원문과 대조한 결과\n- **사정과 요청 연결:** `Since`로 정오 이전 불가가 문의의 이유로 이어집니다.\n- **문의 범위:** 금요일 정오 또는 이후의 시간대가 있는지 묻습니다. 정오 자체도 제외하지 않습니다.\n- **가용성 과장 방지:** ‘이용 가능한 시간대’의 존재를 묻는 것이지, ‘저는 오후 언제든 가능합니다’라고 말하지 않습니다.\n- **예약 상태:** 예약이 확정됐다고 주장하지 않으며, 반대로 확정되지 않았다는 현실의 사실도 단정하지 않습니다.\n\n이 초안은 현재 원문의 조건을 보존하는 것으로 수동 검토했습니다. 다만 **고정 템플릿으로 작성하고 제가 원문과 대조한 결과**이지, 우리 코어의 범용 생성·자동 검토 능력이 입증된 것은 아닙니다.\n\n초안과 근거는 `M04_CORE_DRAFT_REVIEW.md`에 보존했습니다. 시스템 상태는 **검토 대기**로 두었고, 학습 업데이트는 적용하지 않았습니다."
+    }
+  ],
+  "manual_review": {
+    "meaning": {
+      "status": "reviewed",
+      "note": "M04원문과초안직접대조. since이유/시간대문의≠개인가용확정/예약주장금지.고정템플릿과assistant수동검토임을명시."
+    },
+    "conditions": {
+      "status": "reviewed",
+      "note": "M04원문과초안직접대조. since이유/시간대문의≠개인가용확정/예약주장금지.고정템플릿과assistant수동검토임을명시."
+    },
+    "evidence_scope": {
+      "status": "reviewed",
+      "note": "M04원문과초안직접대조. since이유/시간대문의≠개인가용확정/예약주장금지.고정템플릿과assistant수동검토임을명시."
+    },
+    "uncertainty": {
+      "status": "reviewed",
+      "note": "M04원문과초안직접대조. since이유/시간대문의≠개인가용확정/예약주장금지.고정템플릿과assistant수동검토임을명시."
+    }
+  }
+}

@@ -27,6 +27,7 @@ import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
 BRAIN = HERE.parent
@@ -136,8 +137,12 @@ def main() -> int:
     print("🌀 Stage N3 — SLM online 합성경로 기계증명 (mock 로컬 LLM 127.0.0.1:8080)\n")
     srv = _start_mock()
     d = Path(tempfile.mkdtemp(prefix="slm_online_"))
+    memory_mock = patch('brain_engine.host_probe._detect_memory_gb', return_value={'status': 'measured', 'available_gb': 2})
+    memory_mock.start()
     try:
-        br = SLM.PortableSLMBridge(d / "models")
+        profile = d / "runtime_profile.json"
+        profile.write_text(json.dumps({"schema": 1, "engine_id": "llama_cpp", "model": "mock-slm", "min_available_gib": 1}))
+        br = SLM.PortableSLMBridge(d / "models", profile)
 
         print("[1] online 탐지")
         eng = br.detect_active_engine()
@@ -201,6 +206,7 @@ def main() -> int:
         FAIL += 1
         print("  ❌ 예외:\n" + traceback.format_exc())
     finally:
+        memory_mock.stop()
         srv.shutdown()
         srv.server_close()
         shutil.rmtree(d, ignore_errors=True)

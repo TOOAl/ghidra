@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "seed": 7,
+      "same_initial_arrays": true,
+      "same_evidence_and_target_stream": true,
+      "same_exposures": true,
+      "prior_baseline_exact": true
+    },
+    {
+      "seed": 11,
+      "same_initial_arrays": true,
+      "same_evidence_and_target_stream": true,
+      "same_exposures": true,
+      "prior_baseline_exact": true
+    },
+    {
+      "seed": 19,
+      "same_initial_arrays": true,
+      "same_evidence_and_target_stream": true,
+      "same_exposures": true,
+      "prior_baseline_exact": true
+    }
+  ]
+}

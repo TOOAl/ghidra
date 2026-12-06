@@ -1,0 +1,12 @@
+{
+  "status": "public_pre_execution_development_protocol_not_independent_preregistration",
+  "width": 3,
+  "rules": ["and_none", "and_0", "and_1", "and_2", "and_01", "and_02", "and_12", "and_012", "or_012", "xor_01", "not_0"],
+  "splits": "Eight cyclic rotations of lexicographically ordered eight Boolean states; first 2 initial, next 2 query pool, final 4 evaluation",
+  "query_budget": 1,
+  "numeric_training": {"steps": 1200, "rate": 0.4, "initialization": "all_zero_fresh_per_condition"},
+  "methods": ["numeric_initial", "numeric_fixed_query", "numeric_candidate_split_query", "symbolic_initial", "symbolic_fixed_query", "symbolic_candidate_split_query", "always_false", "always_true", "training_majority_fixed_query", "training_majority_candidate_split_query"],
+  "query_policy": "Choose minimax candidate split within query pool; if no split, choose first pool state. Fixed query always first pool state.",
+  "metrics": ["correct", "wrong", "abstained", "total", "positive_targets", "negative_targets", "mixed_label_split_count", "pure_label_split_count", "rule_class_inconsistent_scenarios"],
+  "limits": ["Fully synthetic human-chosen rule family", "11 rules x 8 correlated splits, not 88 independent tasks", "Evaluation labels never used for query selection or training", "No tuning or stopping based on test scores", "No language model or real causal inference", "Symbolic family assumes positive conjunctions; numeric family linear threshold"]
+}

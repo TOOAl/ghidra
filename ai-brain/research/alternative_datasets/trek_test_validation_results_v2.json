@@ -1,0 +1,14 @@
+{
+  "total_records": 7893,
+  "elapsed_seconds": 228.14865040779114,
+  "max_memory_mb": 178.09,
+  "avg_memory_delta_mb": 0.013945267958950958,
+  "verified_count": 0,
+  "abstained_count": 5420,
+  "hallucinated_count": 0,
+  "documents_tracked": 335,
+  "entity_tracks": 2633,
+  "event_chains": 418,
+  "ekg_nodes": 2666,
+  "ekg_edges": 413
+}

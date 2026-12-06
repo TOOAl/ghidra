@@ -1,0 +1,302 @@
+{
+  "status": "synthetic_development_on_author_supplied_interpretations",
+  "text": "I saw the man with the telescope.",
+  "source_kind": "assistant_development_example_not_external_test_item",
+  "usage": "Illustrative attachment ambiguity; no originality or empirical frequency claim.",
+  "candidates": [
+    {
+      "candidate_id": "instrument",
+      "attachment": "seeing_event",
+      "explanation": "with the telescope specifies the instrument used for seeing",
+      "claims": {
+        "saw_man": "supported",
+        "speaker_used_telescope": "supported",
+        "man_had_telescope": "unknown",
+        "man_owned_telescope": "unknown"
+      }
+    },
+    {
+      "candidate_id": "noun_modifier",
+      "attachment": "man",
+      "explanation": "with the telescope modifies the man",
+      "claims": {
+        "saw_man": "supported",
+        "speaker_used_telescope": "unknown",
+        "man_had_telescope": "supported",
+        "man_owned_telescope": "unknown"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario_id": "base",
+      "constraints": [],
+      "note": "No disambiguating context supplied.",
+      "remaining_candidate_ids": [
+        "instrument",
+        "noun_modifier"
+      ],
+      "answers": [
+        {
+          "query": "saw_man",
+          "within_candidate_status": "supported",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "supported"
+            },
+            {
+              "candidate_id": "noun_modifier",
+              "status": "supported"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "speaker_used_telescope",
+          "within_candidate_status": "interpretation_sensitive",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "supported"
+            },
+            {
+              "candidate_id": "noun_modifier",
+              "status": "unknown"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_had_telescope",
+          "within_candidate_status": "interpretation_sensitive",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "unknown"
+            },
+            {
+              "candidate_id": "noun_modifier",
+              "status": "supported"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_owned_telescope",
+          "within_candidate_status": "unknown",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "unknown"
+            },
+            {
+              "candidate_id": "noun_modifier",
+              "status": "unknown"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        }
+      ]
+    },
+    {
+      "scenario_id": "instrument_clarified",
+      "constraints": [
+        {
+          "attachment": "seeing_event",
+          "source_reference": "synthetic:speaker_clarification_instrument"
+        }
+      ],
+      "note": "Hypothetical explicit clarification of intended attachment, authored not observed.",
+      "remaining_candidate_ids": [
+        "instrument"
+      ],
+      "answers": [
+        {
+          "query": "saw_man",
+          "within_candidate_status": "supported",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "supported"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "speaker_used_telescope",
+          "within_candidate_status": "supported",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "supported"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_had_telescope",
+          "within_candidate_status": "unknown",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "unknown"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_owned_telescope",
+          "within_candidate_status": "unknown",
+          "candidate_statuses": [
+            {
+              "candidate_id": "instrument",
+              "status": "unknown"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        }
+      ]
+    },
+    {
+      "scenario_id": "modifier_clarified",
+      "constraints": [
+        {
+          "attachment": "man",
+          "source_reference": "synthetic:speaker_clarification_modifier"
+        }
+      ],
+      "note": "Hypothetical explicit clarification of intended attachment, authored not observed.",
+      "remaining_candidate_ids": [
+        "noun_modifier"
+      ],
+      "answers": [
+        {
+          "query": "saw_man",
+          "within_candidate_status": "supported",
+          "candidate_statuses": [
+            {
+              "candidate_id": "noun_modifier",
+              "status": "supported"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "speaker_used_telescope",
+          "within_candidate_status": "unknown",
+          "candidate_statuses": [
+            {
+              "candidate_id": "noun_modifier",
+              "status": "unknown"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_had_telescope",
+          "within_candidate_status": "supported",
+          "candidate_statuses": [
+            {
+              "candidate_id": "noun_modifier",
+              "status": "supported"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_owned_telescope",
+          "within_candidate_status": "unknown",
+          "candidate_statuses": [
+            {
+              "candidate_id": "noun_modifier",
+              "status": "unknown"
+            }
+          ],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        }
+      ]
+    },
+    {
+      "scenario_id": "no_match",
+      "constraints": [
+        {
+          "attachment": "outside_supplied_candidates",
+          "source_reference": "synthetic:coverage_failure_probe"
+        }
+      ],
+      "note": "Supplied selection has no matching candidate; do not infer that the world is inconsistent.",
+      "remaining_candidate_ids": [],
+      "answers": [
+        {
+          "query": "saw_man",
+          "within_candidate_status": "no_remaining_candidate",
+          "candidate_statuses": [],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "speaker_used_telescope",
+          "within_candidate_status": "no_remaining_candidate",
+          "candidate_statuses": [],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_had_telescope",
+          "within_candidate_status": "no_remaining_candidate",
+          "candidate_statuses": [],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        },
+        {
+          "query": "man_owned_telescope",
+          "within_candidate_status": "no_remaining_candidate",
+          "candidate_statuses": [],
+          "coverage": "not_established",
+          "globally_certified": false,
+          "world_verification": "not_checked"
+        }
+      ]
+    }
+  ],
+  "evaluation_ready": false,
+  "new_training_runs": 0,
+  "model_calls": 0,
+  "limits": [
+    "Two selected attachment readings are not certified exhaustive.",
+    "Readings are interpretations, not mutually exclusive world states.",
+    "Having a telescope is not owning it.",
+    "A missing assertion is unknown, not refuted.",
+    "All labels and disambiguation constraints are author supplied.",
+    "No_remaining_candidate may mean missing interpretations, erroneous annotation, or conflicting constraints."
+  ],
+  "source_sha256": "aee18102453966fc0362eeeda99cef9cedd2de2e70ca3abbd9ad718b7bbd3c1c"
+}

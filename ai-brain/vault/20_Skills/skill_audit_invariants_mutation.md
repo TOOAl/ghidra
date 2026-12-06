@@ -215,3 +215,5 @@ live 재검증을 다시 돌렸더니 `fetch_ghidra_dist.sh` 가 exit 6 으로 �
 - [[🌀 곱셈·나눗셈 자가복제 — craft 가 magic reciprocal 과 절삭 나눗셈을 배우다 (Stage N4)]]
 - [[🌀 제어흐름·메모리 자가복제 — craft 가 루프/분기/스택을 배우다 (Stage N3)]]
 - [[자가 복제 공작 루프 — craft-anything 두뇌 판 (clean-room)]]
+- [[자가 치유 끈기 원장 — kill -9 를 견디는 퀘스트 기억 (quest_ledger)]]
+- [[증거 사슬 다홉 추론 — 인용되거나 침묵하거나 (chain_reasoner)]]

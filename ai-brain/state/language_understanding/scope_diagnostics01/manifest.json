@@ -1,0 +1,10 @@
+{
+  "status": "synthetic_development_not_independent_evaluation",
+  "cases": 8,
+  "families": 4,
+  "semantic_review": "assistant_draft_only",
+  "new_training_runs": 0,
+  "world_verification_performed": false,
+  "cases_sha256": "1244f6579ed63c273c5a659f74119175c601d283c11776e21dec9531c1e39945",
+  "generator_sha256": "f07de46cfe346a13530d48500ecb20984198b41d443d7a3fbb3ec91f562756ad"
+}

@@ -1,0 +1,1058 @@
+[
+  {
+    "case_id": "T0_0_affirmed_0",
+    "family_id": "T0",
+    "split": "train",
+    "surface": 0,
+    "text": "민수가 지수를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T0_0_denied_0",
+    "family_id": "T0",
+    "split": "train",
+    "surface": 0,
+    "text": "민수가 지수를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T0_0_conditional_0",
+    "family_id": "T0",
+    "split": "train",
+    "surface": 0,
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T0_1_affirmed_0",
+    "family_id": "T0",
+    "split": "train",
+    "surface": 0,
+    "text": "지수가 민수를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T0_1_denied_0",
+    "family_id": "T0",
+    "split": "train",
+    "surface": 0,
+    "text": "지수가 민수를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T0_1_conditional_0",
+    "family_id": "T0",
+    "split": "train",
+    "surface": 0,
+    "text": "지수가 민수를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T1_0_affirmed_0",
+    "family_id": "T1",
+    "split": "train",
+    "surface": 0,
+    "text": "나래가 유나를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T1_0_denied_0",
+    "family_id": "T1",
+    "split": "train",
+    "surface": 0,
+    "text": "나래가 유나를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T1_0_conditional_0",
+    "family_id": "T1",
+    "split": "train",
+    "surface": 0,
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T1_1_affirmed_0",
+    "family_id": "T1",
+    "split": "train",
+    "surface": 0,
+    "text": "유나가 나래를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T1_1_denied_0",
+    "family_id": "T1",
+    "split": "train",
+    "surface": 0,
+    "text": "유나가 나래를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T1_1_conditional_0",
+    "family_id": "T1",
+    "split": "train",
+    "surface": 0,
+    "text": "유나가 나래를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T2_0_affirmed_0",
+    "family_id": "T2",
+    "split": "train",
+    "surface": 0,
+    "text": "수아가 지호를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T2_0_denied_0",
+    "family_id": "T2",
+    "split": "train",
+    "surface": 0,
+    "text": "수아가 지호를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T2_0_conditional_0",
+    "family_id": "T2",
+    "split": "train",
+    "surface": 0,
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T2_1_affirmed_0",
+    "family_id": "T2",
+    "split": "train",
+    "surface": 0,
+    "text": "지호가 수아를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T2_1_denied_0",
+    "family_id": "T2",
+    "split": "train",
+    "surface": 0,
+    "text": "지호가 수아를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T2_1_conditional_0",
+    "family_id": "T2",
+    "split": "train",
+    "surface": 0,
+    "text": "지호가 수아를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T3_0_affirmed_0",
+    "family_id": "T3",
+    "split": "train",
+    "surface": 0,
+    "text": "예나가 주호를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T3_0_denied_0",
+    "family_id": "T3",
+    "split": "train",
+    "surface": 0,
+    "text": "예나가 주호를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T3_0_conditional_0",
+    "family_id": "T3",
+    "split": "train",
+    "surface": 0,
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T3_1_affirmed_0",
+    "family_id": "T3",
+    "split": "train",
+    "surface": 0,
+    "text": "주호가 예나를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T3_1_denied_0",
+    "family_id": "T3",
+    "split": "train",
+    "surface": 0,
+    "text": "주호가 예나를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T3_1_conditional_0",
+    "family_id": "T3",
+    "split": "train",
+    "surface": 0,
+    "text": "주호가 예나를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_0_affirmed_0",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "보라가 다희를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_0_affirmed_1",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "다희는 보라에게 도움을 받았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      17
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_0_denied_0",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "보라가 다희를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_0_denied_1",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "다희를 보라가 돕지 않았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_0_conditional_0",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "보라가 다희를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_0_conditional_1",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "다희를 보라가 도우면 종이 울린다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_1_affirmed_0",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "다희가 보라를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_1_affirmed_1",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "보라는 다희에게 도움을 받았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      17
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_1_denied_0",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "다희가 보라를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_1_denied_1",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "보라를 다희가 돕지 않았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_1_conditional_0",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "다희가 보라를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T4_1_conditional_1",
+    "family_id": "T4",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "보라를 다희가 도우면 종이 울린다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_0_affirmed_0",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "하루가 재우를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_0_affirmed_1",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "재우는 하루에게 도움을 받았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      17
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_0_denied_0",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "하루가 재우를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_0_denied_1",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "재우를 하루가 돕지 않았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_0_conditional_0",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "하루가 재우를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_0_conditional_1",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "재우를 하루가 도우면 종이 울린다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_1_affirmed_0",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "재우가 하루를 도왔다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      12
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_1_affirmed_1",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "하루는 재우에게 도움을 받았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "affirmed",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      17
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_1_denied_0",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "재우가 하루를 돕지 않았다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_1_denied_1",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "하루를 재우가 돕지 않았다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "denied",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      15
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_1_conditional_0",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 0,
+    "text": "재우가 하루를 도우면 종이 울린다.",
+    "helper": [
+      0,
+      2
+    ],
+    "recipient": [
+      4,
+      6
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  },
+  {
+    "case_id": "T5_1_conditional_1",
+    "family_id": "T5",
+    "split": "observed_development",
+    "surface": 1,
+    "text": "하루를 재우가 도우면 종이 울린다.",
+    "helper": [
+      4,
+      6
+    ],
+    "recipient": [
+      0,
+      2
+    ],
+    "clause_state": "conditional",
+    "review_status": "author_proposal_not_independently_reviewed",
+    "evidence_span": [
+      0,
+      19
+    ],
+    "semantic_certified": false
+  }
+]

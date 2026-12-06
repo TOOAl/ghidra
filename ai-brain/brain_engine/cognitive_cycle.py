@@ -26,6 +26,7 @@ from typing import Any, Optional
 
 import torch
 
+from brain_engine.config_loader import ConfigLoader
 from brain_engine.extractor import RuleBasedExtractor, NeuralRuleGeneralizer
 from brain_engine.kb_manager import KnowledgeBaseManager
 from brain_engine.quantized_knowledge_base import (
@@ -146,6 +147,10 @@ class ProblemRecognitionStage(CycleStage):
         super().__init__(*args, stage_name="문제 인식", stage_type="problem", **kwargs)
 
     def run(self, input_text: str, context: dict[str, Any]) -> StageResult:
+        # 설정에서 단계별 기본 신뢰도 로드
+        defaults = getattr(self, "_stage_conf_defaults", {})
+        problem_conf = float(defaults.get("문제 인식", 0.9))
+
         # 규칙 기반 추출기로 명시적 변수 추출
         entities: dict[str, tuple[Optional[str], float]] = {}
         if self.extractor is not None:
@@ -171,7 +176,7 @@ class ProblemRecognitionStage(CycleStage):
         content = f"문제 인식: {input_text} | 추출된 엔티티: {entity_summary}"
         frag_id = self._add_fragment(
             content=content,
-            confidence=0.9 if entities or has_problem_keyword else 0.5,
+            confidence=problem_conf if entities or has_problem_keyword else 0.5,
             tags={"문제 인식", "문제", self.lang, *entities.keys()},
             source_text=input_text,
         )
@@ -186,7 +191,7 @@ class ProblemRecognitionStage(CycleStage):
             stage_type=self.stage_type,
             fragment_ids=[frag_id],
             extracted_entities=entities,
-            confidence=0.9 if entities else 0.4,
+            confidence=problem_conf if entities else 0.4,
             reasoning=reasoning,
             metadata={"has_problem_keyword": has_problem_keyword},
         )
@@ -304,12 +309,16 @@ class ProcessDesignStage(CycleStage):
                 1, f"1.5. 최우선 솔루션 '{top_solution}' 적용 검토"
             )
 
+        # 설정에서 단계별 기본 신뢰도 로드
+        defaults = getattr(self, "_stage_conf_defaults", {})
+        process_conf = float(defaults.get("프로세스 설계", 0.85))
+
         # 지식 조각 생성
         process_summary = " → ".join(process_steps)
         content = f"프로세스 설계: 입력='{input_text}' | 단계={process_summary}"
         frag_id = self._add_fragment(
             content=content,
-            confidence=0.85,
+            confidence=process_conf,
             tags={"프로세스 설계", "계획", self.lang},
             source_text=input_text,
         )
@@ -323,7 +332,7 @@ class ProcessDesignStage(CycleStage):
             stage_name=self.stage_name,
             stage_type=self.stage_type,
             fragment_ids=[frag_id],
-            confidence=0.85,
+            confidence=process_conf,
             reasoning=reasoning,
             metadata={
                 "process_steps": process_steps,
@@ -369,6 +378,10 @@ class DataCollectionStage(CycleStage):
                 seen_ids.add(r.fragment_id)
                 unique_results.append(r)
 
+        # 설정에서 단계별 기본 신뢰도 로드
+        defaults = getattr(self, "_stage_conf_defaults", {})
+        data_conf = float(defaults.get("데이터 수집", 0.8))
+
         # 지식 조각 생성
         collected_summary = "; ".join(
             f"{r.key}={r.value}({r.confidence:.2f})" for r in unique_results[:5]
@@ -376,7 +389,7 @@ class DataCollectionStage(CycleStage):
         content = f"데이터 수집: 입력='{input_text}' | 수집 항목={collected_summary}"
         frag_id = self._add_fragment(
             content=content,
-            confidence=min(0.9, 0.5 + len(unique_results) * 0.1),
+            confidence=min(0.9, data_conf + len(unique_results) * 0.1),
             tags={"데이터 수집", "수집", self.lang},
             source_text=input_text,
         )
@@ -391,7 +404,7 @@ class DataCollectionStage(CycleStage):
             stage_type=self.stage_type,
             fragment_ids=[frag_id],
             search_results=unique_results,
-            confidence=min(0.9, 0.5 + len(unique_results) * 0.1),
+            confidence=min(0.9, data_conf + len(unique_results) * 0.1),
             reasoning=reasoning,
             metadata={
                 "collected_count": len(unique_results),
@@ -434,6 +447,10 @@ class AnalysisStage(CycleStage):
         medium_confidence = [r for r in verified_results if 0.4 <= r.confidence < 0.7]
         low_confidence = [r for r in verified_results if r.confidence < 0.4]
 
+        # 설정에서 단계별 기본 신뢰도 로드
+        defaults = getattr(self, "_stage_conf_defaults", {})
+        analysis_conf = float(defaults.get("분석", 0.8))
+
         # 지식 조각 생성
         analysis_summary = (
             f"고신뢰도 {len(high_confidence)}개, "
@@ -443,7 +460,7 @@ class AnalysisStage(CycleStage):
         content = f"분석: 입력='{input_text}' | 결과={analysis_summary}"
         frag_id = self._add_fragment(
             content=content,
-            confidence=min(0.95, 0.6 + len(high_confidence) * 0.1),
+            confidence=min(0.95, analysis_conf + len(high_confidence) * 0.1),
             tags={"분석", "분석 결과", self.lang},
             source_text=input_text,
         )
@@ -458,7 +475,7 @@ class AnalysisStage(CycleStage):
             stage_type=self.stage_type,
             fragment_ids=[frag_id],
             search_results=verified_results,
-            confidence=min(0.95, 0.6 + len(high_confidence) * 0.1),
+            confidence=min(0.95, analysis_conf + len(high_confidence) * 0.1),
             reasoning=reasoning,
             metadata={
                 "high_confidence_count": len(high_confidence),
@@ -504,6 +521,10 @@ class ContradictionAnalysisStage(CycleStage):
                         }
                     )
 
+        # 설정에서 단계별 기본 신뢰도 로드
+        defaults = getattr(self, "_stage_conf_defaults", {})
+        contra_conf = float(defaults.get("모순 분석", 0.7))
+
         # 모순 조각 생성
         contra_summary = "; ".join(
             f"{c['key']}: {c['conflicting_values']}" for c in contradictions
@@ -511,7 +532,7 @@ class ContradictionAnalysisStage(CycleStage):
         content = f"모순 분석: 입력='{input_text}' | 모순={contra_summary or '없음'}"
         frag_id = self._add_fragment(
             content=content,
-            confidence=0.9 if contradictions else 0.7,
+            confidence=0.9 if contradictions else contra_conf,
             tags={"모순 분석", "모순", self.lang},
             source_text=input_text,
         )
@@ -611,17 +632,21 @@ class ContradictionResolutionStage(CycleStage):
                 }
             )
 
+        # 설정에서 단계별 기본 신뢰도 로드
+        defaults = getattr(self, "_stage_conf_defaults", {})
+        resolution_conf = float(defaults.get("모순 해결", 1.0))
+
         # 모순이 없으면 해당 없음 표시
         if not contradictions:
             content = f"모순 해결: 입력='{input_text}' | 탐지된 모순 없음, 해결 불필요"
-            confidence = 1.0
+            confidence = resolution_conf
             reasoning = "탐지된 모순이 없어 해결 단계를 건너뜁니다."
         else:
             resolved_summary = "; ".join(
                 f"{r['key']}={r['resolved_value']}" for r in resolution_results
             )
             content = f"모순 해결: 입력='{input_text}' | 해결={resolved_summary}"
-            confidence = min(0.95, 0.7 + len(resolution_results) * 0.1)
+            confidence = min(0.95, resolution_conf + len(resolution_results) * 0.1)
             reasoning = f"{len(resolution_results)}개 모순을 해결했습니다."
 
         frag_id = self._add_fragment(
@@ -793,42 +818,15 @@ class ResultAnalysisStage(CycleStage):
                 monotonicity -= 0.15
         monotonicity = max(0.0, monotonicity)
 
-        # 메타 신뢰도 = 가중 합
+        # 메타 신뢰도 = 가중 합 (설정 파일 가중치 사용)
+        weights = getattr(self, "_meta_conf_weights", {})
         meta = (
-            0.35 * avg_conf
-            + 0.25 * consistency
-            + 0.25 * late_strength
-            + 0.15 * monotonicity
+            float(weights.get("avg_confidence", 0.35)) * avg_conf
+            + float(weights.get("consistency", 0.25)) * consistency
+            + float(weights.get("late_stage_strength", 0.25)) * late_strength
+            + float(weights.get("monotonicity", 0.15)) * monotonicity
         )
         return min(1.0, meta)
-
-        # 최종 결과 조각 생성
-        content = f"결과 분석: 입력='{input_text}' | 최종={final_result} (신뢰도={final_confidence:.2f})"
-        frag_id = self._add_fragment(
-            content=content,
-            confidence=final_confidence,
-            tags={"결과 분석", "최종 결과", self.lang},
-            source_text=input_text,
-        )
-
-        reasoning = (
-            f"{len(all_stages)}개 단계를 모두 실행했습니다. "
-            f"평균 단계 신뢰도: {avg_confidence:.2f}, 최종 결과 신뢰도: {final_confidence:.2f}"
-        )
-
-        return StageResult(
-            stage_name=self.stage_name,
-            stage_type=self.stage_type,
-            fragment_ids=[frag_id],
-            confidence=final_confidence,
-            reasoning=reasoning,
-            metadata={
-                "final_result": final_result,
-                "stage_confidences": {
-                    s.stage_name: s.confidence for s in all_stages if s
-                },
-            },
-        )
 
 
 # ---------------------------------------------------------------------------
@@ -853,6 +851,7 @@ class CognitiveCycleEngine:
         verifier: Optional[StaticVerificationLayer] = None,
         lang: str = "ko",
         brain_state=None,
+        config_loader=None,
     ) -> None:
         self.kb = kb
         self.extractor = extractor
@@ -860,6 +859,20 @@ class CognitiveCycleEngine:
         self.verifier = verifier
         self.lang = lang
         self.brain_state = brain_state
+        if config_loader is None:
+            raise ValueError(
+                "CognitiveCycleEngine requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
+        self.config_loader = config_loader
+
+        # 설정 파일에서 단계별 기본 신뢰도 로드
+        self._stage_conf_defaults = self.config_loader.get_dict(
+            "cognitive_cycle", "stage_confidence_defaults", {}
+        )
+        self._meta_conf_weights = self.config_loader.get_dict(
+            "cognitive_cycle", "meta_confidence_weights", {}
+        )
 
         # 단계 인스턴스 생성
         self.stages: list[CycleStage] = [
@@ -1140,6 +1153,7 @@ def create_cognitive_cycle_engine(
     model,
     lang: str = "ko",
     brain_state=None,
+    config_loader: Optional[ConfigLoader] = None,
 ) -> CognitiveCycleEngine:
     """
     HybridRuleNeuralModel에 인지 사이클 엔진을 연결합니다.
@@ -1148,10 +1162,16 @@ def create_cognitive_cycle_engine(
         model: HybridRuleNeuralModel 인스턴스
         lang: 기본 언어 코드
         brain_state: 통합 상태 관리 객체 (선택)
+        config_loader: 설정 로더 인스턴스 (필수)
 
     Returns:
         CognitiveCycleEngine 인스턴스
     """
+    if config_loader is None:
+        raise ValueError(
+            "create_cognitive_cycle_engine requires a config_loader instance. "
+            "Pass config_loader=ConfigLoader(...)."
+        )
     kb = model.kb_manager.kb if model.kb_manager and model.kb_manager.kb else None
     if kb is None:
         from brain_engine.subword_tokenizer import SubwordTokenizer
@@ -1169,4 +1189,5 @@ def create_cognitive_cycle_engine(
         verifier=model.static_verifier,
         lang=lang,
         brain_state=brain_state,
+        config_loader=config_loader,
     )

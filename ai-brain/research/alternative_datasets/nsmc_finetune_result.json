@@ -1,0 +1,19 @@
+{
+  "dataset": "NSMC (Naver Sentiment Movie Corpus)",
+  "license": "CC0 1.0 (Public Domain)",
+  "sharealike_obligation": false,
+  "train_samples": 150000,
+  "test_samples": 50000,
+  "input_dim": 32,
+  "hidden_dim": 32,
+  "output_dim": 2,
+  "epochs": 10,
+  "learning_rate": 0.05,
+  "train_accuracy": 0.55916,
+  "test_accuracy": 0.55556,
+  "training_time_seconds": 324.9639542102814,
+  "updates": 1500000,
+  "excluded_licenses": [
+    "CC BY-SA 4.0 (ShareAlike 의무 있음 - 사용 안 함)"
+  ]
+}

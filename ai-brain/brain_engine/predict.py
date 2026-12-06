@@ -11,6 +11,7 @@ from typing import Optional
 
 import torch
 
+from brain_engine.config_loader import ConfigLoader
 from brain_engine.kb_manager import KnowledgeBaseManager  # noqa: F401  (type hint compatibility)
 from brain_engine.model import HybridConfig, HybridRuleNeuralModel  # noqa: F401
 from brain_engine.static_verifier import StaticVerificationLayer, verify_extraction
@@ -286,8 +287,19 @@ def hybrid_predict(
             # 기분 상태 기반 추론 보너스 적용 (BrainState)
             if hasattr(model, "brain_state") and model.brain_state is not None:
                 m = model.brain_state.mood
-                bonus = 1.0 + 0.3 * (m.focus - 0.5) - 0.4 * (m.fatigue - 0.3)
-                neural_conf *= max(0.5, min(1.5, bonus))
+                config_loader = model.config_loader
+                focus_weight = config_loader.get_float("mood", "inference_bonus.focus_weight", 0.3)
+                focus_center = config_loader.get_float("mood", "inference_bonus.focus_center", 0.5)
+                fatigue_weight = config_loader.get_float("mood", "inference_bonus.fatigue_weight", 0.4)
+                fatigue_center = config_loader.get_float("mood", "inference_bonus.fatigue_center", 0.3)
+                bonus_min = config_loader.get_float("mood", "inference_bonus.min", 0.5)
+                bonus_max = config_loader.get_float("mood", "inference_bonus.max", 1.5)
+                bonus = (
+                    1.0
+                    + focus_weight * (m.focus - focus_center)
+                    - fatigue_weight * (m.fatigue - fatigue_center)
+                )
+                neural_conf *= max(bonus_min, min(bonus_max, bonus))
 
             # 호기심 기반 적응형 임계값 조정
             curiosity_score = 0.0
@@ -386,19 +398,23 @@ def hybrid_predict(
             p.get("confidence", 0.0) for p in predictions
         ) / max(len(predictions), 1)
         m = model.brain_state.mood
+        config_loader = model.config_loader
+        mood_cfg = config_loader.get_section("mood")
+        success = mood_cfg.get("inference_success", {})
+        failure = mood_cfg.get("inference_failure", {})
         if avg_conf > 0.5:
             model.brain_state.update_mood(
-                focus=min(1.0, m.focus + 0.05 * avg_conf),
-                fatigue=min(1.0, m.fatigue + 0.02 * len(model.var_names) / 8.0),
-                curiosity=min(1.0, m.curiosity + 0.02),
-                stability=min(1.0, m.stability + 0.01),
+                focus=min(1.0, m.focus + success.get("focus_bonus", 0.05) * avg_conf),
+                fatigue=min(1.0, m.fatigue + success.get("fatigue_penalty", 0.02) * len(model.var_names) / 8.0),
+                curiosity=min(1.0, m.curiosity + success.get("curiosity_bonus", 0.02)),
+                stability=min(1.0, m.stability + success.get("stability_bonus", 0.01)),
             )
         else:
             model.brain_state.update_mood(
-                focus=max(0.0, m.focus - 0.08),
-                fatigue=min(1.0, m.fatigue + 0.05),
-                curiosity=max(0.0, m.curiosity - 0.02),
-                stability=max(0.0, m.stability - 0.03),
+                focus=max(0.0, m.focus - failure.get("focus_penalty", 0.08)),
+                fatigue=min(1.0, m.fatigue + failure.get("fatigue_penalty", 0.05)),
+                curiosity=max(0.0, m.curiosity - failure.get("curiosity_penalty", 0.02)),
+                stability=max(0.0, m.stability - failure.get("stability_penalty", 0.03)),
             )
 
     # 호기심 버퍼: 낮은 신뢰도 예측을 탐색 대상으로 추가 (BrainState)

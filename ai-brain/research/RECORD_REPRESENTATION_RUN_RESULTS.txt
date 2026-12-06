@@ -1,0 +1,16 @@
+7_record_minmax.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+11_record_minmax.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+19_record_minmax.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+7_control.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+7_event_swap.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+7_one_role.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+7_combined.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+11_control.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+11_event_swap.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+11_one_role.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+11_combined.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+19_control.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+19_event_swap.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+19_one_role.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+19_combined.npz {'expanded_train': 0, 'development': 0, 'joint': 0}
+raw {'expanded_train': {'literal': 0, 'canonical_encoded_set': 0}, 'development': {'literal': 0, 'canonical_encoded_set': 0}, 'joint': {'literal': 0, 'canonical_encoded_set': 0}}

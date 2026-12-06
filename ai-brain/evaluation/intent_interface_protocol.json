@@ -1,0 +1,15 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"intent_interface01",
+ "seeds":[7,11,19],
+ "arms":["frozen_question_vector","learned_intent_interface"],
+ "stage1":"fresh question-only classifier128->tanh64->4CE,16unique training phrases and author kind labels;1000steps,batch32,Adam.003,seed+48000; one classifier per seed frozen and shared by both stage2 arms",
+ "stage2":"sentence128->64 plus question condition ->tanh ->scalar,softmax6 candidates. Raw frozen tanh question vector versus soft intent probabilities through trainable4x64 adapter. No hard class routing, no intent labels at inference",
+ "training":"same paired192manifest,train mixed rows and varied4phrase streams from question_paraphrase01,1000steps,batch32,Adam.003,base+39000 and phrase+42000",
+ "evaluation":"same prior synthetic dev old wording,train-like wording,fresh held wording; all rates plus paired success and classification measured separately",
+ "primary":"fresh held question wording paired correct present selection AND missing abstention; always report false abstention on present",
+ "selection":"last step only, all3seeds,no calibration/tuning or best-model selection",
+ "controls":"same stage1 classifier, primary sentence/readout initialization and evidence/question streams. Same allocated arrays but interface has256additional active adapter parameters. Frozen classifier not updated by main loss",
+ "artifacts":"stage1 initial/final/Adam,stage2 initial/final/Adam,all exposures/source/protocol/stream hashes,predictions,checksums,control verification",
+ "limits":["extra author-provided four-kind supervision","information bottleneck/freezing/adapter jointly differ; not pure causal isolation","same small inspected synthetic docs and question families,not independent language evaluation","kind labels are not complete linguistic intents","soft learned interface is not proof of role binding or uncertainty understanding","no external or supplied-exam training"]
+}

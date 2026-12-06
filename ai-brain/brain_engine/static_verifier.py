@@ -10,6 +10,9 @@ OpenCodeReview 하이브리드 아키텍처 패턴을 적용:
 검증에 실패한 항목은 신뢰도를 낮추거나 무효화한다.
 
 순수 Python/PyTorch 구현, 외부 의존 없음.
+
+모든 검증 패턴(형식 패턴, 부정 패턴, 가정 패턴, 상호 배타성 쌍)은
+설정 파일(brain_config.json)의 static_verifier 섹션에서 로드된다.
 """
 
 from __future__ import annotations
@@ -18,6 +21,8 @@ import re
 import threading
 from dataclasses import dataclass, field
 from typing import Optional
+
+from brain_engine.config_loader import ConfigLoader
 
 
 @dataclass
@@ -48,114 +53,77 @@ class StaticVerificationLayer:
     신경망 일반화기에 전달되기 전에 오탐지를 걸러낸다.
 
     모든 검증 규칙은 확률 기반이 아닌 확정적 규칙을 따른다.
+    검증 패턴(형식, 부정, 가정, 상호 배타성)은 설정 파일에서 로드된다.
     """
-
-    # ------------------------------------------------------------------
-    # 변수별 허용 문자 패턴 (정적 형식 검증용)
-    # ------------------------------------------------------------------
-    _VAR_FORMAT_PATTERNS = {
-        "시간": [
-            r"오늘|내일|어제|모레|이번 주말|지난 주|다음 주|지난주",
-            r"오전|오후|저녁|새벽|자정|정오",
-            r"월요일|화요일|수요일|목요일|금요일|토요일|일요일",
-            r"\d+시|\d+분|\d+초",
-            r"today|tomorrow|yesterday|morning|afternoon|evening|night|midnight",
-            r"monday|tuesday|wednesday|thursday|friday|saturday|sunday",
-            r"今天|明天|昨天|上午|下午|晚上|午夜|凌晨",
-            r"今日|明日|昨日|午前|午後|夕方|真夜中|夜明け",
-        ],
-        "장소": [
-            r"학교|도서관|회사|시장|병원|카페|공원|스타디움|극장|집|사무실|식당|백화점",
-            r"버스 정류장|지하철 역|기차역|공항|공항 터미널|대학교|중학교|초등학교",
-            r"school|library|office|market|hospital|cafe|park|stadium|theater|home|restaurant",
-            r"bus stop|subway station|train station|airport|university|department store",
-            r"学校|図書館|会社|病院|カフェ|公園|スタジアム|劇場|家|オフィス|レストラン|駅",
-            r"버스정류장|지하철역|기차역|공항터미널",
-            r"学校|图书馆|公司|市场|医院|咖啡馆|公园|体育场|剧院|家|办公室|餐厅|车站|大学|中学|小学",
-        ],
-        "행위자": [
-            r"선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관|간호사|현우|지민|민수|소연|현우|다은|태호|지우|서연",
-            r"선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관|간호사|아빠|엄마",
-            r"teacher|doctor|police|student|child|parent|friend|chef|actor|firefighter|nurse|dad|mom",
-            r"先生|医者|警察|学生|子供|両親|友達|料理人|俳優|消防士|看護師|パパ|ママ",
-            r"선생님|의사|경찰|학생|아이|부모님|친구|요리사|배우|소방관|간호사|아빠|엄마",
-            r"老师|医生|警察|学生|孩子|父母|朋友|厨师|演员|消防员|护士|爸爸|妈妈",
-        ],
-        "수단": [
-            r"도보|택시|버스|기차|지하철|자전거|자동차|오토바이|컴퓨터|장비|도구|책|약|전화|운동기구",
-            r"대중교통|사설 차량|전기 자전거",
-            r"walk|taxi|bus|train|subway|bicycle|car|motorcycle|computer|equipment|tool|book|medicine|phone",
-            r"public transportation|private car|electric bicycle",
-            r"徒歩|タクシー|バス|電車|地下鉄|自転車|車|オートバイ|コンピュータ|設備|道具|本|薬|電話|運動器具",
-            r"公共交通機関|自家用車|電動自転車",
-            r"도보|택시|버스|기차|지하철|자전거|자동차|오토바이|컴퓨터|장비|도구|책|약|전화|운동기구",
-            r"步行|出租车|公交车|火车|地铁|自行车|汽车|摩托车|电脑|设备|工具|书|药|电话|运动器材",
-            r"公共交通|私家车|电动自行车",
-        ],
-        "목적": [
-            r"공부|운동|휴식|치료|만남|여행|공연|교육|독서|식사|쇼핑|요리|경기",
-            r"rest|exercise|study|treatment|meeting|performance|education|reading|meal|shopping|cooking|game",
-            r"勉強|運動|休憩|治療|会合|旅行|公演|教育|読書|食事|買い物|料理|試合",
-            r"学习|运动|休息|治疗|会面|旅行|表演|教育|阅读|饮食|购物|烹饪|比赛",
-        ],
-        "조건": [
-            r"만약|이면|는 경우|라면|명절|생일|기념일|휴일|바쁜 날|추운 날|더운 날|비 오는 날",
-            r"if|holiday|birthday|anniversary|busy day|cold day|hot day|rainy day",
-            r"もし|場合|祝日|誕生日|周年記念|忙しい日|寒い日|暑い日|雨の日",
-            r"如果|情况|节日|生日|周年纪念|忙碌的一天|寒冷的一天|炎热的一天|雨天",
-        ],
-        "결과": [
-            r"성공했다|포기했다|끝났다|실패했다|마쳤다|제출했다|발표했다|완료했다",
-            r"succeeded|gave up|finished|failed|completed|submitted|presented",
-            r"成功|断念|完了|失敗|終了|提出|発表",
-            r"成功|放弃|完成|失败|结束|提交|演讲",
-        ],
-    }
-
-    # ------------------------------------------------------------------
-    # 부정/가정 탐지 패턴 (언어별)
-    # ------------------------------------------------------------------
-    _NEGATION_PATTERNS = {
-        "ko": [r"아니|안 |않 |못 |거짓|아님|없다| 없는|되지|않았다|않아|안가요|안 해요|않아요|못 가요|못 해요"],
-        "en": [r"\bnot\b|\bno\b|\bnever\b|\bnone\b|\bneither\b|\bnor\b|\bfalse\b|\bwithout\b"],
-        "zh": [r"不|没|没有|非|否|无|莫|别|未"],
-        "ja": [r"ない|無い|否定|不|なく|無し|偽"],
-        "ru": [r"не|нет|никогда|неть|ложь|без"],
-    }
-
-    _HYPOTHESIS_PATTERNS = {
-        "ko": [r"아마|아마도|아닐 수도|추정|가정|혹시"],
-        "en": [r"\bmaybe\b|\bperhaps\b|\bpossibly\b|\bmight\b|\bcould\b|\bsuppose\b|\bassume\b|\blikely\b"],
-        "zh": [r"也许|可能|大概|可能是|假设|估计|或许"],
-        "ja": [r"たぶん|おそらく|かもしれない|推測|仮定|おそらく"],
-        "ru": [r"возможно|может быть|наверное|допустим|предположим"],
-    }
-
-    # ------------------------------------------------------------------
-    # 변수 간 상호 배타성 (같은 값이 두 변수에 추출되면 suspicious)
-    # ------------------------------------------------------------------
-    _MUTUALLY_EXCLUSIVE_PAIRS = [
-        ("장소", "행위자"),
-        ("시간", "장소"),
-        ("수단", "행위자"),
-    ]
 
     def __init__(
         self,
         enabled: bool = True,
-        min_confidence_threshold: float = 0.3,
-        negation_penalty: float = 0.3,
-        hypothesis_penalty: float = 0.5,
-        format_mismatch_penalty: float = 0.4,
-        cross_variable_penalty: float = 0.5,
+        config_loader: Optional[ConfigLoader] = None,
+        min_confidence_threshold: Optional[float] = None,
+        negation_penalty: Optional[float] = None,
+        hypothesis_penalty: Optional[float] = None,
+        format_mismatch_penalty: Optional[float] = None,
+        cross_variable_penalty: Optional[float] = None,
     ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "StaticVerificationLayer requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
+        self.config_loader = config_loader
+
         self.enabled = enabled
-        self.min_confidence_threshold = min_confidence_threshold
-        self.negation_penalty = negation_penalty
-        self.hypothesis_penalty = hypothesis_penalty
-        self.format_mismatch_penalty = format_mismatch_penalty
-        self.cross_variable_penalty = cross_variable_penalty
+        self.min_confidence_threshold = (
+            min_confidence_threshold
+            if min_confidence_threshold is not None
+            else self.config_loader.get_float(
+                "static_verifier", "min_confidence_threshold", 0.3
+            )
+        )
+        self.negation_penalty = (
+            negation_penalty
+            if negation_penalty is not None
+            else self.config_loader.get_float(
+                "static_verifier", "negation_penalty", 0.3
+            )
+        )
+        self.hypothesis_penalty = (
+            hypothesis_penalty
+            if hypothesis_penalty is not None
+            else self.config_loader.get_float(
+                "static_verifier", "hypothesis_penalty", 0.5
+            )
+        )
+        self.format_mismatch_penalty = (
+            format_mismatch_penalty
+            if format_mismatch_penalty is not None
+            else self.config_loader.get_float(
+                "static_verifier", "format_mismatch_penalty", 0.4
+            )
+        )
+        self.cross_variable_penalty = (
+            cross_variable_penalty
+            if cross_variable_penalty is not None
+            else self.config_loader.get_float(
+                "static_verifier", "cross_variable_penalty", 0.5
+            )
+        )
         self._lock = threading.RLock()
+
+        # 설정 파일에서 검증 패턴 로드 (하드코딩 제거)
+        self._var_format_patterns = self.config_loader.get_dict(
+            "static_verifier", "var_format_patterns", {}
+        )
+        self._negation_patterns = self.config_loader.get_dict(
+            "static_verifier", "negation_patterns", {}
+        )
+        self._hypothesis_patterns = self.config_loader.get_dict(
+            "static_verifier", "hypothesis_patterns", {}
+        )
+        self._mutually_exclusive_pairs = self.config_loader.get_list(
+            "static_verifier", "mutually_exclusive_pairs", []
+        )
 
         # 통계
         self.stats = {
@@ -289,7 +257,7 @@ class StaticVerificationLayer:
         lang: str,
     ) -> None:
         """교차 변수 일관성 검증: 같은 값이 두 변수에 추출되면 suspicious."""
-        for var_a, var_b in self._MUTUALLY_EXCLUSIVE_PAIRS:
+        for var_a, var_b in self._mutually_exclusive_pairs:
             result_a = results.get(var_a)
             result_b = results.get(var_b)
             if (
@@ -326,7 +294,7 @@ class StaticVerificationLayer:
 
     def _check_format(self, value: str, var_name: str) -> bool:
         """값이 변수별 허용 형식 패턴과 일치하는지 확인."""
-        patterns = self._VAR_FORMAT_PATTERNS.get(var_name, [])
+        patterns = self._var_format_patterns.get(var_name, [])
         if not patterns:
             return True  # 패턴이 정의되지 않으면 통과
         value_lower = value.lower()
@@ -336,7 +304,7 @@ class StaticVerificationLayer:
         self, text_lower: str, lang: str, value: str
     ) -> bool:
         """추출 값 주변에 부정 표현이 있는지 확인."""
-        patterns = self._NEGATION_PATTERNS.get(lang, [])
+        patterns = self._negation_patterns.get(lang, [])
         if not patterns:
             return False
         # 값이 텍스트에 나타나는 위치를 찾고, 주변에 부정 표현이 있는지 확인
@@ -353,7 +321,7 @@ class StaticVerificationLayer:
         self, text_lower: str, lang: str, value: str
     ) -> bool:
         """추출 값 주변에 가정 표현이 있는지 확인."""
-        patterns = self._HYPOTHESIS_PATTERNS.get(lang, [])
+        patterns = self._hypothesis_patterns.get(lang, [])
         if not patterns:
             return False
         idx = text_lower.find(value.lower())
@@ -408,13 +376,19 @@ def verify_extraction(
         extraction_results: RuleBasedExtractor의 출력
         text: 원본 텍스트
         lang: 언어 코드
-        verifier: 정적 검증 레이어 인스턴스 (None이면 새로 생성)
+        verifier: 정적 검증 레이어 인스턴스 (None이면 새로 생성하지 않음)
 
     Returns:
         검증된 (값, 신뢰도) 딕셔너리. 무효화된 항목은 (None, 0.0).
+
+    Raises:
+        ValueError: verifier가 None인 경우 (설정 파일 의존성 주입 필요)
     """
     if verifier is None:
-        verifier = StaticVerificationLayer()
+        raise ValueError(
+            "verify_extraction requires a StaticVerificationLayer instance. "
+            "Create one with config_loader and pass it."
+        )
 
     results = verifier.verify(extraction_results, text, lang)
     return {
@@ -431,5 +405,7 @@ def get_verification_report(
 ) -> dict[str, VerificationResult]:
     """상세 검증 보고서를 반환한다."""
     if verifier is None:
-        verifier = StaticVerificationLayer()
+        raise ValueError(
+            "get_verification_report requires a StaticVerificationLayer instance."
+        )
     return verifier.verify(extraction_results, text, lang)

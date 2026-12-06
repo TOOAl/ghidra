@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "synthetic_mechanism_pilot_not_paper_replication",
+  "seeds": [11, 23, 37, 53, 71],
+  "hidden_units": 12,
+  "learning_rate": 0.08,
+  "replay": {
+    "conditions": ["sequential", "uniform_replay", "hard_replay"],
+    "task_order": [0, 1, 2],
+    "updates_per_phase": 600,
+    "train_samples_per_task": 48,
+    "test_samples_per_task": 128,
+    "buffer_capacity": 32,
+    "replay_probability": 0.5
+  },
+  "context": {
+    "conditions": ["content_only", "explicit_context", "shuffled_context"],
+    "updates": 1200,
+    "train_entities": 16,
+    "test_entities": 8
+  },
+  "data_policy": "Programmatically generated numeric cases only; no papers, model outputs, patient data or vault pilot labels are training examples.",
+  "promotion": "No production promotion from this pilot. Positive results motivate reviewed natural-language and cross-task follow-up, not a general intelligence claim.",
+  "metrics": ["accuracy", "macro_class_accuracy", "false_contradiction_rate", "per_task_accuracy_matrix", "forgetting", "new_task_accuracy", "actual_updates", "buffer_size", "wall_seconds"],
+  "budget_note": "Equal trainable architecture and gradient-update count within each experiment. Replay selection adds forward-pass costs; wall time and forward count are reported. No claim of equal FLOPs."
+}

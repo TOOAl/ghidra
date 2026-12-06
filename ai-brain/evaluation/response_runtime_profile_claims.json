@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "이번에는 **첫 번째 엔진·모델을 자동 선택하던 브리지 동작을 명시적인 실행 프로필 방식으로 바꿨습니다.**\n\n- 사용할 엔진과 정확한 모델 ID, 정책상 최소 여유 RAM을 설정으로 지정합니다.\n- 설정이 없거나 잘못됐거나, 메모리가 미확인이거나, 선택한 모델이 조회되지 않으면 **다른 모델로 조용히 바꾸지 않고 이유를 기록합니다.**\n- 이때 기억 응답·코드합성 경로에서 모델 요청을 보내지 않고 기존 대체 경로를 사용합니다. 모델 목록 조회는 계속 수행합니다.\n\n신규 **11개 테스트**, 관련 검사까지 **총 133개 테스트가 통과**했습니다. 별도의 모사 HTTP 통합검사도 **13개 항목을 통과**했습니다. 실제 모델 추론이나 다른 OS 실기 검증은 아닙니다.\n\n**중요한 한계:** 선언한 RAM 하한을 만족해도 모델 실행 가능성이 증명되는 것은 아닙니다. 실행기 시작 스크립트의 GGUF 선택까지 이번에 바꾼 것도 아닙니다. 운영 설정 파일은 임의로 만들지 않았으므로, 설정 전에는 이 브리지의 모델 요청이 차단됩니다.\n\n다음은 **시작 스크립트와 이 선택 정책을 일치시키고, 실행기·모델·상태를 환경에 맞게 연결하는 인터페이스를 만드는 단계**입니다. 설정 형식과 거부 사유는 `RUNTIME_PROFILE_CONTRACT.md`에 정리했습니다.",
+  "claims": [
+    {
+      "claim_text": "명시적인 실행 프로필 방식",
+      "source_path": "brain_engine/slm_bridge.py",
+      "source_sha256": "8aeac8398e7abfd7c489a6483157e696ff24d36d40b491c0412e07bea967ca4d",
+      "source_quote": "\"selection_basis\": \"explicit_profile\"",
+      "review": {
+        "status": "reviewed",
+        "support": "models[0] 제거, engine/model exact일치 분기와 default profile_missing 차단 확인.",
+        "conditions": "브리지 선택 및 해당 테스트 범위",
+        "limits": "모든 시작기/실제모델 실행 검증 아님"
+      }
+    },
+    {
+      "claim_text": "총 133개 테스트가 통과",
+      "source_path": "research/RUNTIME_PROFILE_TEST_RESULTS.txt",
+      "source_sha256": "ae76962b726c56c519164d93e550b94337da347da393f5d0e3d2162de3c32461",
+      "source_quote": "Ran 11 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "11+9+18+23+19+22+8+13+10=133 각OK 확인.",
+        "conditions": "브리지 선택 및 해당 테스트 범위",
+        "limits": "모든 시작기/실제모델 실행 검증 아님"
+      }
+    },
+    {
+      "claim_text": "13개 항목을 통과",
+      "source_path": "research/RUNTIME_PROFILE_MOCK_INTEGRATION.txt",
+      "source_sha256": "6b7fe326295535d9534b7dfc95f7d51b0385c572dc77378168ece3e084e622ad",
+      "source_quote": "13 passed / 0 failed",
+      "review": {
+        "status": "reviewed",
+        "support": "모사 HTTP 및모사 RAM, 실제LLM 아님.",
+        "conditions": "브리지 선택 및 해당 테스트 범위",
+        "limits": "모든 시작기/실제모델 실행 검증 아님"
+      }
+    },
+    {
+      "claim_text": "모델 요청을 보내지 않고",
+      "source_path": "tools/test_runtime_profile.py",
+      "source_sha256": "14f15c834866bdbfd56a8d2f2ec36caff9eb4862f09977de7fdefec0c8786720",
+      "source_quote": "post.assert_not_called()",
+      "review": {
+        "status": "reviewed",
+        "support": "blocked_answer/blocked_synthesis 테스트 둘 다 확인. GET 탐색은 유지.",
+        "conditions": "브리지 선택 및 해당 테스트 범위",
+        "limits": "모든 시작기/실제모델 실행 검증 아님"
+      }
+    }
+  ]
+}

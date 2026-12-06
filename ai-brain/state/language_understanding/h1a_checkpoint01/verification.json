@@ -1,0 +1,24 @@
+{
+  "status": "numerical_checkpoint_validation_not_language_training",
+  "tests_passed": 25,
+  "numeric_fixture_optimizer_updates": 17,
+  "language_training_runs": 0,
+  "continuation_check": "six uninterrupted steps match three plus save/load plus three, exactly on this local execution",
+  "negative_control": "same weights with reset Adam diverge after next update",
+  "source_sha256": {
+    "brain_engine/h1a_span.py": "87239c487c06d1b43b4668b1ce3f0ae6a70c5a15bef20ff5a7cc51a7268e753d",
+    "brain_engine/h1a_checkpoint.py": "40fbf1ace48f91c23c7fa978ce44cdcf6b6f0dd30e96a342f670ea54a78ccee9",
+    "brain_engine/gradient_updates.py": "746573c8a6a3e7bc5a63ef8a41b0b01fd5b44123ee6db09b672143905a5b9860",
+    "tools/test_h1a_checkpoint.py": "f2087557125a86039e3d40f0d1ed268472a9c277dca4104b18f3d60ab318e057",
+    "tools/test_h1a_span.py": "f5b147d0411e836abdcbd7813659cdd3dd0abc206950b01222e1da56ee6d353d",
+    "tools/test_h1_io_contract.py": "0de1967c9439b4c3036cf89a3272cc031ec2a5f60c68e85c3557582168488c2a"
+  },
+  "test_log_sha256": "07f2534c60731541a5555ae1c601f3fd43314a4af8ef20f57a800d3e02756618",
+  "checkpoint_scope": "weights, architecture/limits, Adam hyperparameters/m/v/step, externally supplied ordered stream fingerprint and next cursor",
+  "limits": [
+    "Same process software environment tested; no cross-hardware equivalence claim.",
+    "No real training stream, sampler RNG, dropout, external memory or user data used.",
+    "Temporary checkpoint files used in tests, not learned model deliverables.",
+    "Not a fact-checker or semantic validation."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "contrast_draft_not_semantic_certification",
+  "rows": 128,
+  "documents": 32,
+  "source_sha256": {
+    "tools/prepare_h1a_contrast_review.py": "4f49285521e6667195ab9c8444bf74f40d02fc18f8341cbefb83bfc56f4357ca",
+    "tools/prepare_h1a_scope_revision.py": "9755e0e03aa0ccfa83875103b80d5d844677cd87e9bbcb9bf1b38833797906c5",
+    "state/language_understanding/h1a_data_review02/cases.json": "eb74d55babe6592dc96a1e5a3002dcb61c2ae7ad92788f0d6778c6c85fc4e0e4"
+  },
+  "cases_sha256": "bdaf3d687e3c7993d33f3298099d0ffbc313e8361562d62a78b8fcb14fdc88b1",
+  "independent_review": false,
+  "evaluation_ready": false,
+  "training_authorized": false,
+  "new_training_runs": 0
+}

@@ -1,0 +1,12 @@
+{
+  "local_tests_passed": 29,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "student_predictions": 0,
+  "sha256": {
+    "brain_engine/single_help_output.py": "2980a374c7abdb0ef176be61b412d309291c30996a1a13b4ac6766c12b98507c",
+    "tools/test_single_help_output.py": "4fb0c043083addb00f9bbbd604777e143609ffa9ac5f93bdb7461a04df31f921",
+    "state/language_understanding/single_help_output01/observations.json": "f9c795a015ba10b286dc27f9bd2b2d55e9865dade9c374de6f047a3aa82539b3",
+    "state/language_understanding/single_help_output01/TESTS.txt": "7a6a2c3cae8207cdae7c1c77f86459513cdb63de12a06866e2ec0d8c49f841da"
+  }
+}

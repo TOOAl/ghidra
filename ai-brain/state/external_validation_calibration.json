@@ -1,0 +1,4002 @@
+[
+  {
+    "id": "cal_0001",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 1)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0002",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 2)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0003",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 3)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0004",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 4)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0005",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 5)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0006",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 6)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0007",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.53,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 7)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0008",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 8)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0009",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 9)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0010",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 10)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0011",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 11)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0012",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 12)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0013",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 13)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0014",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.55,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 14)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0015",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 15)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0016",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 16)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0017",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 17)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0018",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 18)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0019",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 19)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0020",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (과학 20)",
+    "domain": "과학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0021",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 1)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0022",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 2)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0023",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.55,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 3)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0024",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 4)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0025",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 5)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0026",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 6)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0027",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 7)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0028",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 8)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0029",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 9)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0030",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 10)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0031",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.99,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 11)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0032",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 12)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0033",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 13)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0034",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 14)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0035",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 15)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0036",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 16)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0037",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 17)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0038",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 18)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0039",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 19)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0040",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (과학 20)",
+    "domain": "과학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0041",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 1)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0042",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 2)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0043",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 3)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0044",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.98,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 4)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0045",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.54,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 5)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0046",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 6)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0047",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 7)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0048",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 8)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0049",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.98,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 9)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0050",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 10)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0051",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 11)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0052",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 12)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0053",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 13)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0054",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 14)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0055",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 15)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0056",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 16)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0057",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 17)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0058",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.98,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 18)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0059",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 19)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0060",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (과학 20)",
+    "domain": "과학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0061",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 1)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0062",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 2)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0063",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.53,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 3)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0064",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 4)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0065",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 5)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0066",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 6)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0067",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 7)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0068",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 8)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0069",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 9)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0070",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 10)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0071",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 11)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0072",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 12)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0073",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 13)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0074",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 14)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0075",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 15)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0076",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.99,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 16)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0077",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 17)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0078",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 18)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0079",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 19)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0080",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (과학 20)",
+    "domain": "과학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0081",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 1)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0082",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 2)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0083",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 3)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0084",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 4)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0085",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 5)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0086",
+    "consistency_ratio": 0.95,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 6)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0087",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 7)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0088",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 8)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0089",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 9)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0090",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 10)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0091",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 11)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0092",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 12)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0093",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 13)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0094",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 14)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0095",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 15)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0096",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 16)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0097",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 17)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0098",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 18)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0099",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 19)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0100",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (과학 20)",
+    "domain": "과학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0101",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 1)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0102",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 2)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0103",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 3)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0104",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 4)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0105",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 5)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0106",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 6)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0107",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 7)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0108",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 8)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0109",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 9)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0110",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 10)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0111",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.98,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 11)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0112",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 12)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0113",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 13)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0114",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 14)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0115",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 15)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0116",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.55,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 16)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0117",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 17)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0118",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 18)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0119",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.9,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 19)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0120",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (역사 20)",
+    "domain": "역사",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0121",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 1)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0122",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 2)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0123",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.66,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 3)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0124",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 4)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0125",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 5)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0126",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 6)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0127",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 7)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0128",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 8)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0129",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.55,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 9)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0130",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 10)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0131",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 11)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0132",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 12)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0133",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 13)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0134",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 14)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0135",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 15)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0136",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 16)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0137",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 17)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0138",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 18)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0139",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 19)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0140",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (역사 20)",
+    "domain": "역사",
+    "language": "en"
+  },
+  {
+    "id": "cal_0141",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 1)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0142",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 2)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0143",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 3)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0144",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 4)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0145",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 5)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0146",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 6)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0147",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 7)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0148",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 8)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0149",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 9)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0150",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 10)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0151",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 11)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0152",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 12)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0153",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 13)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0154",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 14)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0155",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 15)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0156",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 16)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0157",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 17)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0158",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 18)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0159",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 19)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0160",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.66,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (역사 20)",
+    "domain": "역사",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0161",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 1)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0162",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 2)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0163",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 3)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0164",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 4)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0165",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 5)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0166",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 6)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0167",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 7)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0168",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 8)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0169",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 9)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0170",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 10)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0171",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 11)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0172",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.53,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 12)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0173",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 13)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0174",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 14)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0175",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 15)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0176",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 16)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0177",
+    "consistency_ratio": 0.95,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 17)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0178",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 18)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0179",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 19)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0180",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (역사 20)",
+    "domain": "역사",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0181",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 1)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0182",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 2)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0183",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 3)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0184",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 4)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0185",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 5)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0186",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 6)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0187",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 7)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0188",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 8)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0189",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 9)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0190",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 10)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0191",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 11)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0192",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 12)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0193",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 13)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0194",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 14)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0195",
+    "consistency_ratio": 0.95,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 15)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0196",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 16)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0197",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 17)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0198",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.53,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 18)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0199",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 19)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0200",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (역사 20)",
+    "domain": "역사",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0201",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 1)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0202",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.79,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 2)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0203",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 3)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0204",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 4)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0205",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 5)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0206",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 6)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0207",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 7)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0208",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 8)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0209",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.66,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 9)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0210",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 10)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0211",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 11)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0212",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 12)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0213",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 13)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0214",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 14)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0215",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.9,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 15)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0216",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 16)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0217",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 17)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0218",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 18)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0219",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 19)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0220",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (기술 20)",
+    "domain": "기술",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0221",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 1)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0222",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 2)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0223",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 3)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0224",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 4)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0225",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 5)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0226",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 6)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0227",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 7)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0228",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 8)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0229",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 9)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0230",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 10)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0231",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.56,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 11)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0232",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 12)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0233",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 13)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0234",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 14)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0235",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 15)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0236",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 16)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0237",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 17)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0238",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 18)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0239",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 19)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0240",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (기술 20)",
+    "domain": "기술",
+    "language": "en"
+  },
+  {
+    "id": "cal_0241",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.66,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 1)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0242",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 2)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0243",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 3)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0244",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 4)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0245",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.79,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 5)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0246",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 6)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0247",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 7)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0248",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 8)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0249",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 9)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0250",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 10)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0251",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 11)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0252",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 12)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0253",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 13)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0254",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 14)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0255",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.56,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 15)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0256",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 16)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0257",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 17)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0258",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.9,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 18)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0259",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 19)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0260",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.56,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (기술 20)",
+    "domain": "기술",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0261",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 1)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0262",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 2)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0263",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 3)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0264",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 4)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0265",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.53,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 5)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0266",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 6)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0267",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 7)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0268",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 8)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0269",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 9)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0270",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 10)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0271",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 11)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0272",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.55,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 12)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0273",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 13)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0274",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 14)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0275",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 15)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0276",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 16)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0277",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 17)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0278",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 18)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0279",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 19)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0280",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (기술 20)",
+    "domain": "기술",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0281",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 1)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0282",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 2)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0283",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 3)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0284",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 4)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0285",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 5)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0286",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 6)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0287",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 7)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0288",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 8)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0289",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 9)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0290",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 10)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0291",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 11)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0292",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 12)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0293",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.9,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 13)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0294",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 14)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0295",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.66,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 15)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0296",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 16)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0297",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 17)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0298",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 18)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0299",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 19)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0300",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (기술 20)",
+    "domain": "기술",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0301",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 1)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0302",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.79,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 2)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0303",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 3)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0304",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.79,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 4)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0305",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.56,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 5)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0306",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 6)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0307",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 7)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0308",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 8)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0309",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 9)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0310",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 10)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0311",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 11)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0312",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 12)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0313",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 13)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0314",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 14)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0315",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 15)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0316",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 16)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0317",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 17)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0318",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 18)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0319",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 19)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0320",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (문학 20)",
+    "domain": "문학",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0321",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.98,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 1)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0322",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 2)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0323",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 3)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0324",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 4)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0325",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 5)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0326",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 6)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0327",
+    "consistency_ratio": 0.95,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 7)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0328",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 8)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0329",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 9)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0330",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.53,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 10)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0331",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 11)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0332",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 12)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0333",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 13)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0334",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 14)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0335",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 15)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0336",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 16)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0337",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 17)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0338",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 18)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0339",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 19)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0340",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (문학 20)",
+    "domain": "문학",
+    "language": "en"
+  },
+  {
+    "id": "cal_0341",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 1)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0342",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 2)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0343",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.55,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 3)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0344",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.79,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 4)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0345",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 5)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0346",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 6)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0347",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 7)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0348",
+    "consistency_ratio": 0.89,
+    "actual_accuracy": 0.9,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 8)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0349",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 9)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0350",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 10)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0351",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 11)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0352",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 12)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0353",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 13)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0354",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 14)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0355",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 15)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0356",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 16)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0357",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 17)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0358",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 18)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0359",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.56,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 19)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0360",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (문학 20)",
+    "domain": "문학",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0361",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 1)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0362",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 2)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0363",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 3)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0364",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 4)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0365",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 5)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0366",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 6)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0367",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 7)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0368",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 8)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0369",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 9)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0370",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 10)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0371",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 11)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0372",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 12)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0373",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 13)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0374",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 14)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0375",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 15)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0376",
+    "consistency_ratio": 0.69,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 16)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0377",
+    "consistency_ratio": 0.72,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 17)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0378",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.99,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 18)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0379",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 19)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0380",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.62,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (문학 20)",
+    "domain": "문학",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0381",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 1)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0382",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 2)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0383",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 3)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0384",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 4)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0385",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 5)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0386",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 6)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0387",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 7)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0388",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 8)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0389",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 9)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0390",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 10)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0391",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 11)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0392",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 12)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0393",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 13)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0394",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 14)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0395",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 15)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0396",
+    "consistency_ratio": 0.95,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 16)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0397",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 17)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0398",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 18)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0399",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 19)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0400",
+    "consistency_ratio": 0.77,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (문학 20)",
+    "domain": "문학",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0401",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 1)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0402",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 2)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0403",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 3)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0404",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.76,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 4)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0405",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.79,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 5)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0406",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 6)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0407",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 7)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0408",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 8)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0409",
+    "consistency_ratio": 0.88,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 9)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0410",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 10)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0411",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 11)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0412",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 12)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0413",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.97,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 13)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0414",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 14)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0415",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 15)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0416",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 16)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0417",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.78,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 17)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0418",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 18)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0419",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 19)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0420",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 한국어 문서 일관성-정확도 상관관계 샘플 (일반 20)",
+    "domain": "일반",
+    "language": "ko"
+  },
+  {
+    "id": "cal_0421",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.72,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 1)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0422",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.87,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 2)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0423",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 3)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0424",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 4)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0425",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 5)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0426",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.88,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 6)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0427",
+    "consistency_ratio": 0.58,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 7)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0428",
+    "consistency_ratio": 0.95,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 8)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0429",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 9)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0430",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 10)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0431",
+    "consistency_ratio": 0.93,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 11)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0432",
+    "consistency_ratio": 0.85,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 12)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0433",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 13)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0434",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 14)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0435",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 15)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0436",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 16)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0437",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 17)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0438",
+    "consistency_ratio": 0.92,
+    "actual_accuracy": 0.93,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 18)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0439",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 19)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0440",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 영어 문서 일관성-정확도 상관관계 샘플 (일반 20)",
+    "domain": "일반",
+    "language": "en"
+  },
+  {
+    "id": "cal_0441",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.64,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 1)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0442",
+    "consistency_ratio": 0.55,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 2)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0443",
+    "consistency_ratio": 0.94,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 3)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0444",
+    "consistency_ratio": 0.62,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 4)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0445",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.71,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 5)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0446",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 6)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0447",
+    "consistency_ratio": 0.66,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 7)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0448",
+    "consistency_ratio": 0.64,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 8)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0449",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.73,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 9)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0450",
+    "consistency_ratio": 0.8,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 10)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0451",
+    "consistency_ratio": 0.98,
+    "actual_accuracy": 0.96,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 11)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0452",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 0.99,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 12)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0453",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 13)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0454",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 14)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0455",
+    "consistency_ratio": 0.57,
+    "actual_accuracy": 0.58,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 15)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0456",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 16)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0457",
+    "consistency_ratio": 0.67,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 17)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0458",
+    "consistency_ratio": 0.81,
+    "actual_accuracy": 0.8,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 18)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0459",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 19)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0460",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 중국어 문서 일관성-정확도 상관관계 샘플 (일반 20)",
+    "domain": "일반",
+    "language": "zh"
+  },
+  {
+    "id": "cal_0461",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 1)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0462",
+    "consistency_ratio": 0.82,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 2)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0463",
+    "consistency_ratio": 0.83,
+    "actual_accuracy": 0.81,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 3)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0464",
+    "consistency_ratio": 0.74,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 4)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0465",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 5)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0466",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 6)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0467",
+    "consistency_ratio": 0.63,
+    "actual_accuracy": 0.59,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 7)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0468",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 8)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0469",
+    "consistency_ratio": 0.78,
+    "actual_accuracy": 0.82,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 9)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0470",
+    "consistency_ratio": 0.91,
+    "actual_accuracy": 0.89,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 10)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0471",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.9,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 11)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0472",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 12)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0473",
+    "consistency_ratio": 0.7,
+    "actual_accuracy": 0.66,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 13)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0474",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.92,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 14)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0475",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 15)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0476",
+    "consistency_ratio": 0.86,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 16)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0477",
+    "consistency_ratio": 0.97,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 17)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0478",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.74,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 18)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0479",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.56,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 19)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0480",
+    "consistency_ratio": 0.75,
+    "actual_accuracy": 0.77,
+    "source": "교육 자료: 일본어 문서 일관성-정확도 상관관계 샘플 (일반 20)",
+    "domain": "일반",
+    "language": "ja"
+  },
+  {
+    "id": "cal_0481",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.85,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 1)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0482",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 2)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0483",
+    "consistency_ratio": 0.6,
+    "actual_accuracy": 0.57,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 3)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0484",
+    "consistency_ratio": 0.56,
+    "actual_accuracy": 0.6,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 4)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0485",
+    "consistency_ratio": 0.79,
+    "actual_accuracy": 0.83,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 5)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0486",
+    "consistency_ratio": 0.65,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 6)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0487",
+    "consistency_ratio": 0.9,
+    "actual_accuracy": 0.94,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 7)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0488",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.67,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 8)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0489",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.65,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 9)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0490",
+    "consistency_ratio": 0.68,
+    "actual_accuracy": 0.68,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 10)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0491",
+    "consistency_ratio": 0.59,
+    "actual_accuracy": 0.63,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 11)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0492",
+    "consistency_ratio": 0.61,
+    "actual_accuracy": 0.61,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 12)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0493",
+    "consistency_ratio": 0.84,
+    "actual_accuracy": 0.86,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 13)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0494",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.95,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 14)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0495",
+    "consistency_ratio": 0.87,
+    "actual_accuracy": 0.84,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 15)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0496",
+    "consistency_ratio": 0.73,
+    "actual_accuracy": 0.69,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 16)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0497",
+    "consistency_ratio": 0.76,
+    "actual_accuracy": 0.75,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 17)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0498",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 0.91,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 18)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0499",
+    "consistency_ratio": 0.71,
+    "actual_accuracy": 0.7,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 19)",
+    "domain": "일반",
+    "language": "ru"
+  },
+  {
+    "id": "cal_0500",
+    "consistency_ratio": 0.96,
+    "actual_accuracy": 1.0,
+    "source": "교육 자료: 러시아어 문서 일관성-정확도 상관관계 샘플 (일반 20)",
+    "domain": "일반",
+    "language": "ru"
+  }
+]

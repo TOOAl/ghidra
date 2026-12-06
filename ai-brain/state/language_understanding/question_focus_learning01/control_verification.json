@@ -1,0 +1,23 @@
+{
+  "checks": [
+    {
+      "seed": 7,
+      "same_initial_arrays": true,
+      "same_sample_stream": true,
+      "same_exposures": true
+    },
+    {
+      "seed": 11,
+      "same_initial_arrays": true,
+      "same_sample_stream": true,
+      "same_exposures": true
+    },
+    {
+      "seed": 19,
+      "same_initial_arrays": true,
+      "same_sample_stream": true,
+      "same_exposures": true
+    }
+  ],
+  "warning": "masked question projection inactive; allocated capacity not active capacity"
+}

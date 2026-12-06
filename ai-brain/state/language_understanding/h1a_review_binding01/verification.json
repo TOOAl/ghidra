@@ -1,0 +1,11 @@
+{
+  "local_tests_passed": 54,
+  "new_training_runs": 0,
+  "real_reviews_completed": 0,
+  "semantic_certified": false,
+  "sha256": {
+    "tools/validate_h1a_review_packet.py": "add883013727438bdf9bcbea7f6e35eba146c33833221d38761cf6a89c27d12b",
+    "tools/test_h1a_review_packet.py": "e3e68d747e6f4c44eaf657247e7e9197238d33a137f7a0a9de28ddd62534647f",
+    "state/language_understanding/h1a_review_binding01/TESTS.txt": "62aedddf7bebaa4c21b184706a4d43e1e46e1a1e2cb464e6fc112b9f8ebf3929"
+  }
+}

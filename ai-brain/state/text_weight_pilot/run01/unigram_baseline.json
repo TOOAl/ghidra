@@ -1,0 +1,15 @@
+{
+  "status": "post_run_diagnostic_not_predeclared_selection_metric",
+  "baseline": "train_only_add_one_smoothed_unigram_no_context",
+  "training_unchanged": true,
+  "metrics": {
+    "train": {
+      "mean_cross_entropy": 4.072926958841441,
+      "next_character_accuracy": 0.18909899888765294
+    },
+    "audit": {
+      "mean_cross_entropy": 4.041740654699044,
+      "next_character_accuracy": 0.1782477341389728
+    }
+  }
+}

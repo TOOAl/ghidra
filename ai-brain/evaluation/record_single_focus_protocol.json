@@ -1,0 +1,14 @@
+{
+ "status":"fixed_after_saved_prediction_diagnostic_before_training",
+ "seeds":[7,11,19],
+ "arms":["uniform","single_focus"],
+ "parent":"record_resolution01 seed_16.npz plus saved Adam; same per seed",
+ "steps":500,
+ "batch":64,
+ "sampling":"16 per class. Uniform all class members; single_focus class0/1 each8 from single/event_single and8 from other conditions; classes2/3 unchanged. Replacement. Sampler metadata not model input.",
+ "optimizer":"resume parent Adam moments/rate0.01/step2000; final2500",
+ "seed_offset":6700,
+ "endpoints":"fixed final only; no best seed/endpoint",
+ "diagnostics":"saved8/16 predictions confusion for single/event_single, then before/final fixed split per-condition and confusion, false-conflict fraction and class exposures",
+ "limits":["same inspected development600, no independent evaluation","training singleton accuracy may already be100%; more exposure may not improve unseen pair generalization","one ratio/budget","no rule-based overwrite or forced output masks","no CSAT or deployment"]
+}

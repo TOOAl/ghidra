@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "draft_sha256": "ac96fecae0fbb4c4f6b742c1ba81f559767983a4b0fcd0141df87ae92f4b6540",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/AUTOMATIC_ENVIRONMENT_PLAN_TEST_RESULTS.txt",
+      "source_sha256": "02fd59ae9a56849dd9cb9a1defee1a65dca120d2defee935092755b6315d1644"
+    },
+    {
+      "index": 1,
+      "source_path": "run_brain.py",
+      "source_sha256": "66df27f63cc89722a0dc7a801fd6c8f8ed24c43295ad73dce6ec9e2a7009df43"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/environment_plan.py",
+      "source_sha256": "e10a02aefb4c2b8c357bb277ee15da5ca2bc2c9e1398d42d0138d3052fe269b1"
+    },
+    {
+      "index": 3,
+      "source_path": "tools/test_environment_plan.py",
+      "source_sha256": "64e216ee87de264f2d86299ee5d872fc488513e9728eb50174aad8e4ec98351a"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

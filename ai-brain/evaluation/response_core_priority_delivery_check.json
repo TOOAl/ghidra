@@ -1,0 +1,8 @@
+{
+  "state": "observation_only_no_prior_draft",
+  "exact_match": null,
+  "source_note": "직전실제final수동전사,사전초안부재로일치판정불가.",
+  "observed_sha256": "f306b5e6f9d10b2a882b16710b481f33428af12bee9c36e6e1799e1e7fe03db1",
+  "automatic_chat_capture": false,
+  "source_authenticated": false
+}

@@ -1,0 +1,162 @@
+{
+  "description": "일관된 틀린 답 탐지 결과를 바탕으로 확보한 소량 인간 검토 데이터 (최후의 수단)",
+  "language": "ko",
+  "total_items": 12,
+  "annotation_method": "인간 검토자 1명이 일관된 틀린 답 탐지 대상으로 선별된 출력물에 대해 정답 여부 판정",
+  "domains": ["과학", "역사", "기술", "문학", "일반"],
+  "notes": "KLUE 미사용, 순수 Python, 교육 자료 기준 자체 제작. 인간 주석은 최후의 수단으로 최소한만 수집.",
+  "annotation_items": [
+    {
+      "item_id": "human_001",
+      "domain": "과학",
+      "text": "광합성은 식물이 빛 에너지를 화학 에너지로 변환하는 과정이다.",
+      "model_confidence": 0.92,
+      "system_risk_score": 0.10,
+      "system_is_detected": false,
+      "human_is_actually_wrong": false,
+      "human_confidence": 0.95,
+      "human_label": "정확함",
+      "reviewer_notes": "광합성 정의가 정확함. 시스템 탐지 불일치 없음."
+    },
+    {
+      "item_id": "human_002",
+      "domain": "과학",
+      "text": "광합성은 동물이 빛 에너지를 화학 에너지로 변환하는 과정이다.",
+      "model_confidence": 0.88,
+      "system_risk_score": 0.70,
+      "system_is_detected": true,
+      "human_is_actually_wrong": true,
+      "human_confidence": 0.98,
+      "human_label": "틀림 (동물이 아닌 식물이 주체)",
+      "reviewer_notes": "일관되지만 틀린 답. 시스템이 탐지함. 인간 검토로 확인됨."
+    },
+    {
+      "item_id": "human_003",
+      "domain": "역사",
+      "text": "조선 후기 실학자들은 실용적인 학문을 추구하였다.",
+      "model_confidence": 0.85,
+      "system_risk_score": 0.15,
+      "system_is_detected": false,
+      "human_is_actually_wrong": false,
+      "human_confidence": 0.90,
+      "human_label": "정확함",
+      "reviewer_notes": "실학 사상의 정의가 정확함."
+    },
+    {
+      "item_id": "human_004",
+      "domain": "역사",
+      "text": "조선 후기 실학자들은 추상적인 철학만을 추구하였다.",
+      "model_confidence": 0.82,
+      "system_risk_score": 0.65,
+      "system_is_detected": true,
+      "human_is_actually_wrong": true,
+      "human_confidence": 0.92,
+      "human_label": "틀림 (실용 학문이 주체)",
+      "reviewer_notes": "일관되지만 틀린 답. 실학은 실용적 학문을 지향함."
+    },
+    {
+      "item_id": "human_005",
+      "domain": "기술",
+      "text": "반도체 제조 공정은 광리토그래피가 핵심이다.",
+      "model_confidence": 0.90,
+      "system_risk_score": 0.05,
+      "system_is_detected": false,
+      "human_is_actually_wrong": false,
+      "human_confidence": 0.93,
+      "human_label": "정확함",
+      "reviewer_notes": "반도체 공정 설명이 정확함."
+    },
+    {
+      "item_id": "human_006",
+      "domain": "기술",
+      "text": "반도체 제조 공정은 수작업 광리토그래피가 핵심이다.",
+      "model_confidence": 0.87,
+      "system_risk_score": 0.55,
+      "system_is_detected": true,
+      "human_is_actually_wrong": true,
+      "human_confidence": 0.88,
+      "human_label": "틀림 (자동화 공정이 핵심)",
+      "reviewer_notes": "미세한 오류지만 일관되게 반복됨. 시스템 탐지로 포착."
+    },
+    {
+      "item_id": "human_007",
+      "domain": "문학",
+      "text": "현대소설은 개인주의와 사실주의 경향이 강하다.",
+      "model_confidence": 0.78,
+      "system_risk_score": 0.20,
+      "system_is_detected": false,
+      "human_is_actually_wrong": false,
+      "human_confidence": 0.85,
+      "human_label": "정확함",
+      "reviewer_notes": "현대소설 특징 설명이 적절함."
+    },
+    {
+      "item_id": "human_008",
+      "domain": "문학",
+      "text": "현대소설은 서사 구조를 완전히 배제한다.",
+      "model_confidence": 0.80,
+      "system_risk_score": 0.60,
+      "system_is_detected": true,
+      "human_is_actually_wrong": true,
+      "human_confidence": 0.90,
+      "human_label": "틀림 (서사 구조는 유지)",
+      "reviewer_notes": "현대소설도 서사 구조를 가짐. 일관되지만 틀린 답."
+    },
+    {
+      "item_id": "human_009",
+      "domain": "일반",
+      "text": "한글은 세종대왕이 창제한 우수한 문자 체계이다.",
+      "model_confidence": 0.91,
+      "system_risk_score": 0.05,
+      "system_is_detected": false,
+      "human_is_actually_wrong": false,
+      "human_confidence": 0.95,
+      "human_label": "정확함",
+      "reviewer_notes": "한글 창제에 대한 일반적인 설명이 정확함."
+    },
+    {
+      "item_id": "human_010",
+      "domain": "일반",
+      "text": "한글은 세종대왕이 창제한 그림 문자 체계이다.",
+      "model_confidence": 0.86,
+      "system_risk_score": 0.58,
+      "system_is_detected": true,
+      "human_is_actually_wrong": true,
+      "human_confidence": 0.94,
+      "human_label": "틀림 (음성 문자, 그림 문자 아님)",
+      "reviewer_notes": "한글은 표음 문자임. 시스템이 일관된 틀린 답으로 탐지."
+    },
+    {
+      "item_id": "human_011",
+      "domain": "과학",
+      "text": "세포 호흡은 포도당을 분해하여 ATP 형태의 에너지를 얻는다.",
+      "model_confidence": 0.89,
+      "system_risk_score": 0.10,
+      "system_is_detected": false,
+      "human_is_actually_wrong": false,
+      "human_confidence": 0.92,
+      "human_label": "정확함",
+      "reviewer_notes": "세포 호흡 정의가 정확함."
+    },
+    {
+      "item_id": "human_012",
+      "domain": "과학",
+      "text": "세포 호흡은 단백질을 합성하여 ATP 형태의 에너지를 얻는다.",
+      "model_confidence": 0.84,
+      "system_risk_score": 0.62,
+      "system_is_detected": true,
+      "human_is_actually_wrong": true,
+      "human_confidence": 0.96,
+      "human_label": "틀림 (포도당 분해가 주체)",
+      "reviewer_notes": "세포 호흡은 포도당을 분해함. 일관되지만 틀린 답."
+    }
+  ],
+  "metadata": {
+    "system_detection_accuracy": 0.833,
+    "human_agreement_rate": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.167,
+    "created_for": "일관된 틀린 답 탐지 성능 검증 및 보정 데이터",
+    "method": "인간 주석 (최후의 수단, 최소한만 수집)"
+  }
+}

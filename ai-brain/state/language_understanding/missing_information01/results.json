@@ -1,0 +1,149 @@
+{
+  "status": "formal_diagnostic_not_learning_or_world_verification",
+  "source_case": "condition_update01/N01",
+  "formalization": "(eligible -> approved) AND approved",
+  "target": "eligible",
+  "variable_count": 3,
+  "initial_models": [
+    {
+      "approved": true,
+      "eligible": false,
+      "other": false
+    },
+    {
+      "approved": true,
+      "eligible": false,
+      "other": true
+    },
+    {
+      "approved": true,
+      "eligible": true,
+      "other": false
+    },
+    {
+      "approved": true,
+      "eligible": true,
+      "other": true
+    }
+  ],
+  "initial_status": "unknown",
+  "candidate_results": [
+    {
+      "candidate_id": "repeat_approval",
+      "description": "승인 사실을 한 번 더 전달",
+      "remaining_models": [
+        {
+          "approved": true,
+          "eligible": false,
+          "other": false
+        },
+        {
+          "approved": true,
+          "eligible": false,
+          "other": true
+        },
+        {
+          "approved": true,
+          "eligible": true,
+          "other": false
+        },
+        {
+          "approved": true,
+          "eligible": true,
+          "other": true
+        }
+      ],
+      "status": "unknown",
+      "resolves_target": false
+    },
+    {
+      "candidate_id": "sufficient_rule",
+      "description": "승인받은 팀이면 자격이 있다는 충분 조건 추가",
+      "remaining_models": [
+        {
+          "approved": true,
+          "eligible": true,
+          "other": false
+        },
+        {
+          "approved": true,
+          "eligible": true,
+          "other": true
+        }
+      ],
+      "status": "supported",
+      "resolves_target": true
+    },
+    {
+      "candidate_id": "direct_eligibility",
+      "description": "해당 팀의 해당 시점 자격 사실 추가",
+      "remaining_models": [
+        {
+          "approved": true,
+          "eligible": true,
+          "other": false
+        },
+        {
+          "approved": true,
+          "eligible": true,
+          "other": true
+        }
+      ],
+      "status": "supported",
+      "resolves_target": true
+    },
+    {
+      "candidate_id": "direct_ineligibility",
+      "description": "해당 팀의 해당 시점 무자격 사실 추가",
+      "remaining_models": [
+        {
+          "approved": true,
+          "eligible": false,
+          "other": false
+        },
+        {
+          "approved": true,
+          "eligible": false,
+          "other": true
+        }
+      ],
+      "status": "refuted",
+      "resolves_target": true
+    },
+    {
+      "candidate_id": "unrelated_fact",
+      "description": "자격과 연결 규칙이 없는 별개 사실 추가",
+      "remaining_models": [
+        {
+          "approved": true,
+          "eligible": false,
+          "other": true
+        },
+        {
+          "approved": true,
+          "eligible": true,
+          "other": true
+        }
+      ],
+      "status": "unknown",
+      "resolves_target": false
+    },
+    {
+      "candidate_id": "contradict_approval",
+      "description": "기존 승인 사실에 반하는 미승인 주장 추가",
+      "remaining_models": [],
+      "status": "inconsistent_premises",
+      "resolves_target": false
+    }
+  ],
+  "new_training_runs": 0,
+  "model_calls": 0,
+  "limits": [
+    "Author supplied formulas; no Korean parsing.",
+    "Candidate statements are hypothetical, not acquired facts.",
+    "Inconsistent premises do not license every conclusion.",
+    "Model count is not a probability or real-world confidence.",
+    "Formal consistency is not source truth or action permission."
+  ],
+  "checker_sha256": "3c5da7fd8077b42fd1fee188111aa632908bc96fcb6f3df1d36a05516c5dd9f6"
+}

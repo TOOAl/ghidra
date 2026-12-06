@@ -1,5 +1,9 @@
 # 🧠 시냅스몽 · 외장하드 서식형 다마고치 AI 두뇌 (`ai-brain/`)
 
+> **최상위 원칙:** 작업 수행은 외부 자원 맡길 수 있지만, 목적과 조건을 이해하고, 계획 설립부터 결과를 검토해 판단하며, 그 경험을 이후 문제 해결에 반영하는 능력은 우리 두뇌의 중심 기능이어야 합니다. [우리 두뇌의 중심 기능](research/OWN_BRAIN_CORE_CHARTER.md)
+
+> 환경 독립성·외부 LLM·로컬 모델 연결은 이 핵심을 지원하는 하위 계층입니다. 목표와 현재 구현·검증은 구분합니다. [환경 목표](research/ENVIRONMENT_INDEPENDENCE_GOAL.md)
+
 > **데이터센터 없이, 내 외장하드 안에서 자라나는 살아있는 나만의 양자화 AI 두뇌**  
 > 외부 모델을 통째로 내려받아 빌려 쓰는 대신, **외부 모델의 골격 설계 원리만 해부해 참고하고 내 마크다운 위키 지식으로 직접 4비트·8비트 양자화 두뇌(`.sbrain`)를 주조**합니다.
 
@@ -20,11 +24,14 @@
 
 ## 🚀 외장하드에서 바로 실행하기
 
+현재 시작 계약: 두 OS 래퍼는 `run_brain.py`를 공유하며 첫 GGUF/네이티브 엔진을 자동 실행하지 않습니다. 엔진은 별도 명시 시작하고 `state/runtime_profile.json`으로 모델을 선택합니다. 설정이 없어도 UI/기억 경로는 시작합니다. `--check-runtime`은 GET 발견 검사만 수행하며 모델 추론 검증이 아닙니다. [상세 계약](research/STARTUP_CONTRACT.md).
+
+
 - **Windows**: `start_windows.bat` 더블클릭
 - **macOS / Linux**: `./start_mac_linux.sh` 실행
 - **직접 실행**:
   ```bash
-  python3 ai-brain/launch_brain.py --host 0.0.0.0 --port 8765
+  python3 ai-brain/run_brain.py --host 127.0.0.1 --port 8765
   ```
 
 ---
@@ -197,7 +204,7 @@ v7.3.2 종합감사가 남긴 유일한 실질 부채(Windows 오프라인 Ghidr
   청크 재조립·체크섬 → venv → **vendor 휠 `--no-index` 오프라인 설치**(파이썬/
   플랫폼 안 맞으면 PyPI 무료 폴백) → PyGhidra 팩트 추출·verify. `$env:TEMP`
   사용(하드코딩 `/tmp` 0·Windows 홈경로 리터럴 0).
-- **`start_windows.bat`** — 논블로킹 사전점검: `%TEMP%\jdkenv` 있으면 역공학
+- **과거 `start_windows.bat` 기록** — 현재는 공통 시작기로 대체(위 계약 참조). 당시 논블로킹 사전점검: `%TEMP%\jdkenv` 있으면 역공학
   채널 활성 안내, 없으면 objdump 폴백 + `fetch_ghidra_dist.bat` 일회성 힌트.
 - **정직 잔여** — 이 Linux 샌드박스엔 실제 Windows 호스트가 없어 라이브 검증
   불가(wheel 구조·정적 검토·Linux 회귀 그린으로 대리 증명). jpype1 은 cp311
@@ -227,7 +234,7 @@ v7.3.3 의 `.ps1` 은 썼지만 이 Linux 샌드박스엔 **실제 Windows 호�
   주석/문자열 접은 **코드** 중괄호·괄호 균형·외부 호스트 = 무료 allow-list
   (codeload.github.com·github.com)뿐.
 - **`.ps1` ↔ `.sh` 단계 패리티 11종** + `.bat` 래퍼(Bypass·exitcode 전파·CRLF)·
-  `start_windows.bat` 사전점검이 `.ps1` 와 같은 venv 경로(`%TEMP%\jdkenv`) 사용.
+  당시 `start_windows.bat` 사전점검이 `.ps1` 와 같은 venv 경로(`%TEMP%\jdkenv`) 사용.
 - **정직 범위** — 이 게이트는 정적 구조·알고리즘·오프라인 해결을 증명하지만,
   **실 Windows 호스트 end-to-end 실행은 여전히 미목격**(호스트·pwsh 없음). 첫
   Windows 실행이 마지막 잔여로 부채원장에 남아요. `audit_brain.py` 는 이 게이트
@@ -616,3 +623,19 @@ fetch_ghidra_dist.sh      exit 0  ×3회 연속 (기존 25% 확률 exit 6 → �
 담당). 자세한 기록은
 [[불변식 게이트와 변이 테스트 — 게이트가 그린인데 결함이 있던 이유 (audit automation)]]
 와 부채 원장 **부채⑪** 참고.
+
+### 실행·오류·모순 추적 강화
+
+실행 영수증·강제 종료 후 미완료 표시·학습 중복 거부·근거를 보존하는 구조화된
+상충 주장 추적을 추가했습니다. 보장 범위와 한계, API 및 테스트는
+[RUNTIME_SAFETY.md](RUNTIME_SAFETY.md)를 참조하세요.
+
+
+자동 관측 확장: vault 문서에서 근거가 붙은 모순 후보를 주기적으로 만들고,
+등록된 작업 내부의 잡힌 예외와 로컬 추론 엔드포인트·런처 PID의 이상을 추적합니다.
+후보 없음과 검증 완료를 구분하며, 지원하지 않는 문장·플랫폼은 미해석/미확인으로
+표시합니다. 검증: `tools/test_evidence_monitor.py`, `tools/test_evidence_mutations.py`.
+
+## 코딩 작업실 탭
+
+상단 코드 편집/줄별 규칙 설명/HTML·CSS 격리 미리보기, 하단 기존 두뇌 API 대화를 추가했습니다. Python/JavaScript 실제 실행은 아직 지원하지 않으며 답변을 코드에 자동 적용하지 않습니다. 코드 저장은 내려받기로 처리합니다. [동작·검사·한계](research/CODING_WORKSPACE.md).

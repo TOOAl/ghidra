@@ -10,8 +10,8 @@
 #   GitHub rejects any single committed file over 100 MB, so the dist arrives as
 #   <=95 MB chunks that this script glues back together and checksums.
 #
-# The dist is unpacked OUTSIDE the repository (/tmp) so a few hundred MB of
-# binaries never enter git or the turn's patchset.
+# Toolchain stays in the ignored drive-local cache; override BRAIN_TOOLCHAIN_DIR
+# when needed. Python environments are host-specific: recreate on a new host.
 #
 # Usage:  bash ai-brain/tools/fetch_ghidra_dist.sh [branch] [repo]
 set -euo pipefail
@@ -20,8 +20,12 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 BRANCH="${1:-ghidra-dist}"
 REPO="${2:-TOOAl/ghidra}"
-WORK=/tmp/ghidra_dl
-DEST=/tmp/ghidra_dist
+CACHE="${BRAIN_TOOLCHAIN_DIR:-$SCRIPT_DIR/../.toolchain}"
+mkdir -p "$CACHE"
+CACHE="$(cd "$CACHE" && pwd)"
+WORK="$CACHE/ghidra_dl"
+DEST="$CACHE/ghidra_dist"
+export TMPDIR="$CACHE"
 
 echo "── 🚚 Ghidra headless dist 배달 ──"
 echo "  저장소 : $REPO"
@@ -58,7 +62,7 @@ echo "  📂 $ROOT · $(du -sh "$ROOT" | cut -f1)"
 # ── JVM: Ghidra 12.3 wants Java 25 (Ghidra/application.properties:
 #    application.java.min=25).  PyPI's jdk4py ships Temurin 25, and
 #    files.pythonhosted.org is on the allow-list.
-VENV=/tmp/jdkenv
+VENV="$CACHE/jdkenv"
 if [ ! -x "$VENV/bin/python" ]; then
   echo "  ☕ JDK 설치 중 (jdk4py → Temurin 25) …"
   python3 -m venv "$VENV"
@@ -108,11 +112,11 @@ if [ "$_NEEDS_REBUILD" = 1 ]; then
   echo "  🛠 decompile 이 이 숙주 glibc 와 안 맞음 → 소스에서 재주조"
   if command -v g++ >/dev/null 2>&1 && command -v make >/dev/null 2>&1; then
     CPP="$(cd "$SCRIPT_DIR/../.." && pwd)/Ghidra/Features/Decompiler/src/decompile/cpp"
-    if make -C "$CPP" -j"$(nproc 2>/dev/null || echo 2)" ghidra_opt >/tmp/decomp_build.log 2>&1; then
+    if make -C "$CPP" -j"$(nproc 2>/dev/null || echo 2)" ghidra_opt >"$CACHE/decomp_build.log" 2>&1; then
       cp "$CPP/ghidra_opt" "$DECOMP" && chmod +x "$DECOMP"
       echo "  ✅ 재주조 완료 (ghidra_opt → decompile)"
     else
-      echo "  ❌ 재주조 실패 — /tmp/decomp_build.log 를 보세요"; exit 7
+      echo "  ❌ 재주조 실패 — $CACHE/decomp_build.log 를 보세요"; exit 7
     fi
   else
     echo "  ❌ g++/make 가 없어 decompiler 를 고칠 수 없어요"; exit 7
@@ -121,8 +125,8 @@ fi
 
 SAMPLE="$(cd "$SCRIPT_DIR/../.." && pwd)/GhidraDocs/GhidraClass/ExerciseFiles/Advanced/globalRegVars.so"
 echo "  🔬 PyGhidra 사실 추출 (실패하면 여기서 멈춰요 — 조용한 통과 없음)"
-rm -f /tmp/brain_facts.json
-GHIDRA_INSTALL_DIR="$ROOT" "$VENV/bin/python" "$SCRIPT_DIR/ghidra_facts_pyghidra.py" "$SAMPLE" /tmp/brain_facts.json 400 || {
+rm -f "$CACHE/brain_facts.json"
+GHIDRA_INSTALL_DIR="$ROOT" "$VENV/bin/python" "$SCRIPT_DIR/ghidra_facts_pyghidra.py" "$SAMPLE" "$CACHE/brain_facts.json" 400 || {
   echo "  ❌ PyGhidra 팩트 추출 실패 — 배달을 신뢰할 수 없어요"; exit 6;
 }
 

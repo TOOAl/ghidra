@@ -1,0 +1,13 @@
+PASS three upper panels and full-width chat are integrated into existing tab system
+PASS preview sandbox has no privileges and no referrer
+PASS active markup and navigation attributes are removed
+PASS safe markup and inline styles survive while CSP precedes content
+PASS line hints expose unknowns rather than fabricated detailed meanings
+PASS editor and line-by-line rows initialize
+PASS clicking explanation selects corresponding source line
+PASS expanded workspace can be closed with Escape
+PASS HTML run sets sanitized srcdoc, not host execution
+PASS Python switch preserves HTML draft and does not pretend to execute
+PASS conversation uses relative API and safely renders text
+PASS explicit code attachment reaches API but reply never replaces editor
+12 tests passed (DOM fixtures; no real browser/network/model execution)

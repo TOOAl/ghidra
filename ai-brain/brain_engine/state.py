@@ -65,6 +65,15 @@ class BrainState:
 
     모든 모듈은 이 객체를 통해 상태를 읽고 쓴다.
     스레드 안전성을 위해 내부적으로 RLock을 사용한다.
+
+    [락 순서 규칙 (Lock Ordering)]
+    데드락 방지를 위해 모든 모듈은 다음 순서로 락을 획득해야 한다:
+      1. BrainState._lock (최상위 상태 락)
+      2. 모듈별 락 (예: StaticVerificationLayer._lock, NeuralRuleGeneralizer._lock)
+      3. 하위 개체 락 (예: IdleDetector._lock)
+
+    BrainState._lock을 이미 보유한 상태에서 모듈별 락을 획득하는 것은 허용되지만,
+    그 반대 (모듈별 락 → BrainState._lock)는 금지된다.
     """
 
     # --- 기분 상태 ---

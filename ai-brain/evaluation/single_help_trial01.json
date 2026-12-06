@@ -1,0 +1,22 @@
+{
+  "status": "ready_for_explicit_exploratory_decision_not_executed",
+  "phase": "smaller_nonresumable_phase0_not_the_prior_six_run_proposal",
+  "dataset": "state/language_understanding/single_help_trial01/cases.json",
+  "seed": 7,
+  "conditions": ["full", "frozen_encoder"],
+  "updates_per_condition": 40,
+  "batch_size": 4,
+  "learning_rate": 0.003,
+  "total_wall_seconds": 300,
+  "maximum_optimizer_updates": 80,
+  "maximum_training_text_exposures": 320,
+  "evaluation": "train_and_observed_development_before_and_after_each_condition",
+  "checkpoint_policy": "no_resume_or_saved_weights; interrupted_runs_are_incomplete_and_restart_only_by_new_explicit_decision",
+  "decision": "diagnostic_only_no_operational_adoption_or_general_understanding_claim",
+  "positive_signal_proposal": "both runs complete; full train joint improves by at least 0.25 and full development joint improves by at least 0.125 over its own baseline",
+  "control_interpretation": "report paired changes and final difference; do not require or hide full-vs-frozen superiority",
+  "small_sample_warning": "one seed and 24 development texts; no statistical generalization claim",
+  "semantic_review": "author_template_checks_only; specific_prior_user_feedback_not_blanket_approval",
+  "training_authorized_in_this_preparation": false,
+  "execution_requires": "explicit --execute-exploratory flag after user decision"
+}

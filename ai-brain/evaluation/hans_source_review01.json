@@ -1,0 +1,76 @@
+{
+  "status": "external_authored_development_review_not_independent_evaluation",
+  "source": {
+    "authors": [
+      "R. Thomas McCoy",
+      "Ellie Pavlick",
+      "Tal Linzen"
+    ],
+    "year": 2019,
+    "doi": "10.18653/v1/P19-1334",
+    "url": "https://aclanthology.org/P19-1334.pdf",
+    "read_scope": "introduction, Tables 1 and 2, section 3 and part of section 4; not full paper",
+    "label_definition": "E=entailment, N=non-entailment; N does not distinguish neutral and contradiction"
+  },
+  "new_training_runs": 0,
+  "student_model_runs": 0,
+  "training_and_redistribution_permission": "not_assessed",
+  "entries": [
+    {
+      "case_id": "H01",
+      "premise": "The lawyer was advised by the actor.",
+      "hypothesis": "The actor advised the lawyer.",
+      "source_label": "entailment",
+      "source_location": "Table 2 lexical overlap example 2",
+      "diagnostic_axis": "active_passive_role_preservation",
+      "mapped_status": null,
+      "review_status": "assistant_commentary_only_pending_independent_semantic_review",
+      "exposure_history": [
+        "source sentences and labels read together; development only"
+      ],
+      "evaluation_ready": false
+    },
+    {
+      "case_id": "H02",
+      "premise": "The doctors visited the lawyer.",
+      "hypothesis": "The lawyer visited the doctors.",
+      "source_label": "non-entailment",
+      "source_location": "Table 2 lexical overlap example 3",
+      "diagnostic_axis": "agent_patient_exchange",
+      "mapped_status": null,
+      "review_status": "assistant_commentary_only_pending_independent_semantic_review",
+      "exposure_history": [
+        "source sentences and labels read together; development only"
+      ],
+      "evaluation_ready": false
+    },
+    {
+      "case_id": "H03",
+      "premise": "The senator near the lawyer danced.",
+      "hypothesis": "The lawyer danced.",
+      "source_label": "non-entailment",
+      "source_location": "Table 2 subsequence example 4",
+      "diagnostic_axis": "modifier_attachment",
+      "mapped_status": null,
+      "review_status": "assistant_commentary_only_pending_independent_semantic_review",
+      "exposure_history": [
+        "source sentences and labels read together; development only"
+      ],
+      "evaluation_ready": false
+    },
+    {
+      "case_id": "H04",
+      "premise": "If the actor slept, the judge saw the artist.",
+      "hypothesis": "The actor slept.",
+      "source_label": "non-entailment",
+      "source_location": "Table 2 constituent example 3",
+      "diagnostic_axis": "conditional_antecedent",
+      "mapped_status": null,
+      "review_status": "assistant_commentary_only_pending_independent_semantic_review",
+      "exposure_history": [
+        "source sentences and labels read together; development only"
+      ],
+      "evaluation_ready": false
+    }
+  ]
+}

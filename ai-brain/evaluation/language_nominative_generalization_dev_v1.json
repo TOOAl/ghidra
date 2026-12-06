@@ -1,0 +1,330 @@
+{
+  "schema": "language_nominative_generalization_dev_v1",
+  "origin": "author_development_not_independent",
+  "cases": [
+    {
+      "id": "new_ga",
+      "family": "new_nominal_or_scope",
+      "utterance": "민지가 친구를 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "민지가 친구를 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "민지",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "new_i",
+      "family": "new_nominal_or_scope",
+      "utterance": "지훈이 동료를 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "지훈이 동료를 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "지훈",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "time_ga",
+      "family": "new_nominal_or_scope",
+      "utterance": "어제 수아가 선배를 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "어제 수아가 선배를 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "수아",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "time_i",
+      "family": "new_nominal_or_scope",
+      "utterance": "어제 서준이 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "어제 서준이 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "서준",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "speech_then_ga",
+      "family": "new_nominal_or_scope",
+      "utterance": "내가 말했다. 민지가 친구를 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "민지가 친구를 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "민지",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "speech_then_i",
+      "family": "new_nominal_or_scope",
+      "utterance": "네가 말했다. 지훈이 동료를 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "지훈이 동료를 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "지훈",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "denied_ga",
+      "family": "new_nominal_or_scope",
+      "utterance": "민지가 선배를 돕지 않았다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "민지가 선배를 돕지 않았다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "민지",
+        "state": "denied"
+      }
+    },
+    {
+      "id": "reported",
+      "family": "new_nominal_or_scope",
+      "utterance": "그는 민지가 친구를 도왔다고 말했다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "민지가 친구를 도왔다고",
+          "attribution": "reported",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "negated_subject",
+      "family": "new_nominal_or_scope",
+      "utterance": "민지가 아니라 지훈이 친구를 도왔다.",
+      "events": [
+        {
+          "event_id": "target",
+          "span": "민지가 아니라 지훈이 친구를 도왔다.",
+          "attribution": "direct",
+          "source": "author_design"
+        }
+      ],
+      "target_event_id": "target",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "지훈",
+        "state": "affirmed"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "language_event_actor_nested_stress_v1",
+  "origin": "author_post_trial_stress_not_independent",
+  "cases": [
+    {
+      "id": "nested_mentor",
+      "utterance": "선배가 친구가 도왔다는 말을 듣고 동생을 도왔다.",
+      "help_trigger_index": 6,
+      "gold_actor_index": 0
+    },
+    {
+      "id": "nested_minji",
+      "utterance": "민지가 지훈이 도왔다는 말을 듣고 친구를 도왔다.",
+      "help_trigger_index": 6,
+      "gold_actor_index": 0
+    },
+    {
+      "id": "nested_sibling",
+      "utterance": "동생이 선배가 도왔다는 말을 듣고 친구를 도왔다.",
+      "help_trigger_index": 6,
+      "gold_actor_index": 0
+    },
+    {
+      "id": "simple_control",
+      "utterance": "친구가 동생을 도왔다.",
+      "help_trigger_index": 2,
+      "gold_actor_index": 0
+    }
+  ]
+}

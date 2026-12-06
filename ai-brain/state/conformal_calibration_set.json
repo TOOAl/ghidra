@@ -1,0 +1,125 @@
+{
+  "description": "Conformal Prediction 교정 데이터 세트 (분포 시프트 탐지 신뢰도 향상을 위한 확장 교정 세트)",
+  "language": "ko",
+  "alpha": 0.1,
+  "notes": "순수 Python 기반, 외부 라이브러리 미사용, KLUE 미사용, 인간 주석 미사용. 교육 자료 기준 자체 제작.",
+  "calibration_sets": [
+    {
+      "set_id": "cal_set_001",
+      "domain": "과학",
+      "description": "과학 도메인 교정 세트 (광합성, 세포 호흡, 유전자 등)",
+      "samples": [
+        {"confidence": 0.92, "accuracy": 1.0},
+        {"confidence": 0.88, "accuracy": 1.0},
+        {"confidence": 0.85, "accuracy": 1.0},
+        {"confidence": 0.80, "accuracy": 1.0},
+        {"confidence": 0.78, "accuracy": 1.0},
+        {"confidence": 0.75, "accuracy": 1.0},
+        {"confidence": 0.72, "accuracy": 1.0},
+        {"confidence": 0.70, "accuracy": 1.0},
+        {"confidence": 0.68, "accuracy": 1.0},
+        {"confidence": 0.65, "accuracy": 1.0},
+        {"confidence": 0.60, "accuracy": 1.0},
+        {"confidence": 0.55, "accuracy": 0.0},
+        {"confidence": 0.50, "accuracy": 0.0},
+        {"confidence": 0.45, "accuracy": 0.0},
+        {"confidence": 0.40, "accuracy": 0.0}
+      ]
+    },
+    {
+      "set_id": "cal_set_002",
+      "domain": "역사",
+      "description": "역사 도메인 교정 세트 (조선 후기 실학, 항일 운동 등)",
+      "samples": [
+        {"confidence": 0.90, "accuracy": 1.0},
+        {"confidence": 0.87, "accuracy": 1.0},
+        {"confidence": 0.83, "accuracy": 1.0},
+        {"confidence": 0.80, "accuracy": 1.0},
+        {"confidence": 0.77, "accuracy": 1.0},
+        {"confidence": 0.73, "accuracy": 1.0},
+        {"confidence": 0.70, "accuracy": 1.0},
+        {"confidence": 0.67, "accuracy": 1.0},
+        {"confidence": 0.63, "accuracy": 1.0},
+        {"confidence": 0.60, "accuracy": 1.0},
+        {"confidence": 0.58, "accuracy": 0.0},
+        {"confidence": 0.52, "accuracy": 0.0},
+        {"confidence": 0.48, "accuracy": 0.0},
+        {"confidence": 0.42, "accuracy": 0.0},
+        {"confidence": 0.38, "accuracy": 0.0}
+      ]
+    },
+    {
+      "set_id": "cal_set_003",
+      "domain": "기술",
+      "description": "기술 도메인 교정 세트 (반도체, 인공지능, 배터리 등)",
+      "samples": [
+        {"confidence": 0.94, "accuracy": 1.0},
+        {"confidence": 0.91, "accuracy": 1.0},
+        {"confidence": 0.88, "accuracy": 1.0},
+        {"confidence": 0.85, "accuracy": 1.0},
+        {"confidence": 0.82, "accuracy": 1.0},
+        {"confidence": 0.79, "accuracy": 1.0},
+        {"confidence": 0.76, "accuracy": 1.0},
+        {"confidence": 0.73, "accuracy": 1.0},
+        {"confidence": 0.70, "accuracy": 1.0},
+        {"confidence": 0.66, "accuracy": 1.0},
+        {"confidence": 0.62, "accuracy": 0.0},
+        {"confidence": 0.58, "accuracy": 0.0},
+        {"confidence": 0.54, "accuracy": 0.0},
+        {"confidence": 0.50, "accuracy": 0.0},
+        {"confidence": 0.46, "accuracy": 0.0}
+      ]
+    },
+    {
+      "set_id": "cal_set_004",
+      "domain": "문학",
+      "description": "문학 도메인 교정 세트 (시조, 현대소설, 향가 등)",
+      "samples": [
+        {"confidence": 0.89, "accuracy": 1.0},
+        {"confidence": 0.86, "accuracy": 1.0},
+        {"confidence": 0.83, "accuracy": 1.0},
+        {"confidence": 0.80, "accuracy": 1.0},
+        {"confidence": 0.77, "accuracy": 1.0},
+        {"confidence": 0.74, "accuracy": 1.0},
+        {"confidence": 0.71, "accuracy": 1.0},
+        {"confidence": 0.68, "accuracy": 1.0},
+        {"confidence": 0.64, "accuracy": 1.0},
+        {"confidence": 0.61, "accuracy": 1.0},
+        {"confidence": 0.57, "accuracy": 0.0},
+        {"confidence": 0.53, "accuracy": 0.0},
+        {"confidence": 0.49, "accuracy": 0.0},
+        {"confidence": 0.45, "accuracy": 0.0},
+        {"confidence": 0.41, "accuracy": 0.0}
+      ]
+    },
+    {
+      "set_id": "cal_set_005",
+      "domain": "일반",
+      "description": "일반 도메인 교정 세트 (사계절, 한복, 김치 등)",
+      "samples": [
+        {"confidence": 0.91, "accuracy": 1.0},
+        {"confidence": 0.88, "accuracy": 1.0},
+        {"confidence": 0.85, "accuracy": 1.0},
+        {"confidence": 0.82, "accuracy": 1.0},
+        {"confidence": 0.79, "accuracy": 1.0},
+        {"confidence": 0.76, "accuracy": 1.0},
+        {"confidence": 0.73, "accuracy": 1.0},
+        {"confidence": 0.70, "accuracy": 1.0},
+        {"confidence": 0.66, "accuracy": 1.0},
+        {"confidence": 0.62, "accuracy": 1.0},
+        {"confidence": 0.59, "accuracy": 0.0},
+        {"confidence": 0.55, "accuracy": 0.0},
+        {"confidence": 0.51, "accuracy": 0.0},
+        {"confidence": 0.47, "accuracy": 0.0},
+        {"confidence": 0.43, "accuracy": 0.0}
+      ]
+    }
+  ],
+  "metadata": {
+    "total_samples": 75,
+    "domains": ["과학", "역사", "기술", "문학", "일반"],
+    "samples_per_domain": 15,
+    "created_for": "Conformal Prediction 분포 시프트 탐지 신뢰도 향상",
+    "method": "Conformal Prediction (유한 표본 보정, (1-α)(1+1/n) 분위수)"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "debe0339efe8a591d70cd4475080a69c97f69d3ada1260ba883f7d93c481b797",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/COGNITIVE_CYCLE_TEST_RESULTS.txt",
+      "source_sha256": "25d9fbd66de881dedb943c8901c89a5e04b1d95ef662a1248666d91fa43adb36"
+    },
+    {
+      "index": 1,
+      "source_path": "brain_engine/cognitive_cycle.py",
+      "source_sha256": "8ecaa1eb168936850a82104b72727494a05ab0dfc4d67c0625e100f18161d199"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/cognitive_cycle.py",
+      "source_sha256": "8ecaa1eb168936850a82104b72727494a05ab0dfc4d67c0625e100f18161d199"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

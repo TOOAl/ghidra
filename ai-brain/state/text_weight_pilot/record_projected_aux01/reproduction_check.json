@@ -1,0 +1,35 @@
+{
+  "status": "post_run_no_updates",
+  "checks": [
+    {
+      "seed": 7,
+      "arm": "split_heads",
+      "after_exact_match": true
+    },
+    {
+      "seed": 7,
+      "arm": "split_detached",
+      "after_exact_match": true
+    },
+    {
+      "seed": 11,
+      "arm": "split_heads",
+      "after_exact_match": true
+    },
+    {
+      "seed": 11,
+      "arm": "split_detached",
+      "after_exact_match": true
+    },
+    {
+      "seed": 19,
+      "arm": "split_heads",
+      "after_exact_match": true
+    },
+    {
+      "seed": 19,
+      "arm": "split_detached",
+      "after_exact_match": true
+    }
+  ]
+}

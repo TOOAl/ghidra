@@ -1,0 +1,10 @@
+{
+ "status":"development_protocol_before_run",
+ "task":"binary consistency of sender/recipient claim with a single explicitly typed record",
+ "scope":"synthetic closed-world record with exactly one sender and recipient; not general entailment or exam reading",
+ "data":{"names":["가람","나래","다온","라온","마루","바다","소리","하늘"],"premise":"발신자: {sender}; 수신자: {recipient}.","claim":"{role}: {name}.","split":"unordered name pairs enumerated in name order; pair index modulo4 equals0 for audit, remainder train; both directions and all four claims stay together","labels":"1 if claim role matches this explicit record, 0 if it names the other participant"},
+ "models":{"arms":["mean_bag","position_bins"],"bins":{"mean_bag":1,"position_bins":8},"embedding":8,"hidden":48,"seed":7,"initialization":"train-only vocabulary; common characters initialized from prior step400 character embeddings, other characters random; new classifier head"},
+ "training":{"steps":1500,"batch":64,"learning_rate":0.1,"optimizer":"SGD","evaluation_points":[0,1500],"selection":"no tuning or best-checkpoint selection from audit"},
+ "metrics":["loss","accuracy","confusion","both_claims_correct_in_role_swap_pairs"],
+ "limits":["Author-defined labels, grammar and single-record semantics","Authored train/audit share names and templates; held-out name combinations only","Balanced labels, no unknown or ambiguous cases","No CSAT material or external solution text used","Not a deployed brain component or proof of general understanding"]
+}

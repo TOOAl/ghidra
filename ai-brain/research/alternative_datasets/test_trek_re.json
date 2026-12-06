@@ -1,0 +1,26 @@
+[
+  {
+    "head_entity": "민수",
+    "tail_entity": "공원",
+    "relation": "방문",
+    "sentence": "민수가 3월 5일에 공원에서 산책을 했다."
+  },
+  {
+    "head_entity": "일정",
+    "tail_entity": "3월 12일",
+    "relation": "변경",
+    "sentence": "첫 일정은 3월 5일이었지만, 3월 12일로 연기했다."
+  },
+  {
+    "head_entity": "민수",
+    "tail_entity": "수영 강습",
+    "relation": "부재",
+    "sentence": "민수가 책을 읽었다. 수영 강습은 원문에 없다."
+  },
+  {
+    "head_entity": "민수",
+    "tail_entity": "산책",
+    "relation": "취소",
+    "sentence": "민수는 산책을 했지만, 비가 와서 취소했다."
+  }
+]

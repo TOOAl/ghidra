@@ -1,0 +1,5 @@
+Parent: {"old_train": 3.48066, "old_audit": 3.71481, "new_train": 3.77501, "new_audit": 3.85668}
+old_only {"old_train": 2.9811, "old_audit": 3.48891, "new_train": 3.56292, "new_audit": 3.59888}
+new_only {"old_train": 3.41649, "old_audit": 3.40074, "new_train": 2.77065, "new_audit": 3.13376}
+half_old_half_new {"old_train": 3.1572, "old_audit": 3.34942, "new_train": 3.03168, "new_audit": 3.24076}
+Full results: /home/user/ghidra/ai-brain/state/text_weight_pilot/continuation01/results.json

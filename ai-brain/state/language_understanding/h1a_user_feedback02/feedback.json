@@ -1,0 +1,47 @@
+{
+  "status": "actual_user_free_response_feedback_with_unresolved_scope_disagreement",
+  "packet_manifest_sha256": "c39f4d0d7369b4898862a80233054ed1dbb184d4e8a47bdd53f232ef00fa51d7",
+  "items": [
+    {
+      "case_id": "N_negative_only_negative_recipient",
+      "review_id": "R0010",
+      "text": "나래가 민수를 돕지 않았다.",
+      "question": "글에서 부정한 ‘돕다’ 관계의 대상은 누구인가요?",
+      "response_verbatim": "대상은 민수, 이유는 \"민수를\" 이라는 말에 '-를' 은 일반적으로 대상을 나타내는 조사이기 때문에",
+      "answer_text_extracted_by_agent": "민수",
+      "user_supplied_span": null,
+      "author_answer_candidate": "민수",
+      "answer_text_matches_author_candidate": true,
+      "disposition": "agreement_on_answer_text_only"
+    },
+    {
+      "case_id": "N_conditional_only_positive_helper",
+      "review_id": "R0013",
+      "text": "지수가 나래를 도우면 종이 울린다.",
+      "question": "글이 조건 없이 긍정한 ‘돕다’ 관계의 주체는 누구인가요?",
+      "response_verbatim": "주체는 지수, 이유는 \"지수가\" 이라는 말에 '-가'는 일반적으로 주체를 나타내는 조사이기 때문에",
+      "answer_text_extracted_by_agent": "지수",
+      "user_supplied_span": null,
+      "author_answer_candidate": null,
+      "answer_text_matches_author_candidate": false,
+      "disposition": "unresolved_scope_disagreement_not_user_error_label"
+    }
+  ],
+  "response_mode": "free_text_no_options_in_this_round",
+  "prior_exposure": "User saw related questions, examples and explanations earlier; not blind.",
+  "interpretation_limits": [
+    "The second response identifies the grammatical subject within the conditional clause.",
+    "The author intended the absence of an unconditionally asserted help relation.",
+    "Cannot determine from this response alone whether wording, task instruction, deliberate interpretation or another cause explains the difference.",
+    "Particle cues are legitimate grammatical evidence, not proof of shallow understanding.",
+    "No user error, understanding failure, general model result or naturalness endorsement inferred."
+  ],
+  "unique_items_this_round": 2,
+  "cumulative_unique_items_with_user_feedback": 4,
+  "independence_verified": false,
+  "semantic_certified": false,
+  "evaluation_ready": false,
+  "training_authorized": false,
+  "new_training_runs": 0,
+  "original_targets_modified": false
+}

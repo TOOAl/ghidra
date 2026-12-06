@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "계속 점검하면서 **복원 검사에서 기존 경고가 가려질 수 있는 빈틈을 발견해 수정했습니다.**\n\n### 발견한 문제\n파일이 정확히 복사되고 내용이 일치하더라도, **원래 저장 작업의 기한 초과·교체 후 취소 요청**을 확인하지 않아 복원 검사가 정상 통과할 수 있었습니다. 정책 기록과 작업 기록의 ID도 직접 대조하지 않았습니다.\n\n새로 만든 임시 검증 데이터로 재현했으며, 실제 사용자 파일에서 발생한 사고는 아닙니다.\n\n### 보완한 내용\n- 원래 작업의 **정책 상태·기한·취소·오류 기록**을 함께 확인합니다.\n- 정책 기록과 작업 기록의 **작업 ID가 연결되는지** 대조합니다.\n- 경고나 불일치가 있으면 **검토 필요 상태로 남기고**, 복사가 잘됐다는 이유로 경고를 없애지 않습니다.\n\n추가한 경계 사례 5개 중 **3개가 수정 전 실제로 검사 실패를 일으켰고**, 수정 후에는 복원 검사 15개를 포함해 **관련 총 120개 테스트가 통과**했습니다. 정상 임시 복원 실행도 다시 확인했습니다.\n\n핵심은 **“잘 복사됐다”와 “원래 작업이 요구를 충족했다”를 별도로 검증하는 것**입니다. 상세 재현·수정 기록은 `SAVE_RESTORE_WARNING_REGRESSION.md`에 남겼습니다.\n\n이번 결과도 같은 호스트의 임시 검증 범위입니다. 실제 외장하드·다른 OS·모델 성능이나 언어 오류 방지까지 검증된 것은 아닙니다. 이 답변은 한국어 초안 검사와 주요 주장별 근거 대조를 수행했으며, 실제 전송문 일치는 아직 미관측입니다.",
+  "claims": [
+    {
+      "claim_text": "3개가 수정 전 실제로 검사 실패",
+      "source_path": "research/SAVE_RESTORE_WARNING_REGRESSION.md",
+      "source_sha256": "424d6c43b8b2118341c7a800388f19ec1e91e21fa6ae352f7b9c2bb77785f1ff",
+      "source_quote": "총15개 복원 테스트 중 다음 3개가 FAILED",
+      "review": {
+        "status": "reviewed",
+        "support": "이번 턴 수정전 실행의 FAILED3 터미널 출력과 요약 대조.",
+        "conditions": "신뢰 임시 fixture의 회귀 검사.",
+        "limits": "실제 매체 고장 아님."
+      }
+    },
+    {
+      "claim_text": "관련 총 120개 테스트가 통과",
+      "source_path": "research/SAVE_RESTORE_REGRESSION_RESULTS.txt",
+      "source_sha256": "a42ba3e787029b2369837f5b7647999c1ef62aa1f7215fcd50715d5b5a7b1234",
+      "source_quote": "Ran 15 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "9개 테스트 파일의 Ran 합120 및 각각OK 확인.",
+        "conditions": "신뢰 임시 fixture의 회귀 검사.",
+        "limits": "전체 프로젝트/모델 평가 아님."
+      }
+    },
+    {
+      "claim_text": "정상 임시 복원 실행도 다시 확인",
+      "source_path": "research/M11_SAVE_RESTORE_RECHECK.json",
+      "source_sha256": "8e5abab93133a239ba0d6749fd8a59a16f57ba52dc2d700e50501ac9f9dacdf6",
+      "source_quote": "\"fixture_checks_passed\"",
+      "review": {
+        "status": "reviewed",
+        "support": "저장 정책 점검 issues=[]와 source_unchanged=true 확인.",
+        "conditions": "신뢰 임시 fixture의 회귀 검사.",
+        "limits": "같은 호스트 한정."
+      }
+    },
+    {
+      "claim_text": "작업 ID가 연결되는지",
+      "source_path": "tools/save_restore_probe.py",
+      "source_sha256": "ac1dee8c6ffa1c66cb2f8ef016aee89f5df2c2886312d4b9da68413d1eee2e6e",
+      "source_quote": "issues.append('operation_id_mismatch_or_unknown')",
+      "review": {
+        "status": "reviewed",
+        "support": "정책operation_id와 inspection operation_id 비교 조건/회귀 테스트 확인.",
+        "conditions": "신뢰 임시 fixture의 회귀 검사.",
+        "limits": "위조 방지 인증 아님."
+      }
+    }
+  ]
+}

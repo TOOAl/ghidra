@@ -1,0 +1,2862 @@
+{
+  "status": "complete",
+  "config": {
+    "status": "ready_for_explicit_exploratory_decision_not_executed",
+    "phase": "smaller_nonresumable_phase0_not_the_prior_six_run_proposal",
+    "dataset": "state/language_understanding/single_help_trial01/cases.json",
+    "seed": 7,
+    "conditions": [
+      "full",
+      "frozen_encoder"
+    ],
+    "updates_per_condition": 40,
+    "batch_size": 4,
+    "learning_rate": 0.003,
+    "total_wall_seconds": 300,
+    "maximum_optimizer_updates": 80,
+    "maximum_training_text_exposures": 320,
+    "evaluation": "train_and_observed_development_before_and_after_each_condition",
+    "checkpoint_policy": "no_resume_or_saved_weights; interrupted_runs_are_incomplete_and_restart_only_by_new_explicit_decision",
+    "decision": "diagnostic_only_no_operational_adoption_or_general_understanding_claim",
+    "positive_signal_proposal": "both runs complete; full train joint improves by at least 0.25 and full development joint improves by at least 0.125 over its own baseline",
+    "control_interpretation": "report paired changes and final difference; do not require or hide full-vs-frozen superiority",
+    "small_sample_warning": "one seed and 24 development texts; no statistical generalization claim",
+    "semantic_review": "author_template_checks_only; specific_prior_user_feedback_not_blanket_approval",
+    "training_authorized_in_this_preparation": false,
+    "execution_requires": "explicit --execute-exploratory flag after user decision"
+  },
+  "conditions": [
+    {
+      "condition": "full",
+      "initial_parameter_sha256": "9bbe54947f647dcf8e3d93b417e6d0009ade9805f087962e45c6c512cd1865c9",
+      "updates_completed": 40,
+      "training_text_exposures": 160,
+      "loss_trace": [
+        5.900459136454202,
+        5.652892783585241,
+        5.838554677559136,
+        5.255974121947431,
+        5.544733798105631,
+        5.500736031690137,
+        5.089911863480594,
+        4.83336022249461,
+        4.309126226679149,
+        4.1168749069289525,
+        3.4978099798411173,
+        3.2983549311865814,
+        3.0713453898716097,
+        2.7730590507999877,
+        2.9742864587544275,
+        2.8030932355192566,
+        2.464679382827753,
+        2.2366950033162176,
+        2.1289748593416995,
+        2.0905779746475504,
+        2.1564708158876282,
+        2.1358408537436686,
+        1.9522853606235087,
+        1.8640374839599305,
+        1.809344917412236,
+        1.7684457022396423,
+        1.8436253437555385,
+        1.712671387278943,
+        1.6297929665161157,
+        1.676013990159522,
+        1.4757716485412085,
+        1.59739309143504,
+        1.3038302807157713,
+        1.3226049884902784,
+        1.2582243739114598,
+        1.4956092940510963,
+        1.504101821024154,
+        1.164162764292633,
+        1.1644522987434198,
+        1.0695540150915601
+      ],
+      "status": "complete",
+      "before": {
+        "train": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 0,
+              "recipient": 0,
+              "state": 7,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 24,
+              "helper": 0,
+              "recipient": 0,
+              "state": 7,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 3,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T0_0_affirmed_0",
+              "helper": [
+                1,
+                5
+              ],
+              "recipient": [
+                1,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_0_denied_0",
+              "helper": [
+                1,
+                5
+              ],
+              "recipient": [
+                1,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_1_affirmed_0",
+              "helper": [
+                0,
+                5
+              ],
+              "recipient": [
+                0,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_denied_0",
+              "helper": [
+                0,
+                5
+              ],
+              "recipient": [
+                0,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_0_affirmed_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_denied_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_1_affirmed_0",
+              "helper": [
+                8,
+                9
+              ],
+              "recipient": [
+                8,
+                9
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_denied_0",
+              "helper": [
+                0,
+                7
+              ],
+              "recipient": [
+                0,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_affirmed_0",
+              "helper": [
+                1,
+                3
+              ],
+              "recipient": [
+                1,
+                3
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T2_0_denied_0",
+              "helper": [
+                11,
+                12
+              ],
+              "recipient": [
+                11,
+                12
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T2_1_affirmed_0",
+              "helper": [
+                8,
+                9
+              ],
+              "recipient": [
+                8,
+                9
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_denied_0",
+              "helper": [
+                11,
+                12
+              ],
+              "recipient": [
+                11,
+                12
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_0_affirmed_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_0_denied_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_1_affirmed_0",
+              "helper": [
+                0,
+                1
+              ],
+              "recipient": [
+                0,
+                1
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_denied_0",
+              "helper": [
+                0,
+                7
+              ],
+              "recipient": [
+                0,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            }
+          ]
+        },
+        "development": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 3,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 1,
+              "recipient": 0,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 12,
+              "helper": 2,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:1": {
+              "total": 12,
+              "helper": 1,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 2,
+              "recipient": 0,
+              "state": 6,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 2,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T4_0_affirmed_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_affirmed_1",
+              "helper": [
+                6,
+                11
+              ],
+              "recipient": [
+                6,
+                11
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_denied_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_denied_1",
+              "helper": [
+                5,
+                6
+              ],
+              "recipient": [
+                5,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_affirmed_0",
+              "helper": [
+                5,
+                7
+              ],
+              "recipient": [
+                5,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_affirmed_1",
+              "helper": [
+                1,
+                11
+              ],
+              "recipient": [
+                1,
+                11
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_denied_0",
+              "helper": [
+                5,
+                7
+              ],
+              "recipient": [
+                5,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_denied_1",
+              "helper": [
+                3,
+                6
+              ],
+              "recipient": [
+                3,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_affirmed_1",
+              "helper": [
+                4,
+                11
+              ],
+              "recipient": [
+                4,
+                11
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_1",
+              "helper": [
+                9,
+                11
+              ],
+              "recipient": [
+                9,
+                11
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_denied_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_denied_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            }
+          ]
+        }
+      },
+      "after": {
+        "train": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 17,
+              "recipient": 9,
+              "state": 16,
+              "joint": 1,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 6,
+              "recipient": 3,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 24,
+              "helper": 17,
+              "recipient": 9,
+              "state": 16,
+              "joint": 1,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 4,
+              "recipient": 4,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 7,
+              "recipient": 2,
+              "state": 8,
+              "joint": 1,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T0_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_denied_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_affirmed_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_denied_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T2_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T2_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_0_affirmed_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_0_denied_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_0_conditional_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_denied_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            }
+          ]
+        },
+        "development": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 20,
+              "recipient": 0,
+              "state": 16,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 4,
+              "recipient": 0,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 12,
+              "helper": 12,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:1": {
+              "total": 12,
+              "helper": 8,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 8,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 8,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T4_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            }
+          ]
+        }
+      },
+      "final_parameter_sha256": "7f4d1a1b894b3aa965331cff14b6cf93aff67e60164eaac1fcefd087fe8bd5d4"
+    },
+    {
+      "condition": "frozen_encoder",
+      "initial_parameter_sha256": "9bbe54947f647dcf8e3d93b417e6d0009ade9805f087962e45c6c512cd1865c9",
+      "updates_completed": 40,
+      "training_text_exposures": 160,
+      "loss_trace": [
+        5.900459136454202,
+        5.715701235485314,
+        5.909984586360088,
+        5.510473453714046,
+        5.814992366616367,
+        5.9608844176924975,
+        5.705973931946188,
+        5.708351134904949,
+        5.345540547042363,
+        5.442330289158618,
+        5.015365335707896,
+        5.167241828811063,
+        5.297941490670217,
+        5.132995882124613,
+        5.120851645369222,
+        5.026265580702281,
+        5.035474869510606,
+        4.967132156711299,
+        4.6175063643484515,
+        4.7848391769088625,
+        4.533869903575559,
+        4.549846021620022,
+        4.458073054986372,
+        4.644673188123349,
+        4.358825121094419,
+        4.2812584411247325,
+        4.0110362572876905,
+        4.1307607870972785,
+        4.028572125384194,
+        3.869859420982896,
+        3.949373070880121,
+        3.713361114724912,
+        3.644976776175089,
+        3.7302440174029794,
+        3.710771066037772,
+        3.306324375722239,
+        3.3753967763286434,
+        3.2732071431028302,
+        3.3003298637879452,
+        3.239099004118517
+      ],
+      "status": "complete",
+      "before": {
+        "train": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 0,
+              "recipient": 0,
+              "state": 7,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 24,
+              "helper": 0,
+              "recipient": 0,
+              "state": 7,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 3,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T0_0_affirmed_0",
+              "helper": [
+                1,
+                5
+              ],
+              "recipient": [
+                1,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_0_denied_0",
+              "helper": [
+                1,
+                5
+              ],
+              "recipient": [
+                1,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_1_affirmed_0",
+              "helper": [
+                0,
+                5
+              ],
+              "recipient": [
+                0,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_denied_0",
+              "helper": [
+                0,
+                5
+              ],
+              "recipient": [
+                0,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_0_affirmed_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_denied_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_1_affirmed_0",
+              "helper": [
+                8,
+                9
+              ],
+              "recipient": [
+                8,
+                9
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_denied_0",
+              "helper": [
+                0,
+                7
+              ],
+              "recipient": [
+                0,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_affirmed_0",
+              "helper": [
+                1,
+                3
+              ],
+              "recipient": [
+                1,
+                3
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T2_0_denied_0",
+              "helper": [
+                11,
+                12
+              ],
+              "recipient": [
+                11,
+                12
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T2_1_affirmed_0",
+              "helper": [
+                8,
+                9
+              ],
+              "recipient": [
+                8,
+                9
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_denied_0",
+              "helper": [
+                11,
+                12
+              ],
+              "recipient": [
+                11,
+                12
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_0_affirmed_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_0_denied_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_1_affirmed_0",
+              "helper": [
+                0,
+                1
+              ],
+              "recipient": [
+                0,
+                1
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_denied_0",
+              "helper": [
+                0,
+                7
+              ],
+              "recipient": [
+                0,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            }
+          ]
+        },
+        "development": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 3,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 1,
+              "recipient": 0,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 12,
+              "helper": 2,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:1": {
+              "total": 12,
+              "helper": 1,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 2,
+              "recipient": 0,
+              "state": 6,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 2,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T4_0_affirmed_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_affirmed_1",
+              "helper": [
+                6,
+                11
+              ],
+              "recipient": [
+                6,
+                11
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_denied_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_denied_1",
+              "helper": [
+                5,
+                6
+              ],
+              "recipient": [
+                5,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_0_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_affirmed_0",
+              "helper": [
+                5,
+                7
+              ],
+              "recipient": [
+                5,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_affirmed_1",
+              "helper": [
+                1,
+                11
+              ],
+              "recipient": [
+                1,
+                11
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_denied_0",
+              "helper": [
+                5,
+                7
+              ],
+              "recipient": [
+                5,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_denied_1",
+              "helper": [
+                3,
+                6
+              ],
+              "recipient": [
+                3,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T4_1_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_affirmed_1",
+              "helper": [
+                4,
+                11
+              ],
+              "recipient": [
+                4,
+                11
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_1",
+              "helper": [
+                9,
+                11
+              ],
+              "recipient": [
+                9,
+                11
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_denied_0",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_denied_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_conditional_0",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_conditional_1",
+              "helper": [
+                11,
+                13
+              ],
+              "recipient": [
+                11,
+                13
+              ],
+              "state": "denied"
+            }
+          ]
+        }
+      },
+      "after": {
+        "train": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 17,
+              "recipient": 4,
+              "state": 11,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 6,
+              "recipient": 1,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 24,
+              "helper": 17,
+              "recipient": 4,
+              "state": 11,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 5,
+              "recipient": 2,
+              "state": 3,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 6,
+              "recipient": 1,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T0_0_affirmed_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_0_denied_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T0_0_conditional_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T0_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_denied_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T1_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T1_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_affirmed_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_denied_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_0_conditional_0",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T2_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_0_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_0_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T3_0_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_affirmed_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_denied_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T3_1_conditional_0",
+              "helper": [
+                0,
+                2
+              ],
+              "recipient": [
+                0,
+                2
+              ],
+              "state": "conditional"
+            }
+          ]
+        },
+        "development": {
+          "counts": {
+            "all": {
+              "total": 24,
+              "helper": 6,
+              "recipient": 0,
+              "state": 8,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:affirmed": {
+              "total": 8,
+              "helper": 0,
+              "recipient": 0,
+              "state": 0,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:0": {
+              "total": 12,
+              "helper": 0,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            },
+            "surface:1": {
+              "total": 12,
+              "helper": 6,
+              "recipient": 0,
+              "state": 4,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:denied": {
+              "total": 8,
+              "helper": 3,
+              "recipient": 0,
+              "state": 2,
+              "joint": 0,
+              "false_null": 0
+            },
+            "state:conditional": {
+              "total": 8,
+              "helper": 3,
+              "recipient": 0,
+              "state": 6,
+              "joint": 0,
+              "false_null": 0
+            }
+          },
+          "predictions": [
+            {
+              "case_id": "T4_0_affirmed_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_denied_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_conditional_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_0_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_affirmed_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_denied_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_conditional_0",
+              "helper": [
+                1,
+                2
+              ],
+              "recipient": [
+                1,
+                2
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T4_1_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_affirmed_0",
+              "helper": [
+                0,
+                1
+              ],
+              "recipient": [
+                0,
+                1
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_affirmed_1",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_denied_0",
+              "helper": [
+                4,
+                13
+              ],
+              "recipient": [
+                4,
+                13
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_denied_1",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_0_conditional_0",
+              "helper": [
+                0,
+                1
+              ],
+              "recipient": [
+                0,
+                1
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_0_conditional_1",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_affirmed_1",
+              "helper": [
+                4,
+                7
+              ],
+              "recipient": [
+                4,
+                7
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_denied_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_denied_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            },
+            {
+              "case_id": "T5_1_conditional_0",
+              "helper": [
+                4,
+                5
+              ],
+              "recipient": [
+                4,
+                5
+              ],
+              "state": "conditional"
+            },
+            {
+              "case_id": "T5_1_conditional_1",
+              "helper": [
+                4,
+                6
+              ],
+              "recipient": [
+                4,
+                6
+              ],
+              "state": "denied"
+            }
+          ]
+        }
+      },
+      "final_parameter_sha256": "9866c65208dfb8595b3e8e965bea35f60289bba379c2665a39abe0e652582799"
+    }
+  ],
+  "execution_opt_in": true,
+  "semantic_certified": false,
+  "world_truth_verified": false,
+  "source_sha256": {
+    "evaluation/single_help_trial01.json": "bd2d73dd68da563cb35e6968b92ea3f889be5c8538052b32f299a03fcad725a1",
+    "state/language_understanding/single_help_trial01/cases.json": "85549e8a52a42ab329137b8a1028396a8874aa23448165d2250061c7adc773dd",
+    "tools/run_single_help_trial.py": "6a105a7472d5592ad78c970bf11dd41647afe0891e98f39cfd0a50e0f89555f3",
+    "brain_engine/single_help_model.py": "18fe97b29312a14cd8f1b9c9b63a135dcc7a5c7a5b114def9f5d45253b62d784",
+    "brain_engine/h1a_span.py": "87239c487c06d1b43b4668b1ce3f0ae6a70c5a15bef20ff5a7cc51a7268e753d",
+    "brain_engine/gradient_updates.py": "746573c8a6a3e7bc5a63ef8a41b0b01fd5b44123ee6db09b672143905a5b9860"
+  },
+  "elapsed_seconds": 15.339760548002232,
+  "diagnostic_summary": {
+    "full_train_joint_gain": 0.041666666666666664,
+    "full_development_joint_gain": 0.0,
+    "final_full_minus_frozen_development_joint": 0.0,
+    "positive_signal_proposal_met": false,
+    "meaning": "exploratory descriptive signal only, not independent understanding or adoption"
+  },
+  "comparison_eligible": true
+}

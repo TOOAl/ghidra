@@ -1,0 +1,381 @@
+{
+  "status": "hypothesis_diagnostic_not_causal_explanation_or_learning_result",
+  "saved_prediction_audit": [
+    {
+      "condition": "full",
+      "stage": "before",
+      "split": "train",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "full",
+      "stage": "before",
+      "split": "development",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "full",
+      "stage": "after",
+      "split": "train",
+      "total": 24,
+      "identical_role_spans": 22,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "full",
+      "stage": "after",
+      "split": "development",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "frozen_encoder",
+      "stage": "before",
+      "split": "train",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "frozen_encoder",
+      "stage": "before",
+      "split": "development",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "frozen_encoder",
+      "stage": "after",
+      "split": "train",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    },
+    {
+      "condition": "frozen_encoder",
+      "stage": "after",
+      "split": "development",
+      "total": 24,
+      "identical_role_spans": 24,
+      "scope": "saved argmax only; no probability or trained-weight inspection"
+    }
+  ],
+  "fresh_initialization_probe": [
+    {
+      "case_id": "T0_0_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.3116373586037622e-07,
+      "actual_nonnull_span_distribution_tv": 1.1657810616069048e-07,
+      "linearized_nonnull_span_distribution_tv": 7.45931094670027e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.008458370568281026,
+      "recipient_query_helper_minus_recipient_logp": -0.008458094271226457,
+      "role_head_gradient_cosine": 0.059763776796602386,
+      "encoder_gradient_cosine": 0.0568409845841107
+    },
+    {
+      "case_id": "T0_0_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.7435570339461096e-07,
+      "actual_nonnull_span_distribution_tv": 1.6500207985874205e-07,
+      "linearized_nonnull_span_distribution_tv": 4.640385298237959e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.012655081808925495,
+      "recipient_query_helper_minus_recipient_logp": -0.012654786141725438,
+      "role_head_gradient_cosine": -0.010679350392847767,
+      "encoder_gradient_cosine": 0.06723449109685631
+    },
+    {
+      "case_id": "T0_0_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.4565482516328346e-07,
+      "actual_nonnull_span_distribution_tv": 1.400089659118163e-07,
+      "linearized_nonnull_span_distribution_tv": 7.41594285980085e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.006587683173923331,
+      "recipient_query_helper_minus_recipient_logp": -0.0065874014171125594,
+      "role_head_gradient_cosine": 0.1521625794532897,
+      "encoder_gradient_cosine": 0.10602817901158164
+    },
+    {
+      "case_id": "T0_1_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.2535202107213927e-07,
+      "actual_nonnull_span_distribution_tv": 1.1028910558777416e-07,
+      "linearized_nonnull_span_distribution_tv": 1.5612511283791264e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.056545962048208054,
+      "recipient_query_helper_minus_recipient_logp": 0.05654634099094835,
+      "role_head_gradient_cosine": 0.09048633602301705,
+      "encoder_gradient_cosine": 0.12520454807905232
+    },
+    {
+      "case_id": "T0_1_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.7503753481102474e-07,
+      "actual_nonnull_span_distribution_tv": 1.6619624451348972e-07,
+      "linearized_nonnull_span_distribution_tv": 1.6479873021779667e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.05236930786219851,
+      "recipient_query_helper_minus_recipient_logp": 0.0523697021674403,
+      "role_head_gradient_cosine": -0.0015013426705908638,
+      "encoder_gradient_cosine": 0.13257630175556587
+    },
+    {
+      "case_id": "T0_1_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.4414493126240283e-07,
+      "actual_nonnull_span_distribution_tv": 1.3848940842069515e-07,
+      "linearized_nonnull_span_distribution_tv": 2.6020852139652106e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.05841405704701241,
+      "recipient_query_helper_minus_recipient_logp": 0.058414439678992736,
+      "role_head_gradient_cosine": 0.1677685762997736,
+      "encoder_gradient_cosine": 0.1790200741478874
+    },
+    {
+      "case_id": "T1_0_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.225681641632559e-07,
+      "actual_nonnull_span_distribution_tv": 1.0685149675563471e-07,
+      "linearized_nonnull_span_distribution_tv": 1.214306433183765e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.0200440777441786,
+      "recipient_query_helper_minus_recipient_logp": -0.020043984520897062,
+      "role_head_gradient_cosine": 0.0737362962264704,
+      "encoder_gradient_cosine": 0.04242496979501379
+    },
+    {
+      "case_id": "T1_0_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.636359279596697e-07,
+      "actual_nonnull_span_distribution_tv": 1.538793588896567e-07,
+      "linearized_nonnull_span_distribution_tv": 2.1250362580715887e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.024240218396547775,
+      "recipient_query_helper_minus_recipient_logp": -0.02424011258049763,
+      "role_head_gradient_cosine": -0.018706149444920262,
+      "encoder_gradient_cosine": 0.048846347876387856
+    },
+    {
+      "case_id": "T1_0_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.3738437823571786e-07,
+      "actual_nonnull_span_distribution_tv": 1.3141410724329047e-07,
+      "linearized_nonnull_span_distribution_tv": 2.6020852139652106e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.018158843986260997,
+      "recipient_query_helper_minus_recipient_logp": -0.018158746323025277,
+      "role_head_gradient_cosine": 0.1269616042492072,
+      "encoder_gradient_cosine": 0.08762511073427075
+    },
+    {
+      "case_id": "T1_1_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.2379836082394152e-07,
+      "actual_nonnull_span_distribution_tv": 1.0791306989579169e-07,
+      "linearized_nonnull_span_distribution_tv": 8.239936510889834e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.05569489890451074,
+      "recipient_query_helper_minus_recipient_logp": 0.05569525763597394,
+      "role_head_gradient_cosine": 0.07200454076476263,
+      "encoder_gradient_cosine": 0.049777100022225726
+    },
+    {
+      "case_id": "T1_1_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.6499543788748086e-07,
+      "actual_nonnull_span_distribution_tv": 1.5550760787234885e-07,
+      "linearized_nonnull_span_distribution_tv": 1.951563910473908e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.051503685489496576,
+      "recipient_query_helper_minus_recipient_logp": 0.05150405944566039,
+      "role_head_gradient_cosine": -0.011563023975214253,
+      "encoder_gradient_cosine": 0.06981852948190358
+    },
+    {
+      "case_id": "T1_1_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.390592219399807e-07,
+      "actual_nonnull_span_distribution_tv": 1.3288181175113295e-07,
+      "linearized_nonnull_span_distribution_tv": 6.158268339717665e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.05757399641327954,
+      "recipient_query_helper_minus_recipient_logp": 0.057574355983243564,
+      "role_head_gradient_cosine": 0.14785909382983753,
+      "encoder_gradient_cosine": 0.11356286191921494
+    },
+    {
+      "case_id": "T2_0_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.2673553618711142e-07,
+      "actual_nonnull_span_distribution_tv": 1.1240997814607884e-07,
+      "linearized_nonnull_span_distribution_tv": 3.5561831257524545e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.011905926611428086,
+      "recipient_query_helper_minus_recipient_logp": -0.011905506603671512,
+      "role_head_gradient_cosine": -0.05944180465793817,
+      "encoder_gradient_cosine": -0.08522575515786221
+    },
+    {
+      "case_id": "T2_0_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.7418004848255425e-07,
+      "actual_nonnull_span_distribution_tv": 1.6595070771860052e-07,
+      "linearized_nonnull_span_distribution_tv": 2.47198095326695e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.016090610043288045,
+      "recipient_query_helper_minus_recipient_logp": -0.016090178908457098,
+      "role_head_gradient_cosine": -0.06114721968139301,
+      "encoder_gradient_cosine": -0.04878360136909659
+    },
+    {
+      "case_id": "T2_0_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.4033144770005113e-07,
+      "actual_nonnull_span_distribution_tv": 1.3452300107966858e-07,
+      "linearized_nonnull_span_distribution_tv": 2.3418766925686896e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.010028688607966352,
+      "recipient_query_helper_minus_recipient_logp": -0.010028269626663366,
+      "role_head_gradient_cosine": 0.03362203361053625,
+      "encoder_gradient_cosine": -0.05021690442365107
+    },
+    {
+      "case_id": "T2_1_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.341811841481383e-07,
+      "actual_nonnull_span_distribution_tv": 1.2103814438658295e-07,
+      "linearized_nonnull_span_distribution_tv": 5.724587470723463e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.04804592906473548,
+      "recipient_query_helper_minus_recipient_logp": 0.04804630982210867,
+      "role_head_gradient_cosine": -0.08468932017358011,
+      "encoder_gradient_cosine": -0.0752404146171059
+    },
+    {
+      "case_id": "T2_1_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.7824472194798505e-07,
+      "actual_nonnull_span_distribution_tv": 1.6913458482413837e-07,
+      "linearized_nonnull_span_distribution_tv": 2.6020852139652106e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.043849224251819585,
+      "recipient_query_helper_minus_recipient_logp": 0.04384961150143152,
+      "role_head_gradient_cosine": -0.08652367731030092,
+      "encoder_gradient_cosine": -0.041954931134754465
+    },
+    {
+      "case_id": "T2_1_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.442774778992635e-07,
+      "actual_nonnull_span_distribution_tv": 1.3831117528844902e-07,
+      "linearized_nonnull_span_distribution_tv": 2.2551405187698492e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.04991912492662376,
+      "recipient_query_helper_minus_recipient_logp": 0.049919511758129254,
+      "role_head_gradient_cosine": 0.012739007801169629,
+      "encoder_gradient_cosine": -0.04035173140009213
+    },
+    {
+      "case_id": "T3_0_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.2650888073489214e-07,
+      "actual_nonnull_span_distribution_tv": 1.1142042703141813e-07,
+      "linearized_nonnull_span_distribution_tv": 1.474514954580286e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.04702452008910196,
+      "recipient_query_helper_minus_recipient_logp": -0.04702467404779931,
+      "role_head_gradient_cosine": 0.024604742214863938,
+      "encoder_gradient_cosine": -0.00429917997487361
+    },
+    {
+      "case_id": "T3_0_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.7547790689487544e-07,
+      "actual_nonnull_span_distribution_tv": 1.6688755647168915e-07,
+      "linearized_nonnull_span_distribution_tv": 2.905661822261152e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.051195233108542126,
+      "recipient_query_helper_minus_recipient_logp": -0.05119537917551131,
+      "role_head_gradient_cosine": -0.05926413284102915,
+      "encoder_gradient_cosine": 0.008553799166620746
+    },
+    {
+      "case_id": "T3_0_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.4239747602980482e-07,
+      "actual_nonnull_span_distribution_tv": 1.366357840664259e-07,
+      "linearized_nonnull_span_distribution_tv": 2.992397996059992e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": -0.04515009335786235,
+      "recipient_query_helper_minus_recipient_logp": -0.045150249885256066,
+      "role_head_gradient_cosine": 0.07976598068275098,
+      "encoder_gradient_cosine": 0.026097721482787238
+    },
+    {
+      "case_id": "T3_1_affirmed_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.2670461139920736e-07,
+      "actual_nonnull_span_distribution_tv": 1.1316845226726213e-07,
+      "linearized_nonnull_span_distribution_tv": 2.5153490401663703e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.08062211852960743,
+      "recipient_query_helper_minus_recipient_logp": 0.08062271436482593,
+      "role_head_gradient_cosine": -0.054516974174360744,
+      "encoder_gradient_cosine": -0.012780031011303105
+    },
+    {
+      "case_id": "T3_1_denied_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.748196901611536e-07,
+      "actual_nonnull_span_distribution_tv": 1.658378406830044e-07,
+      "linearized_nonnull_span_distribution_tv": 3.642919299551295e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.07642137025726647,
+      "recipient_query_helper_minus_recipient_logp": 0.07642198641553755,
+      "role_head_gradient_cosine": -0.11733427307219421,
+      "encoder_gradient_cosine": 0.009632241735976948
+    },
+    {
+      "case_id": "T3_1_conditional_0",
+      "question_vector_l2": 0.0007448643000980363,
+      "actual_full_distribution_tv": 1.4297561062859288e-07,
+      "actual_nonnull_span_distribution_tv": 1.3746946142968036e-07,
+      "linearized_nonnull_span_distribution_tv": 2.3852447794681098e-17,
+      "actual_argmax_equal": true,
+      "helper_query_helper_minus_recipient_logp": 0.08250602676695884,
+      "recipient_query_helper_minus_recipient_logp": 0.08250662586539281,
+      "role_head_gradient_cosine": 0.016048090978940183,
+      "encoder_gradient_cosine": 0.027296361373970745
+    }
+  ],
+  "summary": {
+    "initial_argmax_equal_train": 24,
+    "train_texts": 24,
+    "actual_nonnull_tv_median": 1.3705262274805313e-07,
+    "linearized_nonnull_tv_max": 8.239936510889834e-17
+  },
+  "parameters_unchanged": true,
+  "optimizer_updates": 0,
+  "new_training_runs": 0,
+  "limitations": [
+    "Trained weights were not retained; probe only measures fresh initialization.",
+    "Linearized head removes tanh only in a diagnostic computation; it is not the actual trained model.",
+    "Negative gradient cosine is local first-order opposition, not proof of harmful learning dynamics.",
+    "No claim of semantic independence, general understanding or single-cause explanation."
+  ],
+  "source_sha256": {
+    "tools/analyze_single_help_role_collapse.py": "e4e82e5487bde4c15f6f6b9647f96f8911377882d92edaa27c873c9ce4b1668d",
+    "state/language_understanding/single_help_trial_run01/result.json": "e9e557649b26ee97b3037a7fa79d5ceb783f4d221778715620dcaf6eed9f4e0b",
+    "state/language_understanding/single_help_trial01/cases.json": "85549e8a52a42ab329137b8a1028396a8874aa23448165d2250061c7adc773dd",
+    "brain_engine/single_help_model.py": "18fe97b29312a14cd8f1b9c9b63a135dcc7a5c7a5b114def9f5d45253b62d784",
+    "brain_engine/h1a_span.py": "87239c487c06d1b43b4668b1ce3f0ae6a70c5a15bef20ff5a7cc51a7268e753d"
+  }
+}

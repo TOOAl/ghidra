@@ -1,0 +1,12 @@
+{
+ "status":"post_failure_development_protocol_before_execution",
+ "parents":"multi_evidence01 final models and Adam states; optimizer moments and RNG resumed, not reset",
+ "arms":{"control":{"focus_duplicates":false,"replay":false},"duplicate_focus":{"focus_duplicates":true,"replay":false},"legacy_replay":{"focus_duplicates":false,"replay":true},"focus_and_replay":{"focus_duplicates":true,"replay":true}},
+ "seeds":[7,11,19],
+ "training":{"additional_steps":1000,"batch":64,"per_class":16,"optimizer":"parent Adam state including original rate0.01","focus":"for labels0/1, split new-data samples equally between duplicate and nonduplicate instead of uniform within class","replay":"for each label0/1/2, replace8 of16 new targets with8 old3-state training targets; label3 remains16 new; total24 old40 new per batch"},
+ "data":"unchanged previous multi train1344 and old3-state train840; no new generated training records or evaluator labels",
+ "controls":"same parent checkpoint, optimizer and RNG per seed; same64000 total target draws; marginal class counts identical; source and condition exposure deliberately differ",
+ "evaluation":"fixed parent and final multi audit448/legacy audit280; no tuning or best-stage selection",
+ "metrics":["multi accuracy","duplicate accuracy","duplicate false-conflict rate","conflict accuracy","legacy accuracy and change","unknown wrongly supported","known wrongly unknown","class/source sampled counts"],
+ "limits":["Repeated inspected authored development tests, not independent generalization","Duplicate focus uses author condition metadata in sampler, not model input","Replay/focus test one fixed ratio and budget; no universal recommendation","No architecture/guard changes, no CSAT material or deployed core replacement"]
+}

@@ -1,0 +1,156 @@
+{
+  "schema": "language_event_trigger_dev_v1",
+  "origin": "authored_development_not_independent",
+  "cases": [
+    {
+      "id": "speech_then_help",
+      "family": "new_structure",
+      "utterance": "내가 말했다. 선배가 동생을 도왔다.",
+      "gold": {
+        "help_indices": [
+          4
+        ],
+        "speech_indices": [
+          1
+        ],
+        "tokens": [
+          "내가",
+          "말했다.",
+          "선배가",
+          "동생을",
+          "도왔다."
+        ]
+      }
+    },
+    {
+      "id": "help_then_speech",
+      "family": "new_structure",
+      "utterance": "선배가 동생을 도왔다. 내가 말했다.",
+      "gold": {
+        "help_indices": [
+          2
+        ],
+        "speech_indices": [
+          4
+        ],
+        "tokens": [
+          "선배가",
+          "동생을",
+          "도왔다.",
+          "내가",
+          "말했다."
+        ]
+      }
+    },
+    {
+      "id": "time_shift",
+      "family": "new_structure",
+      "utterance": "어제 네가 말했다. 동생이 선배를 도왔다.",
+      "gold": {
+        "help_indices": [
+          5
+        ],
+        "speech_indices": [
+          2
+        ],
+        "tokens": [
+          "어제",
+          "네가",
+          "말했다.",
+          "동생이",
+          "선배를",
+          "도왔다."
+        ]
+      }
+    },
+    {
+      "id": "reported_help",
+      "family": "new_structure",
+      "utterance": "그는 선배가 동생을 도왔다고 말했다.",
+      "gold": {
+        "help_indices": [
+          3
+        ],
+        "speech_indices": [
+          4
+        ],
+        "tokens": [
+          "그는",
+          "선배가",
+          "동생을",
+          "도왔다고",
+          "말했다."
+        ]
+      }
+    },
+    {
+      "id": "negative_help",
+      "family": "new_structure",
+      "utterance": "선배가 동생을 돕지 않았다.",
+      "gold": {
+        "help_indices": [
+          2
+        ],
+        "speech_indices": [],
+        "tokens": [
+          "선배가",
+          "동생을",
+          "돕지",
+          "않았다."
+        ]
+      }
+    },
+    {
+      "id": "direct_help",
+      "family": "new_structure",
+      "utterance": "민지가 동생을 도왔다.",
+      "gold": {
+        "help_indices": [
+          2
+        ],
+        "speech_indices": [],
+        "tokens": [
+          "민지가",
+          "동생을",
+          "도왔다."
+        ]
+      }
+    },
+    {
+      "id": "new_help_verb",
+      "family": "new_verb",
+      "utterance": "민지가 동생을 도와주었다.",
+      "gold": {
+        "help_indices": [
+          2
+        ],
+        "speech_indices": [],
+        "tokens": [
+          "민지가",
+          "동생을",
+          "도와주었다."
+        ]
+      }
+    },
+    {
+      "id": "quotation",
+      "family": "new_structure",
+      "utterance": "그는 말했다. 네가 동생을 도왔다.",
+      "gold": {
+        "help_indices": [
+          4
+        ],
+        "speech_indices": [
+          1
+        ],
+        "tokens": [
+          "그는",
+          "말했다.",
+          "네가",
+          "동생을",
+          "도왔다."
+        ]
+      }
+    }
+  ]
+}

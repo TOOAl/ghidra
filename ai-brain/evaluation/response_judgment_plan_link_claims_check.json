@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "draft_sha256": "22c8a5ea4062cfbf94b17ad7d997eea638df4ae9a98bf6c391bc8ab511203e86",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/JUDGMENT_PLAN_LINK_TEST_RESULTS.txt",
+      "source_sha256": "91f42837b9b1456bdf6520f4c437f6297993e766a5564ed6ce939b3a091ce584"
+    },
+    {
+      "index": 1,
+      "source_path": "brain_engine/cognitive_cycle.py",
+      "source_sha256": "10d7282fb050618fdc77194b23dae9339a3ee23b393087b115e15bd85eec6116"
+    },
+    {
+      "index": 2,
+      "source_path": "evaluation/M04_JUDGMENT_PLAN_LINK_TRACE.json",
+      "source_sha256": "9d3afffd3aed0a0ef30a725dcdd5423144a294732f60f69fd5173fa66c785efd"
+    },
+    {
+      "index": 3,
+      "source_path": "research/JUDGMENT_PLAN_LINK_REVIEW.md",
+      "source_sha256": "aa5baec2cfefe257fdba6e74d64694f4b4ce1788099036e7bf1832a2527d4196"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

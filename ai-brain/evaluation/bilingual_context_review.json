@@ -1,0 +1,470 @@
+{
+  "schema": 2,
+  "purpose": "Bilingual review pilot, not held-out or training data. No model inference or weight updates.",
+  "relation_direction": "A_to_B",
+  "cases": [
+    {
+      "id": "B01",
+      "contrast_group": "time",
+      "variant": "same_time",
+      "texts": {
+        "ko": {
+          "a": "센서 S의 측정 기록 R에는 방 A의 온도 값이 정확히 20°C라고 적혀 있다.",
+          "b": "기록 R의 같은 단일 온도 값은 정확히 25°C이다."
+        },
+        "en": {
+          "a": "Measurement record R from sensor S states that the temperature of room A is exactly 20°C.",
+          "b": "The same single temperature value in record R is exactly 25°C."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "a8175d609b97673987a34d6a0083d90e51d95626f6b7bdf9c41309fde3deee0b",
+      "candidate": {
+        "relation": "contradiction",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "동일한 단일 값에 다른 수치를 부여한다. / Different numbers are assigned to the same single value."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B02",
+      "contrast_group": "time",
+      "variant": "changed_time",
+      "texts": {
+        "ko": {
+          "a": "센서 S의 오전 9시 기록 R1에는 방 A의 온도가 정확히 20°C라고 적혀 있다.",
+          "b": "같은 날 오전 10시 기록 R2에는 그 방의 온도가 정확히 25°C라고 적혀 있다."
+        },
+        "en": {
+          "a": "Record R1 from sensor S at 9 a.m. states that the temperature of room A is exactly 20°C.",
+          "b": "Record R2 at 10 a.m. on the same day states that the temperature of that room is exactly 25°C."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "a4cccca59cd3d7adc7d405a403a329fb6e0f4f185e5b91d95226946499e236fc",
+      "candidate": {
+        "relation": "neutral",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "time"
+        ],
+        "missing_slots": [],
+        "rationale": "시간 변화는 허용되지만 앞 기록이 뒤 기록의 값을 함의하지 않는다. / Change is possible; the earlier record does not entail the later value."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B03",
+      "contrast_group": "condition",
+      "variant": "missing_environment",
+      "texts": {
+        "ko": {
+          "a": "이 프로그램은 실행된다.",
+          "b": "이 프로그램은 실행되지 않는다."
+        },
+        "en": {
+          "a": "This program runs.",
+          "b": "This program does not run."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "e26272b86f03b06b345bb96f2b5ed567a68243b8dc0a57b20869b0c06d4d64f7",
+      "candidate": {
+        "relation": "undetermined",
+        "sufficiency": "needs_context",
+        "context_difference": [
+          "unknown"
+        ],
+        "missing_slots": [
+          "program_identity",
+          "environment",
+          "time"
+        ],
+        "rationale": "프로그램·환경·시점의 동일성을 보충하지 않는다. / Do not invent shared program identity, environment, or time."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B04",
+      "contrast_group": "condition",
+      "variant": "fixed_environment",
+      "texts": {
+        "ko": {
+          "a": "시험 T에서 프로그램 P 버전 1은 환경 E에서 종료 코드 0으로 끝났다.",
+          "b": "같은 시험 T에서 P 버전 1의 단일 종료 코드는 0이 아니었다."
+        },
+        "en": {
+          "a": "In trial T, version 1 of program P finished in environment E with exit code 0.",
+          "b": "In the same trial T, the single exit code of version 1 of P was not 0."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "3bf86fe4906d6a7bc80b1c082bb5eb974f407a1b131e521991a33105484a5d3e",
+      "candidate": {
+        "relation": "contradiction",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "하나의 시험에서 종료 코드 0과 0이 아님은 충돌한다. / Zero and nonzero conflict for one exit code in one trial."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B05",
+      "contrast_group": "metaphor",
+      "variant": "explicit_figurative",
+      "texts": {
+        "ko": {
+          "a": "수진은 생각이 나지 않는다는 비유로 “머리가 하얘졌다”라고 말했다.",
+          "b": "수진의 머리카락 색은 검다."
+        },
+        "en": {
+          "a": "Sujin said “My mind went blank” as a metaphor for being unable to think.",
+          "b": "Sujin has black hair."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "ab7aa806ab29003823ba50ccf414281974bfad5f33eda1011ae9a754b6bbb69c",
+      "candidate": {
+        "relation": "neutral",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "명시된 비유는 머리카락 색을 함의하거나 부정하지 않는다. / The explicit metaphor neither entails nor denies a hair color."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B06",
+      "contrast_group": "metaphor",
+      "variant": "literal_color",
+      "texts": {
+        "ko": {
+          "a": "사진 F에서 수진의 모든 머리카락은 흰색이다.",
+          "b": "같은 사진 F에서 수진의 머리카락 중 적어도 한 가닥은 흰색이 아니다."
+        },
+        "en": {
+          "a": "In photo F, all of Sujin’s hair strands are white.",
+          "b": "In the same photo F, at least one of Sujin’s hair strands is not white."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "71dba1ed87f0432943ed556af82b8a591d55c45737a6324f0c7543bea1717e70",
+      "candidate": {
+        "relation": "contradiction",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "이는 비유가 아니라 동일 사진의 전칭 진술과 반례다. / This is a universal claim and counterexample in the same photo, not a metaphor."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B07",
+      "contrast_group": "reference",
+      "variant": "unknown_person",
+      "texts": {
+        "ko": {
+          "a": "그는 오늘 출근했다.",
+          "b": "그는 오늘 출근하지 않았다."
+        },
+        "en": {
+          "a": "He went to work today.",
+          "b": "He did not go to work today."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "1854de28c20cbc577362fca2d2102b26b2c70ffd3a5ed45508897b9fffb802d4",
+      "candidate": {
+        "relation": "undetermined",
+        "sufficiency": "needs_context",
+        "context_difference": [
+          "unknown"
+        ],
+        "missing_slots": [
+          "person_identity",
+          "utterance_date"
+        ],
+        "rationale": "두 문장의 화자·지시 대상·발화일을 공유한다고 가정하지 않는다. / Shared speakers, referents, and utterance dates are not assumed."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B08",
+      "contrast_group": "reference",
+      "variant": "fixed_person",
+      "texts": {
+        "ko": {
+          "a": "직원 M은 2025년 3월 2일에 출근했다.",
+          "b": "같은 직원 M은 2025년 3월 2일에 출근하지 않았다."
+        },
+        "en": {
+          "a": "Employee M went to work on March 2, 2025.",
+          "b": "The same employee M did not go to work on March 2, 2025."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "a15f24a342e6d5ebaeeb4e7a1c6ffe3e03d342f36c81988114643550e972bfde",
+      "candidate": {
+        "relation": "contradiction",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "동일 인물·날짜·출근 정의로 고정한다. / Person, date, and the definition of going to work are fixed."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B09",
+      "contrast_group": "exception",
+      "variant": "without_approval",
+      "texts": {
+        "ko": {
+          "a": "규칙 R을 준수하는 모든 전송은 유효한 사전 승인을 받는다.",
+          "b": "규칙 R을 준수하는 전송 X가 유효한 사전 승인을 받지 않았다."
+        },
+        "en": {
+          "a": "Every transfer that complies with rule R has valid prior approval.",
+          "b": "Transfer X complies with rule R but has no valid prior approval."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "db1c767e9a02444fc5ee07ca6f1de3728f9c02dd6187bbf0f7857d62596fe15c",
+      "candidate": {
+        "relation": "contradiction",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "규칙 준수 전송에 대한 전칭 조건과 반례가 충돌한다. / The universal condition conflicts with its counterexample."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B10",
+      "contrast_group": "exception",
+      "variant": "with_approval",
+      "texts": {
+        "ko": {
+          "a": "규칙 R을 준수하는 모든 전송은 유효한 사전 승인을 받는다.",
+          "b": "전송 X는 유효한 사전 승인을 받았다."
+        },
+        "en": {
+          "a": "Every transfer that complies with rule R has valid prior approval.",
+          "b": "Transfer X has valid prior approval."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "9b979cff4438cc9bc31121bb2e23aaf4b3c18c3cf2845c123c2f36a4280f1d4d",
+      "candidate": {
+        "relation": "neutral",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "승인은 필요조건이지 충분조건으로 명시되지 않았다. A만으로 X의 승인 여부도 알 수 없다. / Approval is necessary, not stated to be sufficient; A alone does not establish X’s approval."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B11",
+      "contrast_group": "quantifier",
+      "variant": "all_to_one",
+      "texts": {
+        "ko": {
+          "a": "상자 B에는 공이 적어도 하나 있고 그 안의 모든 공은 빨갛다.",
+          "b": "상자 B 안의 공 중 적어도 하나는 빨갛다."
+        },
+        "en": {
+          "a": "Box B contains at least one ball, and every ball in B is red.",
+          "b": "At least one ball in box B is red."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "0b8e57fbecbf43ea6d71f1a9cf2d4c1b8435c3b296043ad84a30aba3d7991312",
+      "candidate": {
+        "relation": "entailment",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "존재를 명시하여 공집합 문제를 피한다. / Existence is stated explicitly to avoid the empty-set issue."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    },
+    {
+      "id": "B12",
+      "contrast_group": "quantifier",
+      "variant": "one_to_all",
+      "texts": {
+        "ko": {
+          "a": "상자 B 안의 공 중 적어도 하나는 빨갛다.",
+          "b": "상자 B 안의 모든 공은 빨갛다."
+        },
+        "en": {
+          "a": "At least one ball in box B is red.",
+          "b": "Every ball in box B is red."
+        }
+      },
+      "assumptions": {
+        "ko": "명시한 동일성만 공유한다. A에서 B로의 추론을 평가한다. 충분한 경우 명시된 문맥 안의 모든 상황에서 A가 참이면 B가 참인지, 거짓인지, 양쪽 가능인지 판정한다. 외부 사실 검증이 아니다.",
+        "en": "Only explicitly shared identities are assumed. Evaluate inference from A to B. When information is sufficient, determine whether B is true, false, or either is possible across situations in the stated context where A is true. This is not external fact verification."
+      },
+      "content_digest": "149d3c0bc79f8207ed62582cbe4994173a60143afda75b13d7e0299fe7283a9f",
+      "candidate": {
+        "relation": "neutral",
+        "sufficiency": "sufficient",
+        "context_difference": [
+          "none"
+        ],
+        "missing_slots": [],
+        "rationale": "일부의 성질을 전체로 확대할 수 없다. / A property of some members cannot be generalized to all members."
+      },
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "content_digest": null,
+        "approved": null,
+        "translation_equivalence": null
+      },
+      "label_origin": "assistant_draft",
+      "training_allowed": false
+    }
+  ]
+}

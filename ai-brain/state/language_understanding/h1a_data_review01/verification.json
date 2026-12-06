@@ -1,0 +1,13 @@
+{
+  "status": "data_structure_review_not_semantic_validation",
+  "tests_passed": 25,
+  "new_training_runs": 0,
+  "student_model_predictions_collected": 0,
+  "shortcuts": "handwritten positional baselines only",
+  "source_sha256": {
+    "tools/prepare_h1a_data_review.py": "31c42601fbcfd26450690a862f4403dcbb7d7e80641c67665f9f839573a0cbf3",
+    "tools/test_h1a_data_review.py": "35830b662a32960159920ae6701394c3c0919b2019eb0e86549a30cd5685b49e",
+    "evaluation/h1a_pilot_draft.json": "0c3dbd33c03da7765a7b78513cc28964ebfb2daf693dcdfe8f86baf6e968cc57"
+  },
+  "test_log_sha256": "36ee695ae5bbb09127999f4a82210e9eae81c16837620433046586050190e640"
+}

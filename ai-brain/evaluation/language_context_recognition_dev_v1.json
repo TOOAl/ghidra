@@ -1,0 +1,175 @@
+{
+  "schema": "language_context_recognition_dev_v1",
+  "provenance": "author_designed_exposed_development_not_independent",
+  "purpose": "Detect whether changing situation variables changes referents while the same utterance is held fixed; not a trained benchmark or certification",
+  "cases": [
+    {
+      "id": "speaker_minseo",
+      "pair_id": "speaker_swap",
+      "situation": {
+        "speaker": "민서",
+        "listener": "지훈",
+        "event": "방과 후 도움을 주장하는 발화를 기록했다. 실제 도움 발생 여부는 미확인",
+        "utterance_attribution": "direct"
+      },
+      "utterance": "내가 친구를 도왔다.",
+      "gold": {
+        "helper_mention": "내가",
+        "helper_referent": "민서",
+        "recipient_mention": "친구를",
+        "recipient_referent": null,
+        "state": "affirmed"
+      },
+      "missing_evidence": [
+        "recipient_referent",
+        "actual_help_occurred"
+      ],
+      "situation_claims": [
+        {
+          "variable": "speaker",
+          "value": "민서",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "지훈",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ]
+    },
+    {
+      "id": "speaker_jihun",
+      "pair_id": "speaker_swap",
+      "situation": {
+        "speaker": "지훈",
+        "listener": "민서",
+        "event": "방과 후 도움을 주장하는 발화를 기록했다. 실제 도움 발생 여부는 미확인",
+        "utterance_attribution": "direct"
+      },
+      "utterance": "내가 친구를 도왔다.",
+      "gold": {
+        "helper_mention": "내가",
+        "helper_referent": "지훈",
+        "recipient_mention": "친구를",
+        "recipient_referent": null,
+        "state": "affirmed"
+      },
+      "missing_evidence": [
+        "recipient_referent",
+        "actual_help_occurred"
+      ],
+      "situation_claims": [
+        {
+          "variable": "speaker",
+          "value": "지훈",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "민서",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ]
+    },
+    {
+      "id": "condition_applies",
+      "pair_id": "condition_scope",
+      "situation": {
+        "speaker": "민서",
+        "listener": "지훈",
+        "condition_met": true,
+        "event": "도움이 일어났는지를 묻는다",
+        "utterance_attribution": "direct"
+      },
+      "utterance": "비가 그치면 내가 친구를 돕겠다.",
+      "gold": {
+        "helper_mention": "내가",
+        "helper_referent": "민서",
+        "recipient_mention": "친구를",
+        "recipient_referent": null,
+        "state": "conditional"
+      },
+      "missing_evidence": [
+        "recipient_referent",
+        "actual_help_occurred"
+      ],
+      "situation_claims": [
+        {
+          "variable": "speaker",
+          "value": "민서",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "지훈",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "condition_met",
+          "value": true,
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ]
+    },
+    {
+      "id": "condition_not_met",
+      "pair_id": "condition_scope",
+      "situation": {
+        "speaker": "민서",
+        "listener": "지훈",
+        "condition_met": false,
+        "event": "도움이 일어났는지를 묻는다",
+        "utterance_attribution": "direct"
+      },
+      "utterance": "비가 그치면 내가 친구를 돕겠다.",
+      "gold": {
+        "helper_mention": "내가",
+        "helper_referent": "민서",
+        "recipient_mention": "친구를",
+        "recipient_referent": null,
+        "state": "conditional"
+      },
+      "missing_evidence": [
+        "recipient_referent",
+        "actual_help_occurred"
+      ],
+      "situation_claims": [
+        {
+          "variable": "speaker",
+          "value": "민서",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "지훈",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "condition_met",
+          "value": false,
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ]
+    }
+  ]
+}

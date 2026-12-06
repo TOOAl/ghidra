@@ -1,0 +1,10 @@
+{
+  "status":"development_protocol_written_before_execution",
+  "task":"next_character_prediction_not_exam_solving",
+  "data":"tools/run_text_weight_pilot.py author-written generic distinction sentences only; no exam originals, answer numbers or supplied explanation text",
+  "model":{"type":"random_initialized_character_embedding_mlp","context":24,"embedding":8,"hidden":48,"seed":7},
+  "training":{"batch":64,"learning_rate":0.08,"first_steps":200,"resume_steps":200,"initialization":"seeded_normal","optimizer":"plain_sgd","loss":"cross_entropy"},
+  "evaluation":{"checkpoints":[0,200,400],"metrics":["mean_next_character_cross_entropy","next_character_accuracy","unknown_character_fraction"],"split":"author-written training sentences versus separately authored audit sentences, no claim of independent benchmark","selection":"fixed steps, no best-checkpoint selection or evaluation-driven tuning","baseline":"uniform_character_distribution"},
+  "claims_excluded":["CSAT competence","reasoning generalization","fluent generation","full brain integration","pretrained model obtained","third-party rights clearance"],
+  "rollback":"initial and two trained checkpoints preserved separately; no deployed runtime replacement"
+}

@@ -1,0 +1,53 @@
+=== test_runtime_discovery_contract.py ===
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.011s
+
+OK
+=== test_host_observation.py ===
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.090s
+
+OK
+=== test_evidence_monitor.py ===
+.......................
+----------------------------------------------------------------------
+Ran 23 tests in 0.262s
+
+OK
+=== test_runtime_audit.py ===
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.696s
+
+OK
+=== test_local_model_pilot.py ===
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.041s
+
+OK
+Receipt: state/local_model_runs/20261113T162956Z-a04298ac11
+BLOCKED: No model/runtime manifest selected
+Receipt: state/local_model_runs/20261113T162956Z-44af335043
+Preflight passed. No server started; no model request made.
+Receipt: state/local_model_runs/20261113T162956Z-78d535a6f4
+=== test_portability.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.014s
+
+OK
+=== test_response_contract.py ===
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+=== test_claim_evidence.py ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.009s
+
+OK

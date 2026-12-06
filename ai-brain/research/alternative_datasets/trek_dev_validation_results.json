@@ -1,0 +1,12 @@
+{
+  "total_records": 6239,
+  "elapsed_seconds": 145.0127465724945,
+  "max_memory_mb": 135.11,
+  "avg_memory_delta_mb": 0.011266228562269835,
+  "verified_count": 0,
+  "abstained_count": 4392,
+  "hallucinated_count": 0,
+  "documents_tracked": 280,
+  "entity_tracks": 49,
+  "event_chains": 0
+}

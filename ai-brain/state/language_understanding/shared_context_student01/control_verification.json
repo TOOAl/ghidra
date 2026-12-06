@@ -1,0 +1,23 @@
+{
+  "cases_equal_previous_enriched_manifest": true,
+  "checks": [
+    {
+      "seed": 7,
+      "initial_exact": true,
+      "sample_stream_exact": true,
+      "exposures_exact": true
+    },
+    {
+      "seed": 11,
+      "initial_exact": true,
+      "sample_stream_exact": true,
+      "exposures_exact": true
+    },
+    {
+      "seed": 19,
+      "initial_exact": true,
+      "sample_stream_exact": true,
+      "exposures_exact": true
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "original_queries": [
+    {
+      "row": 16,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 17,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 18,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 19,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 20,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 21,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 38,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 39,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 40,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 41,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 42,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 43,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 60,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 61,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 62,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 63,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 64,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 65,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 82,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 83,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 84,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 85,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 86,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 87,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 104,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 105,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 106,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 107,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 108,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 109,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 126,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 127,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 128,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 129,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 130,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 131,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 148,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 149,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 150,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 151,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 152,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 153,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 170,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 171,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 172,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 173,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 174,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 175,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    }
+  ],
+  "length_enriched_queries": [
+    {
+      "row": 16,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 17,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 18,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 19,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 20,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 21,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 38,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 39,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 40,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 41,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 42,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 43,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 60,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 61,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 62,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 63,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 64,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 65,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 82,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 83,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 84,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 85,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 86,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 87,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 104,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 105,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 106,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 107,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 108,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 109,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 126,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 127,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 128,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 129,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 130,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 131,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 148,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 149,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 150,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 151,
+      "family_kind": "familiar",
+      "template": "repeat_pair",
+      "same_family_length_match": true,
+      "same_grammar_target_overlap": true,
+      "query_overlap": false
+    },
+    {
+      "row": 152,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 153,
+      "family_kind": "familiar",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 170,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 171,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 172,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 173,
+      "family_kind": "excluded",
+      "template": "repeat_pair",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 174,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    },
+    {
+      "row": 175,
+      "family_kind": "excluded",
+      "template": "repeat_repeat",
+      "same_family_length_match": false,
+      "same_grammar_target_overlap": false,
+      "query_overlap": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+$ test_single_help_output.py -v
+test_bad_schema_and_inconsistent_evidence_rejected (__main__.SingleHelpOutputTests.test_bad_schema_and_inconsistent_evidence_rejected) ... ok
+test_component_scores_expose_polarity_error_hidden_by_roles (__main__.SingleHelpOutputTests.test_component_scores_expose_polarity_error_hidden_by_roles) ... ok
+test_conditional_retains_roles_without_emitting_occurrence (__main__.SingleHelpOutputTests.test_conditional_retains_roles_without_emitting_occurrence) ... ok
+test_denied_relation_retains_roles_and_bridges_as_negative (__main__.SingleHelpOutputTests.test_denied_relation_retains_roles_and_bridges_as_negative) ... ok
+test_missing_targets_not_rewarded_and_outputs_copied (__main__.SingleHelpOutputTests.test_missing_targets_not_rewarded_and_outputs_copied) ... ok
+test_partial_roles_and_unresolved_are_not_false (__main__.SingleHelpOutputTests.test_partial_roles_and_unresolved_are_not_false) ... ok
+test_swapped_roles_and_repeated_name_positions_not_string_only (__main__.SingleHelpOutputTests.test_swapped_roles_and_repeated_name_positions_not_string_only) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ test_relation_interpretation_contract.py -v
+test_bad_quote_boolean_offset_and_outside_argument_rejected (__main__.RelationContractTests.test_bad_quote_boolean_offset_and_outside_argument_rejected) ... ok
+test_conditional_and_consequent_do_not_support_antecedent (__main__.RelationContractTests.test_conditional_and_consequent_do_not_support_antecedent) ... ok
+test_metadata_unknown_scope_and_duplicate_ids_rejected (__main__.RelationContractTests.test_metadata_unknown_scope_and_duplicate_ids_rejected) ... ok
+test_missed_negation_passes_structure_but_reverses_judgment (__main__.RelationContractTests.test_missed_negation_passes_structure_but_reverses_judgment) ... ok
+test_negative_roles_remain_present_but_occurrence_refuted (__main__.RelationContractTests.test_negative_roles_remain_present_but_occurrence_refuted) ... ok
+test_provenance_modes_never_certify_and_outputs_are_copies (__main__.RelationContractTests.test_provenance_modes_never_certify_and_outputs_are_copies) ... ok
+test_swapped_roles_pass_structure_but_break_answer (__main__.RelationContractTests.test_swapped_roles_pass_structure_but_break_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ test_evidence_relation_probe.py -v
+test_chain_cycle_and_other_subject_do_not_leak (__main__.EvidenceRelationTests.test_chain_cycle_and_other_subject_do_not_leak) ... ok
+test_condition_roles_do_not_establish_occurrence (__main__.EvidenceRelationTests.test_condition_roles_do_not_establish_occurrence) ... ok
+test_consequent_cannot_establish_antecedent (__main__.EvidenceRelationTests.test_consequent_cannot_establish_antecedent) ... ok
+test_invalid_input_does_not_mutate_state (__main__.EvidenceRelationTests.test_invalid_input_does_not_mutate_state) ... ok
+test_multiple_supports_survive_one_retraction (__main__.EvidenceRelationTests.test_multiple_supports_survive_one_retraction) ... ok
+test_negative_is_not_unknown_or_contraposition (__main__.EvidenceRelationTests.test_negative_is_not_unknown_or_contraposition) ... ok
+test_new_support_conflict_and_retraction_recompute (__main__.EvidenceRelationTests.test_new_support_conflict_and_retraction_recompute) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ test_h1_io_contract.py -v
+test_context_ids_and_source_scope (__main__.H1ContractTests.test_context_ids_and_source_scope) ... ok
+test_duplicates_and_exhaustiveness_claim_rejected (__main__.H1ContractTests.test_duplicates_and_exhaustiveness_claim_rejected) ... ok
+test_empty_candidates_explicit_abstention_not_success (__main__.H1ContractTests.test_empty_candidates_explicit_abstention_not_success) ... ok
+test_forbidden_top_level_metadata_rejected (__main__.H1ContractTests.test_forbidden_top_level_metadata_rejected) ... ok
+test_oracle_explicit_separate_and_no_shared_mutation (__main__.H1ContractTests.test_oracle_explicit_separate_and_no_shared_mutation) ... ok
+test_raw_view_invariant_under_supervision_changes (__main__.H1ContractTests.test_raw_view_invariant_under_supervision_changes) ... ok
+test_span_validation_and_accounting (__main__.H1ContractTests.test_span_validation_and_accounting) ... ok
+test_text_embedded_leakage_is_not_certified_away (__main__.H1ContractTests.test_text_embedded_leakage_is_not_certified_away) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

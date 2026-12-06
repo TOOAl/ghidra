@@ -1,0 +1,12 @@
+test_chain_cycle_and_other_subject_do_not_leak (__main__.EvidenceRelationTests.test_chain_cycle_and_other_subject_do_not_leak) ... ok
+test_condition_roles_do_not_establish_occurrence (__main__.EvidenceRelationTests.test_condition_roles_do_not_establish_occurrence) ... ok
+test_consequent_cannot_establish_antecedent (__main__.EvidenceRelationTests.test_consequent_cannot_establish_antecedent) ... ok
+test_invalid_input_does_not_mutate_state (__main__.EvidenceRelationTests.test_invalid_input_does_not_mutate_state) ... ok
+test_multiple_supports_survive_one_retraction (__main__.EvidenceRelationTests.test_multiple_supports_survive_one_retraction) ... ok
+test_negative_is_not_unknown_or_contraposition (__main__.EvidenceRelationTests.test_negative_is_not_unknown_or_contraposition) ... ok
+test_new_support_conflict_and_retraction_recompute (__main__.EvidenceRelationTests.test_new_support_conflict_and_retraction_recompute) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

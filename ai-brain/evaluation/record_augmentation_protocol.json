@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_training",
+ "seeds":[7,11,19],
+ "arms":["control","event_swap","one_role","combined"],
+ "parent":"record_set01 final model and Adam, all arms identical parent per seed; not selected record_conflict endpoints",
+ "steps":1000,
+ "batch":64,
+ "seed_offset":3700,
+ "sampling":"same original example indices and transform coin schedule per seed for all arms. classes0/1/2 each8 new +8 old; conflict16 new. Event arm replaces each new row with its event-bijection version with probability0.5. One-role arm replaces each new conflict row with one-role-only change version with probability0.5. Combined applies both independently. Old rows unchanged.",
+ "labels":"typed oracle checks each authored transformed training label; no semantic parsing/reference output in model inputs",
+ "endpoints":"fixed final only; no tuning against audit or deployment",
+ "evaluation":"original audit448, legacy280, prior development probes504, additional composed event-swapped one-role conflict56; all development, not independent",
+ "limits":["transformation ratios and budget single choice","new exposure replaces original exposure under fixed budget","author-generated synthetic evidence only; no CSAT training","minmax architectural invariance remains manually designed"]
+}

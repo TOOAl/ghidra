@@ -1,0 +1,386 @@
+{
+  "scope": "synthetic typed interval assertions, not actual M04 schedule",
+  "trace": {
+    "claim": {
+      "person": "hypothetical-person",
+      "date": "2030-01-04",
+      "start": 720,
+      "end": 1440,
+      "meaning": "available_at_every_time_in_half_open_interval"
+    },
+    "history": [
+      {
+        "revision": 0,
+        "reason": "initial",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {},
+        "verdict": "unsupported_not_established_false",
+        "support_evidence": [],
+        "uncovered_intervals": [
+          [
+            720,
+            1440
+          ]
+        ],
+        "evidence_conflicts": [],
+        "conflict_evidence": [],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "available interval means available throughout that interval",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 1,
+        "reason": "evidence_added:early",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "early": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "source": "hypothetical: available throughout 12:00-15:00",
+            "kind": "available",
+            "active": true
+          }
+        },
+        "verdict": "unsupported_not_established_false",
+        "support_evidence": [
+          "early"
+        ],
+        "uncovered_intervals": [
+          [
+            900,
+            1440
+          ]
+        ],
+        "evidence_conflicts": [],
+        "conflict_evidence": [],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "available interval means available throughout that interval",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 2,
+        "reason": "evidence_added:late",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "early": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "source": "hypothetical: available throughout 12:00-15:00",
+            "kind": "available",
+            "active": true
+          },
+          "late": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 900,
+            "end": 1440,
+            "source": "hypothetical: available throughout 15:00-24:00",
+            "kind": "available",
+            "active": true
+          }
+        },
+        "verdict": "supported_under_recorded_assumptions",
+        "support_evidence": [
+          "early",
+          "late"
+        ],
+        "uncovered_intervals": [],
+        "evidence_conflicts": [],
+        "conflict_evidence": [],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "available interval means available throughout that interval",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 3,
+        "reason": "evidence_added:counter",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "early": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "source": "hypothetical: available throughout 12:00-15:00",
+            "kind": "available",
+            "active": true
+          },
+          "late": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 900,
+            "end": 1440,
+            "source": "hypothetical: available throughout 15:00-24:00",
+            "kind": "available",
+            "active": true
+          },
+          "counter": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical: unavailable throughout 14:00-15:00",
+            "kind": "unavailable",
+            "active": true
+          }
+        },
+        "verdict": "inconsistent_evidence_under_recorded_assumptions",
+        "support_evidence": [
+          "early",
+          "late"
+        ],
+        "uncovered_intervals": [],
+        "evidence_conflicts": [
+          {
+            "available": "early",
+            "unavailable": "counter",
+            "overlap": [
+              840,
+              900
+            ]
+          }
+        ],
+        "conflict_evidence": [
+          "counter"
+        ],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "available interval means available throughout that interval",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 4,
+        "reason": "evidence_withdrawn:counter:hypothetical correction",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "early": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "source": "hypothetical: available throughout 12:00-15:00",
+            "kind": "available",
+            "active": true
+          },
+          "late": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 900,
+            "end": 1440,
+            "source": "hypothetical: available throughout 15:00-24:00",
+            "kind": "available",
+            "active": true
+          },
+          "counter": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical: unavailable throughout 14:00-15:00",
+            "kind": "unavailable",
+            "active": false
+          }
+        },
+        "verdict": "supported_under_recorded_assumptions",
+        "support_evidence": [
+          "early",
+          "late"
+        ],
+        "uncovered_intervals": [],
+        "evidence_conflicts": [],
+        "conflict_evidence": [],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "available interval means available throughout that interval",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 5,
+        "reason": "evidence_withdrawn:late:hypothetical supporting source withdrawn",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "early": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 900,
+            "source": "hypothetical: available throughout 12:00-15:00",
+            "kind": "available",
+            "active": true
+          },
+          "late": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 900,
+            "end": 1440,
+            "source": "hypothetical: available throughout 15:00-24:00",
+            "kind": "available",
+            "active": false
+          },
+          "counter": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical: unavailable throughout 14:00-15:00",
+            "kind": "unavailable",
+            "active": false
+          }
+        },
+        "verdict": "unsupported_not_established_false",
+        "support_evidence": [
+          "early"
+        ],
+        "uncovered_intervals": [
+          [
+            900,
+            1440
+          ]
+        ],
+        "evidence_conflicts": [],
+        "conflict_evidence": [],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "available interval means available throughout that interval",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      }
+    ],
+    "current": {
+      "revision": 5,
+      "reason": "evidence_withdrawn:late:hypothetical supporting source withdrawn",
+      "claim": {
+        "person": "hypothetical-person",
+        "date": "2030-01-04",
+        "start": 720,
+        "end": 1440,
+        "meaning": "available_at_every_time_in_half_open_interval"
+      },
+      "evidence_snapshot": {
+        "early": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 900,
+          "source": "hypothetical: available throughout 12:00-15:00",
+          "kind": "available",
+          "active": true
+        },
+        "late": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 900,
+          "end": 1440,
+          "source": "hypothetical: available throughout 15:00-24:00",
+          "kind": "available",
+          "active": false
+        },
+        "counter": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 840,
+          "end": 900,
+          "source": "hypothetical: unavailable throughout 14:00-15:00",
+          "kind": "unavailable",
+          "active": false
+        }
+      },
+      "verdict": "unsupported_not_established_false",
+      "support_evidence": [
+        "early"
+      ],
+      "uncovered_intervals": [
+        [
+          900,
+          1440
+        ]
+      ],
+      "evidence_conflicts": [],
+      "conflict_evidence": [],
+      "unresolved_scope": [],
+      "irrelevant_to_claim": [],
+      "assumptions": [
+        "busy interval means unavailable",
+        "available interval means available throughout that interval",
+        "caller resolved person/date and same local clock",
+        "source correctness is not independently verified"
+      ],
+      "world_truth_verified": false
+    }
+  },
+  "natural_language_interpretation": false,
+  "learning_update_applied": false,
+  "ability_improvement_proven": false
+}

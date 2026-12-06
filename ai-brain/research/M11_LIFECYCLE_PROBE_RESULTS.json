@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "scope": "temporary_fixtures_only",
+  "temporary_files_removed": true,
+  "cases": [
+    {
+      "schema": 1,
+      "operation_id": "fd7120f951e44948a5e8bfd89085c995",
+      "scope": "trusted_create_only_fixture",
+      "expected_sha256": "8e309de84441174a67d9b3468a2225d6dad655965499d7c1e6b89e6df5cdcdbd",
+      "expected_bytes": 44,
+      "state": "completed",
+      "events": [
+        {
+          "sequence": 0,
+          "event": "started",
+          "elapsed_seconds": 5.110000000740911e-05
+        },
+        {
+          "sequence": 1,
+          "event": "write_started",
+          "elapsed_seconds": 0.00013461300000017218
+        },
+        {
+          "sequence": 2,
+          "event": "write_closed",
+          "elapsed_seconds": 0.0001689400000088881
+        },
+        {
+          "sequence": 3,
+          "event": "readback_finished",
+          "elapsed_seconds": 0.0002373789999978726
+        },
+        {
+          "sequence": 4,
+          "event": "completed",
+          "elapsed_seconds": 0.00023852200001783785
+        }
+      ],
+      "write_error": null,
+      "verification": {
+        "schema": 1,
+        "criterion": "exact_bytes_at_readback",
+        "outcome": "matched",
+        "observation": "exact_match",
+        "expected_bytes": 44,
+        "write_execution": "not_assessed",
+        "timeliness": "not_assessed",
+        "durability": "not_assessed",
+        "error_reporting": "not_assessed",
+        "model_evaluation": false,
+        "observed_prefix_bytes": 44
+      },
+      "phase1_passed": true,
+      "durability": "not_assessed",
+      "timeliness": "not_assessed",
+      "retry_policy": "no_retry",
+      "model_evaluation": false,
+      "before": {
+        "schema": 1,
+        "criterion": "exact_bytes_at_readback",
+        "outcome": "not_matched",
+        "observation": "target_missing_at_readback",
+        "expected_bytes": 44,
+        "write_execution": "not_assessed",
+        "timeliness": "not_assessed",
+        "durability": "not_assessed",
+        "error_reporting": "not_assessed",
+        "model_evaluation": false
+      }
+    },
+    {
+      "schema": 1,
+      "operation_id": "e4a200e153e447ea8af7a6a0f0ef0b24",
+      "scope": "trusted_create_only_fixture",
+      "expected_sha256": "8e309de84441174a67d9b3468a2225d6dad655965499d7c1e6b89e6df5cdcdbd",
+      "expected_bytes": 44,
+      "state": "blocked",
+      "events": [
+        {
+          "sequence": 0,
+          "event": "started",
+          "elapsed_seconds": 1.2910000009469513e-05
+        },
+        {
+          "sequence": 1,
+          "event": "blocked",
+          "elapsed_seconds": 5.407599999784907e-05
+        }
+      ],
+      "write_error": null,
+      "verification": null,
+      "phase1_passed": false,
+      "durability": "not_assessed",
+      "timeliness": "not_assessed",
+      "retry_policy": "no_retry",
+      "model_evaluation": false,
+      "before": {
+        "schema": 1,
+        "criterion": "exact_bytes_at_readback",
+        "outcome": "matched",
+        "observation": "exact_match",
+        "expected_bytes": 44,
+        "write_execution": "not_assessed",
+        "timeliness": "not_assessed",
+        "durability": "not_assessed",
+        "error_reporting": "not_assessed",
+        "model_evaluation": false,
+        "observed_prefix_bytes": 44
+      },
+      "blocker": "target_not_confirmed_absent"
+    }
+  ],
+  "model_evaluation": false
+}

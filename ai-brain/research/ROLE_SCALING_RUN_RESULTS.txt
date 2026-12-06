@@ -1,0 +1,9 @@
+7 8 fit 0.5 audit 0.5 audit_CE 0.69458 wrong_conf 0.5260565904837049
+7 32 fit 1.0 audit 0.6964 audit_CE 0.71863 wrong_conf 0.8436016647658013
+7 168 fit 0.5 audit 0.5 audit_CE 0.69692 wrong_conf 0.5422011480211167
+11 8 fit 0.5 audit 0.5 audit_CE 0.69327 wrong_conf 0.5072940593077729
+11 32 fit 0.5 audit 0.5 audit_CE 0.701 wrong_conf 0.5611471102996493
+11 168 fit 0.506 audit 0.4821 audit_CE 0.69354 wrong_conf 0.5115051416802078
+19 8 fit 1.0 audit 0.6786 audit_CE 1.0331 wrong_conf 0.9350448552862799
+19 32 fit 0.5 audit 0.5 audit_CE 0.69324 wrong_conf 0.5054440416489397
+19 168 fit 0.5 audit 0.5 audit_CE 0.69394 wrong_conf 0.5183707317418969

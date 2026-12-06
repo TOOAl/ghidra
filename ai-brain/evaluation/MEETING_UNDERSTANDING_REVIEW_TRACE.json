@@ -1,0 +1,1127 @@
+{
+  "status": "public_development_trace_pending_user",
+  "before": {
+    "version": 1,
+    "analysis": {
+      "status": "candidate_semantic_decomposition",
+      "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "experimental": true,
+      "interpretation_review": "assistant_draft_pending_user",
+      "anchors": [
+        {
+          "field": "participant",
+          "text": "가상인물 A",
+          "span": [
+            0,
+            6
+          ]
+        },
+        {
+          "field": "relative_date",
+          "text": "내일",
+          "span": [
+            8,
+            10
+          ]
+        },
+        {
+          "field": "period",
+          "text": "오후",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "field": "hour",
+          "text": "한",
+          "span": [
+            14,
+            15
+          ]
+        },
+        {
+          "field": "duration",
+          "text": "30",
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "field": "act",
+          "text": "회의할 수 있을까요?",
+          "span": [
+            23,
+            34
+          ]
+        }
+      ],
+      "asserted_conditions": {
+        "named_co_participant": "가상인물 A",
+        "relative_date": {
+          "offset_days": 1,
+          "surface": "내일"
+        },
+        "start_minute": 780,
+        "duration": {
+          "minutes": 30,
+          "precision": "specified_minutes"
+        },
+        "speech_act": {
+          "candidate": "meeting_feasibility_question",
+          "not_established": [
+            "booking_instruction",
+            "execution_permission"
+          ]
+        },
+        "date_under_supplied_reference": "2026-11-09"
+      },
+      "unresolved": [
+        "availability_owner_binding",
+        "other_participants_and_calendars"
+      ],
+      "planning_request": null,
+      "execution_authorized": false,
+      "limits": [
+        "closed_grammar_development_case",
+        "no_general_language_guarantee",
+        "no_calendar_or_identity_verification",
+        "not_a_plan_or_booking",
+        "reference_is_caller_asserted_not_authenticated"
+      ],
+      "reason": "explicit_roles_and_conditions",
+      "date_reference_record": {
+        "local_date": "2026-11-08",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-date-fixture"
+      }
+    },
+    "notes": {
+      "date_note": {
+        "text": "이 날짜를 이용한 후속 검토라는 작성자 메모",
+        "origin": "caller_written_not_verified",
+        "fact_dependencies": [
+          "date_under_supplied_reference"
+        ],
+        "note_dependencies": [],
+        "registered_at_version": 1,
+        "basis": {
+          "date_under_supplied_reference": {
+            "value": "2026-11-09",
+            "reference": {
+              "local_date": "2026-11-08",
+              "timezone": "Asia/Seoul",
+              "source": "synthetic-date-fixture"
+            }
+          }
+        },
+        "status": "recorded_not_verified",
+        "invalidated_at_version": null,
+        "execution_authorized": false
+      },
+      "time_note": {
+        "text": "이 시각을 이용한 별도 검토라는 작성자 메모",
+        "origin": "caller_written_not_verified",
+        "fact_dependencies": [
+          "start_minute"
+        ],
+        "note_dependencies": [],
+        "registered_at_version": 1,
+        "basis": {
+          "start_minute": 780
+        },
+        "status": "recorded_not_verified",
+        "invalidated_at_version": null,
+        "execution_authorized": false
+      },
+      "downstream_note": {
+        "text": "날짜 검토에 의존한다는 작성자 메모",
+        "origin": "caller_written_not_verified",
+        "fact_dependencies": [],
+        "note_dependencies": [
+          "date_note"
+        ],
+        "registered_at_version": 1,
+        "basis": {},
+        "status": "recorded_not_verified",
+        "invalidated_at_version": null,
+        "execution_authorized": false
+      }
+    },
+    "history": [],
+    "execution_authorized": false,
+    "limits": [
+      "in_memory_experimental_only",
+      "unregistered_dependencies_not_detected",
+      "unchanged_notes_are_not_verified_true",
+      "sticky_invalidation_no_automatic_reapproval",
+      "no_global_revocation_or_learning"
+    ]
+  },
+  "date_correction": {
+    "version": 2,
+    "changed_facts": [
+      "date_under_supplied_reference"
+    ],
+    "newly_invalidated_notes": [
+      "date_note",
+      "downstream_note"
+    ],
+    "before": {
+      "status": "candidate_semantic_decomposition",
+      "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "experimental": true,
+      "interpretation_review": "assistant_draft_pending_user",
+      "anchors": [
+        {
+          "field": "participant",
+          "text": "가상인물 A",
+          "span": [
+            0,
+            6
+          ]
+        },
+        {
+          "field": "relative_date",
+          "text": "내일",
+          "span": [
+            8,
+            10
+          ]
+        },
+        {
+          "field": "period",
+          "text": "오후",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "field": "hour",
+          "text": "한",
+          "span": [
+            14,
+            15
+          ]
+        },
+        {
+          "field": "duration",
+          "text": "30",
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "field": "act",
+          "text": "회의할 수 있을까요?",
+          "span": [
+            23,
+            34
+          ]
+        }
+      ],
+      "asserted_conditions": {
+        "named_co_participant": "가상인물 A",
+        "relative_date": {
+          "offset_days": 1,
+          "surface": "내일"
+        },
+        "start_minute": 780,
+        "duration": {
+          "minutes": 30,
+          "precision": "specified_minutes"
+        },
+        "speech_act": {
+          "candidate": "meeting_feasibility_question",
+          "not_established": [
+            "booking_instruction",
+            "execution_permission"
+          ]
+        },
+        "date_under_supplied_reference": "2026-11-09"
+      },
+      "unresolved": [
+        "availability_owner_binding",
+        "other_participants_and_calendars"
+      ],
+      "planning_request": null,
+      "execution_authorized": false,
+      "limits": [
+        "closed_grammar_development_case",
+        "no_general_language_guarantee",
+        "no_calendar_or_identity_verification",
+        "not_a_plan_or_booking",
+        "reference_is_caller_asserted_not_authenticated"
+      ],
+      "reason": "explicit_roles_and_conditions",
+      "date_reference_record": {
+        "local_date": "2026-11-08",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-date-fixture"
+      }
+    },
+    "after": {
+      "status": "candidate_semantic_decomposition",
+      "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "experimental": true,
+      "interpretation_review": "assistant_draft_pending_user",
+      "anchors": [
+        {
+          "field": "participant",
+          "text": "가상인물 A",
+          "span": [
+            0,
+            6
+          ]
+        },
+        {
+          "field": "relative_date",
+          "text": "내일",
+          "span": [
+            8,
+            10
+          ]
+        },
+        {
+          "field": "period",
+          "text": "오후",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "field": "hour",
+          "text": "한",
+          "span": [
+            14,
+            15
+          ]
+        },
+        {
+          "field": "duration",
+          "text": "30",
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "field": "act",
+          "text": "회의할 수 있을까요?",
+          "span": [
+            23,
+            34
+          ]
+        }
+      ],
+      "asserted_conditions": {
+        "named_co_participant": "가상인물 A",
+        "relative_date": {
+          "offset_days": 1,
+          "surface": "내일"
+        },
+        "start_minute": 780,
+        "duration": {
+          "minutes": 30,
+          "precision": "specified_minutes"
+        },
+        "speech_act": {
+          "candidate": "meeting_feasibility_question",
+          "not_established": [
+            "booking_instruction",
+            "execution_permission"
+          ]
+        },
+        "date_under_supplied_reference": "2026-11-10"
+      },
+      "unresolved": [
+        "availability_owner_binding",
+        "other_participants_and_calendars"
+      ],
+      "planning_request": null,
+      "execution_authorized": false,
+      "limits": [
+        "closed_grammar_development_case",
+        "no_general_language_guarantee",
+        "no_calendar_or_identity_verification",
+        "not_a_plan_or_booking",
+        "reference_is_caller_asserted_not_authenticated"
+      ],
+      "reason": "explicit_roles_and_conditions",
+      "date_reference_record": {
+        "local_date": "2026-11-09",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-date-fixture"
+      }
+    }
+  },
+  "return_to_original_reference": {
+    "version": 3,
+    "changed_facts": [
+      "date_under_supplied_reference"
+    ],
+    "newly_invalidated_notes": [],
+    "before": {
+      "status": "candidate_semantic_decomposition",
+      "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "experimental": true,
+      "interpretation_review": "assistant_draft_pending_user",
+      "anchors": [
+        {
+          "field": "participant",
+          "text": "가상인물 A",
+          "span": [
+            0,
+            6
+          ]
+        },
+        {
+          "field": "relative_date",
+          "text": "내일",
+          "span": [
+            8,
+            10
+          ]
+        },
+        {
+          "field": "period",
+          "text": "오후",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "field": "hour",
+          "text": "한",
+          "span": [
+            14,
+            15
+          ]
+        },
+        {
+          "field": "duration",
+          "text": "30",
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "field": "act",
+          "text": "회의할 수 있을까요?",
+          "span": [
+            23,
+            34
+          ]
+        }
+      ],
+      "asserted_conditions": {
+        "named_co_participant": "가상인물 A",
+        "relative_date": {
+          "offset_days": 1,
+          "surface": "내일"
+        },
+        "start_minute": 780,
+        "duration": {
+          "minutes": 30,
+          "precision": "specified_minutes"
+        },
+        "speech_act": {
+          "candidate": "meeting_feasibility_question",
+          "not_established": [
+            "booking_instruction",
+            "execution_permission"
+          ]
+        },
+        "date_under_supplied_reference": "2026-11-10"
+      },
+      "unresolved": [
+        "availability_owner_binding",
+        "other_participants_and_calendars"
+      ],
+      "planning_request": null,
+      "execution_authorized": false,
+      "limits": [
+        "closed_grammar_development_case",
+        "no_general_language_guarantee",
+        "no_calendar_or_identity_verification",
+        "not_a_plan_or_booking",
+        "reference_is_caller_asserted_not_authenticated"
+      ],
+      "reason": "explicit_roles_and_conditions",
+      "date_reference_record": {
+        "local_date": "2026-11-09",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-date-fixture"
+      }
+    },
+    "after": {
+      "status": "candidate_semantic_decomposition",
+      "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "experimental": true,
+      "interpretation_review": "assistant_draft_pending_user",
+      "anchors": [
+        {
+          "field": "participant",
+          "text": "가상인물 A",
+          "span": [
+            0,
+            6
+          ]
+        },
+        {
+          "field": "relative_date",
+          "text": "내일",
+          "span": [
+            8,
+            10
+          ]
+        },
+        {
+          "field": "period",
+          "text": "오후",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "field": "hour",
+          "text": "한",
+          "span": [
+            14,
+            15
+          ]
+        },
+        {
+          "field": "duration",
+          "text": "30",
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "field": "act",
+          "text": "회의할 수 있을까요?",
+          "span": [
+            23,
+            34
+          ]
+        }
+      ],
+      "asserted_conditions": {
+        "named_co_participant": "가상인물 A",
+        "relative_date": {
+          "offset_days": 1,
+          "surface": "내일"
+        },
+        "start_minute": 780,
+        "duration": {
+          "minutes": 30,
+          "precision": "specified_minutes"
+        },
+        "speech_act": {
+          "candidate": "meeting_feasibility_question",
+          "not_established": [
+            "booking_instruction",
+            "execution_permission"
+          ]
+        },
+        "date_under_supplied_reference": "2026-11-09"
+      },
+      "unresolved": [
+        "availability_owner_binding",
+        "other_participants_and_calendars"
+      ],
+      "planning_request": null,
+      "execution_authorized": false,
+      "limits": [
+        "closed_grammar_development_case",
+        "no_general_language_guarantee",
+        "no_calendar_or_identity_verification",
+        "not_a_plan_or_booking",
+        "reference_is_caller_asserted_not_authenticated"
+      ],
+      "reason": "explicit_roles_and_conditions",
+      "date_reference_record": {
+        "local_date": "2026-11-08",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-date-fixture"
+      }
+    }
+  },
+  "final": {
+    "version": 3,
+    "analysis": {
+      "status": "candidate_semantic_decomposition",
+      "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "experimental": true,
+      "interpretation_review": "assistant_draft_pending_user",
+      "anchors": [
+        {
+          "field": "participant",
+          "text": "가상인물 A",
+          "span": [
+            0,
+            6
+          ]
+        },
+        {
+          "field": "relative_date",
+          "text": "내일",
+          "span": [
+            8,
+            10
+          ]
+        },
+        {
+          "field": "period",
+          "text": "오후",
+          "span": [
+            11,
+            13
+          ]
+        },
+        {
+          "field": "hour",
+          "text": "한",
+          "span": [
+            14,
+            15
+          ]
+        },
+        {
+          "field": "duration",
+          "text": "30",
+          "span": [
+            19,
+            21
+          ]
+        },
+        {
+          "field": "act",
+          "text": "회의할 수 있을까요?",
+          "span": [
+            23,
+            34
+          ]
+        }
+      ],
+      "asserted_conditions": {
+        "named_co_participant": "가상인물 A",
+        "relative_date": {
+          "offset_days": 1,
+          "surface": "내일"
+        },
+        "start_minute": 780,
+        "duration": {
+          "minutes": 30,
+          "precision": "specified_minutes"
+        },
+        "speech_act": {
+          "candidate": "meeting_feasibility_question",
+          "not_established": [
+            "booking_instruction",
+            "execution_permission"
+          ]
+        },
+        "date_under_supplied_reference": "2026-11-09"
+      },
+      "unresolved": [
+        "availability_owner_binding",
+        "other_participants_and_calendars"
+      ],
+      "planning_request": null,
+      "execution_authorized": false,
+      "limits": [
+        "closed_grammar_development_case",
+        "no_general_language_guarantee",
+        "no_calendar_or_identity_verification",
+        "not_a_plan_or_booking",
+        "reference_is_caller_asserted_not_authenticated"
+      ],
+      "reason": "explicit_roles_and_conditions",
+      "date_reference_record": {
+        "local_date": "2026-11-08",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-date-fixture"
+      }
+    },
+    "notes": {
+      "date_note": {
+        "text": "이 날짜를 이용한 후속 검토라는 작성자 메모",
+        "origin": "caller_written_not_verified",
+        "fact_dependencies": [
+          "date_under_supplied_reference"
+        ],
+        "note_dependencies": [],
+        "registered_at_version": 1,
+        "basis": {
+          "date_under_supplied_reference": {
+            "value": "2026-11-09",
+            "reference": {
+              "local_date": "2026-11-08",
+              "timezone": "Asia/Seoul",
+              "source": "synthetic-date-fixture"
+            }
+          }
+        },
+        "status": "needs_reassessment",
+        "invalidated_at_version": 2,
+        "execution_authorized": false
+      },
+      "time_note": {
+        "text": "이 시각을 이용한 별도 검토라는 작성자 메모",
+        "origin": "caller_written_not_verified",
+        "fact_dependencies": [
+          "start_minute"
+        ],
+        "note_dependencies": [],
+        "registered_at_version": 1,
+        "basis": {
+          "start_minute": 780
+        },
+        "status": "recorded_not_verified",
+        "invalidated_at_version": null,
+        "execution_authorized": false
+      },
+      "downstream_note": {
+        "text": "날짜 검토에 의존한다는 작성자 메모",
+        "origin": "caller_written_not_verified",
+        "fact_dependencies": [],
+        "note_dependencies": [
+          "date_note"
+        ],
+        "registered_at_version": 1,
+        "basis": {},
+        "status": "needs_reassessment",
+        "invalidated_at_version": 2,
+        "execution_authorized": false
+      }
+    },
+    "history": [
+      {
+        "version": 2,
+        "changed_facts": [
+          "date_under_supplied_reference"
+        ],
+        "newly_invalidated_notes": [
+          "date_note",
+          "downstream_note"
+        ],
+        "before": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            },
+            "date_under_supplied_reference": "2026-11-09"
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking",
+            "reference_is_caller_asserted_not_authenticated"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": {
+            "local_date": "2026-11-08",
+            "timezone": "Asia/Seoul",
+            "source": "synthetic-date-fixture"
+          }
+        },
+        "after": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            },
+            "date_under_supplied_reference": "2026-11-10"
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking",
+            "reference_is_caller_asserted_not_authenticated"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": {
+            "local_date": "2026-11-09",
+            "timezone": "Asia/Seoul",
+            "source": "synthetic-date-fixture"
+          }
+        }
+      },
+      {
+        "version": 3,
+        "changed_facts": [
+          "date_under_supplied_reference"
+        ],
+        "newly_invalidated_notes": [],
+        "before": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            },
+            "date_under_supplied_reference": "2026-11-10"
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking",
+            "reference_is_caller_asserted_not_authenticated"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": {
+            "local_date": "2026-11-09",
+            "timezone": "Asia/Seoul",
+            "source": "synthetic-date-fixture"
+          }
+        },
+        "after": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            },
+            "date_under_supplied_reference": "2026-11-09"
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking",
+            "reference_is_caller_asserted_not_authenticated"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": {
+            "local_date": "2026-11-08",
+            "timezone": "Asia/Seoul",
+            "source": "synthetic-date-fixture"
+          }
+        }
+      }
+    ],
+    "execution_authorized": false,
+    "limits": [
+      "in_memory_experimental_only",
+      "unregistered_dependencies_not_detected",
+      "unchanged_notes_are_not_verified_true",
+      "sticky_invalidation_no_automatic_reapproval",
+      "no_global_revocation_or_learning"
+    ]
+  },
+  "limits": [
+    "notes_are_caller_written_not_generated_reasoning",
+    "no_automatic_error_discovery",
+    "no_production_integration",
+    "no_learning_or_generalization_proof"
+  ],
+  "provenance": {
+    "tools/trace_meeting_understanding_review.py": "2a1c18ac01258b5283ccfc886b4d7938530ce0bb853a1e5b339081943eb04c3f",
+    "brain_engine/meeting_understanding_review.py": "773914b640a87318e494f0a97f858538af70691b118759cdc96787b7c4322275",
+    "brain_engine/meeting_semantics.py": "0a8ab8233cdd8036972ccad4d6a72daedf77294038b72418250d60552d38882a"
+  }
+}

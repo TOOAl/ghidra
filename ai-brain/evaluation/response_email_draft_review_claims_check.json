@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "4af841d47834fc163b347dbaccf70674560d5396e241f092c8e7e6d8c51dc90f",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "evaluation/M04_CORE_DRAFT_TRACE.json",
+      "source_sha256": "dad1b7c958ade01ef79b238f1cedb01c3c3383d872c9c80416b18966ffae5b14"
+    },
+    {
+      "index": 1,
+      "source_path": "evaluation/M04_CORE_DRAFT_TRACE.json",
+      "source_sha256": "dad1b7c958ade01ef79b238f1cedb01c3c3383d872c9c80416b18966ffae5b14"
+    },
+    {
+      "index": 2,
+      "source_path": "evaluation/M04_CORE_DRAFT_TRACE.json",
+      "source_sha256": "dad1b7c958ade01ef79b238f1cedb01c3c3383d872c9c80416b18966ffae5b14"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

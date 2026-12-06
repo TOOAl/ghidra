@@ -1,0 +1,6 @@
+7 flat_character_bins multi 0.9353 duplicate 0.6429 conflict 1.0 legacy 0.9357
+7 record_minmax multi 0.9821 duplicate 0.9643 conflict 0.9643 legacy 0.9536
+11 flat_character_bins multi 0.8906 duplicate 0.3571 conflict 1.0 legacy 0.925
+11 record_minmax multi 0.9554 duplicate 0.9464 conflict 0.8571 legacy 0.9107
+19 flat_character_bins multi 0.8839 duplicate 0.375 conflict 1.0 legacy 0.9071
+19 record_minmax multi 0.9464 duplicate 0.9107 conflict 0.8929 legacy 0.8929

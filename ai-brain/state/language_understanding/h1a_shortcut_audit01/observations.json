@@ -1,0 +1,75 @@
+{
+  "status": "author_designed_heuristic_and_in_sample_bounds_not_independent_evaluation",
+  "new_training_runs": 0,
+  "evaluation_ready": false,
+  "by_split": {
+    "observed_development_names": {
+      "question_only_answerability_in_sample_bound": {
+        "correct_upper_bound": 20,
+        "total": 28,
+        "distinct_inputs": 8,
+        "mixed_target_inputs": 4
+      },
+      "text_only_span_in_sample_bound": {
+        "correct_upper_bound": 16,
+        "total": 28,
+        "distinct_inputs": 6,
+        "mixed_target_inputs": 5
+      },
+      "raw_template_rule": {
+        "correct": 28,
+        "total": 28,
+        "answerable_correct": 20,
+        "answerable_total": 20,
+        "conditional_pairs_both_correct": 4,
+        "conditional_pairs": 4
+      }
+    },
+    "observed_development_order": {
+      "question_only_answerability_in_sample_bound": {
+        "correct_upper_bound": 20,
+        "total": 28,
+        "distinct_inputs": 8,
+        "mixed_target_inputs": 4
+      },
+      "text_only_span_in_sample_bound": {
+        "correct_upper_bound": 16,
+        "total": 28,
+        "distinct_inputs": 6,
+        "mixed_target_inputs": 5
+      },
+      "raw_template_rule": {
+        "correct": 28,
+        "total": 28,
+        "answerable_correct": 20,
+        "answerable_total": 20,
+        "conditional_pairs_both_correct": 4,
+        "conditional_pairs": 4
+      }
+    },
+    "train_candidate": {
+      "question_only_answerability_in_sample_bound": {
+        "correct_upper_bound": 20,
+        "total": 28,
+        "distinct_inputs": 4,
+        "mixed_target_inputs": 2
+      },
+      "text_only_span_in_sample_bound": {
+        "correct_upper_bound": 16,
+        "total": 28,
+        "distinct_inputs": 12,
+        "mixed_target_inputs": 10
+      },
+      "raw_template_rule": {
+        "correct": 28,
+        "total": 28,
+        "answerable_correct": 20,
+        "answerable_total": 20,
+        "conditional_pairs_both_correct": 4,
+        "conditional_pairs": 4
+      }
+    }
+  },
+  "source_sha256": "eb74d55babe6592dc96a1e5a3002dcb61c2ae7ad92788f0d6778c6c85fc4e0e4",
+  "auditor_sha256": "38da3d99cbe4067f10cc6fdf4308109dd6c3b0f767124dea8e3258d0a1d0ad92"
+}

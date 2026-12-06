@@ -1,0 +1,307 @@
+{
+  "status": "author_annotation_projection_audit_not_language_evaluation",
+  "pairs": [
+    {
+      "pair_id": "P1",
+      "axis": "role_swap",
+      "relation": "different",
+      "left_text": "민수가 지수에게 조언했다.",
+      "right_text": "지수가 민수에게 조언했다.",
+      "left": {
+        "predicate": "advise",
+        "agent": "minsu",
+        "patient": "jisu",
+        "mode": "asserted",
+        "time": "unspecified"
+      },
+      "right": {
+        "predicate": "advise",
+        "agent": "jisu",
+        "patient": "minsu",
+        "mode": "asserted",
+        "time": "unspecified"
+      },
+      "judgment": "조언한 사람을 구별해야 한다. 두 사건이 모두 일어날 수 있으므로 모순이라고 단정하지 않는다."
+    },
+    {
+      "pair_id": "P2",
+      "axis": "voice_change",
+      "relation": "same",
+      "left_text": "민수가 지수에게 조언했다.",
+      "right_text": "지수는 민수에게 조언을 받았다.",
+      "left": {
+        "predicate": "advise",
+        "agent": "minsu",
+        "patient": "jisu",
+        "mode": "asserted",
+        "time": "unspecified"
+      },
+      "right": {
+        "predicate": "advise",
+        "agent": "minsu",
+        "patient": "jisu",
+        "mode": "asserted",
+        "time": "unspecified"
+      },
+      "judgment": "선택한 조언 사건의 역할은 보존한다. 문장의 정보 구조까지 동일하다는 뜻은 아니다."
+    },
+    {
+      "pair_id": "P3",
+      "axis": "assertion_vs_antecedent",
+      "relation": "different",
+      "left_text": "민수가 잤다.",
+      "right_text": "민수가 잤다면 지수는 산책했다.",
+      "left": {
+        "predicate": "sleep",
+        "agent": "minsu",
+        "patient": null,
+        "mode": "asserted",
+        "time": "unspecified"
+      },
+      "right": {
+        "predicate": "sleep",
+        "agent": "minsu",
+        "patient": null,
+        "mode": "conditional_antecedent",
+        "time": "unspecified"
+      },
+      "judgment": "선택한 수면 명제를 사실로 주장했는지 조건의 선행절로 제시했는지 구별한다. 전체 조건문 표현은 이 예의 대상이 아니다."
+    },
+    {
+      "pair_id": "P4",
+      "axis": "target_time",
+      "relation": "different",
+      "left_text": "민수는 금요일 10시에 승인을 보유했다.",
+      "right_text": "민수는 금요일 11시에 승인을 보유했다.",
+      "left": {
+        "predicate": "hold_approval",
+        "agent": "minsu",
+        "patient": null,
+        "mode": "asserted",
+        "time": "Friday_10:00"
+      },
+      "right": {
+        "predicate": "hold_approval",
+        "agent": "minsu",
+        "patient": null,
+        "mode": "asserted",
+        "time": "Friday_11:00"
+      },
+      "judgment": "대상 시점은 다르다. 두 진술이 모두 참일 수 있으며 이 쌍만으로 승인 취소나 시간 간 지속성을 추론하지 않는다."
+    }
+  ],
+  "results": [
+    {
+      "pair_id": "P1",
+      "checks": {
+        "unordered_content": {
+          "left": [
+            "advise",
+            "jisu",
+            "minsu"
+          ],
+          "right": [
+            "advise",
+            "jisu",
+            "minsu"
+          ],
+          "equal": true,
+          "matches_declared_relation": false
+        },
+        "ordered_roles": {
+          "left": [
+            "advise",
+            "minsu",
+            "jisu"
+          ],
+          "right": [
+            "advise",
+            "jisu",
+            "minsu"
+          ],
+          "equal": false,
+          "matches_declared_relation": true
+        },
+        "roles_mode_time": {
+          "left": [
+            "advise",
+            "minsu",
+            "jisu",
+            "asserted",
+            "unspecified"
+          ],
+          "right": [
+            "advise",
+            "jisu",
+            "minsu",
+            "asserted",
+            "unspecified"
+          ],
+          "equal": false,
+          "matches_declared_relation": true
+        }
+      }
+    },
+    {
+      "pair_id": "P2",
+      "checks": {
+        "unordered_content": {
+          "left": [
+            "advise",
+            "jisu",
+            "minsu"
+          ],
+          "right": [
+            "advise",
+            "jisu",
+            "minsu"
+          ],
+          "equal": true,
+          "matches_declared_relation": true
+        },
+        "ordered_roles": {
+          "left": [
+            "advise",
+            "minsu",
+            "jisu"
+          ],
+          "right": [
+            "advise",
+            "minsu",
+            "jisu"
+          ],
+          "equal": true,
+          "matches_declared_relation": true
+        },
+        "roles_mode_time": {
+          "left": [
+            "advise",
+            "minsu",
+            "jisu",
+            "asserted",
+            "unspecified"
+          ],
+          "right": [
+            "advise",
+            "minsu",
+            "jisu",
+            "asserted",
+            "unspecified"
+          ],
+          "equal": true,
+          "matches_declared_relation": true
+        }
+      }
+    },
+    {
+      "pair_id": "P3",
+      "checks": {
+        "unordered_content": {
+          "left": [
+            "minsu",
+            "sleep"
+          ],
+          "right": [
+            "minsu",
+            "sleep"
+          ],
+          "equal": true,
+          "matches_declared_relation": false
+        },
+        "ordered_roles": {
+          "left": [
+            "sleep",
+            "minsu",
+            null
+          ],
+          "right": [
+            "sleep",
+            "minsu",
+            null
+          ],
+          "equal": true,
+          "matches_declared_relation": false
+        },
+        "roles_mode_time": {
+          "left": [
+            "sleep",
+            "minsu",
+            null,
+            "asserted",
+            "unspecified"
+          ],
+          "right": [
+            "sleep",
+            "minsu",
+            null,
+            "conditional_antecedent",
+            "unspecified"
+          ],
+          "equal": false,
+          "matches_declared_relation": true
+        }
+      }
+    },
+    {
+      "pair_id": "P4",
+      "checks": {
+        "unordered_content": {
+          "left": [
+            "hold_approval",
+            "minsu"
+          ],
+          "right": [
+            "hold_approval",
+            "minsu"
+          ],
+          "equal": true,
+          "matches_declared_relation": false
+        },
+        "ordered_roles": {
+          "left": [
+            "hold_approval",
+            "minsu",
+            null
+          ],
+          "right": [
+            "hold_approval",
+            "minsu",
+            null
+          ],
+          "equal": true,
+          "matches_declared_relation": false
+        },
+        "roles_mode_time": {
+          "left": [
+            "hold_approval",
+            "minsu",
+            null,
+            "asserted",
+            "Friday_10:00"
+          ],
+          "right": [
+            "hold_approval",
+            "minsu",
+            null,
+            "asserted",
+            "Friday_11:00"
+          ],
+          "equal": false,
+          "matches_declared_relation": true
+        }
+      }
+    }
+  ],
+  "new_training_runs": 0,
+  "model_calls": 0,
+  "independent_semantic_review": false,
+  "evaluation_ready": false,
+  "limits": [
+    "Annotations, predicate normalization, role bindings, mode and time are author supplied.",
+    "These projections are selected lossy maps, not competing trained architectures.",
+    "Difference does not mean contradiction.",
+    "Same means same selected event relation, not identical utterance meaning.",
+    "Conditional example selects an antecedent; it does not represent the full conditional."
+  ],
+  "source_sha256": "cafb1d162240b9c5a9ee9b8afb381e97cc9abc39cb38a40f8aa473c49a49e13f"
+}

@@ -1,0 +1,12 @@
+{
+  "local_tests_passed": 33,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "sha256": {
+    "tools/inspect_single_help_feasibility.py": "70e29f53bad9777d0f2b965de79eefc1a528e93321450d3c88cf9b978e4056c5",
+    "tools/test_single_help_proposal.py": "27708132fc4a4a75fac5589eca1b37d2402f25393df2000f097b4e0a9777f5cd",
+    "evaluation/single_help_pilot_proposal.json": "be4b39ef92378c23e6b2e78a5d67313eb953665fc58acadfd5d0d69245b22392",
+    "state/language_understanding/single_help_feasibility01/observations.json": "c55b5d8172abdfb3fde5a42e3875958e79d241f89d84037fe022af82c28e23b0",
+    "state/language_understanding/single_help_feasibility01/TESTS.txt": "98c819b0036e8c32028d0e75e761f1e00f52ae3cd273eb169cd10656cccd7fb9"
+  }
+}

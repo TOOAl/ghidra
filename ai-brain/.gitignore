@@ -26,3 +26,25 @@ state/*.db-wal
 
 __pycache__/
 *.pyc
+
+# Host-specific Ghidra toolchain, rebuild on destination host
+.toolchain/
+
+# Private, host-specific evaluation measurements
+state/evaluation/
+
+# Local inference receipts/raw outputs (preserve for portable shipping, not public Git)
+state/local_model_runs/
+state/language_understanding/workshop_runs/
+state/language_understanding/principle_trials/
+# User-reviewed, local artifact inventory may expose private paths/source notes
+evaluation/local_model_manifest.json
+
+# Explicit local runtime choice; ship privately with state, not as a public default
+state/runtime_profile.json
+
+# Local opt-in permission for model probing
+state/runtime_probe_policy.json
+
+# External exam originals/transcriptions: preserve privately, no public redistribution
+state/external_exams/

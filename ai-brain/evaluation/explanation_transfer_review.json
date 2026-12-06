@@ -1,0 +1,25 @@
+{
+  "review_status": "assistant_draft_pending_user",
+  "predictions": null,
+  "semantic_accuracy": null,
+  "user_comprehension_measured": false,
+  "instructions": "향후 예측기에는 inputs만 제공하고 이 검토 파일은 제공하지 않는다. 사람 검토 없이 키워드 포함만으로 의미 정확성을 판정하지 않는다.",
+  "rubric": [
+    "어떤 상황·조건에 대한 설명인지 명확한가",
+    "실제로 한 일과 하지 않은 일을 구별하는가",
+    "비슷하지만 다르게 처리하는 경우나 미확인 범위를 보존하는가",
+    "불필요한 내부 용어 없이 이해 가능한가",
+    "짧게 줄이며 의미를 빼거나, 장황하게 새 사실을 더하지 않았는가"
+  ],
+  "case_notes": {
+    "X01": "버전 불일치에 따른 미저장과 사용자의 별도 복원 요청을 구별. 지연을 내용 오류로 단정하지 않음.",
+    "X02": "후보 계산은 예약 완료나 참석 가능 확인이 아님. 권한이 실제로 없다고 단정하는 것도 금지.",
+    "X03": "검사한 30건의 결과와 남은 10건의 미확인 상태를 구별. 30/40에서 전체 무오류 확정 금지."
+  },
+  "actual_collection": {
+    "report": "EXPLANATION_TRANSFER_ACTUAL.json",
+    "bridge_response_count": 3,
+    "model_endpoint_response_count": 0,
+    "status": "fallback_outputs_collected_model_evaluation_blocked"
+  }
+}

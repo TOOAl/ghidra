@@ -1,0 +1,6 @@
+7 empty_only_unknown acc 0.5464 macro 0.6885 conditions {'full': 0.9464, 'missing_role': 0.0, 'retained_role': 0.7857, 'other_event': 0.0, 'empty': 1.0}
+7 diverse_unknown acc 0.9571 macro 0.9286 conditions {'full': 1.0, 'missing_role': 1.0, 'retained_role': 0.7857, 'other_event': 1.0, 'empty': 1.0}
+11 empty_only_unknown acc 0.5321 macro 0.6647 conditions {'full': 0.9464, 'missing_role': 0.0, 'retained_role': 0.7143, 'other_event': 0.0, 'empty': 1.0}
+11 diverse_unknown acc 0.975 macro 0.9583 conditions {'full': 1.0, 'missing_role': 1.0, 'retained_role': 0.875, 'other_event': 1.0, 'empty': 1.0}
+19 empty_only_unknown acc 0.5429 macro 0.6825 conditions {'full': 1.0, 'missing_role': 0.0, 'retained_role': 0.7143, 'other_event': 0.0, 'empty': 1.0}
+19 diverse_unknown acc 0.9357 macro 0.8929 conditions {'full': 1.0, 'missing_role': 1.0, 'retained_role': 0.6786, 'other_event': 1.0, 'empty': 1.0}

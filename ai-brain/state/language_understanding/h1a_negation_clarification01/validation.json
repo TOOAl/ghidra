@@ -1,0 +1,15 @@
+{
+  "status": "structural_validation_only",
+  "counts": {
+    "accept": 0,
+    "ambiguous": 0,
+    "pending": 24,
+    "reject": 0,
+    "revise": 0
+  },
+  "complete": false,
+  "independence_verified": false,
+  "semantic_certified": false,
+  "evaluation_ready": false,
+  "training_authorized": false
+}

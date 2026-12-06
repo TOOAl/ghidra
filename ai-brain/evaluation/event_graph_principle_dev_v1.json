@@ -1,0 +1,420 @@
+{
+  "schema": "event_graph_principle_dev_v1",
+  "origin": "authored_graph_not_extracted",
+  "cases": [
+    {
+      "id": "speech_vs_helper",
+      "utterance": "내가 말했다. 선배가 동생을 도왔다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            8,
+            20
+          ],
+          "actor_span": [
+            8,
+            11
+          ],
+          "reference_class": "description",
+          "assertion": "direct",
+          "source": "author_scenario"
+        },
+        {
+          "id": "speech",
+          "kind": "speech",
+          "span": [
+            0,
+            7
+          ],
+          "actor_span": null,
+          "reference_class": null,
+          "assertion": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [
+        {
+          "from": "speech",
+          "to": "help",
+          "relation": "reports"
+        }
+      ],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "선배가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "indefinite",
+      "utterance": "누군가 동생을 도왔다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            0,
+            12
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "reference_class": "indefinite",
+          "assertion": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "누군가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "name",
+      "utterance": "민지가 친구를 도왔다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            0,
+            12
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "reference_class": "name",
+          "assertion": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "민지가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "deictic",
+      "utterance": "내가 선배를 도왔다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            0,
+            11
+          ],
+          "actor_span": [
+            0,
+            2
+          ],
+          "reference_class": "deictic",
+          "assertion": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "내가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "reported",
+      "utterance": "그는 말했다. 선배가 동생을 도왔다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            8,
+            20
+          ],
+          "actor_span": [
+            8,
+            11
+          ],
+          "reference_class": "description",
+          "assertion": "reported",
+          "source": "author_scenario"
+        },
+        {
+          "id": "speech",
+          "kind": "speech",
+          "span": [
+            0,
+            7
+          ],
+          "actor_span": null,
+          "reference_class": null,
+          "assertion": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [
+        {
+          "from": "speech",
+          "to": "help",
+          "relation": "reports"
+        }
+      ],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "선배가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "negative",
+      "utterance": "선배가 동생을 돕지 않았다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            0,
+            15
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "reference_class": "description",
+          "assertion": "negated",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "선배가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "conditional",
+      "utterance": "민지가 동생을 도우면 좋겠다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            0,
+            16
+          ],
+          "actor_span": [
+            0,
+            3
+          ],
+          "reference_class": "name",
+          "assertion": "conditional",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "민지가",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    },
+    {
+      "id": "second_event",
+      "utterance": "네가 말했다. 동생이 선배를 도왔다.",
+      "target_event_id": "help",
+      "events": [
+        {
+          "id": "help",
+          "kind": "help",
+          "span": [
+            8,
+            20
+          ],
+          "actor_span": [
+            8,
+            11
+          ],
+          "reference_class": "description",
+          "assertion": "direct",
+          "source": "author_scenario"
+        },
+        {
+          "id": "speech",
+          "kind": "speech",
+          "span": [
+            0,
+            7
+          ],
+          "actor_span": null,
+          "reference_class": null,
+          "assertion": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "edges": [
+        {
+          "from": "speech",
+          "to": "help",
+          "relation": "reports"
+        }
+      ],
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_scenario"
+        }
+      ],
+      "gold": {
+        "surface_mention": "동생이",
+        "actual_identity_verified": false,
+        "actual_event_verified": false
+      }
+    }
+  ]
+}

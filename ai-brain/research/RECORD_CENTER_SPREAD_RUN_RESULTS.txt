@@ -1,0 +1,6 @@
+7 minmax dev 0.8433 single 0.6 false_conflict 0.4
+7 center_spread dev 0.85 single 0.625 false_conflict 0.375
+11 minmax dev 0.8867 single 0.8 false_conflict 0.0875
+11 center_spread dev 0.8817 single 0.8125 false_conflict 0.0625
+19 minmax dev 0.95 single 0.875 false_conflict 0.075
+19 center_spread dev 0.95 single 0.875 false_conflict 0.0625

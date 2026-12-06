@@ -39,3 +39,6 @@ TOOAl/ghidra에서 빌드한 Ghidra 12.3의 analyzeHeadless가 실행 파일에�
 - [[자가 진화 스킬 카트리지 — checksum_guard]]
 - [[자가 진화 스킬 카트리지 — majority_smooth]]
 - [[자가 복제 공작 루프 — craft-anything 두뇌 판 (clean-room)]]
+- [[양자화 천재 멘토단 (앨런 튜링 × 리처드 파인만 × 클로드 섀넌 × 마거릿 해밀턴) 사고 공식]]
+- [[LLM 위키와 P-Reinforce 자율 정원사]]
+- [[천재 영입 심사록 — 이순신]]

@@ -1,0 +1,60 @@
+{
+  "status": "fixed_prior_rule_on_author_designed_counterexamples_not_model_evaluation",
+  "by_construction": {
+    "active": {
+      "correct": 16,
+      "total": 16,
+      "answerable_correct": 8,
+      "answerable_total": 8
+    },
+    "conditional": {
+      "correct": 16,
+      "total": 16,
+      "answerable_correct": 8,
+      "answerable_total": 8
+    },
+    "location": {
+      "correct": 16,
+      "total": 16,
+      "answerable_correct": 0,
+      "answerable_total": 0
+    },
+    "mixed": {
+      "correct": 0,
+      "total": 16,
+      "answerable_correct": 0,
+      "answerable_total": 16
+    },
+    "mixed_paraphrase": {
+      "correct": 0,
+      "total": 16,
+      "answerable_correct": 0,
+      "answerable_total": 16
+    },
+    "negated": {
+      "correct": 16,
+      "total": 16,
+      "answerable_correct": 0,
+      "answerable_total": 0
+    },
+    "paraphrase": {
+      "correct": 8,
+      "total": 16,
+      "answerable_correct": 0,
+      "answerable_total": 8
+    },
+    "passive": {
+      "correct": 16,
+      "total": 16,
+      "answerable_correct": 8,
+      "answerable_total": 8
+    }
+  },
+  "question_only_answerability_in_sample_bound": {
+    "correct_upper_bound": 80,
+    "total": 128,
+    "distinct_inputs": 4,
+    "mixed_target_inputs": 4
+  },
+  "auditor_sha256": "38da3d99cbe4067f10cc6fdf4308109dd6c3b0f767124dea8e3258d0a1d0ad92"
+}

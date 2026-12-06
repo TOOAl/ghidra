@@ -1,0 +1,58 @@
+{
+  "status": "all_saved_metrics_and_snapshot_predictions_rechecked",
+  "conditions_complete": 4,
+  "optimizer_updates_in_authorized_comparison": 160,
+  "training_text_exposures": 640,
+  "elapsed_seconds": 44.472797775997606,
+  "snapshots_checked": 8,
+  "snapshot_prediction_checks": 384,
+  "C0_historical_predictions_match": true,
+  "new_optimizer_updates_in_audit": 0,
+  "posthoc_development_surface_role_pair_breakdown": {
+    "C0": {
+      "surface:0": {
+        "total": 12,
+        "role_pair_correct": 0
+      },
+      "surface:1": {
+        "total": 12,
+        "role_pair_correct": 0
+      }
+    },
+    "C1": {
+      "surface:0": {
+        "total": 12,
+        "role_pair_correct": 0
+      },
+      "surface:1": {
+        "total": 12,
+        "role_pair_correct": 0
+      }
+    },
+    "C2": {
+      "surface:0": {
+        "total": 12,
+        "role_pair_correct": 12
+      },
+      "surface:1": {
+        "total": 12,
+        "role_pair_correct": 0
+      }
+    },
+    "C3": {
+      "surface:0": {
+        "total": 12,
+        "role_pair_correct": 12
+      },
+      "surface:1": {
+        "total": 12,
+        "role_pair_correct": 0
+      }
+    }
+  },
+  "result_sha256": "a4a07b0bf9b8be54dc980a7972d6bf28ce575954653ba38dae82a76c81345b65",
+  "limitations": [
+    "Surface breakdown is posthoc descriptive, not a new predeclared success threshold.",
+    "Snapshot replay verifies persistence and saved outputs, not semantic correctness or independence."
+  ]
+}

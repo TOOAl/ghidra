@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "draft_sha256": "24eb262e501dc2568bcfeb86afdfe7caa207c2a4e4ff1559e4c643903467679f",
+  "observed_sha256": "24eb262e501dc2568bcfeb86afdfe7caa207c2a4e4ff1559e4c643903467679f",
+  "exact_match": true,
+  "source_note": "직전 대화의 실제 전송문을 assistant가 수동 전사. 자동 캡처/인증 아님.",
+  "source_authenticated": false,
+  "state": "matches_supplied_observation",
+  "observed_language_check": {
+    "schema": 1,
+    "draft_sha256": "24eb262e501dc2568bcfeb86afdfe7caa207c2a4e4ff1559e4c643903467679f",
+    "status": "draft_checks_passed",
+    "blockers": [],
+    "review_notes": [],
+    "exemptions": [],
+    "delivery_status": "not_observed",
+    "semantic_truth_verified": false,
+    "automatic_chat_gate": false
+  },
+  "automatic_chat_capture": false
+}

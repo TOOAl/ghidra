@@ -1,0 +1,8 @@
+{
+  "state": "observation_only_no_prior_draft",
+  "exact_match": null,
+  "source_note": "직전 실제 final 수동 전사; 사전초안 부재로 일치판정 불가.",
+  "observed_sha256": "8cc6bfefd427d4f90eb9a65142b1489b941d97de63afbc8ae5db5aa1779e9c55",
+  "automatic_chat_capture": false,
+  "source_authenticated": false
+}

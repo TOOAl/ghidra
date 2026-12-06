@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "cc7e9ec70ee7b8296f1391508a23c6918e26b04c6558963351335dcb916740fe",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/AVAILABILITY_LANGUAGE_TEST_RESULTS.txt",
+      "source_sha256": "504b664aa02c9d684bbcb8ebd1460a347d1d0cf0403d112fd0f6e35ef2a5d632"
+    },
+    {
+      "index": 1,
+      "source_path": "brain_engine/availability_language.py",
+      "source_sha256": "b7fb6d38dbb47d83b3ca0127de83fe42bcf88b4e973c3f0e0a424eb67467ca95"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/availability_language.py",
+      "source_sha256": "b7fb6d38dbb47d83b3ca0127de83fe42bcf88b4e973c3f0e0a424eb67467ca95"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

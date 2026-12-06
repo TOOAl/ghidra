@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "draft_sha256": "23d6f54e1ce0efe7ddccdb5a7bf8727e365d601113d890179e8aadad77833c23",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/AVAILABILITY_GUARD_TEST_RESULTS.txt",
+      "source_sha256": "63204fadf6f65f0bcd6441aec8e8c480033825a063756f3f1173851754635042"
+    },
+    {
+      "index": 1,
+      "source_path": "launch_brain.py",
+      "source_sha256": "45d788d6566ac5a74789537465cf7e745df7769544415da9ae7d6359e39f805a"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/slm_bridge.py",
+      "source_sha256": "a1a6c59ab5559b4d4aa1530c3cda6b6db3ebfb53860bb17421734129d8e39617"
+    },
+    {
+      "index": 3,
+      "source_path": "research/AVAILABILITY_GUARD_UI_TEST_RESULTS.txt",
+      "source_sha256": "e35e3843e7f74c24d2a6da5651cf5322a5cf303db43323e7147a90e8dfad947a"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

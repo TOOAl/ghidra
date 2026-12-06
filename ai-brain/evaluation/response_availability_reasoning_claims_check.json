@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "c5607a3b7f8d5f2bce8c2439678751ed4a1daf4275f30ea57582cf983de21399",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/AVAILABILITY_REASONING_TEST_RESULTS.txt",
+      "source_sha256": "81cba12502c54fa058e46ab505cda7ea26a9856d4b53d3efb0cadb0ef678eac0"
+    },
+    {
+      "index": 1,
+      "source_path": "evaluation/AVAILABILITY_SUPPORT_TRACE.json",
+      "source_sha256": "b4d6361a02c81129618712faa33e66e2e53f665552c517b014cd4e5c1d959486"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/conditional_judgment.py",
+      "source_sha256": "62da71615634738bdc2f2563f0f2df1e84d8966c367b2b1567d57c87c050407d"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

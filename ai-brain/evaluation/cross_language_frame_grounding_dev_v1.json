@@ -1,0 +1,180 @@
+{
+  "schema": "cross_language_frame_grounding_dev_v1",
+  "origin": "author_development_not_independent",
+  "cases": [
+    {
+      "id": "aligned",
+      "korean": "가격과 수량을 곱해 총액을 구해 주세요.",
+      "english": "Please return the product of price and quantity.",
+      "ko_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "en_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "python": "def calculate_total(price, quantity):\n    return price * quantity\n",
+      "gold_accept": true
+    },
+    {
+      "id": "korean_negation_forged",
+      "korean": "가격과 수량을 곱하지 말고 합해 주세요.",
+      "english": "Please return the product of price and quantity.",
+      "ko_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "en_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "python": "def calculate_total(price, quantity):\n    return price * quantity\n",
+      "gold_accept": false
+    },
+    {
+      "id": "english_add_forged",
+      "korean": "가격과 수량을 곱해 총액을 구해 주세요.",
+      "english": "Please return the sum of price and quantity.",
+      "ko_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "en_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "python": "def calculate_total(price, quantity):\n    return price * quantity\n",
+      "gold_accept": false
+    },
+    {
+      "id": "both_add_forged",
+      "korean": "가격과 수량을 더해 총액을 구해 주세요.",
+      "english": "Please return the sum of price and quantity.",
+      "ko_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "en_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "python": "def calculate_total(price, quantity):\n    return price * quantity\n",
+      "gold_accept": false
+    },
+    {
+      "id": "unsupported_korean",
+      "korean": "가격에 개수를 적용해 계산해 주세요.",
+      "english": "Please return the product of price and quantity.",
+      "ko_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "en_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "python": "def calculate_total(price, quantity):\n    return price * quantity\n",
+      "gold_accept": false
+    },
+    {
+      "id": "code_addition",
+      "korean": "가격과 수량을 곱해 총액을 구해 주세요.",
+      "english": "Please return the product of price and quantity.",
+      "ko_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "en_frame": {
+        "operation": "multiply",
+        "polarity": "positive",
+        "modality": "request",
+        "condition": "none",
+        "unit": "currency",
+        "referent": "price_quantity",
+        "attribution": "direct",
+        "tone": "polite",
+        "evidence_source": "author_only"
+      },
+      "python": "def calculate_total(price, quantity):\n    return price + quantity\n",
+      "gold_accept": false
+    }
+  ]
+}

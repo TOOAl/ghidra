@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
 
 import torch
 import torch.nn as nn
@@ -24,6 +24,7 @@ from brain_engine.cognitive_cycle import (
     StageResult,
     create_cognitive_cycle_engine,
 )
+from brain_engine.config_loader import ConfigLoader
 from brain_engine.encoder import NeuralEncoder
 from brain_engine.extractor import NeuralRuleGeneralizer, RuleBasedExtractor, TernaryLinear
 from brain_engine.curiosity import CuriosityEngine
@@ -35,31 +36,72 @@ from brain_engine.static_verifier import StaticVerificationLayer
 
 @dataclass
 class HybridConfig:
-    """하이브리드 모델 구성 설정."""
+    """하이브리드 모델 구성 설정.
 
-    vocab_size: int = 3000
-    d_model: int = 64
-    n_heads: int = 4
-    n_layers: int = 2
-    d_ff: int = 256
-    max_len: int = 128
-    dropout: float = 0.1
-    num_vars: int = 7
-    variable_names: Optional[list[str]] = None
-    bio_classes: int = 3
-    bio_loss_weight: float = 0.5
-    confidence_head_weight: float = 0.3
-    cross_calibration_weight: float = 0.3
-    checkpoint_version: str = "1.0.0"
-    # 임계값 설정 (매직 넘버 제거)
-    rule_conf_thresh: float = 0.45
-    entity_threshold: float = 0.5
-    abstract_threshold: float = 0.5
-    kb_conf_thresh: float = 0.3
-    similarity_threshold: float = 0.75
-    centroid_sim_threshold: float = 0.3
-    # CompactKnowledgeIndex 사용 여부
-    use_compact_index: bool = False
+    설정 파일(brain_config.json)의 값을 기본값으로 사용한다.
+    명시적으로 전달된 인자가 설정 파일 값보다 우선한다.
+    """
+
+    def __init__(
+        self,
+        config_loader: ConfigLoader,
+        vocab_size: Optional[int] = None,
+        d_model: Optional[int] = None,
+        n_heads: Optional[int] = None,
+        n_layers: Optional[int] = None,
+        d_ff: Optional[int] = None,
+        max_len: Optional[int] = None,
+        dropout: Optional[float] = None,
+        num_vars: Optional[int] = None,
+        variable_names: Optional[list[str]] = None,
+        bio_classes: Optional[int] = None,
+        bio_loss_weight: Optional[float] = None,
+        confidence_head_weight: Optional[float] = None,
+        cross_calibration_weight: Optional[float] = None,
+        checkpoint_version: Optional[str] = None,
+        rule_conf_thresh: Optional[float] = None,
+        entity_threshold: Optional[float] = None,
+        abstract_threshold: Optional[float] = None,
+        kb_conf_thresh: Optional[float] = None,
+        similarity_threshold: Optional[float] = None,
+        centroid_sim_threshold: Optional[float] = None,
+        use_compact_index: Optional[bool] = None,
+    ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "HybridConfig requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...)."
+            )
+        self._config_loader = config_loader
+
+        def _get(section: str, key: str, default: Any) -> Any:
+            return self._config_loader.get(section, key, default)
+
+        self.vocab_size = vocab_size if vocab_size is not None else _get("model", "vocab_size", 3000)
+        self.d_model = d_model if d_model is not None else _get("model", "d_model", 64)
+        self.n_heads = n_heads if n_heads is not None else _get("model", "n_heads", 4)
+        self.n_layers = n_layers if n_layers is not None else _get("model", "n_layers", 2)
+        self.d_ff = d_ff if d_ff is not None else _get("model", "d_ff", 256)
+        self.max_len = max_len if max_len is not None else _get("model", "max_len", 128)
+        self.dropout = dropout if dropout is not None else _get("model", "dropout", 0.1)
+        self.num_vars = num_vars if num_vars is not None else _get("model", "num_vars", 7)
+        self.variable_names = (
+            variable_names
+            if variable_names is not None
+            else _get("model", "variable_names", ["시간", "장소", "행위자", "목적", "수단", "조건", "결과"])
+        )
+        self.bio_classes = bio_classes if bio_classes is not None else _get("model", "bio_classes", 3)
+        self.bio_loss_weight = bio_loss_weight if bio_loss_weight is not None else _get("model", "bio_loss_weight", 0.5)
+        self.confidence_head_weight = confidence_head_weight if confidence_head_weight is not None else _get("model", "confidence_head_weight", 0.3)
+        self.cross_calibration_weight = cross_calibration_weight if cross_calibration_weight is not None else _get("model", "cross_calibration_weight", 0.3)
+        self.checkpoint_version = checkpoint_version if checkpoint_version is not None else _get("model", "checkpoint_version", "1.0.0")
+        self.rule_conf_thresh = rule_conf_thresh if rule_conf_thresh is not None else _get("model", "rule_conf_thresh", 0.45)
+        self.entity_threshold = entity_threshold if entity_threshold is not None else _get("model", "entity_threshold", 0.5)
+        self.abstract_threshold = abstract_threshold if abstract_threshold is not None else _get("model", "abstract_threshold", 0.5)
+        self.kb_conf_thresh = kb_conf_thresh if kb_conf_thresh is not None else _get("model", "kb_conf_thresh", 0.3)
+        self.similarity_threshold = similarity_threshold if similarity_threshold is not None else _get("model", "similarity_threshold", 0.75)
+        self.centroid_sim_threshold = centroid_sim_threshold if centroid_sim_threshold is not None else _get("model", "centroid_sim_threshold", 0.3)
+        self.use_compact_index = use_compact_index if use_compact_index is not None else _get("model", "use_compact_index", False)
 
 
 class HybridRuleNeuralModel(nn.Module):
@@ -85,15 +127,26 @@ class HybridRuleNeuralModel(nn.Module):
         rlvr_calibrator: Optional[RLVRCalibrator] = None,
         kb_manager: Optional[KnowledgeBaseManager] = None,
         rule_generalizer: Optional["NeuralRuleGeneralizer"] = None,
+        config_loader: Optional[ConfigLoader] = None,
     ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "HybridRuleNeuralModel requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...)."
+            )
         super().__init__()
         self.config = config
+        self.config_loader = config_loader
 
         # ---- 통합 상태 관리 (BrainState) ----
         self.brain_state = BrainState()
 
-        # ---- 모듈 인스턴스 (BrainState 주입) ----
-        self.rule_extractor = rule_extractor if rule_extractor is not None else RuleBasedExtractor()
+        # ---- 모듈 인스턴스 (BrainState + ConfigLoader 주입) ----
+        self.rule_extractor = (
+            rule_extractor
+            if rule_extractor is not None
+            else RuleBasedExtractor(config_loader=self.config_loader)
+        )
         self.rule_generalizer = (
             rule_generalizer
             if rule_generalizer is not None
@@ -105,6 +158,7 @@ class HybridRuleNeuralModel(nn.Module):
                 centroid_sim_threshold=config.centroid_sim_threshold,
                 max_patterns_per_var=200,
                 device=None,
+                config_loader=self.config_loader,
             )
         )
         self.brain_state.generalizer_similarity_threshold = config.similarity_threshold
@@ -176,33 +230,33 @@ class HybridRuleNeuralModel(nn.Module):
         # 정적 분석 검증 레이어 (OpenCodeReview 하이브리드 패턴)
         self.static_verifier = StaticVerificationLayer(
             enabled=True,
-            min_confidence_threshold=0.3,
-            negation_penalty=0.3,
-            hypothesis_penalty=0.5,
-            format_mismatch_penalty=0.4,
-            cross_variable_penalty=0.5,
+            config_loader=self.config_loader,
         )
         # BrainState에 검증기 상태 동기화
         self.brain_state.verifier_var_format_patterns = dict(
-            self.static_verifier._VAR_FORMAT_PATTERNS
+            self.static_verifier._var_format_patterns
         )
 
-        # 유휴 시간 배경 훈련 관리자 (BrainState 주입)
+        # 유휴 시간 배경 훈련 관리자 (BrainState + ConfigLoader 주입)
         self.idle_trainer: Optional[IdleTrainer] = None
 
         # 인지 사이클 엔진 (BrainState 주입)
         self.cognitive_cycle_engine: Optional[CognitiveCycleEngine] = None
 
-        # 호기심 엔진 (BrainState 주입)
+        # 호기심 엔진 (BrainState + ConfigLoader 주입)
         self.curiosity_engine = CuriosityEngine(
             brain_state=self.brain_state,
+            config_loader=self.config_loader,
             curiosity_threshold=config.similarity_threshold,
         )
 
-        # 사회적 상호작용 관리자 (BrainState 주입)
+        # 사회적 상호작용 관리자 (BrainState + ConfigLoader 주입)
         from brain_engine.social import SocialInteractionManager
 
-        self.social_manager = SocialInteractionManager(brain_state=self.brain_state)
+        self.social_manager = SocialInteractionManager(
+            brain_state=self.brain_state,
+            config_loader=self.config_loader,
+        )
 
         self._init_weights()
 
@@ -252,7 +306,7 @@ class HybridRuleNeuralModel(nn.Module):
             self.brain_state.restore(brain_state_data)
 
             # 복원 후 모듈과 BrainState 동기화
-            self.static_verifier._VAR_FORMAT_PATTERNS = dict(
+            self.static_verifier._var_format_patterns = dict(
                 self.brain_state.verifier_var_format_patterns
             )
             if self.rule_generalizer is not None:
@@ -295,6 +349,7 @@ class HybridRuleNeuralModel(nn.Module):
             self.brain_state,
             self,
             idle_threshold_seconds=idle_threshold_seconds,
+            config_loader=self.config_loader,
         )
         # 추출기에도 idle_trainer 연결 (직접 호출 시 활동 기록용)
         self.rule_extractor.idle_trainer = self.idle_trainer
@@ -327,7 +382,8 @@ class HybridRuleNeuralModel(nn.Module):
             생성된 CognitiveCycleEngine 인스턴스
         """
         self.cognitive_cycle_engine = create_cognitive_cycle_engine(
-            self, lang=lang, brain_state=self.brain_state
+            self, lang=lang, brain_state=self.brain_state,
+            config_loader=self.config_loader,
         )
         return self.cognitive_cycle_engine
 

@@ -1,0 +1,6 @@
+premise,hypothesis,label
+민수가 3월 5일에 공원에서 산책을 했다.,민수가 산책을 했다.,entailment
+첫 일정은 3월 5일이었다.,일정은 3월 12일로 연기되었다.,contradiction
+민수가 책을 읽었다.,민수가 수영을 했다.,neutral
+만약 비가 오면 산책을 취소할 것이다.,비가 오면 산책을 하지 않는다.,entailment
+"민수는 산책을 했지만, 비가 와서 취소했다.",민수는 산책을 완료했다.,contradiction

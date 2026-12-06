@@ -1,0 +1,19 @@
+{
+  "status": "clarification_proposal_not_relabeling_or_certification",
+  "rows": 24,
+  "documents": 4,
+  "independent_reviews_completed": 0,
+  "new_training_runs": 0,
+  "unchanged_original_sha256": "bdaf3d687e3c7993d33f3298099d0ffbc313e8361562d62a78b8fcb14fdc88b1",
+  "source_sha256": {
+    "tools/prepare_h1a_negation_clarification.py": "60a1acb3f780443c8aec7e51dd0d3cc3573ccf6330c6f88e858fb6579daac33f",
+    "tools/prepare_h1a_semantic_review.py": "157c37f0be66d255c9f381b25698680a2cc361d801cb500b9e0632264ba8f95f"
+  },
+  "file_sha256": {
+    "cases.json": "9c497577ec3650e9db8f7c65875b9310071a15dcc831e7e8600079a075caca3c",
+    "prompts.json": "3b71c68e85bc7dc1bd08a22c7c39c26fd6283c76858318c996f10cc4ec7acd8d",
+    "author_key.json": "45465e7c3eb531fbab7af0f14bee6bf2bdbe2ed1c3e4ba3e309b202dab2e57ac",
+    "responses_template.json": "1cc1efcbfe14b7f358b251884ab974007cab7c23e7aa518afb21fbfc31a0a846",
+    "validation.json": "51eb4a68e5b415cb4de19d3252e7438e714c1cdbc7a6005d3eeb372ce38ca3d6"
+  }
+}

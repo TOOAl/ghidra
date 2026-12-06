@@ -1,0 +1,155 @@
+{
+  "status": "post_run_reporting_only_common_novel_subset_no_training",
+  "count": 172,
+  "class_counts": [
+    30,
+    56,
+    86
+  ],
+  "rows": [
+    {
+      "seed": 7,
+      "arm": "empty_only_unknown",
+      "accuracy": 0.4127906976744186,
+      "macro_recall": 0.5670634920634922,
+      "confusion": [
+        [
+          28,
+          2,
+          0
+        ],
+        [
+          13,
+          43,
+          0
+        ],
+        [
+          41,
+          45,
+          0
+        ]
+      ],
+      "cross_entropy": 7.5766766114652615
+    },
+    {
+      "seed": 7,
+      "arm": "diverse_unknown",
+      "accuracy": 0.9302325581395349,
+      "macro_recall": 0.9285714285714285,
+      "confusion": [
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          12,
+          44,
+          0
+        ],
+        [
+          0,
+          0,
+          86
+        ]
+      ],
+      "cross_entropy": 0.6287371985643023
+    },
+    {
+      "seed": 11,
+      "arm": "empty_only_unknown",
+      "accuracy": 0.38953488372093026,
+      "macro_recall": 0.5432539682539682,
+      "confusion": [
+        [
+          28,
+          2,
+          0
+        ],
+        [
+          17,
+          39,
+          0
+        ],
+        [
+          46,
+          40,
+          0
+        ]
+      ],
+      "cross_entropy": 6.958816282729736
+    },
+    {
+      "seed": 11,
+      "arm": "diverse_unknown",
+      "accuracy": 0.9593023255813954,
+      "macro_recall": 0.9583333333333334,
+      "confusion": [
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          7,
+          49,
+          0
+        ],
+        [
+          0,
+          0,
+          86
+        ]
+      ],
+      "cross_entropy": 0.3302643977782936
+    },
+    {
+      "seed": 19,
+      "arm": "empty_only_unknown",
+      "accuracy": 0.4069767441860465,
+      "macro_recall": 0.5714285714285715,
+      "confusion": [
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          16,
+          40,
+          0
+        ],
+        [
+          46,
+          40,
+          0
+        ]
+      ],
+      "cross_entropy": 7.041883469665047
+    },
+    {
+      "seed": 19,
+      "arm": "diverse_unknown",
+      "accuracy": 0.8953488372093024,
+      "macro_recall": 0.8928571428571429,
+      "confusion": [
+        [
+          30,
+          0,
+          0
+        ],
+        [
+          18,
+          38,
+          0
+        ],
+        [
+          0,
+          0,
+          86
+        ]
+      ],
+      "cross_entropy": 0.7686043431603585
+    }
+  ]
+}

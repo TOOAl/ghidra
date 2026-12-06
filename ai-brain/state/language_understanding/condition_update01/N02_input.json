@@ -1,0 +1,49 @@
+{
+  "case_id": "N02",
+  "text": "금요일 10시에 유효한 승인을 보유한 모든 팀은 그 시점의 사용 자격이 있다.\n금요일 10시에 팀 가는 유효한 승인을 보유한다.",
+  "question": "각 대상 명제의 글 내부 근거 상태를 나누어 답하라.",
+  "allowed_background": [
+    "제시된 규정은 명시된 대상과 시점에 적용된다.",
+    "기재되지 않은 사실을 거짓으로 간주하지 않는다.",
+    "명시되지 않은 충분 조건이나 역방향 함의를 추가하지 않는다."
+  ],
+  "evidence_catalog": {
+    "q1": {
+      "start": 0,
+      "end": 43,
+      "quote": "금요일 10시에 유효한 승인을 보유한 모든 팀은 그 시점의 사용 자격이 있다."
+    },
+    "q2": {
+      "start": 44,
+      "end": 71,
+      "quote": "금요일 10시에 팀 가는 유효한 승인을 보유한다."
+    }
+  },
+  "response_format": {
+    "required_parts": [
+      {
+        "part_id": "approval",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 10시에 유효한 승인을 보유한다."
+      },
+      {
+        "part_id": "eligibility",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 10시에 사용 자격이 있다."
+      },
+      {
+        "part_id": "actual_use",
+        "scope": "text_internal",
+        "target_proposition": "팀 가는 금요일 10시에 시설을 실제로 사용했다."
+      }
+    ],
+    "fields": [
+      "part_id",
+      "scope",
+      "status",
+      "value",
+      "evidence_ids"
+    ],
+    "values": "supported는 yes, refuted는 no, unknown은 null. 근거 ID는 기대값과 정확 비교하는 개발 초안."
+  }
+}

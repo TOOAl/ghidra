@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_split_materialization_and_training",
+ "seeds":[7,11,19],
+ "arms":["flat","record_set"],
+ "split":"Source roles01 corpus train+audit; group by unordered two-name record_group pair. SHA256 UTF8 names joined by | modulo4==0 goes development, others train. Assign before case/transform generation. Generate original/event-swap/one-role/combined variants from each source. Deduplicate literal pairs within partition. Remove ALL rows from BOTH partitions if canonical raw-text record-set/claim key occurs in both; report dropped counts and shared keys. Assert no pair-group or canonical encoded key overlap.",
+ "initialization":"random scratch shared raw-character parent per seed, no trained checkpoint or old optimizer. Record_set copies this random flat parent; no pretrained knowledge. Vocabulary from TRAIN only.",
+ "steps":2000,
+ "batch":64,
+ "rate":0.01,
+ "sampling":"16 per class, replacement, same index schedule per seed across arms, seed+5700",
+ "endpoints":"fixed initial/final; no early stopping or best checkpoint",
+ "evaluation":"train fit and held-pair development by role/event/condition/pair, original observed-combined models failure breakdown saved separately; exact overlap accounting mandatory",
+ "limits":["previously inspected names and authored templates, this is development not blind independent evaluation","group hash is one split, no repeated split tuning","no replay/legacy retention claim since scratch","no CSAT or general hallucination prevention claim"]
+}

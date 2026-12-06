@@ -1,0 +1,80 @@
+{
+  "version": "v4.5.5",
+  "date": "2026-11-22",
+  "dataset": "TREK test.json (CC BY 4.0)",
+  "total_records": 354,
+  "unique_documents": 353,
+  "processing_time_seconds": 51.19,
+  "avg_time_per_doc_ms": 145.0,
+  "results": {
+    "total_ekg_nodes": 10343,
+    "total_ekg_edges": 9189,
+    "total_time_relations_etc": 2948,
+    "total_causal_relations_ecc": 2940,
+    "time_relation_types": {
+      "before": 2731,
+      "overlap": 154,
+      "unknown": 63
+    },
+    "causal_relation_confidence": {
+      "high": 2205,
+      "medium": 735
+    },
+    "confidence_distribution": {
+      "high": 344,
+      "medium": 8,
+      "low": 1
+    },
+    "context_expression": {
+      "avg_score": 9.55,
+      "min_score": 3.20,
+      "max_score": 10.00,
+      "docs_score_ge_6": 351,
+      "docs_score_ge_8": 345,
+      "docs_total": 353
+    }
+  },
+  "comparison_v454": {
+    "processing_time": "87.16s -> 51.19s (-41%)",
+    "ekg_edges": "209,379 -> 9,189 (-95.6%)",
+    "edges_per_doc": "~593 -> ~26 (-95.6%)",
+    "time_per_doc": "247ms -> 145ms (-41%)",
+    "time_relations": "101,127 -> 2,948 (-97%)",
+    "causal_relations": "101,114 -> 2,940 (-97%)",
+    "ekg_nodes": "14,180 -> 10,343 (-27%)",
+    "avg_context_score": "9.83 -> 9.55",
+    "docs_score_ge_6": "352/353 -> 351/353 (99.4%)"
+  },
+  "improvements_v455": [
+    "7번 EKG 에지 수 최적화: 인접 이벤트 간에만 관계 생성 (O(n²) → O(n))",
+    "8번 처리 시간 단축: 모든 쌍 간 관계 생성 대신 인접 쌍만 연결로 처리 시간 41% 단축",
+    "이벤트 수 제한: 문서당 최대 10개 이벤트로 제한, 신뢰도 높은 순으로 우선 선택",
+    "시간·인지 채널 분리 유지: ETC (before/after/overlap/unknown), ECC (causal/contradiction)",
+    "품질 유지: 평균 점수 9.55/10, 점수 6.0 이상 문서 99.4%"
+  ],
+  "limitations": [
+    "잔여 저신뢰 문서 2건 (점수 3.20, 5.80): 행위자·술어 추출 실패",
+    "NSMC polarity 모델 정확도 한계 (평가 정확도 0.5563)",
+    "저사양 환경 (GPU 없음, 메모리 3.4Gi, 디스크 13Gi)로 대용량 모델 학습 제한",
+    "KLUE 데이터(CC BY-SA 4.0)는 권리 동의서 전 학습·훈련·운영 승격 금지",
+    "인접 관계만 생성으로 인해 먼 거리의 이벤트 간 직접 관계 누락 가능 (간접 연결로 보완)"
+  ],
+  "next_steps": [
+    "잔여 저신뢰 문서에 대한 추가 개선 (행위자·술어 추출 정확도 향상)",
+    "독립 검토자 모집 (사용자 직접 연결)",
+    "KLUE 데이터 사용 검토 (사용자 승인 후)",
+    "논문·저널 지속 분석을 통한 설계 개선"
+  ],
+  "license_compliance": {
+    "trek": "CC BY 4.0 (출처 표기만 필요, ShareAlike 의무 없음) ✅",
+    "nsmc": "CC0 1.0 (퍼블릭 도메인, ShareAlike 의무 없음) ✅",
+    "klue": "CC BY-SA 4.0 (권리 동의서 전 사용 금지) - 미사용"
+  },
+  "hallucination_prevention": {
+    "abstain_on_low_confidence": true,
+    "abstain_on_blank_vars": true,
+    "abstain_on_contradiction_vars": true,
+    "hallucinations_detected": 0,
+    "honest_unknown_expression": true
+  }
+}

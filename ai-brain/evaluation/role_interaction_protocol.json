@@ -1,0 +1,14 @@
+{
+ "status":"post_failure_development_protocol_before_execution",
+ "source":"roles01 corpus and position_bins_initial checkpoint",
+ "purpose":"compare explicit generic pair interactions without parsing roles or names",
+ "arms":["position_zero_interactions","position_cross_products","bag_cross_products"],
+ "features":"all bin-pair componentwise embedding products; zero control has same allocated head dimensions but zero interaction features",
+ "initialization":"position arms share all initial parameters, inherited prior position model plus seeded new rows; bag arm separately initialized head with shared initial embeddings",
+ "seeds":[7,11,19],
+ "scopes":["first8","full"],
+ "training":{"steps":1500,"batch":64,"optimizer":"Adam","rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8},
+ "metrics":["fit loss and accuracy","original train and development audit accuracy","both complementary claims correct"],
+ "evaluation":"fixed endpoint, no early stopping or best checkpoint selection",
+ "limits":["Post-failure reuse of inspected audit set, not independent validation","Synthetic single-record semantics and identical grammar/name vocabulary","Matched allocated parameters for position arms, not matched effective capacity or computation","Three initialization seeds do not make 56 audit rows independent","No CSAT comprehension, general entailment or deployed brain claim"]
+}

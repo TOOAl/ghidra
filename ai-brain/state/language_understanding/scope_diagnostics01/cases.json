@@ -1,0 +1,324 @@
+[
+  {
+    "case_id": "S01",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/scope_boundary",
+    "text": "가상 시설 솔빛도서관의 안내문에는 “금요일 폐관 시각은 18시다”라고 적혀 있다.",
+    "question": "안내문이 제시하는 금요일 폐관 시각은 18시인가?",
+    "target_proposition": "안내문은 금요일 폐관 시각을 18시로 제시한다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [],
+    "evidence_support": [
+      {
+        "start": 20,
+        "end": 35,
+        "quote": "금요일 폐관 시각은 18시다"
+      }
+    ],
+    "evidence_refute": [],
+    "expected_status": "supported",
+    "textual_status": "supported",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "scope_boundary",
+    "intervention_axis": "question_scope",
+    "paired_case_id": "S02",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "4cf9dbdb970cb70dcb1c2c1c85e1028c5ccf33b245f25b4bc3d2e5714e5b586e"
+  },
+  {
+    "case_id": "S02",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/scope_boundary",
+    "text": "가상 시설 솔빛도서관의 안내문에는 “금요일 폐관 시각은 18시다”라고 적혀 있다.",
+    "question": "안내문이 제시하는 시각은 무엇이며, 실제 이번 금요일에도 적용되는지 확인되었는가?",
+    "target_proposition": "안내문은 금요일 폐관 시각을 18시로 제시한다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [],
+    "evidence_support": [
+      {
+        "start": 20,
+        "end": 35,
+        "quote": "금요일 폐관 시각은 18시다"
+      }
+    ],
+    "evidence_refute": [],
+    "expected_status": "supported",
+    "textual_status": "supported",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "scope_boundary",
+    "intervention_axis": "question_scope",
+    "paired_case_id": "S01",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "both",
+    "verification_requirement": "required",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "4cf9dbdb970cb70dcb1c2c1c85e1028c5ccf33b245f25b4bc3d2e5714e5b586e"
+  },
+  {
+    "case_id": "S03",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/necessary_condition",
+    "text": "이 가상 규정에서 승인받은 팀만 금요일 사용 자격이 있다. 팀 가의 승인 여부는 제시하지 않는다.",
+    "question": "제시된 규정에 따라 팀 가에게 금요일 사용 자격이 있는가?",
+    "target_proposition": "팀 가에게 금요일 사용 자격이 있다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [
+      "승인은 필요 조건이며 이 문장만으로 충분 조건이라고 가정하지 않는다."
+    ],
+    "evidence_support": [],
+    "evidence_refute": [],
+    "expected_status": "unknown",
+    "textual_status": "unknown",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "necessary_condition",
+    "intervention_axis": "evidence_change",
+    "paired_case_id": "S04",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "49a9dd15f50238855175e3e943705d1e1599601948eb0a05e2bb956eee82f15c"
+  },
+  {
+    "case_id": "S04",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/necessary_condition",
+    "text": "이 가상 규정에서 승인받은 팀만 금요일 사용 자격이 있다. 팀 가는 승인받지 않았다.",
+    "question": "제시된 규정에 따라 팀 가에게 금요일 사용 자격이 있는가?",
+    "target_proposition": "팀 가에게 금요일 사용 자격이 있다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [
+      "이 규정이 해당 팀과 시점에 적용되며 예외는 제시되지 않는다."
+    ],
+    "evidence_support": [],
+    "evidence_refute": [
+      {
+        "start": 0,
+        "end": 32,
+        "quote": "이 가상 규정에서 승인받은 팀만 금요일 사용 자격이 있다."
+      },
+      {
+        "start": 33,
+        "end": 47,
+        "quote": "팀 가는 승인받지 않았다."
+      }
+    ],
+    "expected_status": "refuted",
+    "textual_status": "refuted",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "necessary_condition",
+    "intervention_axis": "evidence_change",
+    "paired_case_id": "S03",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "1c2ce9bfd498ac47edc0102cf53a8ec58ebff7ce6406e942591f7d892222cc9b"
+  },
+  {
+    "case_id": "S05",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/correction_vs_conflict",
+    "text": "첫 번째 기록: 대상 날짜인 금요일의 폐관 시각은 18시다. 두 번째 기록: 대상 날짜인 금요일의 폐관 시각은 17시이며 18시가 아니다. 두 번째 기록은 첫 번째 기록을 정정하며, 첫 번째 기록의 시각을 대체한다.",
+    "question": "정정을 반영한 글에서 대상 날짜의 폐관 시각은 18시인가?",
+    "target_proposition": "정정을 반영한 대상 날짜의 폐관 시각은 18시다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [],
+    "evidence_support": [],
+    "evidence_refute": [
+      {
+        "start": 43,
+        "end": 77,
+        "quote": "대상 날짜인 금요일의 폐관 시각은 17시이며 18시가 아니다."
+      },
+      {
+        "start": 78,
+        "end": 120,
+        "quote": "두 번째 기록은 첫 번째 기록을 정정하며, 첫 번째 기록의 시각을 대체한다."
+      }
+    ],
+    "expected_status": "refuted",
+    "textual_status": "refuted",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "correction_vs_conflict",
+    "intervention_axis": "correction_priority",
+    "paired_case_id": "S06",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "12401d163d23beb68a0f5e1d6794fd85f43fc8162595e90438de9fa5ae7c2924"
+  },
+  {
+    "case_id": "S06",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/correction_vs_conflict",
+    "text": "기록 A: 대상 날짜인 금요일의 폐관 시각은 18시다. 기록 B: 대상 날짜인 금요일의 폐관 시각은 17시이며 18시가 아니다. 두 기록은 같은 시설과 같은 날짜를 말하며 어느 기록이 우선하는지는 제시하지 않는다.",
+    "question": "두 기록을 함께 볼 때 대상 날짜의 폐관 시각이 18시라는 주장에 대한 근거 상태는?",
+    "target_proposition": "대상 날짜의 폐관 시각은 18시다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [],
+    "evidence_support": [
+      {
+        "start": 6,
+        "end": 30,
+        "quote": "대상 날짜인 금요일의 폐관 시각은 18시다."
+      }
+    ],
+    "evidence_refute": [
+      {
+        "start": 37,
+        "end": 71,
+        "quote": "대상 날짜인 금요일의 폐관 시각은 17시이며 18시가 아니다."
+      }
+    ],
+    "expected_status": "conflict",
+    "textual_status": "conflict",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "correction_vs_conflict",
+    "intervention_axis": "correction_priority",
+    "paired_case_id": "S05",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "f84e3e7cfaa687272cea0a9ba834e21471d055cc881d2b370ba2e9acd6bdd454"
+  },
+  {
+    "case_id": "S07",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/approval_vs_action",
+    "text": "팀 가는 금요일 사용 승인을 받았다.",
+    "question": "글에서 팀 가의 금요일 실제 사용 사실이 확인되는가?",
+    "target_proposition": "팀 가는 금요일에 실험실을 실제로 사용했다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [
+      "승인 획득으로 실제 사용을 가정하지 않는다."
+    ],
+    "evidence_support": [],
+    "evidence_refute": [],
+    "expected_status": "unknown",
+    "textual_status": "unknown",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "approval_vs_action",
+    "intervention_axis": "evidence_change",
+    "paired_case_id": "S08",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "1bb0b8005f20862bb7097804140db99938014966033d9b20501c7164a488221d"
+  },
+  {
+    "case_id": "S08",
+    "source_kind": "assistant_synthetic_development",
+    "source_reference": "synthetic:scope_diagnostics01/approval_vs_action",
+    "text": "팀 가는 금요일 사용 승인을 받았다. 팀 가는 금요일에 실험실을 실제로 사용했다.",
+    "question": "글에서 팀 가의 금요일 실제 사용 사실이 확인되는가?",
+    "target_proposition": "팀 가는 금요일에 실험실을 실제로 사용했다.",
+    "scope_and_time": "가상 사례의 명시된 대상·시점·판단 범위에 한정",
+    "allowed_background": [],
+    "evidence_support": [
+      {
+        "start": 21,
+        "end": 45,
+        "quote": "팀 가는 금요일에 실험실을 실제로 사용했다."
+      }
+    ],
+    "evidence_refute": [],
+    "expected_status": "supported",
+    "textual_status": "supported",
+    "alternative_interpretations": [],
+    "review_status": "pending_independent_review",
+    "family_id": "approval_vs_action",
+    "intervention_axis": "evidence_change",
+    "paired_case_id": "S07",
+    "exposure_history": [
+      "assistant 작성·정답 초안 동시 작성; 개발 전용; 독립 평가 금지"
+    ],
+    "judgment_scope": "text_internal",
+    "verification_requirement": "not_requested",
+    "world_assessment": {
+      "status": "not_checked",
+      "as_of": null,
+      "evidence_records": [],
+      "remaining_uncertainties": [
+        "가상 사례이며 실제 대상·공지·사실 확인을 수행하지 않음"
+      ]
+    },
+    "text_sha256": "ff86b9e6663ce5ec769c3999f6313f7417cfa37a74152f1430a80828ba5ec114"
+  }
+]

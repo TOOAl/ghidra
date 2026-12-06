@@ -1,0 +1,10 @@
+{
+ "status":"post_success_development_stress_protocol_before_stress_execution",
+ "source":"all nine role_pairs01 final models and original56 audit cases",
+ "purpose":"test invariance to meaning-preserving surface changes, not independent final evaluation",
+ "transforms":["reverse_record_field_order","extra_spaces_in_record_and_claim"],
+ "expected_labels":"unchanged from original cases; unique explicit record roles retained",
+ "training":"none",
+ "selection":"evaluate every final model, no choosing a winner or tuning to stress results",
+ "limits":["Authored transformations, same names and underlying cases","Stress protocol designed after seeing paired-training success","No natural-language paraphrases, unknown names or CSAT claim"]
+}

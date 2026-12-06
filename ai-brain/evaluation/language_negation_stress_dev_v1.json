@@ -1,0 +1,335 @@
+{
+  "schema": "language_negation_stress_dev_v1",
+  "provenance": "author_adversarial_post_trial_not_independent",
+  "cases": [
+    {
+      "id": "two_events",
+      "family": "multiple_events",
+      "utterance": "내가 아니라 네가 동생을 도왔다. 그리고 내가 선배를 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "quote_inside",
+      "family": "embedded_report",
+      "utterance": "그는 내가 아니라 네가 동생을 도왔다고 말했다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "quotation_then",
+      "family": "reported_content",
+      "utterance": "내가 아니라 네가 동생을 도왔다고 전했다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "discourse_correction",
+      "family": "multiple_events",
+      "utterance": "내가 아니라 네가 동생을 도왔다. 하지만 내가 선배를 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "nested_alternatives",
+      "family": "third_party",
+      "utterance": "내가 아니라 네가 아니라 그가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "long_distance",
+      "family": "long_distance",
+      "utterance": "내가 아니라 어제 동생 곁에 있던 네가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "negated_event_only",
+      "family": "event_correction",
+      "utterance": "내가 동생을 도운 게 아니라 네가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "not_confirmed_event",
+      "family": "reported_content",
+      "utterance": "내가 아니라 네가 동생을 도왔다는 소문이 있다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "quoted_scope",
+      "family": "provenance",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "quoted",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "conflict_scope",
+      "family": "provenance",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        },
+        {
+          "variable": "speaker",
+          "value": "서아",
+          "source": "other_note"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "simple_control",
+      "family": "control",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "verb_negative_control",
+      "family": "control",
+      "utterance": "네가 아니라 내가 동생을 돕지 않았다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "case"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "case"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "case"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "denied"
+      }
+    }
+  ]
+}

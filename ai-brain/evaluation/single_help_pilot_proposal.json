@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "status": "proposal_not_training_authorization",
+  "purpose": "test_joint_role_and_clause_state_learning_before_condition_reasoning_or_world_verification",
+  "supersedes": null,
+  "relation_to_prior_pilot": "separate restricted task; does not silently replace h1a_pilot_draft.json",
+  "model_proposal": {
+    "implemented": false,
+    "role_model": "shared H1aSpan queried twice with fixed helper and recipient questions",
+    "clause_state_head": "three-way linear classifier on a 128-dimensional pooled text representation",
+    "classes": ["affirmed", "denied", "conditional"],
+    "unresolved": "output abstention, not a fourth semantic training class; calibration undecided",
+    "proposed_parameter_count": 62534,
+    "loss_proposal": "0.5 * (helper_span_nll + recipient_span_nll) + clause_state_cross_entropy",
+    "partial_targets": "exclude unannotated components; report each supervision denominator; no partial labels in initial pilot"
+  },
+  "data_plan_not_generated": {
+    "source": "new assistant-authored Korean synthetic single-help-relation examples only",
+    "name_families": 8,
+    "train": {"families": 4, "directions": 2, "states": 3, "surfaces_per_state": 1, "texts": 24},
+    "observed_development": {"families": 2, "directions": 2, "states": 3, "surfaces_per_state": 2, "texts": 24},
+    "reserved_development_not_independent_blind": {"families": 2, "directions": 2, "states": 3, "surfaces_per_state": 2, "texts": 24},
+    "total_texts": 72,
+    "targets_per_text": "two non-null role spans, clause state, evidence span",
+    "conditional_scope": "one help antecedent and a fixed non-help consequent; consequent reasoning not trained here",
+    "excluded": ["multiple help events", "pronouns", "no-help-relation texts", "world truth judgments", "ambiguous names or times"],
+    "disclosure": "names and templates remain authored development; family separation is not independent semantic certification",
+    "denominators": "24 train texts are 24 examples, not 48 independent role-question texts",
+    "question_paraphrase_transfer": "deferred, not evaluated by fixed role questions"
+  },
+  "comparison_proposal": {
+    "seeds": [7, 11, 19],
+    "conditions": ["shared_encoder_trainable", "same_initialization_encoder_frozen_heads_trainable"],
+    "paired_initialization": true,
+    "controls": ["untrained_initial_model", "majority_state_and_fixed_role_position_heuristics"],
+    "fairness_limit": "frozen and full conditions have different trainable capacity; comparison cannot uniquely establish mechanism",
+    "data_order_and_budget": "paired identical batch schedule, seed, optimizer settings, updates and exposure counts"
+  },
+  "budget_proposal": {
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "batch_size_texts": 4,
+    "updates_per_run": 200,
+    "trained_runs": 6,
+    "maximum_optimizer_updates_total": 1200,
+    "maximum_training_text_exposures_total": 4800,
+    "wall_clock_cap_total_seconds": 1800,
+    "wall_clock_cap_is_feasibility_proposal_not_speed_prediction": true,
+    "checkpoints_at_updates": [0, 50, 100, 200],
+    "selection": "fixed final update 200; no best-development checkpoint selection",
+    "cap_failure": "stop and report incomplete paired experiment; do not quietly lower criteria or compare unequal runs"
+  },
+  "metrics": ["helper_exact_span", "recipient_exact_span", "clause_state_accuracy", "joint_roles_and_state", "per_state_joint", "false_null_on_role", "role_swap_pair_both_correct", "surface_and_name_group_breakdown", "three_seed_results_not_only_best_seed"],
+  "proposed_success_not_adoption": {
+    "status": "human_design_hypothesis_not_result_derived_thresholds",
+    "train_joint_each_seed_at_least": 0.95,
+    "observed_development_joint_each_seed_at_least": 0.8,
+    "observed_development_each_state_joint_each_seed_at_least": 0.7,
+    "paired_full_minus_frozen_median_joint_at_least": 0.1,
+    "meaning": "if satisfied, justify a larger counterexample study only; not understanding certification or operational adoption",
+    "small_sample_warning": "each development state has eight texts; thresholds are coarse descriptive gates, not statistical confidence"
+  },
+  "adoption_authorized": false,
+  "gates": {
+    "question_and_target_semantic_review": "pending; prior user feedback applies only to specific reviewed examples",
+    "data_generation_and_family_split_audit": "not_started",
+    "source_rights_review": "pending; no external or CSAT training data included",
+    "model_head_gradient_tests": "not_implemented",
+    "new_head_checkpoint_and_resume_tests": "not_implemented",
+    "runner_and_budget_enforcement": "not_implemented",
+    "budget_and_success_criteria_confirmation": "pending",
+    "training_authorization": false
+  },
+  "new_training_runs": 0
+}

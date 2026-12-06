@@ -1,0 +1,254 @@
+{
+  "schema": "language_situation_pointer_dev_v1",
+  "provenance": "author_development_post_prior_student_diagnostics_not_independent",
+  "cases": [
+    {
+      "id": "time_before_self",
+      "family": "moved_time",
+      "utterance": "어제 내가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "time_before_listener",
+      "family": "moved_time",
+      "utterance": "어제 네가 동생을 돕지 않았다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "denied"
+      }
+    },
+    {
+      "id": "time_inside",
+      "family": "moved_time",
+      "utterance": "내가 어제 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "negated_subject",
+      "family": "scope_negation",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "two_subjects",
+      "family": "multi_clause",
+      "utterance": "내가 동생을 도왔고 네가 선배를 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "quoted_unknown",
+      "family": "attribution",
+      "utterance": "내가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "quoted",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "missing_speaker",
+      "family": "source_missing",
+      "utterance": "내가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "unknown_pronoun",
+      "family": "unknown_reference",
+      "utterance": "그가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "irrelevant_condition",
+      "family": "unrelated_noise",
+      "utterance": "내가 동생을 도왔다.",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "author_case_design"
+        },
+        {
+          "variable": "condition_met",
+          "value": true,
+          "source": "note_a"
+        },
+        {
+          "variable": "condition_met",
+          "value": false,
+          "source": "note_b"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "affirmed"
+      }
+    }
+  ]
+}

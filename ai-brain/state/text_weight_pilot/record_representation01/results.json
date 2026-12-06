@@ -1,0 +1,655 @@
+{
+  "status": "post_failure_no_updates",
+  "source_hashes": {
+    "train": "65f83d22f1d4a5c1bb127289073e390aca15dae61cc70ff45535b74b5cd154b8",
+    "probes": "fbd328508aa5add4b2c1f05f8bd9d48459d325cdf9b0d91661684a72a1a88710",
+    "new": "df609c1eeb13449e1734760447de46eec94c99910fa7d9ef75650dc8143af1c3",
+    "old": "545c97d6a2fbd07d80ddfed70525d876da5ed18a8e836f5518fa04cba156c627"
+  },
+  "runner_sha256": "aac409c5ab02694695f569f48627cb7e6a1f290f6c56abc6d6486400e5a889f8",
+  "model_sha256": "43cba60947904a8e3b19cd3415c94f13874233da20cb303cdd9bf38a6641fdff",
+  "runs": [
+    {
+      "checkpoint": "state/text_weight_pilot/record_set01/7_record_minmax.npz",
+      "sha256": "fbe6786c6b411e5dffab8bfd4ebd1270e8b1a5330d38fb7ac934b91159476d8c",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.021006944444444446,
+          "accuracy": 0.961996336996337
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.014446924603174604,
+          "accuracy": 0.843944099378882
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.020069798752834468,
+          "accuracy": 0.946827613727055
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_set01/11_record_minmax.npz",
+      "sha256": "da497f90a1e55a1f887c909afba8cb58b3580b03129414eec1837cde716864e4",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.018892609126984126,
+          "accuracy": 0.9625686813186813
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.009139384920634921,
+          "accuracy": 0.8229813664596274
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.017499291383219956,
+          "accuracy": 0.944632881085395
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_set01/19_record_minmax.npz",
+      "sha256": "72bdaea23bdd8ad3ac92ce960f9b72fa097921a5d578bc949526c4e2c11961e7",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.018483382936507937,
+          "accuracy": 0.971268315018315
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.011743551587301587,
+          "accuracy": 0.8354037267080745
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.017520549886621314,
+          "accuracy": 0.9538108539505188
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/7_control.npz",
+      "sha256": "c6854407530045cd15d4b326c97861881f41fc38b786d7697ac47be06b1810d4",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.02230489417989418,
+          "accuracy": 0.9631410256410257
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.015463789682539683,
+          "accuracy": 0.8532608695652174
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.021327593537414966,
+          "accuracy": 0.9490223463687151
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/7_event_swap.npz",
+      "sha256": "8c31431d901684f050b12b9e30b1259b4dddd984affc0dbb7445bbcbde35f583",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.037427662037037034,
+          "accuracy": 0.9875228937728938
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.02357390873015873,
+          "accuracy": 0.9386645962732919
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.03544855442176871,
+          "accuracy": 0.981245011971269
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/7_one_role.npz",
+      "sha256": "29ce3dd042d0d9bb94c1d4b708b0971c4c9fa0f4271338f18f7931caf6b6708a",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.050812251984126984,
+          "accuracy": 0.9760760073260073
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.04186507936507936,
+          "accuracy": 0.8315217391304348
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.04953408446712018,
+          "accuracy": 0.9575019952114924
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/7_combined.npz",
+      "sha256": "8f17998ab9958fee456f4191c896542b8757a8d8b6f22f2cf92b816f370b8b88",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.05526000330687831,
+          "accuracy": 1.0
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.05207093253968254,
+          "accuracy": 0.8680124223602484
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.054804421768707486,
+          "accuracy": 0.9830407023144453
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/11_control.npz",
+      "sha256": "c149a7e4d4bb19bcd75dfb1de3a932d8299ee9f5b1dc4635949dd36067bd4f2a",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.019783399470899472,
+          "accuracy": 0.9673763736263736
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.009585813492063493,
+          "accuracy": 0.828416149068323
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.018326601473922902,
+          "accuracy": 0.9495211492418196
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/11_event_swap.npz",
+      "sha256": "8757254eec17e24483ec4e24a3a025daed820108f2b8b900f2873476e2eea854",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.026337218915343914,
+          "accuracy": 0.9902701465201466
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.019109623015873017,
+          "accuracy": 0.9200310559006211
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.025304705215419502,
+          "accuracy": 0.981245011971269
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/11_one_role.npz",
+      "sha256": "6b6063d444ac608fa44faf45f26eecaeac402bb113a43a238c9d382ed35df264",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.03426959325396826,
+          "accuracy": 0.9821428571428571
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.01868799603174603,
+          "accuracy": 0.7888198757763976
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.03204365079365079,
+          "accuracy": 0.9573024740622506
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/11_combined.npz",
+      "sha256": "b52cb5c9180fda5680c66c34b946082db4896f1e64319a638b6fcc035a2afad3",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.044868138227513225,
+          "accuracy": 1.0
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.03480902777777778,
+          "accuracy": 0.8330745341614907
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.04343112244897959,
+          "accuracy": 0.9785514764565044
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/19_control.npz",
+      "sha256": "fabbc39db5a0978f2a5f4c40c7c57aa01318c39cfdb8c0a5de0b5d6ebda73749",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.019928075396825395,
+          "accuracy": 0.9727564102564102
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.012351190476190476,
+          "accuracy": 0.8385093167701864
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.018845663265306123,
+          "accuracy": 0.9555067837190743
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/19_event_swap.npz",
+      "sha256": "468c4241965b6cebcdbca2e477738380f30eccc151139dce5ef80ea76dc6b212",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.02575851521164021,
+          "accuracy": 0.9884386446886447
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.01667906746031746,
+          "accuracy": 0.9107142857142857
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.024461451247165533,
+          "accuracy": 0.9784517158818835
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/19_one_role.npz",
+      "sha256": "28315033accd704c667f418d17dce5e2d8601f64ba872944eebb52f3042d0e35",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.041493055555555554,
+          "accuracy": 0.9716117216117216
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.02992311507936508,
+          "accuracy": 0.781832298136646
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.039840206916099775,
+          "accuracy": 0.9472266560255387
+        }
+      }
+    },
+    {
+      "checkpoint": "state/text_weight_pilot/record_augmentation01/19_combined.npz",
+      "sha256": "903ca61b5e926aad838bbb6ba6631d0e553d05606353925a131bced8f6f48ef2",
+      "datasets": {
+        "expanded_train": {
+          "pooled_exact": {
+            "examples": 8736,
+            "distinct_representations": 1823,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.038806216931216934,
+          "accuracy": 1.0
+        },
+        "development": {
+          "pooled_exact": {
+            "examples": 1288,
+            "distinct_representations": 641,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.024404761904761905,
+          "accuracy": 0.7717391304347826
+        },
+        "joint": {
+          "pooled_exact": {
+            "examples": 10024,
+            "distinct_representations": 2413,
+            "conflicting_groups": 0,
+            "maximum_deterministic_accuracy": 1.0,
+            "conflicting_examples": []
+          },
+          "hidden_saturated_fraction": 0.036748866213151925,
+          "accuracy": 0.9706703910614525
+        }
+      }
+    }
+  ],
+  "limits": [
+    "exact equality only; absence of collisions is not proof of easy learning",
+    "learned tanh saturation can create exact collisions; numeric proximity not assessed",
+    "canonical keys quotient only order and exact duplicate multiplicity",
+    "development diagnostics, not independent validation"
+  ],
+  "raw": {
+    "expanded_train": {
+      "literal": {
+        "examples": 8736,
+        "distinct_representations": 2694,
+        "conflicting_groups": 0,
+        "maximum_deterministic_accuracy": 1.0,
+        "conflicting_examples": []
+      },
+      "canonical_encoded_set": {
+        "examples": 8736,
+        "distinct_representations": 1854,
+        "conflicting_groups": 0,
+        "maximum_deterministic_accuracy": 1.0,
+        "conflicting_examples": []
+      }
+    },
+    "development": {
+      "literal": {
+        "examples": 1288,
+        "distinct_representations": 952,
+        "conflicting_groups": 0,
+        "maximum_deterministic_accuracy": 1.0,
+        "conflicting_examples": []
+      },
+      "canonical_encoded_set": {
+        "examples": 1288,
+        "distinct_representations": 672,
+        "conflicting_groups": 0,
+        "maximum_deterministic_accuracy": 1.0,
+        "conflicting_examples": []
+      }
+    },
+    "joint": {
+      "literal": {
+        "examples": 10024,
+        "distinct_representations": 3564,
+        "conflicting_groups": 0,
+        "maximum_deterministic_accuracy": 1.0,
+        "conflicting_examples": []
+      },
+      "canonical_encoded_set": {
+        "examples": 10024,
+        "distinct_representations": 2444,
+        "conflicting_groups": 0,
+        "maximum_deterministic_accuracy": 1.0,
+        "conflicting_examples": []
+      }
+    }
+  },
+  "checkpoints_unchanged": true
+}

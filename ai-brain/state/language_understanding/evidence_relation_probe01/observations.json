@@ -1,0 +1,307 @@
+{
+  "status": "caller_annotated_diagnostic_not_language_model",
+  "snapshots": [
+    {
+      "stage": "conditional_only",
+      "help": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 1,
+        "query": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "status": "unknown",
+        "positive_witness": [],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      },
+      "door": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 1,
+        "query": [
+          "open",
+          "문"
+        ],
+        "status": "unknown",
+        "positive_witness": [],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      }
+    },
+    {
+      "stage": "consequent_added",
+      "help": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 2,
+        "query": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "status": "unknown",
+        "positive_witness": [],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      },
+      "door": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 2,
+        "query": [
+          "open",
+          "문"
+        ],
+        "status": "supported",
+        "positive_witness": [
+          "door_observed"
+        ],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      }
+    },
+    {
+      "stage": "help_support_added",
+      "help": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 3,
+        "query": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "status": "supported",
+        "positive_witness": [
+          "help_asserted"
+        ],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      },
+      "door": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 3,
+        "query": [
+          "open",
+          "문"
+        ],
+        "status": "supported",
+        "positive_witness": [
+          "door_observed"
+        ],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      }
+    },
+    {
+      "stage": "conflicting_help_evidence",
+      "help": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 4,
+        "query": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "status": "both",
+        "positive_witness": [
+          "help_asserted"
+        ],
+        "negative_witness": [
+          "help_denied"
+        ],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      },
+      "door": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 4,
+        "query": [
+          "open",
+          "문"
+        ],
+        "status": "supported",
+        "positive_witness": [
+          "door_observed"
+        ],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      }
+    },
+    {
+      "stage": "positive_help_evidence_retracted",
+      "help": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 5,
+        "query": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "status": "refuted",
+        "positive_witness": [],
+        "negative_witness": [
+          "help_denied"
+        ],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      },
+      "door": {
+        "mode": "oracle_structured_diagnostic",
+        "revision": 5,
+        "query": [
+          "open",
+          "문"
+        ],
+        "status": "supported",
+        "positive_witness": [
+          "door_observed"
+        ],
+        "negative_witness": [],
+        "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+        "world_truth_verified": false,
+        "learned_understanding_demonstrated": false,
+        "assumptions": [
+          "Caller supplied correct atom identity, polarity and rule scope.",
+          "Positive rules are treated as material sufficient conditions within this restricted probe.",
+          "Negative facts do not trigger contraposition or negate other atoms.",
+          "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+        ]
+      }
+    }
+  ],
+  "history": [
+    {
+      "revision": 1,
+      "operation": "add",
+      "evidence_id": "conditional",
+      "record": {
+        "kind": "rule",
+        "premise": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "conclusion": [
+          "open",
+          "문"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "operation": "add",
+      "evidence_id": "door_observed",
+      "record": {
+        "kind": "fact",
+        "atom": [
+          "open",
+          "문"
+        ],
+        "positive": true
+      }
+    },
+    {
+      "revision": 3,
+      "operation": "add",
+      "evidence_id": "help_asserted",
+      "record": {
+        "kind": "fact",
+        "atom": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "positive": true
+      }
+    },
+    {
+      "revision": 4,
+      "operation": "add",
+      "evidence_id": "help_denied",
+      "record": {
+        "kind": "fact",
+        "atom": [
+          "help",
+          "보라",
+          "다희"
+        ],
+        "positive": false
+      }
+    },
+    {
+      "revision": 5,
+      "operation": "retract",
+      "evidence_id": "help_asserted"
+    }
+  ],
+  "new_training_runs": 0
+}

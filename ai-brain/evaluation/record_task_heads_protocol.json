@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_training",
+ "seeds":[7,11,19],
+ "arms":["shared_head","split_heads","split_detached"],
+ "initialization":"scratch8bin record set model per seed; separate aux head copies random main head without extra RNG; initial main/aux functions identical across arms",
+ "sources":"unchanged record_pair_split01 cases and record_auxiliary01 auxiliary cases",
+ "steps":1500,
+ "rate":0.01,
+ "sampling":"same two independent RNG streams seed+8700 and seed+9700 as record_auxiliary; first64 main16/class, second64 aux16/class0/1/2 + main conflict16; same exact indices across all arms",
+ "gradients":"shared_head mean both complete gradients; split_heads mean shared encoder gradients and half-scaled task-specific head gradients; split_detached main encoder gradient/2 only, each head half its own gradient; auxiliary encoder derivative computed for diagnostic but not applied",
+ "logging":"before updates1,100,200,...1500 log raw shared encoder cosine/norms and each sampled loss, not Adam-preconditioned direction",
+ "endpoints":"fixed final, no best endpoint; main inference always main head, no oracle or task aggregation rule",
+ "limits":["split adds388 trainable parameters; split_heads versus split_detached same capacity","detached aux cannot improve main except no shared-encoder gradient transfer; not evidence of learned integration","same inspected synthetic development split","one rate/weight/budget; no PCGrad implementation in this experiment","no CSAT or deployment"]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "design_only_not_implemented_or_authorized_for_training",
+  "question": "separate state-task interference, question representation weakness, and role-head sharing",
+  "existing_run": "single_help_trial_run01; frozen historical result, no retained weights",
+  "dataset_policy": "reuse same 24 train and 24 observed-development texts, not a new independent evaluation",
+  "conditions": [
+    {"id": "C0", "description": "repeat original joint objective and original questions; persist inference-only weights and diagnostics", "role_heads": "shared", "state_loss": true},
+    {"id": "C1", "description": "same model and questions; role-pair loss only", "role_heads": "shared", "state_loss": false},
+    {"id": "C2", "description": "C1 but use short role questions H and R", "role_heads": "shared", "state_loss": false},
+    {"id": "C3", "description": "C1 but duplicate span/null heads and route explicitly by role; keep original questions", "role_heads": "separate_identically_initialized", "state_loss": false}
+  ],
+  "contrasts": [
+    {"pair": ["C0", "C1"], "tests": "effect of adding state supervision at same exposure budget", "limit": "changing objective scale and encoder trajectory is part of intervention; not unique mechanism proof"},
+    {"pair": ["C1", "C2"], "tests": "effect of shorter more distinct question representation", "limit": "changes length, token distribution, semantics and compute; short symbols are authored role codes, not natural-language understanding"},
+    {"pair": ["C1", "C3"], "tests": "whether explicit role routing can fit both roles", "limit": "adds trainable parameters and routes role labels externally; diagnostic control, not an equivalent raw-language model or proven best architecture"}
+  ],
+  "budget_proposal": {"seed": 7, "updates_per_condition": 40, "batch_texts": 4, "conditions": 4, "maximum_total_updates": 160, "maximum_training_text_exposures": 640, "total_wall_cap_seconds": 600, "status": "not_executed"},
+  "controls": ["same inherited encoder, original head and state-head initialization for all conditions", "same precomputed batch index schedule", "same learning rate and optimizer", "initial and final metrics; fixed final step, no best-checkpoint selection", "no time-budget extension after observing scores"],
+  "primary_readouts": ["two_role_pair_exact_accuracy", "helper_and_recipient_exact_span_separately", "same_role_argmax_count", "question_swap_distribution_TV_including_and_excluding_NULL", "helper_vs_recipient_target_logp_preference_per_question", "role_gradient_cosine_at_declared_initial_and_final_probes"],
+  "secondary_readouts": ["state_accuracy_and_joint_for_C0", "untrained_state_head_metrics_in_C1_to_C3_must_not_be_compared_as_trained_state_task_performance"],
+  "decision_rules": ["report all four conditions even when preferred change fails", "if C0 reproduction disagrees with historical predictions, report mismatch before causal interpretation", "if C1 alone improves role-pair accuracy, investigate state-task interaction without declaring it sole cause", "if C2 improves, test genuine natural-language question paraphrases later; role codes alone are not the goal", "if C3 improves, conclude explicit routing is a viable diagnostic control only, not that shared models cannot learn", "if all fail, examine target span boundaries, loss optimization and data before adding complexity"],
+  "artifact_policy": "new inference-only weight snapshots plus exact questions/config/source hashes required; explicitly not resumable Adam checkpoints",
+  "blockers_before_execution": ["role-only and separate-head runner implementations", "separate-head gradient tests", "inference snapshot round-trip tests including question strings and branch choice", "explicit approval of new 160-update budget"],
+  "training_authorized": false,
+  "adoption_authorized": false,
+  "new_training_runs": 0
+}

@@ -1,0 +1,142 @@
+{
+  "schema": 4,
+  "status": "two_delta_proposals_not_approved",
+  "parent_dataset_digest": "d4c3c61d431fafb65e01e82f42a1dbac5d86d0ed203f967d97c54a953e0e5f8e",
+  "audit_digest": "dd22d5131438a7774b217c2baf23d350d86c9076b0215bcfb6ba69676b5b66ef",
+  "scope": "Only B04/B06 receive r2 wording. Other ten r1 cases remain unchanged and unapproved. Existing scorers reject this schema.",
+  "proposals": [
+    {
+      "id": "B04-r2",
+      "parent_id": "B04-r1",
+      "parent_content_digest": "515ebcc5f0911e2fe58cffa556d80ef6ff65ac2b683eae68708e108ae3a82f7c",
+      "parent_texts": {
+        "ko": {
+          "a": "환경 E의 실행 U에서 프로그램 P 버전 1의 프로세스 Q에 대한 종료 이벤트 J의 원시 종료 코드 C는 0이었다.",
+          "b": "바로 그 환경 E·실행 U·프로세스 Q·종료 이벤트 J의 동일한 원시 종료 코드 C는 0이 아니었다.",
+          "context": "U와 J는 각각 하나의 실행과 하나의 종료 이벤트다. C는 동일한 수집 방식의 단일 원시 코드이며 래퍼·자식·집계·시그널 변환 상태와 섞지 않는다."
+        },
+        "en": {
+          "a": "In run U in environment E, raw exit code C for termination event J of process Q of version 1 of program P was 0.",
+          "b": "The same raw exit code C for that very termination event J of process Q in the same run U and environment E was not 0.",
+          "context": "U and J each denote a single run and termination event. C is one raw code collected in the same way, not a mixture of wrapper, child, aggregate, or signal-converted statuses."
+        }
+      },
+      "texts": {
+        "ko": {
+          "a": "환경 E의 실행 U에서 프로그램 P 버전 1의 프로세스 Q에 대한 종료 이벤트 J의 원시 종료 코드 C는 0이었다.",
+          "b": "바로 그 환경 E·실행 U·프로세스 Q·종료 이벤트 J의 동일한 원시 종료 코드 C는 0이 아니었다.",
+          "context": "U는 하나의 실행을 가리키고, J는 그 실행 안의 하나의 종료 이벤트를 가리킨다. C는 동일한 수집 방식의 단일 원시 코드이며 래퍼·자식·집계·시그널 변환 상태와 섞지 않는다."
+        },
+        "en": {
+          "a": "In run U in environment E, raw exit code C for termination event J of process Q of version 1 of program P was 0.",
+          "b": "The same raw exit code C for that very termination event J of process Q in the same run U and environment E was not 0.",
+          "context": "U denotes one run, and J denotes one termination event in that run. C is one raw code collected in the same way, not a mixture of wrapper, child, aggregate, or signal-converted statuses."
+        }
+      },
+      "candidate_relation": "contradiction",
+      "relation_direction": "A_to_B",
+      "change_reason": "U and J each denote a single run and termination event는 each가 두 항목에 각각 실행과 이벤트 둘 다를 대응시키는 것으로도 읽힐 수 있다. 한국어의 “각각 하나의 실행과 하나의 종료 이벤트”와 명확성이 다르다.",
+      "added_or_clarified_assumptions": "each의 대응 범위를 명시적 두 절로 바꾸고 J가 U 안에 속함을 명시했다. 원래 의도를 명료화한 제안이며 동일성 증거를 확인한 것은 아니다.",
+      "counterexample_boundary": "서로 다른 실행이나 자식 프로세스의 코드를 비교하는 예는 여기서 명시한 동일 이벤트 가정을 바꾼다. 문장 내용이 실제로 맞는지는 원시 로그 연결 검증이 필요하다.",
+      "preserved": "A/B 문장은 두 언어 모두 그대로 유지. 같은 범위의 긍정/부정이 충돌한다는 조건부 관계 후보 유지.",
+      "verification": {
+        "required_for_real_world_use": true,
+        "status": "synthetic_no_external_evidence",
+        "required_evidence": [
+          "실행 파일 해시·실행/환경 식별 자료",
+          "프로세스 트리와 종료 이벤트 원본",
+          "코드 수집 API·변환 규칙·수정 이력"
+        ]
+      },
+      "review_scope": "새 문맥 전체와 A/B를 함께 검토해야 한다. 조건 추가는 현실 사실의 확인이 아니다.",
+      "training_allowed": false,
+      "independent_holdout": false,
+      "content_digest": "ddd07eafac5e64c3d311a1954830464eb444bdc00e1248ed30d6d89527b4e1d0",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "label": null,
+        "translation": null,
+        "approved_content_digest": null,
+        "inherited_approval": false
+      }
+    },
+    {
+      "id": "B06-r2",
+      "parent_id": "B06-r1",
+      "parent_content_digest": "a0f7e50606af9c9a0635a5e7ae8f9340bb757eb9e1de3dee5b5e65a7a0af5ffe",
+      "parent_texts": {
+        "ko": {
+          "a": "사진 F에서 수진의 머리카락 가닥은 모두 흰색으로 분류된다.",
+          "b": "같은 사진 F에서 수진의 머리카락 가닥 중 적어도 하나는 흰색으로 분류되지 않는다.",
+          "context": "동일 사진 버전·인물·가닥 집합에 같은 이진 색 분류 기준을 적용한다."
+        },
+        "en": {
+          "a": "In photo F, all of Sujin’s hair strands are classified as white.",
+          "b": "In the same photo F, at least one of Sujin’s hair strands is not classified as white.",
+          "context": "The same binary color-classification criterion applies to the same photo version, person, and set of hair strands."
+        }
+      },
+      "texts": {
+        "ko": {
+          "a": "사진 F에서 수진의 머리카락 가닥은 모두 흰색으로 분류된다.",
+          "b": "같은 사진 F에서 수진의 머리카락 가닥 중 적어도 하나는 흰색으로 분류되지 않는다.",
+          "context": "동일 사진 버전·인물·가닥 집합에 같은 이진 색 분류 기준을 적용한다. 지정 집합의 모든 가닥에는 흰색 또는 비흰색 중 정확히 하나의 라벨이 부여되어 있으며 미분류 가닥은 없다."
+        },
+        "en": {
+          "a": "In photo F, all of Sujin’s hair strands are classified as white.",
+          "b": "In the same photo F, at least one of Sujin’s hair strands is not classified as white.",
+          "context": "The same binary color-classification criterion applies to the same photo version, person, and set of hair strands. Every strand in the specified set has been assigned exactly one of two labels, white or non-white. No strand is unclassified."
+        }
+      },
+      "candidate_relation": "contradiction",
+      "relation_direction": "A_to_B",
+      "change_reason": "이진 분류라고만 해도 미분류/오류/미관측을 별도 상태로 허용하는지 읽는 사람이 확신하지 못할 수 있다. not classified가 다른 색 판정인지 미분류인지 확인 필요.",
+      "added_or_clarified_assumptions": "라벨 부여가 전부 완료됐다는 조건을 새로 추가했다. 이진 기준만 명시한 r1보다 강한 가정이며 미분류·미관측 상태를 제외한다.",
+      "counterexample_boundary": "미분류 가닥이 있는 예는 새 완료 조건을 위반하므로 r2 안의 반례가 아니다. 실제 사진의 색이 라벨과 같은지는 별도 검증이다.",
+      "preserved": "A/B 문장은 두 언어 모두 그대로 유지. 같은 범위의 긍정/부정이 충돌한다는 조건부 관계 후보 유지.",
+      "verification": {
+        "required_for_real_world_use": true,
+        "status": "synthetic_no_external_evidence",
+        "required_evidence": [
+          "사진 원본/버전·해당 인물과 가닥 범위",
+          "색 분류 정의와 각 가닥에 대한 관측 근거"
+        ]
+      },
+      "review_scope": "새 문맥 전체와 A/B를 함께 검토해야 한다. 조건 추가는 현실 사실의 확인이 아니다.",
+      "training_allowed": false,
+      "independent_holdout": false,
+      "content_digest": "1a20af7f9b777b665d44e76ceac8453baf5f2db4e2dd3d9578d752842dc23f86",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "label": null,
+        "translation": null,
+        "approved_content_digest": null,
+        "inherited_approval": false
+      }
+    }
+  ],
+  "b05_context_review": {
+    "source_id": "B05-r1",
+    "source_content_digest": "1807bd0940a514d32c58c1fc0d376ad8ded04866571d1084eea041d1317eb820",
+    "source_texts": {
+      "ko": {
+        "a": "수진은 생각이 나지 않는다는 비유로 “머리가 하얘졌다”라고 말했다.",
+        "b": "수진의 머리카락 색은 검다.",
+        "context": "같은 수진을 말한다. 첫 문장은 명시한 비유이며 머리카락 색에 대한 진술이 아니다. 두 문장의 비교 시점은 같다."
+      },
+      "en": {
+        "a": "Sujin said “My mind went blank” as a metaphor for being unable to think.",
+        "b": "Sujin has black hair.",
+        "context": "Both statements refer to the same Sujin at the same comparison time. The first is explicitly figurative and is not a statement about hair color."
+      }
+    },
+    "context_evidence": "A explicitly says the expression is a metaphor for being unable to think. The r1 context explicitly excludes a hair-color assertion.",
+    "contextual_translation": "이 명시된 상황에서는 My mind went blank를 머리가 하얘졌다/아무 생각도 나지 않았다로 대응시킬 수 있다는 분석 초안이다.",
+    "do_not_infer": "white라는 표면 단어가 없다는 이유만으로 오역 판정하지 않는다. blank=white라는 단어별 등식도 만들지 않는다.",
+    "missing_context_boundary": "명시된 비유 설명을 지운 변형이라면 실제 앞뒤 발화·상황·화자 의도를 다시 확인해야 한다. 없는 대화 장면을 만들어 근거로 삼지 않는다.",
+    "remaining_risk": "의미 대응 가능성이 색 단서·어조·평가 난도의 동등성을 증명하지 않는다. 머리가 비었다는 표현은 비하로도 읽힐 수 있어 별도 주의.",
+    "action": "No wording replacement; no inherited approval; assistant context analysis only."
+  }
+}

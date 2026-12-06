@@ -1,0 +1,343 @@
+{
+  "status": "public_synthetic_learning_experiment",
+  "feature_names": [
+    "a_available",
+    "b_available",
+    "room_available"
+  ],
+  "initial_examples": [
+    {
+      "conditions": [
+        true,
+        true,
+        true
+      ],
+      "outcome": true
+    },
+    {
+      "conditions": [
+        false,
+        true,
+        true
+      ],
+      "outcome": false
+    },
+    {
+      "conditions": [
+        true,
+        false,
+        true
+      ],
+      "outcome": false
+    }
+  ],
+  "before_rules": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "selected_query": [
+    true,
+    true,
+    false
+  ],
+  "query_prediction_before": {
+    "rule_prediction": {
+      "possible_outcomes": [
+        false,
+        true
+      ],
+      "prediction": null,
+      "status": "unresolved",
+      "real_cause_established": false
+    },
+    "numeric_score_uncalibrated": 0.9998319771631392,
+    "numeric_prediction": true
+  },
+  "query_observed_outcome": false,
+  "after_rules": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "numeric_before_fit": {
+    "initial_training_loss": 0.6931471805599453,
+    "final_training_loss": 0.027595767793747467,
+    "steps": 1200,
+    "rate": 0.4,
+    "weights": [
+      7.046155401927576,
+      7.046155401927576,
+      -5.401068186705162
+    ],
+    "bias": -5.401068186705162
+  },
+  "numeric_after_fit": {
+    "initial_training_loss": 0.6931471805599453,
+    "final_training_loss": 0.0847609131640741,
+    "steps": 1200,
+    "rate": 0.4,
+    "weights": [
+      4.553457143519692,
+      4.553457143519692,
+      4.553457143519692
+    ],
+    "bias": -11.841042917155349
+  },
+  "query_numeric_score_after": 0.060989288842587815,
+  "test_before": [
+    {
+      "conditions": [
+        false,
+        false,
+        false
+      ],
+      "actual": false,
+      "score_uncalibrated": 0.004491494426487966,
+      "prediction": false
+    },
+    {
+      "conditions": [
+        false,
+        false,
+        true
+      ],
+      "actual": false,
+      "score_uncalibrated": 2.0355554616927234e-05,
+      "prediction": false
+    },
+    {
+      "conditions": [
+        false,
+        true,
+        false
+      ],
+      "actual": false,
+      "score_uncalibrated": 0.8382259675721268,
+      "prediction": true
+    },
+    {
+      "conditions": [
+        true,
+        false,
+        false
+      ],
+      "actual": false,
+      "score_uncalibrated": 0.8382259675721268,
+      "prediction": true
+    }
+  ],
+  "test_after": [
+    {
+      "conditions": [
+        false,
+        false,
+        false
+      ],
+      "actual": false,
+      "score_uncalibrated": 7.202732284904677e-06,
+      "prediction": false
+    },
+    {
+      "conditions": [
+        false,
+        false,
+        true
+      ],
+      "actual": false,
+      "score_uncalibrated": 0.0006835098319675774,
+      "prediction": false
+    },
+    {
+      "conditions": [
+        false,
+        true,
+        false
+      ],
+      "actual": false,
+      "score_uncalibrated": 0.0006835098319675774,
+      "prediction": false
+    },
+    {
+      "conditions": [
+        true,
+        false,
+        false
+      ],
+      "actual": false,
+      "score_uncalibrated": 0.0006835098319675774,
+      "prediction": false
+    }
+  ],
+  "constant_false_test_correct": 4,
+  "test_count": 4,
+  "warning": "Constant-false baseline also solves all four test cases; this is not strong generalization evidence.",
+  "test_rule_predictions": [
+    {
+      "conditions": [
+        false,
+        false,
+        false
+      ],
+      "prediction": {
+        "possible_outcomes": [
+          false
+        ],
+        "prediction": false,
+        "status": "agrees_within_assumed_rule_class",
+        "real_cause_established": false
+      }
+    },
+    {
+      "conditions": [
+        false,
+        false,
+        true
+      ],
+      "prediction": {
+        "possible_outcomes": [
+          false
+        ],
+        "prediction": false,
+        "status": "agrees_within_assumed_rule_class",
+        "real_cause_established": false
+      }
+    },
+    {
+      "conditions": [
+        false,
+        true,
+        false
+      ],
+      "prediction": {
+        "possible_outcomes": [
+          false
+        ],
+        "prediction": false,
+        "status": "agrees_within_assumed_rule_class",
+        "real_cause_established": false
+      }
+    },
+    {
+      "conditions": [
+        true,
+        false,
+        false
+      ],
+      "prediction": {
+        "possible_outcomes": [
+          false
+        ],
+        "prediction": false,
+        "status": "agrees_within_assumed_rule_class",
+        "real_cause_established": false
+      }
+    }
+  ],
+  "backward_pairs_for_negative_outcome": [
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "required_feature_indices": [
+        0,
+        1,
+        2
+      ],
+      "conditions": [
+        true,
+        true,
+        false
+      ]
+    }
+  ],
+  "limits": [
+    "teacher_rule_used_only_in_driver_but_human_hypothesis_class_encodes_strong_prior",
+    "selected_query_not_counted_as_unseen_test",
+    "four_remaining_test_cases_all_negative",
+    "tiny_logistic_model_not_language_model",
+    "no_independent_real_world_generalization_or_causal_proof",
+    "no_new_optimizer_or_learned_query_policy"
+  ],
+  "provenance": {
+    "tools/run_learned_condition_probe.py": "d9f6ae9a14d7750fc7d9a2734d0f2a31078d6158090ca1ef27299174a76ec540",
+    "brain_engine/learned_condition_probe.py": "daf2ef34c4b052d84e645003b882f721bf5ebd52bad87af8b2ebf251b2068b85"
+  }
+}

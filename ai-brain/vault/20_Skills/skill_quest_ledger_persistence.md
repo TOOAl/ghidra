@@ -65,3 +65,6 @@ payload 의 경로(vault·db)로 `WikiGardener` 를 **재구성**해요(원장�
 - [[자가 복제 공작 루프 — craft-anything 두뇌 판 (clean-room)]]
 - [[증거 사슬 다홉 추론 — 인용되거나 침묵하거나 (chain_reasoner)]]
 - [[자가 종합 감사 — 4기준 기계 재감사와 부채 원장 (audit_brain)]]
+- [[불변식 게이트와 변이 테스트 — 게이트가 그린인데 결함이 있던 이유 (audit automation)]]
+- [[🌀 제어흐름·메모리 자가복제 — craft 가 루프/분기/스택을 배우다 (Stage N3)]]
+- [[🌀 곱셈·나눗셈 자가복제 — craft 가 magic reciprocal 과 절삭 나눗셈을 배우다 (Stage N4)]]

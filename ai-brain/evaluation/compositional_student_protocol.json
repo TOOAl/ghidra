@@ -1,0 +1,21 @@
+{
+  "status": "fixed_before_first_training",
+  "experiment": "compositional_student01",
+  "seeds": [7, 11, 19],
+  "arms": ["fixed_mapping", "variable_mapping"],
+  "model": "scratch numpy tanh MLP hidden128; four support outputs with known fixed input slots plus query prefix tokens; independent 12 output positions with X/Y/PAD softmax; float64",
+  "support_inputs": ["a", "b", "repeat(a)", "pair(a,b)"],
+  "support_limits": "human-specified input slots and parsed query; no natural-language parsing or discovery of support layout",
+  "training_families": [[2,"LR"],[2,"RL"],[3,"LR"]],
+  "excluded_family": [3,"RL"],
+  "training_queries": "atoms, repeat(atom), pair(atom,atom), pair(repeat(atom),atom), pair(atom,repeat(atom)); all a/b combinations",
+  "held_query_templates": "repeat(pair(atom,atom)) and repeat(repeat(atom)); exhaustive a/b",
+  "mapping": "fixed uses a=X,b=Y; variable uses both bijections, precomputed same query/family/mapping-choice stream per seed",
+  "training": {"steps":1500,"batch":64,"adam_rate":0.003,"beta1":0.9,"beta2":0.999,"epsilon":1e-8,"loss":"mean CE over batch and 12 positions, including PAD","sampling":"uniform family and query and binary mapping choice with replacement"},
+  "selection": "final step only; no validation tuning or best seed selection",
+  "evaluation": ["training inputs","familiar family reversed mapping familiar queries","familiar families held query templates each mapping separately","excluded family familiar queries each mapping separately","excluded family held query templates each mapping separately"],
+  "metrics": ["exact padded sequence accuracy","position accuracy","cross entropy","constant PAD and query-only fixed reference baseline"],
+  "audit": "all supports must identify query output within declared 8-grammar space; exclude family from training; held query prefix syntax disjoint from training",
+  "artifacts": "initial/final models, Adam moments, manifest of all rows, sample-stream hashes and exposure counts, all per-row predictions, source hashes",
+  "limits": ["finite toy grammar, not Nature reproduction","three familiar operator combinations, only one excluded combination, not new primitive operator","fixed support layout leaks structural scaffolding intentionally","no quantization, external model calls, CSAT or natural-language understanding evidence"]
+}

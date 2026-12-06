@@ -1,0 +1,16 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"question_paraphrase01",
+ "seeds":[7,11,19],
+ "arms":["original_question","varied_question"],
+ "model":"unchanged16512parameter QuestionFocusLearner and six candidates including same null text",
+ "data":"identical original192 present/missing variants and exact same mixed_missing row stream of question_focus_abstention01",
+ "intervention":"original uses per-document original training wording; varied uniformly samples four predeclared same-kind training phrases (two original train phrases plus two newly authored). Question strings only change, sentences/targets/missing prevalence identical",
+ "training":{"steps":1000,"batch":32,"rate":0.003,"base_seed_offset":39000,"phrase_seed_offset":42000,"loss":"six-candidate CE"},
+ "evaluation":["original training wording","old development wording","same dev texts with train wording","same dev texts with fresh held question wording"],
+ "audit":"all training phrase strings disjoint from old dev and fresh held wording; all declared phrase/target associations explicit assistant annotations; no claim of independent semantic approval",
+ "primary":"old dev paired evidence-present exact AND missing abstention, plus both individual rates and false abstention",
+ "selection":"final step only, no hyperparameter/threshold tuning or seed selection",
+ "reproduction":"original arm must exactly reproduce prior mixed_missing predictions/loss logs/exposures before comparison interpreted",
+ "limits":["authored paraphrases not verified full meaning equivalence by independent reviewer","same small synthetic docs,not new independent text evaluation","data breadth changes while update/target exposure stays fixed","question augmentation does not isolate all lexical or template effects","unchanged artificial missing-sentence replacement style"]
+}

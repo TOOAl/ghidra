@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "scope": "temporary_filesystem_fixtures_only",
+  "temporary_files_removed": true,
+  "model_evaluation": false,
+  "cases": [
+    {
+      "case": "fresh_file_match",
+      "schema": 1,
+      "criterion": "exact_bytes_at_readback",
+      "outcome": "matched",
+      "observation": "exact_match",
+      "expected_bytes": 34,
+      "write_execution": "not_assessed",
+      "timeliness": "not_assessed",
+      "durability": "not_assessed",
+      "error_reporting": "not_assessed",
+      "model_evaluation": false,
+      "observed_prefix_bytes": 34
+    },
+    {
+      "case": "different_content",
+      "schema": 1,
+      "criterion": "exact_bytes_at_readback",
+      "outcome": "not_matched",
+      "observation": "byte_mismatch",
+      "expected_bytes": 34,
+      "write_execution": "not_assessed",
+      "timeliness": "not_assessed",
+      "durability": "not_assessed",
+      "error_reporting": "not_assessed",
+      "model_evaluation": false,
+      "observed_prefix_bytes": 14
+    },
+    {
+      "case": "absent_target",
+      "schema": 1,
+      "criterion": "exact_bytes_at_readback",
+      "outcome": "not_matched",
+      "observation": "target_missing_at_readback",
+      "expected_bytes": 34,
+      "write_execution": "not_assessed",
+      "timeliness": "not_assessed",
+      "durability": "not_assessed",
+      "error_reporting": "not_assessed",
+      "model_evaluation": false
+    }
+  ]
+}

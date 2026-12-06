@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "자동 인식 방향으로 **환경 관측과 실행 후보의 검증 계획을 연결하는 첫 단계를 구현했습니다.**\n\n이제 수동 모델 프로필이 없어도 다음 정보를 자동으로 모아 보고합니다.\n- OS·아키텍처·메모리·가속기 관측 상태\n- 탐색 대상 로컬 서비스들이 반환한 모델 후보\n- 후보마다 아직 확인해야 할 실행기 호환성·자원 요구량·제한된 실행 시험 항목\n\n목록의 첫 모델을 고르지 않으며, **미확인 자원이나 후보 발견을 실행 성공으로 취급하지 않습니다.** 공통 시작기의 `--check-runtime` 결과에도 이 계획을 포함했습니다.\n\n신규 **8개 테스트**, 관련 검사까지 **총 148개 테스트가 통과**했습니다. 모사 기반 검사이며 실제 모델 실행이나 다른 OS 실기 검증은 아닙니다.\n\n**아직 자동 선택·실행까지 완성되지는 않았습니다.** 현재 자동 탐색은 정해진 로컬 서비스 대상이며, 설치된 모든 실행기를 찾는 기능은 아닙니다. 검증기가 연결되기 전까지는 프로필 없는 모델 요청을 계속 차단합니다. 제외 정책도 계획 API까지만 구현했고 운영 설정과의 연결은 남았습니다.\n\n다음은 계획에 적힌 검사를 실제로 수행하는 어댑터와 제한 실행 검증기를 연결하는 작업입니다. 상세 범위는 `AUTOMATIC_ENVIRONMENT_PLAN.md`에 정리했습니다.",
+  "claims": [
+    {
+      "claim_text": "총 148개 테스트가 통과",
+      "source_path": "research/AUTOMATIC_ENVIRONMENT_PLAN_TEST_RESULTS.txt",
+      "source_sha256": "02fd59ae9a56849dd9cb9a1defee1a65dca120d2defee935092755b6315d1644",
+      "source_quote": "Ran 8 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "8+7+11+9+18+23+19+22+8+13+10=148 각OK 확인.",
+        "conditions": "계획 생성 및 해당모사시험 범위",
+        "limits": "자동선택/실모델/타OS 검증 미완료"
+      }
+    },
+    {
+      "claim_text": "`--check-runtime` 결과에도 이 계획",
+      "source_path": "run_brain.py",
+      "source_sha256": "66df27f63cc89722a0dc7a801fd6c8f8ed24c43295ad73dce6ec9e2a7009df43",
+      "source_quote": "'automatic_plan': engine.get('automatic_plan')",
+      "review": {
+        "status": "reviewed",
+        "support": "보고서 필드 추가 확인, 새 후보계획 통합테스트 확인.",
+        "conditions": "계획 생성 및 해당모사시험 범위",
+        "limits": "자동선택/실모델/타OS 검증 미완료"
+      }
+    },
+    {
+      "claim_text": "미확인 자원이나 후보 발견을 실행 성공으로 취급하지 않습니다",
+      "source_path": "brain_engine/environment_plan.py",
+      "source_sha256": "e10a02aefb4c2b8c357bb277ee15da5ca2bc2c9e1398d42d0138d3052fe269b1",
+      "source_quote": "'selected_model': None, 'model_request_authorized': False",
+      "review": {
+        "status": "reviewed",
+        "support": "계획에서 runtime_verified=false/실행미검증, 기존 명시 프로필은 호환유지.",
+        "conditions": "계획 생성 및 해당모사시험 범위",
+        "limits": "자동선택/실모델/타OS 검증 미완료"
+      }
+    },
+    {
+      "claim_text": "수동 모델 프로필이 없어도",
+      "source_path": "tools/test_environment_plan.py",
+      "source_sha256": "64e216ee87de264f2d86299ee5d872fc488513e9728eb50174aad8e4ec98351a",
+      "source_quote": "def test_bridge_builds_plan_without_manual_profile_or_post(self):",
+      "review": {
+        "status": "reviewed",
+        "support": "프로필미생성 fixture에서 후보3 및검증필요/POST미호출 확인.",
+        "conditions": "계획 생성 및 해당모사시험 범위",
+        "limits": "자동선택/실모델/타OS 검증 미완료"
+      }
+    }
+  ]
+}

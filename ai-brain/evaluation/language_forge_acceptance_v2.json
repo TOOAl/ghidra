@@ -1,0 +1,97 @@
+{
+  "schema": "language_forge_acceptance_v2",
+  "status": "proposed_context_aware_procedure_not_independent_certification",
+  "purpose": "Authorize only an evidence review, never automatic weight installation",
+  "stages": [
+    {
+      "id": "P0",
+      "name": "목표·권리·예산 잠금",
+      "required": [
+        "task_definition",
+        "training_sources_and_rights_review",
+        "baseline_checkpoint_sha256",
+        "candidate_change_one_variable",
+        "seed_and_update_budget",
+        "scoring_rubric_with_full_phrase_and_head_distinct",
+        "situation_variables_claims_and_sources_defined"
+      ],
+      "description_ko": "목표와 표현 전체/중심 이름의 기준을 먼저 적고, 자료 권리·기존 가중치·변경 한 가지·학습 예산을 확인합니다. 전체 맥락의 출처·화자·조건·근거 부족을 함께 확인하며, 상황 인식은 개발 문장 점수로 인증하지 않습니다."
+    },
+    {
+      "id": "P1",
+      "name": "훈련 전 평가 잠금",
+      "required": [
+        "evaluation_cases_sha256_before_prediction",
+        "independent_label_review_record",
+        "exposure_inventory",
+        "family_and_text_overlap_audit",
+        "counterfactual_pairs_declared",
+        "context_attribution_and_family_sealed_before_outputs"
+      ],
+      "description_ko": "모델 답을 보기 전에 새 문제와 채점 기준을 고정하고, 이미 본 문제나 비슷한 문제의 유입을 확인합니다. 전체 맥락의 출처·화자·조건·근거 부족을 함께 확인하며, 상황 인식은 개발 문장 점수로 인증하지 않습니다."
+    },
+    {
+      "id": "P2",
+      "name": "동등 예산 실행·재현",
+      "required": [
+        "baseline_and_candidate_same_cases",
+        "updates_and_exposures_logged",
+        "compute_time_logged",
+        "checkpoint_and_prediction_replay",
+        "no_eval_feedback_during_training",
+        "situation_input_and_checkpoint_replay"
+      ],
+      "description_ko": "두 모델에 같은 문제를 주고 학습 시간·업데이트·노출 수를 기록하며, 저장 가중치로 결과를 재현합니다. 전체 맥락의 출처·화자·조건·근거 부족을 함께 확인하며, 상황 인식은 개발 문장 점수로 인증하지 않습니다."
+    },
+    {
+      "id": "P3",
+      "name": "다축 결과·반례",
+      "required": [
+        "total_answered_wrong_held_per_arm",
+        "role_pair_and_scope_and_joint_counts",
+        "null_not_mislabelled_as_calibrated_abstention",
+        "role_swap_negation_condition_checks",
+        "no_role_scope_joint_regression",
+        "joint_gain_observed",
+        "joint_context_reference_scope_and_coverage_counts",
+        "unsupported_world_claim_rate_and_conflict_holds"
+      ],
+      "description_ko": "답한 수·틀린 수·보류·NULL과 역할·상태·동시 정답을 함께 봅니다. 한쪽이 나빠지면 불합격입니다. 전체 맥락의 출처·화자·조건·근거 부족을 함께 확인하며, 상황 인식은 개발 문장 점수로 인증하지 않습니다."
+    },
+    {
+      "id": "P4",
+      "name": "승격 전 최종 확인",
+      "required": [
+        "independent_reviewer_signoff",
+        "old_capabilities_regression_review",
+        "rollback_plan",
+        "explicit_user_approval",
+        "cross_language_and_code_context_review"
+      ],
+      "description_ko": "독립 검토와 이전 기능 회귀 확인·되돌리기 계획을 갖춘 뒤, 사용자의 명시적 승인을 받습니다. 전체 맥락의 출처·화자·조건·근거 부족을 함께 확인하며, 상황 인식은 개발 문장 점수로 인증하지 않습니다."
+    }
+  ],
+  "score_rules": {
+    "denominators": "same precommitted evaluation cases; report answered, wrong_given_answered, held, null and total",
+    "non_regression": "role_pair, scope_state, joint must not decrease; uncalibrated NULL must not increase",
+    "improvement": "joint correct count must increase at unchanged evaluation total and coverage; one-axis improvement alone fails",
+    "interventions": "predeclared role-swap, negation, conditional, phrase-versus-head distinctions; each reports numerator and denominator",
+    "minimum_sample_size": "not fixed by this pilot; independent review must approve a task-specific size and uncertainty plan before evaluation",
+    "authority": "even passing all numeric tests does not verify meaning, copyright or generalization; no automatic promotion",
+    "context_recognition": "Precommitted new-family situation/utterance pairs: referent, role, state, negation/condition scope, uncertainty, provenance, answered/wrong/held and joint counts with stable denominators.",
+    "cross_domain": "Korean, English requests, and code semantics require separately rights-cleared, independent family evaluations; no automatic extrapolation."
+  },
+  "halt_conditions": [
+    "missing_or_conflicting_provenance",
+    "unlicensed_external_material",
+    "evaluation_exposure",
+    "changed_gold_after_outputs",
+    "mismatched_or_unreplayable_snapshot",
+    "role_or_scope_regression",
+    "uncalibrated_null_increase",
+    "missing_user_approval",
+    "missing_or_conflicting_situation_attribution",
+    "unsupported_world_event_assertion",
+    "context_joint_regression_or_coverage_collapse"
+  ]
+}

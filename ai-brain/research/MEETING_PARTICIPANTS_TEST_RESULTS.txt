@@ -1,0 +1,29 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.005s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK
+exact_not_weakened PASS
+approximation_retained PASS
+no_date_without_reference PASS
+reference_change_visible PASS
+reference_still_conditional PASS
+participant_change_visible PASS
+no_owner_invention PASS
+unsupported_does_not_reuse_old_facts PASS
+no_execution PASS

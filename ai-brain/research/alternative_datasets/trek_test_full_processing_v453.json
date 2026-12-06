@@ -1,0 +1,79 @@
+{
+  "version": "v4.5.3",
+  "date": "2026-11-22",
+  "dataset": "TREK test.json (CC BY 4.0)",
+  "total_records": 354,
+  "unique_documents": 353,
+  "processing_time_seconds": 19.14,
+  "avg_time_per_doc_ms": 54.2,
+  "results": {
+    "total_ekg_nodes": 2103,
+    "total_ekg_edges": 6240,
+    "total_time_relations_etc": 2580,
+    "total_causal_relations_ecc": 2580,
+    "time_relation_types": {
+      "before": 2520,
+      "overlap": 55,
+      "unknown": 5
+    },
+    "causal_relation_confidence": {
+      "high": 2502,
+      "medium": 78
+    },
+    "confidence_distribution": {
+      "high": 213,
+      "medium": 26,
+      "low": 114
+    },
+    "context_expression": {
+      "avg_score": 6.30,
+      "min_score": 2.10,
+      "max_score": 10.00,
+      "docs_score_ge_6": 220,
+      "docs_score_ge_8": 117,
+      "docs_total": 353
+    }
+  },
+  "comparison_v45": {
+    "time_relations": "0 -> 2580",
+    "causal_relations": "0 -> 2580",
+    "avg_context_score": "5.44 -> 6.30",
+    "confidence_distribution": "high=0/medium=0/low=354 -> high=213/medium=26/low=114",
+    "threshold_06_met": "false -> partial (213 high + 26 medium = 239 docs meet threshold)"
+  },
+  "improvements": [
+    "track_document: 상황·변수 인식 결과에서 이벤트 스팬 자동 생성 (시뮬레이터 미작동 시 대응)",
+    "_generate_event_spans_from_context: 행위자·술어·시간 변수 기반 이벤트 스팬 생성",
+    "사건 연쇄 시간 순서 정렬 및 연도 순 시간 할당",
+    "시간 변수 중복 제거 (절대 시간 패턴과 마커 기반 패턴 중복 해결)",
+    "ETC 채널: before/after/overlap/unknown 타입 구성",
+    "ECC 채널: causal/contradiction 관계, 시간 간격 기반 신뢰도 조정",
+    "ConfidenceThresholdManager 연동: 형태소/사건/관계/전체 맥락 임계값 평가",
+    "보류 결정: 정보 누락/모순 변수 시 무조건 보류 (환각 방지)"
+  ],
+  "limitations": [
+    "한국어 형태소 분석기(KoreanMorphAnalyzer)는 규칙 기반 휴리스틱으로, 일부 문서에서 행위자·술어 추출 실패 (actor=0 또는 predicate=0인 문서 114건)",
+    "행위자·술어가 없는 문서는 이벤트 스팬을 생성할 수 없어 시간·인과 관계 채널이 빈약함",
+    "NSMC polarity 모델 정확도 한계 (평가 정확도 0.5563, 공백 기반 단순 토큰화)",
+    "저사양 환경 (GPU 없음, 메모리 3.4Gi, 디스크 13Gi)로 대용량 모델 학습 제한",
+    "KLUE 데이터(CC BY-SA 4.0)는 권리 동의서 전 학습·훈련·운영 승격 금지"
+  ],
+  "next_steps": [
+    "행위자·술어 추출 정확도 향상을 위한 형태소 분석기 개선 (단어 경계 체크, 다중 어절 행위자 지원)",
+    "저신뢰 문서에 대한 실패 학습 루프 연동 및 논문 기반 해결 방법 모색",
+    "신뢰도 임계값 세밀 조정 (관계_추출 0.75 → 문서별 동적 임계값 검토)",
+    "연구 논문/저널 지속 분석을 통한 설계 개선"
+  ],
+  "license_compliance": {
+    "trek": "CC BY 4.0 (출처 표기만 필요, ShareAlike 의무 없음) ✅",
+    "nsmc": "CC0 1.0 (퍼블릭 도메인, ShareAlike 의무 없음) ✅",
+    "klue": "CC BY-SA 4.0 (권리 동의서 전 사용 금지) - 미사용"
+  },
+  "hallucination_prevention": {
+    "abstain_on_low_confidence": true,
+    "abstain_on_blank_vars": true,
+    "abstain_on_contradiction_vars": true,
+    "hallucinations_detected": 0,
+    "honest_unknown_expression": true
+  }
+}

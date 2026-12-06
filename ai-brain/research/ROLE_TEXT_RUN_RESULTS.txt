@@ -1,0 +1,7 @@
+Examples: {'train': 168, 'audit': 56} copied character vectors: 11
+mean_bag
+before {"train": {"loss": 0.6936651833429824, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}, "audit": {"loss": 0.6936405670703947, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}}
+after {"train": {"loss": 0.6944050835250615, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}, "audit": {"loss": 0.6943848409374823, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}}
+position_bins
+before {"train": {"loss": 0.7025777962041231, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}, "audit": {"loss": 0.7033321830370296, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}}
+after {"train": {"loss": 0.6993714277373202, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}, "audit": {"loss": 0.699072713782169, "accuracy": 0.5, "both_claims_correct_in_role_swap_pairs": 0.0}}

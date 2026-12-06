@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "7878e21664559b7ab19f6ad89e58698c17a43a82973bc91b41da0b537045b199",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "evaluation/response_pilot_handoff_observed.txt",
+      "source_sha256": "039411032544ae49b0a9dcb8305daf9b15bd416d5f993bda1957385c2b86d229"
+    },
+    {
+      "index": 1,
+      "source_path": "research/LOCAL_LANGUAGE_PILOT_HANDOFF.md",
+      "source_sha256": "1bf1e7cc6c99b4c4b67a411456c3251f70bb6e064c5f913a1706d962285d9364"
+    },
+    {
+      "index": 2,
+      "source_path": "research/ENVIRONMENT_INDEPENDENCE_GOAL.md",
+      "source_sha256": "d3358fc51eacf81cf4be99863e8eb97a4e51e18f09e3ff11b927e630a1292d71"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

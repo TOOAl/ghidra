@@ -1,0 +1,23 @@
+{
+  "same_cases_as_length_control": true,
+  "checks": [
+    {
+      "seed": 7,
+      "initial_parameter_arrays_equal": true,
+      "row_stream_equal": true,
+      "exposures_equal": true
+    },
+    {
+      "seed": 11,
+      "initial_parameter_arrays_equal": true,
+      "row_stream_equal": true,
+      "exposures_equal": true
+    },
+    {
+      "seed": 19,
+      "initial_parameter_arrays_equal": true,
+      "row_stream_equal": true,
+      "exposures_equal": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_training",
+ "seeds":[7,11,19],
+ "arms":["minmax","center_spread"],
+ "parent":"record_resolution01 seed_16.npz, not subsequent single-focus endpoints",
+ "mapping":"c=(lo+hi)/2, s=(hi-lo)/2; Wc=Wlo+Whi, Ws=Whi-Wlo. Initial logits/probabilities match to float tolerance. No output mask; every class can depend on center and spread.",
+ "optimizer":"fresh Adam for BOTH arms rate0.001, moments not resumed because coordinate changes; reset explicitly",
+ "steps":500,
+ "batch":64,
+ "seed_offset":7700,
+ "sampling":"16 examples per class, uniform within class, same exact indices for both arms",
+ "endpoints":"fixed final; train and inspected held-name-pair development600; no best endpoint selection",
+ "limits":["invertible coordinates, identical information and parameter count; not a new reasoning mechanism","Adam coordinate dependence and gradient scaling change, not pure semantic decomposition","one rate/budget; fixed inspected development split","no CSAT training or deployment"]
+}

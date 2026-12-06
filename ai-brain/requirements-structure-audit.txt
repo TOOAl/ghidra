@@ -1,0 +1,3 @@
+# Optional isolated formal-architecture audit; not a runtime brain dependency.
+-r requirements-text-pilot.txt
+scipy==1.17.0

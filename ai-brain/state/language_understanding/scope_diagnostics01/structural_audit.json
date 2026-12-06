@@ -1,0 +1,81 @@
+{
+  "structural_pass": true,
+  "cases": [
+    {
+      "index": 0,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 1,
+      "errors": [],
+      "blockers": [
+        "required_verification_not_performed",
+        "semantic_review_incomplete",
+        "world_evaluation_protocol_not_defined"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 2,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 3,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 4,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 5,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 6,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    },
+    {
+      "index": 7,
+      "errors": [],
+      "blockers": [
+        "semantic_review_incomplete"
+      ],
+      "structural_pass": true,
+      "evaluation_ready": false
+    }
+  ],
+  "evaluation_ready": false,
+  "notice": "Draft contract. Structural checks do not certify semantics, truth, rights, or readiness."
+}

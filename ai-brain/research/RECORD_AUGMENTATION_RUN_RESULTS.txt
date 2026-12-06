@@ -1,0 +1,12 @@
+7 control multi 0.9955 dup 0.9821 conflict 1.0 legacy 0.9536 one 0.7679 composed 0.0179
+7 event_swap multi 0.9665 dup 0.9286 conflict 0.9643 legacy 0.9321 one 0.7321 composed 0.5714
+7 one_role multi 0.8839 dup 0.7857 conflict 1.0 legacy 0.9107 one 0.9107 composed 0.1607
+7 combined multi 0.8683 dup 0.75 conflict 0.8929 legacy 0.8893 one 0.7321 composed 0.6964
+11 control multi 0.9464 dup 0.9464 conflict 0.8214 legacy 0.9143 one 0.625 composed 0.0
+11 event_swap multi 0.9598 dup 0.9107 conflict 0.9286 legacy 0.9179 one 0.6071 composed 0.6071
+11 one_role multi 0.9018 dup 0.8571 conflict 0.8214 legacy 0.8964 one 0.6786 composed 0.0179
+11 combined multi 0.8482 dup 0.7321 conflict 0.8214 legacy 0.8714 one 0.6071 composed 0.625
+19 control multi 0.9509 dup 0.9286 conflict 0.8929 legacy 0.8929 one 0.6429 composed 0.0357
+19 event_swap multi 0.9554 dup 0.9286 conflict 0.8929 legacy 0.9071 one 0.7143 composed 0.5536
+19 one_role multi 0.8348 dup 0.7321 conflict 0.7143 legacy 0.8857 one 0.6071 composed 0.1964
+19 combined multi 0.7902 dup 0.7143 conflict 0.5714 legacy 0.8643 one 0.4821 composed 0.4107

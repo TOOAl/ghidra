@@ -1,0 +1,13 @@
+{
+  "status":"development_protocol_written_before_run",
+  "parent":"state/text_weight_pilot/run01/step400_resumed.npz",
+  "task":"character_distribution_adaptation_not_semantic_correction",
+  "arms":["old_only","new_only","half_old_half_new"],
+  "training":{"steps_per_arm":200,"batch":64,"learning_rate":0.08,"replay_old_per_batch":32,"replay_new_per_batch":32,"initialization":"same parent weights and RNG state for every arm","vocabulary":"frozen parent vocabulary, unseen characters map to UNK"},
+  "data":"Prior authored corpus plus new authored generic distinction sentences in runner; no exam originals or supplied solution text",
+  "metrics":["mean_cross_entropy","next_character_accuracy","known_target_cross_entropy","unknown_fraction","delta_from_parent_on_each_set"],
+  "measurement_sets":["old_train","old_audit","new_train","new_audit"],
+  "controls":"equal total gradient steps and batch sizes; per-dataset exposures deliberately differ; no checkpoint selection by audit results",
+  "claims_excluded":["CSAT comprehension","semantic error correction","independent generalization","universal replay superiority","continual learning solved"],
+  "retention":"Parent is immutable; every arm saved separately; no deployed runtime changes"
+}

@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
-_PIPELINE_ROOT = Path(__file__).resolve().parent.parent.parent
+_PIPELINE_ROOT = Path(__file__).resolve().parent.parent
 if str(_PIPELINE_ROOT) not in sys.path:
     sys.path.insert(0, str(_PIPELINE_ROOT))
 
@@ -44,14 +44,14 @@ from brain_engine.subword_tokenizer import SubwordTokenizer
 class EvalConfig:
     vocab_size: int = 3000
     d_model: int = 64
-    n_heads: int = 2
-    n_layers: int = 1
+    n_heads: int = 4
+    n_layers: int = 2
     d_ff: int = 256
-    max_len: int = 96
+    max_len: int = 128
     device: str = "cpu"
-    entity_threshold: float = 0.75
-    rule_conf_thresh: float = 0.85
-    abstract_threshold: float = 0.95
+    entity_threshold: float = 0.99
+    rule_conf_thresh: float = 0.60
+    abstract_threshold: float = 0.99
     confidence_thresholds: list = field(default_factory=lambda: [0.3, 0.5, 0.7, 0.9])
 
 
@@ -87,24 +87,57 @@ class HybridModelEvaluator:
     def __init__(self, config: Optional[EvalConfig] = None) -> None:
         self.config = config or EvalConfig()
         self.device = torch.device(self.config.device)
-        self.var_names = ["시간", "장소", "행위자", "목적", "수단", "조건", "결과"]
+        # var_names는 load_model 호출 후 모델에서 설정됨 (하드코딩 제거)
+        self.var_names: Optional[list[str]] = None
 
     def load_model(self, model_path: Path, tokenizer: SubwordTokenizer) -> HybridRuleNeuralModel:
+        checkpoint = torch.load(model_path, map_location=self.device)
+        ckpt_config = checkpoint.get("config", {})
         config = HybridConfig(
-            vocab_size=self.config.vocab_size,
-            d_model=self.config.d_model,
-            n_heads=self.config.n_heads,
-            n_layers=self.config.n_layers,
-            d_ff=self.config.d_ff,
-            max_len=self.config.max_len,
-            dropout=0.3,
+            vocab_size=ckpt_config.get("vocab_size", self.config.vocab_size),
+            d_model=ckpt_config.get("d_model", self.config.d_model),
+            n_heads=ckpt_config.get("n_heads", self.config.n_heads),
+            n_layers=ckpt_config.get("n_layers", self.config.n_layers),
+            d_ff=ckpt_config.get("d_ff", self.config.d_ff),
+            max_len=ckpt_config.get("max_len", self.config.max_len),
+            dropout=ckpt_config.get("dropout", 0.1),
+            num_vars=ckpt_config.get("num_vars", 7),
+            variable_names=ckpt_config.get("variable_names", None),
         )
         model = HybridRuleNeuralModel(config)
-        checkpoint = torch.load(model_path, map_location=self.device)
         model.load_state_dict(checkpoint["model_state_dict"])
         model = model.to(self.device)
         model.eval()
         total_params = checkpoint.get("total_params", 0)
+
+        # 모델의 var_names를 평가기에 동기화 (하드코딩 제거)
+        self.var_names = list(model.var_names)
+
+        # 캘리브레이터 상태 로드 (Task 1)
+        calibrator_state = checkpoint.get("calibrator_state", None)
+        if calibrator_state is not None:
+            model.rule_calibrator.load_state(calibrator_state)
+            print(f"  캘리브레이터 로드: method={calibrator_state.get('method')}, trained={calibrator_state.get('trained')}")
+        else:
+            print(f"  ⚠️ 캘리브레이터 상태가 체크포인트에 없습니다.")
+
+        # 신경망 존재 확률 캘리브레이터 상태 로드 (Acceptance@0.7)
+        exist_calibrator_state = checkpoint.get("exist_calibrator_state", None)
+        if exist_calibrator_state is not None:
+            model.exist_calibrator.load_state(exist_calibrator_state)
+            print(f"  존재 캘리브레이터 로드: method={exist_calibrator_state.get('method')}, trained={exist_calibrator_state.get('trained')}")
+        else:
+            print(f"  ⚠️ 존재 캘리브레이터 상태가 체크포인트에 없습니다.")
+
+        # 인지 지식 베이스 상태 로드 (Task 3)
+        kb_state = checkpoint.get("knowledge_base_state", None)
+        if kb_state is not None:
+            model.kb_manager.tokenizer = tokenizer
+            model.kb_manager.from_dict(kb_state)
+            print(f"  지식 베이스 로드: {model.kb_manager.kb.stats.total_entries}개 항목")
+        else:
+            print(f"  ⚠️ 지식 베이스 상태가 체크포인트에 없습니다.")
+
         print(f"모델 로드: {model_path}")
         print(f"  총 파라미터: {total_params:,}개")
         return model, total_params
@@ -151,12 +184,11 @@ class HybridModelEvaluator:
                 pred_tag = pred_info.get("predicted_tag", 0)
                 pred_conf = pred_info.get("confidence", 0.0)
 
-                # 정답
+                # 정답: 어노테이션에서 직접 확인 (BIO 라벨은 서브워드 토크나이징으로
+                # 부정확할 수 있으므로 어노테이션 기준을 사용)
                 vi = self.var_names.index(vn)
-                gt_bio = targets[vi]['bio'][idx].tolist() if idx < len(targets[vi]['bio']) else [0] * self.config.max_len
-                valid_len = sum(1 for t in input_ids[idx].tolist() if t != 0)
-                gt_bio = gt_bio[:valid_len]
-                gt_has_entity = any(t in (1, 2) for t in gt_bio)
+                gt_val = item.get("variables", {}).get(vn, {}).get("value")
+                gt_has_entity = gt_val is not None
                 if gt_has_entity:
                     var_stats[vn]['support'] += 1
 
@@ -268,21 +300,27 @@ def main():
     config = EvalConfig(device="cpu")
     evaluator = HybridModelEvaluator(config)
 
-    model_path = Path("ai-brain/models/hybrid/hybrid_rule_neural.pt")
+    model_path = _PIPELINE_ROOT / "models" / "hybrid" / "hybrid_rule_neural.pt"
     if not model_path.exists():
         print(f"⚠️ 모델 파일이 없습니다: {model_path}")
         return
 
-    tokenizer_path = Path("ai-brain/models/tokenizer/subword_tokenizer.json")
+    tokenizer_path = _PIPELINE_ROOT / "models" / "tokenizer" / "subword_tokenizer.json"
     tokenizer = SubwordTokenizer.load(tokenizer_path)
 
     model, total_params = evaluator.load_model(model_path, tokenizer)
 
-    items = load_items_all(data_dir=Path("ai-brain/data/annotated"), tokenizer=tokenizer)[0]
+    items = load_items_all(tokenizer=tokenizer)[0]
     train_items, val_items = stratified_split(items, train_ratio=0.8, seed=42)
 
-    val_input_ids, val_targets, val_texts, val_langs = items_to_tensors_hybrid(
-        val_items, tokenizer, max_len=96
+    (
+        val_input_ids,
+        val_targets,
+        val_texts,
+        val_langs,
+        _val_bio_stats,
+    ) = items_to_tensors_hybrid(
+        val_items, tokenizer, max_len=128, var_names=evaluator.var_names
     )
 
     print(f"\n  평가 데이터: {len(val_items)}개")

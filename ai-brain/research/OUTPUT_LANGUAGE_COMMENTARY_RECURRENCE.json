@@ -1,0 +1,26 @@
+{
+  "observed_text": "保存補完の④に進みます。新しい保存フローのコード・ファイル・作業記録を隔離したコピー先へ移し、元のハッシュ一覧で確認してから、コピー先のコードで点検を実行します。対象は一時フォルダー内の小さな検証用データだけです。実際の外付けドライブや別OSでの動作確認とは区別します。",
+  "source": "이번 턴 실제 진행 설명을 수동 보존",
+  "checked_after_transmission": true,
+  "source_authenticated": false,
+  "check": {
+    "schema": 1,
+    "draft_sha256": "9d10e17da5e37dfc6e7564934d59a6dabc0acc70322e47d98e9fb0e9936e087b",
+    "status": "blocked",
+    "blockers": [
+      "segment 0: unexpected Japanese kana in Korean body"
+    ],
+    "review_notes": [
+      "segment 0: body has no Hangul; review language/context",
+      "no Korean body found",
+      "meaning: human/assistant evidence review missing",
+      "conditions: human/assistant evidence review missing",
+      "evidence_scope: human/assistant evidence review missing",
+      "uncertainty: human/assistant evidence review missing"
+    ],
+    "exemptions": [],
+    "delivery_status": "not_observed",
+    "semantic_truth_verified": false,
+    "automatic_chat_gate": false
+  }
+}

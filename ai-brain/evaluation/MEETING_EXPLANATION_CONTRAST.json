@@ -1,0 +1,709 @@
+{
+  "status": "public_development_consistency_comparison",
+  "checks": {
+    "exact_not_weakened": true,
+    "approximation_retained": true,
+    "no_date_without_reference": true,
+    "reference_change_visible": true,
+    "reference_still_conditional": true,
+    "participant_change_visible": true,
+    "no_owner_invention": true,
+    "unsupported_does_not_reuse_old_facts": true,
+    "no_execution": true
+  },
+  "cases": {
+    "exact": {
+      "input": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "date_reference": null,
+      "output": {
+        "analysis": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            }
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars",
+            "relative_date_reference"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": null
+        },
+        "explanation": {
+          "text": "아래는 제한된 실험 기능의 해석이며, 정확한 이해가 검증된 결과는 아닙니다.\n\n문장에서 읽은 내용\n- 회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.\n- 희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.\n- 회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.\n\n아직 확인하지 못한 점\n- 누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.\n- 다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.\n- ‘내일’의 기준 날짜와 시간대가 확인되지 않아 실제 날짜를 정하지 않았습니다.\n\n추가로 필요한 확인\n- 누구의 가용시간을 어떤 자료로 확인하면 될까요?\n- 이 문장에서 ‘내일’은 어느 날짜·시간대를 기준으로 하나요?\n\n이 설명은 회의가 실제로 가능하다는 판단이나 예약 확정이 아닙니다. 예약이나 실행은 하지 않았습니다.",
+          "sections": [
+            {
+              "title": "문장에서 읽은 내용",
+              "items": [
+                "회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.",
+                "희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.",
+                "회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다."
+              ]
+            },
+            {
+              "title": "아직 확인하지 못한 점",
+              "items": [
+                "누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.",
+                "다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.",
+                "‘내일’의 기준 날짜와 시간대가 확인되지 않아 실제 날짜를 정하지 않았습니다."
+              ]
+            },
+            {
+              "title": "추가로 필요한 확인",
+              "items": [
+                "누구의 가용시간을 어떤 자료로 확인하면 될까요?",
+                "이 문장에서 ‘내일’은 어느 날짜·시간대를 기준으로 하나요?"
+              ]
+            }
+          ],
+          "execution_performed": false
+        }
+      }
+    },
+    "approximate": {
+      "input": "가상인물 A와 내일 오후 한 시에 30분 정도 회의할 수 있을까요?",
+      "date_reference": null,
+      "output": {
+        "analysis": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 정도 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "approx",
+              "text": " 정도",
+              "span": [
+                22,
+                25
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                26,
+                37
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "approximate"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            }
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars",
+            "relative_date_reference",
+            "duration_tolerance"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": null
+        },
+        "explanation": {
+          "text": "아래는 제한된 실험 기능의 해석이며, 정확한 이해가 검증된 결과는 아닙니다.\n\n문장에서 읽은 내용\n- 회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.\n- 희망 시작 시각은 13:00, 회의 길이는 30분 정도으로 읽었습니다.\n- 회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.\n\n아직 확인하지 못한 점\n- 누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.\n- 다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.\n- ‘내일’의 기준 날짜와 시간대가 확인되지 않아 실제 날짜를 정하지 않았습니다.\n- ‘정도’가 허용하는 시간 차이는 확인되지 않았습니다.\n\n추가로 필요한 확인\n- 누구의 가용시간을 어떤 자료로 확인하면 될까요?\n- 이 문장에서 ‘내일’은 어느 날짜·시간대를 기준으로 하나요?\n- 회의 길이가 30분 안팎이라면 어느 정도 차이까지 괜찮나요?\n\n이 설명은 회의가 실제로 가능하다는 판단이나 예약 확정이 아닙니다. 예약이나 실행은 하지 않았습니다.",
+          "sections": [
+            {
+              "title": "문장에서 읽은 내용",
+              "items": [
+                "회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.",
+                "희망 시작 시각은 13:00, 회의 길이는 30분 정도으로 읽었습니다.",
+                "회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다."
+              ]
+            },
+            {
+              "title": "아직 확인하지 못한 점",
+              "items": [
+                "누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.",
+                "다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.",
+                "‘내일’의 기준 날짜와 시간대가 확인되지 않아 실제 날짜를 정하지 않았습니다.",
+                "‘정도’가 허용하는 시간 차이는 확인되지 않았습니다."
+              ]
+            },
+            {
+              "title": "추가로 필요한 확인",
+              "items": [
+                "누구의 가용시간을 어떤 자료로 확인하면 될까요?",
+                "이 문장에서 ‘내일’은 어느 날짜·시간대를 기준으로 하나요?",
+                "회의 길이가 30분 안팎이라면 어느 정도 차이까지 괜찮나요?"
+              ]
+            }
+          ],
+          "execution_performed": false
+        }
+      }
+    },
+    "reference": {
+      "input": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "date_reference": {
+        "local_date": "2026-11-08",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-fixture"
+      },
+      "output": {
+        "analysis": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            },
+            "date_under_supplied_reference": "2026-11-09"
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking",
+            "reference_is_caller_asserted_not_authenticated"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": {
+            "local_date": "2026-11-08",
+            "timezone": "Asia/Seoul",
+            "source": "synthetic-fixture"
+          }
+        },
+        "explanation": {
+          "text": "아래는 제한된 실험 기능의 해석이며, 정확한 이해가 검증된 결과는 아닙니다.\n\n문장에서 읽은 내용\n- 회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.\n- 희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.\n- 회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.\n- 제공된 기준 날짜 2026-11-08와 시간대 Asia/Seoul를 적용하면, ‘내일’은 2026-11-09입니다.\n\n아직 확인하지 못한 점\n- 누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.\n- 다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.\n- 제공된 날짜·시간대가 실제 발화 상황에 맞는지는 검증하지 않았습니다.\n\n추가로 필요한 확인\n- 누구의 가용시간을 어떤 자료로 확인하면 될까요?\n\n이 설명은 회의가 실제로 가능하다는 판단이나 예약 확정이 아닙니다. 예약이나 실행은 하지 않았습니다.",
+          "sections": [
+            {
+              "title": "문장에서 읽은 내용",
+              "items": [
+                "회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.",
+                "희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.",
+                "회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.",
+                "제공된 기준 날짜 2026-11-08와 시간대 Asia/Seoul를 적용하면, ‘내일’은 2026-11-09입니다."
+              ]
+            },
+            {
+              "title": "아직 확인하지 못한 점",
+              "items": [
+                "누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.",
+                "다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.",
+                "제공된 날짜·시간대가 실제 발화 상황에 맞는지는 검증하지 않았습니다."
+              ]
+            },
+            {
+              "title": "추가로 필요한 확인",
+              "items": [
+                "누구의 가용시간을 어떤 자료로 확인하면 될까요?"
+              ]
+            }
+          ],
+          "execution_performed": false
+        }
+      }
+    },
+    "reference_changed": {
+      "input": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "date_reference": {
+        "local_date": "2026-11-09",
+        "timezone": "Asia/Seoul",
+        "source": "synthetic-fixture"
+      },
+      "output": {
+        "analysis": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 A",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 A",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            },
+            "date_under_supplied_reference": "2026-11-10"
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking",
+            "reference_is_caller_asserted_not_authenticated"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": {
+            "local_date": "2026-11-09",
+            "timezone": "Asia/Seoul",
+            "source": "synthetic-fixture"
+          }
+        },
+        "explanation": {
+          "text": "아래는 제한된 실험 기능의 해석이며, 정확한 이해가 검증된 결과는 아닙니다.\n\n문장에서 읽은 내용\n- 회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.\n- 희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.\n- 회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.\n- 제공된 기준 날짜 2026-11-09와 시간대 Asia/Seoul를 적용하면, ‘내일’은 2026-11-10입니다.\n\n아직 확인하지 못한 점\n- 누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.\n- 다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.\n- 제공된 날짜·시간대가 실제 발화 상황에 맞는지는 검증하지 않았습니다.\n\n추가로 필요한 확인\n- 누구의 가용시간을 어떤 자료로 확인하면 될까요?\n\n이 설명은 회의가 실제로 가능하다는 판단이나 예약 확정이 아닙니다. 예약이나 실행은 하지 않았습니다.",
+          "sections": [
+            {
+              "title": "문장에서 읽은 내용",
+              "items": [
+                "회의 상대의 이름으로 ‘가상인물 A’가 제시되어 있습니다.",
+                "희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.",
+                "회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.",
+                "제공된 기준 날짜 2026-11-09와 시간대 Asia/Seoul를 적용하면, ‘내일’은 2026-11-10입니다."
+              ]
+            },
+            {
+              "title": "아직 확인하지 못한 점",
+              "items": [
+                "누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.",
+                "다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.",
+                "제공된 날짜·시간대가 실제 발화 상황에 맞는지는 검증하지 않았습니다."
+              ]
+            },
+            {
+              "title": "추가로 필요한 확인",
+              "items": [
+                "누구의 가용시간을 어떤 자료로 확인하면 될까요?"
+              ]
+            }
+          ],
+          "execution_performed": false
+        }
+      }
+    },
+    "participant_changed": {
+      "input": "가상인물 B와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+      "date_reference": null,
+      "output": {
+        "analysis": {
+          "status": "candidate_semantic_decomposition",
+          "source": "가상인물 B와 내일 오후 한 시에 30분 회의할 수 있을까요?",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [
+            {
+              "field": "participant",
+              "text": "가상인물 B",
+              "span": [
+                0,
+                6
+              ]
+            },
+            {
+              "field": "relative_date",
+              "text": "내일",
+              "span": [
+                8,
+                10
+              ]
+            },
+            {
+              "field": "period",
+              "text": "오후",
+              "span": [
+                11,
+                13
+              ]
+            },
+            {
+              "field": "hour",
+              "text": "한",
+              "span": [
+                14,
+                15
+              ]
+            },
+            {
+              "field": "duration",
+              "text": "30",
+              "span": [
+                19,
+                21
+              ]
+            },
+            {
+              "field": "act",
+              "text": "회의할 수 있을까요?",
+              "span": [
+                23,
+                34
+              ]
+            }
+          ],
+          "asserted_conditions": {
+            "named_co_participant": "가상인물 B",
+            "relative_date": {
+              "offset_days": 1,
+              "surface": "내일"
+            },
+            "start_minute": 780,
+            "duration": {
+              "minutes": 30,
+              "precision": "specified_minutes"
+            },
+            "speech_act": {
+              "candidate": "meeting_feasibility_question",
+              "not_established": [
+                "booking_instruction",
+                "execution_permission"
+              ]
+            }
+          },
+          "unresolved": [
+            "availability_owner_binding",
+            "other_participants_and_calendars",
+            "relative_date_reference"
+          ],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking"
+          ],
+          "reason": "explicit_roles_and_conditions",
+          "date_reference_record": null
+        },
+        "explanation": {
+          "text": "아래는 제한된 실험 기능의 해석이며, 정확한 이해가 검증된 결과는 아닙니다.\n\n문장에서 읽은 내용\n- 회의 상대의 이름으로 ‘가상인물 B’가 제시되어 있습니다.\n- 희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.\n- 회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다.\n\n아직 확인하지 못한 점\n- 누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.\n- 다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.\n- ‘내일’의 기준 날짜와 시간대가 확인되지 않아 실제 날짜를 정하지 않았습니다.\n\n추가로 필요한 확인\n- 누구의 가용시간을 어떤 자료로 확인하면 될까요?\n- 이 문장에서 ‘내일’은 어느 날짜·시간대를 기준으로 하나요?\n\n이 설명은 회의가 실제로 가능하다는 판단이나 예약 확정이 아닙니다. 예약이나 실행은 하지 않았습니다.",
+          "sections": [
+            {
+              "title": "문장에서 읽은 내용",
+              "items": [
+                "회의 상대의 이름으로 ‘가상인물 B’가 제시되어 있습니다.",
+                "희망 시작 시각은 13:00, 회의 길이는 30분으로 읽었습니다.",
+                "회의가 가능한지 묻는 말로 우선 해석했습니다. 대화 맥락에 따른 구체적인 의도는 더 확인해야 합니다."
+              ]
+            },
+            {
+              "title": "아직 확인하지 못한 점",
+              "items": [
+                "누구의 어떤 가용시간 근거를 확인해야 하는지는 아직 연결하지 못했습니다.",
+                "다른 참석자와 각자의 실제 일정도 확인하지 않았습니다.",
+                "‘내일’의 기준 날짜와 시간대가 확인되지 않아 실제 날짜를 정하지 않았습니다."
+              ]
+            },
+            {
+              "title": "추가로 필요한 확인",
+              "items": [
+                "누구의 가용시간을 어떤 자료로 확인하면 될까요?",
+                "이 문장에서 ‘내일’은 어느 날짜·시간대를 기준으로 하나요?"
+              ]
+            }
+          ],
+          "execution_performed": false
+        }
+      }
+    },
+    "unsupported": {
+      "input": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요? 단, 다른 날일 수도 있어요.",
+      "date_reference": null,
+      "output": {
+        "analysis": {
+          "status": "unresolved",
+          "source": "가상인물 A와 내일 오후 한 시에 30분 회의할 수 있을까요? 단, 다른 날일 수도 있어요.",
+          "experimental": true,
+          "interpretation_review": "assistant_draft_pending_user",
+          "anchors": [],
+          "asserted_conditions": {},
+          "unresolved": [],
+          "planning_request": null,
+          "execution_authorized": false,
+          "limits": [
+            "closed_grammar_development_case",
+            "no_general_language_guarantee",
+            "no_calendar_or_identity_verification",
+            "not_a_plan_or_booking"
+          ],
+          "reason": "unsupported_expression_no_partial_extraction"
+        },
+        "explanation": {
+          "text": "현재 실험 기능으로는 이 문장을 해석하지 못했습니다. 문장에 뜻이 없거나 잘못됐다는 뜻은 아닙니다. 어떤 회의를 검토하려는지 설명해 주세요. 예약이나 실행은 하지 않았습니다.",
+          "sections": [],
+          "execution_performed": false
+        }
+      }
+    }
+  },
+  "human_naturalness_review": "pending_user",
+  "human_meaning_review": "pending_user",
+  "independent_semantic_accuracy": null,
+  "user_comprehension_measured": false,
+  "generalization_or_learning_proven": false,
+  "provenance": {
+    "tools/compare_meeting_explanations.py": "12eea8f83034ef82f6ecf2d7b02fe6edd9211d36a3702c737cd13d14bed9e501",
+    "brain_engine/meeting_explanation.py": "05bba3a77aaff804271218486c2b87b62438b72436d0c845b6f835d5d657b858",
+    "brain_engine/meeting_semantics.py": "0a8ab8233cdd8036972ccad4d6a72daedf77294038b72418250d60552d38882a"
+  }
+}

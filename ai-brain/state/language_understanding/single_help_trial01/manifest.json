@@ -1,0 +1,13 @@
+{
+  "status": "exploratory_authored_development_not_independent_evaluation",
+  "rows": 48,
+  "cases_sha256": "85549e8a52a42ab329137b8a1028396a8874aa23448165d2250061c7adc773dd",
+  "generator_sha256": "0da06c936c79c57c6e202877a546fc5292a9f4c73d7b7604c43edfb94302abb7",
+  "new_training_runs": 0,
+  "limitations": [
+    "Names and surface patterns overlap earlier inspected material.",
+    "Family disjointness is not blind evaluation.",
+    "Negation and condition retain role targets; labels authored from templates.",
+    "Source-use assumption: newly authored synthetic examples only, no external exam data."
+  ]
+}

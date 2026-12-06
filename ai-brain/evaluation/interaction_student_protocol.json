@@ -1,0 +1,12 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"interaction_student01",
+ "arms":["affine_readout","nonlinear_readout"],
+ "model":"shared_local token/support/mix32 unchanged, flatten224 -> bridge64 -> output36; identity versus tanh at bridge only; all parameter shapes/initialization identical",
+ "gate":{"seed":7,"steps":1500,"batch":"all six witness rows each step","rate":0.003,"criterion":"nonlinear final exact=1 on six witness rows of repeat2 RL XY; fresh models, never reused in full training","affine_expected":"cannot fit all six due exact certificate; measure actual, not use as selection"},
+ "full_training_if_gate_passes":{"seeds":[7,11,19],"steps":1500,"batch":64,"rate":0.003,"seed_offset":30000,"data":"same enriched120/manifest208 and same12target-novel controlled rows","sampling":"uniform row sampling with replacement, same full stream for both arms","loss":"mean12positionCE with PAD"},
+ "selection":"last step, no tuning, no best seed or checkpoint",
+ "primary":"known-family held repeat(pair), length-matched target-novel12rows",
+ "artifacts":"gate and full initial/final/Adam,stream/exposure/gradient loss logs,all group predictions,manifest/audit/source hashes",
+ "limits":["extra nonlinearity versus factored affine; not learned binding or recursive architecture","six-row fitting is necessary diagnostic only, not generalization","gate adds separate research exposures, not used as full-model weights","previously inspected formal data, not natural-language evaluation","manual parsed tree and fixed support inputs remain","same number of parameters is not same function class or runtime"]
+}

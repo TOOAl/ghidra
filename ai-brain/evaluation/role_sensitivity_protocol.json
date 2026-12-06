@@ -1,0 +1,10 @@
+{
+ "status":"post_training_development_protocol_before_execution",
+ "source":"all9 role_invariance01 final models; roles01 original56 audit rows",
+ "training_updates":0,
+ "conditions":{"field_order":"same sender/recipient identities and expected labels; reverse field listing only","swap_values":"sender and recipient identities exchanged while claim retained; expected binary label1-y under the authored single-record semantics","no_record":"empty premise; claim remains; no supplied record evidence => unknown, outside original binary training task"},
+ "metrics":["original case accuracy","both original and order variant correct","order prediction agreement","both original and value-swapped case correct","value-swap prediction sensitivity","empty-record max-output distribution and threshold0.9 coverage"],
+ "unknown":"Not scored as incorrect binary labels or an NLI benchmark; models have only2 outputs and no trained unknown head; report forced binary outputs separately",
+ "normalization_safety_examples":"new authored He is now here./He is nowhere. and exact identifiers 가 람/가람; deleting all whitespace collides; no claim that role models understand these examples",
+ "limits":["Reused inspected development cases and synthetic transformations","Swapped-value/order examples may already occur in original authored corpus","Empty record is deliberately outside training domain","No score interpreted as calibrated probability or deployment safety"]
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "④ 단계의 **격리 사본 복원·목적지 실행 검사를 작은 검증용 데이터에 연결했습니다.**\n\n먼저, 이번 진행 설명에서 일본어가 다시 나왔습니다. **검사 도구가 있어도 그 메시지를 전송 전에 검사하지 않은 절차 위반**입니다. 즉시 한국어로 정정했고, 원문과 사후 검사 실패 결과를 보존했습니다. 진행 설명도 사전 검사 대상임을 명시했습니다. 자동 전송 차단이 구현된 것은 아니므로, 방지가 완료됐다고 말하지 않겠습니다.\n\n### ④에서 확인한 것\n1. 저장 코드·문서·작업 기록을 임시 원본에서 별도 복원 경로로 복사했습니다.\n2. **복사 전 고정한 해시 목록과 일치할 때만** 복사한 코드를 실행했습니다.\n3. 복원 위치에서 기록·파일 상태 점검과 취소 전후 검사를 실행했습니다.\n4. 실행 후 원본과 복원본의 무결성을 다시 확인했습니다.\n\n신규 **10개 테스트**, 기존 관련 검사까지 이번 실행에서 **총 115개 테스트가 통과**했습니다. 정상 임시 데모에서도 목적지 검사 통과와 원본 미변경을 확인했습니다. 코드 변경·파일 누락 등이 있으면 실행을 차단하는지도 검사했습니다.\n\n### 범위와 남은 한계\n이것은 **같은 호스트·같은 Python에서 작은 검증용 묶음을 옮긴 결과**입니다. 전체 두뇌, 실제 외장하드, 다른 OS, 모델 추론을 검증한 것은 아닙니다. 언어 오류 방지 성공의 증거도 아닙니다.\n\n이번 최종 답변은 언어 검사와 주요 주장별 근거 대조를 거쳐 사전 작성본으로 기록했습니다. 실제 전송문 일치는 아직 미관측입니다. 상세 내용은 `SAVE_RELIABILITY_ROADMAP.md`에 추가했습니다.",
+  "claims": [
+    {
+      "claim_text": "총 115개 테스트가 통과",
+      "source_path": "research/SAVE_RESTORE_TEST_RESULTS.txt",
+      "source_sha256": "6b779ee8b5f4f11124deedb2f03cb03e8b9fa64d6f0b35f92e9af3456c95a6f3",
+      "source_quote": "Ran 10 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "9개 Ran 건수 10+12+15+12+13+22+8+13+10=115와 각 OK 확인.",
+        "conditions": "신뢰 단일작성자 임시 데이터/수동 관측 범위.",
+        "limits": "전체 프로젝트나 의미 정확성 보증 아님."
+      }
+    },
+    {
+      "claim_text": "목적지 검사 통과와 원본 미변경",
+      "source_path": "research/M11_SAVE_RESTORE_RESULTS.json",
+      "source_sha256": "4f552af657e0faddf2bcaed0bfe15787975fa91a57324e94558303e448a105f5",
+      "source_quote": "\"source_unchanged\": true",
+      "review": {
+        "status": "reviewed",
+        "support": "같은 JSON destination_execution.state=fixture_checks_passed와 source_unchanged=true 확인.",
+        "conditions": "신뢰 단일작성자 임시 데이터/수동 관측 범위.",
+        "limits": "동일 호스트 임시 사본만."
+      }
+    },
+    {
+      "claim_text": "일본어가 다시 나왔습니다.",
+      "source_path": "research/OUTPUT_LANGUAGE_COMMENTARY_RECURRENCE.json",
+      "source_sha256": "7133bea1790b20b623276a54357111ca6f60106d29e3220d7398db017fe606d6",
+      "source_quote": "\"checked_after_transmission\": true",
+      "review": {
+        "status": "reviewed",
+        "support": "이번 실제 진행설명 원문과 후속 정정을 수동 대조. 사후 검사 blocked.",
+        "conditions": "신뢰 단일작성자 임시 데이터/수동 관측 범위.",
+        "limits": "사전 방지가 아니며 원인 내부 진단 아님."
+      }
+    },
+    {
+      "claim_text": "일치할 때만",
+      "source_path": "tools/save_restore_probe.py",
+      "source_sha256": "3b9730d955c6ead253e0eaea94e38edd03e5d70cc94b3c1924051bdb08a1b392",
+      "source_quote": "if not integrity['matched']:",
+      "review": {
+        "status": "reviewed",
+        "support": "해시 불일치 시 executed=False 반환 후 subprocess 이전 차단 코드와 변조 테스트 확인.",
+        "conditions": "신뢰 단일작성자 임시 데이터/수동 관측 범위.",
+        "limits": "검사 후 변경 경쟁과 악성 원본을 해결하지 않음."
+      }
+    }
+  ]
+}

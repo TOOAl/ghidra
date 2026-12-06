@@ -1,0 +1,16 @@
+{
+  "status": "v2_data_fix_positional_shortcut_removed",
+  "rows": 72,
+  "train_rows": 48,
+  "development_rows": 24,
+  "cases_sha256": "a95c91dab5d1950cebb26319162816db803901e7a4b3ad342f2d5a8ffe4800d2",
+  "generator_sha256": "b00ed015f177e2cebcfaaa34fc72165b26699b2bb9ebc981c5a59c2f0c2f23cd",
+  "new_training_runs": 0,
+  "change_from_v1": "train now includes surface1 (recipient-first) for T0-T3; dev texts identical to v1",
+  "limitations": [
+    "Same name families T0-T3 reused; dev T4/T5 already observed in v1.",
+    "Family disjointness is not blind evaluation.",
+    "Templates authored; semantic_certified false.",
+    "Fix tests whether position shortcut was the bottleneck; does not prove general understanding."
+  ]
+}

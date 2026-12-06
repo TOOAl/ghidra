@@ -1,0 +1,23 @@
+{
+  "original_documents_unchanged": true,
+  "checks": [
+    {
+      "seed": 7,
+      "initial_arrays_equal": true,
+      "base_stream_equal": true,
+      "mixed_missing_exposures": 16039
+    },
+    {
+      "seed": 11,
+      "initial_arrays_equal": true,
+      "base_stream_equal": true,
+      "mixed_missing_exposures": 16122
+    },
+    {
+      "seed": 19,
+      "initial_arrays_equal": true,
+      "base_stream_equal": true,
+      "mixed_missing_exposures": 16112
+    }
+  ]
+}

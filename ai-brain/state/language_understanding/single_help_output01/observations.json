@@ -1,0 +1,233 @@
+{
+  "status": "authored_candidate_diagnostic_not_model_predictions",
+  "cases": [
+    {
+      "text": "나래가 민수를 도왔다.",
+      "authored_candidate": {
+        "helper": {
+          "start": 0,
+          "end": 2,
+          "quote": "나래"
+        },
+        "recipient": {
+          "start": 4,
+          "end": 6,
+          "quote": "민수"
+        },
+        "clause_state": "affirmed",
+        "evidence": {
+          "start": 0,
+          "end": 12,
+          "quote": "나래가 민수를 도왔다."
+        }
+      },
+      "bridge": {
+        "records": [
+          {
+            "id": "h",
+            "kind": "asserted_positive",
+            "evidence": {
+              "start": 0,
+              "end": 12,
+              "quote": "나래가 민수를 도왔다."
+            },
+            "relation": {
+              "predicate": "help",
+              "arguments": {
+                "helper": {
+                  "start": 0,
+                  "end": 2,
+                  "quote": "나래"
+                },
+                "recipient": {
+                  "start": 4,
+                  "end": 6,
+                  "quote": "민수"
+                }
+              }
+            }
+          }
+        ],
+        "reason": "unverified_candidate_fact_not_world_fact",
+        "retained_interpretation": {
+          "helper": {
+            "start": 0,
+            "end": 2,
+            "quote": "나래"
+          },
+          "recipient": {
+            "start": 4,
+            "end": 6,
+            "quote": "민수"
+          },
+          "clause_state": "affirmed",
+          "evidence": {
+            "start": 0,
+            "end": 12,
+            "quote": "나래가 민수를 도왔다."
+          }
+        },
+        "validation": {
+          "structural_validation_passed": true,
+          "complete": true,
+          "semantic_validated": false,
+          "world_truth_verified": false
+        },
+        "training_authorized": false,
+        "evaluation_ready": false
+      }
+    },
+    {
+      "text": "나래가 민수를 돕지 않았다.",
+      "authored_candidate": {
+        "helper": {
+          "start": 0,
+          "end": 2,
+          "quote": "나래"
+        },
+        "recipient": {
+          "start": 4,
+          "end": 6,
+          "quote": "민수"
+        },
+        "clause_state": "denied",
+        "evidence": {
+          "start": 0,
+          "end": 15,
+          "quote": "나래가 민수를 돕지 않았다."
+        }
+      },
+      "bridge": {
+        "records": [
+          {
+            "id": "h",
+            "kind": "asserted_negative",
+            "evidence": {
+              "start": 0,
+              "end": 15,
+              "quote": "나래가 민수를 돕지 않았다."
+            },
+            "relation": {
+              "predicate": "help",
+              "arguments": {
+                "helper": {
+                  "start": 0,
+                  "end": 2,
+                  "quote": "나래"
+                },
+                "recipient": {
+                  "start": 4,
+                  "end": 6,
+                  "quote": "민수"
+                }
+              }
+            }
+          }
+        ],
+        "reason": "unverified_candidate_fact_not_world_fact",
+        "retained_interpretation": {
+          "helper": {
+            "start": 0,
+            "end": 2,
+            "quote": "나래"
+          },
+          "recipient": {
+            "start": 4,
+            "end": 6,
+            "quote": "민수"
+          },
+          "clause_state": "denied",
+          "evidence": {
+            "start": 0,
+            "end": 15,
+            "quote": "나래가 민수를 돕지 않았다."
+          }
+        },
+        "validation": {
+          "structural_validation_passed": true,
+          "complete": true,
+          "semantic_validated": false,
+          "world_truth_verified": false
+        },
+        "training_authorized": false,
+        "evaluation_ready": false
+      }
+    },
+    {
+      "text": "나래가 민수를 도우면 문이 열린다.",
+      "authored_candidate": {
+        "helper": {
+          "start": 0,
+          "end": 2,
+          "quote": "나래"
+        },
+        "recipient": {
+          "start": 4,
+          "end": 6,
+          "quote": "민수"
+        },
+        "clause_state": "conditional",
+        "evidence": {
+          "start": 0,
+          "end": 19,
+          "quote": "나래가 민수를 도우면 문이 열린다."
+        }
+      },
+      "bridge": {
+        "records": [],
+        "reason": "conditional_role_not_asserted_occurrence_no_consequent_supplied",
+        "retained_interpretation": {
+          "helper": {
+            "start": 0,
+            "end": 2,
+            "quote": "나래"
+          },
+          "recipient": {
+            "start": 4,
+            "end": 6,
+            "quote": "민수"
+          },
+          "clause_state": "conditional",
+          "evidence": {
+            "start": 0,
+            "end": 19,
+            "quote": "나래가 민수를 도우면 문이 열린다."
+          }
+        },
+        "validation": {
+          "structural_validation_passed": true,
+          "complete": true,
+          "semantic_validated": false,
+          "world_truth_verified": false
+        },
+        "training_authorized": false,
+        "evaluation_ready": false
+      }
+    }
+  ],
+  "injected_polarity_error_score": {
+    "components": {
+      "helper": {
+        "supervised": true,
+        "correct": true
+      },
+      "recipient": {
+        "supervised": true,
+        "correct": true
+      },
+      "clause_state": {
+        "supervised": true,
+        "correct": false
+      },
+      "evidence": {
+        "supervised": true,
+        "correct": true
+      }
+    },
+    "joint_supervised": true,
+    "joint_correct": false,
+    "joint_definition": "helper, recipient and clause state exact; evidence scored separately",
+    "semantic_certified": false
+  },
+  "new_training_runs": 0
+}

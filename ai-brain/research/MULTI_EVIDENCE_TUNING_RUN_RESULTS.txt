@@ -1,0 +1,12 @@
+7 control multi 0.933 duplicate 0.6607 false_conflict 0.3393 conflict 1.0 legacy 0.8536
+7 duplicate_focus multi 0.9286 duplicate 0.6607 false_conflict 0.3393 conflict 1.0 legacy 0.8464
+7 legacy_replay multi 0.9219 duplicate 0.5179 false_conflict 0.4821 conflict 1.0 legacy 0.9071
+7 focus_and_replay multi 0.9174 duplicate 0.5536 false_conflict 0.4464 conflict 1.0 legacy 0.925
+11 control multi 0.8973 duplicate 0.4107 false_conflict 0.5714 conflict 1.0 legacy 0.8893
+11 duplicate_focus multi 0.9018 duplicate 0.4643 false_conflict 0.5179 conflict 1.0 legacy 0.8857
+11 legacy_replay multi 0.8772 duplicate 0.3393 false_conflict 0.6607 conflict 1.0 legacy 0.9036
+11 focus_and_replay multi 0.8906 duplicate 0.3929 false_conflict 0.6071 conflict 1.0 legacy 0.9214
+19 control multi 0.8795 duplicate 0.4821 false_conflict 0.5179 conflict 1.0 legacy 0.8321
+19 duplicate_focus multi 0.8862 duplicate 0.5536 false_conflict 0.4464 conflict 1.0 legacy 0.8286
+19 legacy_replay multi 0.846 duplicate 0.3393 false_conflict 0.6429 conflict 1.0 legacy 0.8929
+19 focus_and_replay multi 0.8527 duplicate 0.4286 false_conflict 0.5357 conflict 1.0 legacy 0.8679

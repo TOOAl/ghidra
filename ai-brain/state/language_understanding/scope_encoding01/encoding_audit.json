@@ -1,0 +1,8 @@
+{
+  "all_rows_roundtrip": true,
+  "no_query_collisions": true,
+  "unique_queries": {
+    "prefix_slots": 26,
+    "tree_slots": 26
+  }
+}

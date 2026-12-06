@@ -1,0 +1,31 @@
+{
+  "status": "actual_user_feedback_on_split_question_proposal",
+  "text": "지수가 나래를 도우면 종이 울린다.",
+  "items": [
+    {
+      "question": "이 글만으로 지수가 나래를 실제로 도왔다고 결론 내릴 수 있나요? 이유도 짧게 말씀해 주세요.",
+      "user_response_verbatim": "조건의 성립 여부가 불투명",
+      "agent_interpretation": "User expresses uncertainty about condition satisfaction; consistent with not inferring that help occurred.",
+      "interpretation_is_user_quote": false
+    },
+    {
+      "question": "이 글에서 돕는 사람으로 가정된 사람은 누구인가요?",
+      "user_response_verbatim": "가정된 돕는 사람은 지수",
+      "answer_text_extracted_by_agent": "지수"
+    }
+  ],
+  "prior_exposure": "Same passage discussed previously; agent explicitly explained the distinction before this round. Not blind or an independent transfer test.",
+  "relation_to_previous_packet": "New split-question proposal; not the same items as the original 24-question packet.",
+  "limitations": [
+    "Two questions share one previously discussed passage.",
+    "First response is not an explicit false-world judgment and must not be encoded as help did not occur.",
+    "Observed consistency after explanation cannot establish that wording alone caused the change.",
+    "No explicit naturalness rating or general endorsement supplied."
+  ],
+  "independence_verified": false,
+  "semantic_certified": false,
+  "evaluation_ready": false,
+  "training_authorized": false,
+  "new_training_runs": 0,
+  "original_targets_modified": false
+}

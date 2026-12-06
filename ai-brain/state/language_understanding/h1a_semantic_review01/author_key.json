@@ -1,0 +1,1730 @@
+[
+  {
+    "review_id": "R0001",
+    "case_id": "C01_active_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0002",
+    "case_id": "C01_active_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0003",
+    "case_id": "C01_active_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0004",
+    "case_id": "C01_active_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0005",
+    "case_id": "C01_paraphrase_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0006",
+    "case_id": "C01_paraphrase_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0007",
+    "case_id": "C01_paraphrase_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0008",
+    "case_id": "C01_paraphrase_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0009",
+    "case_id": "C01_passive_asserted_event_helper",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0010",
+    "case_id": "C01_passive_asserted_event_recipient",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0011",
+    "case_id": "C01_passive_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0012",
+    "case_id": "C01_passive_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0013",
+    "case_id": "C01_negated_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0014",
+    "case_id": "C01_negated_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0015",
+    "case_id": "C01_negated_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0016",
+    "case_id": "C01_negated_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0017",
+    "case_id": "C01_location_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0018",
+    "case_id": "C01_location_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0019",
+    "case_id": "C01_location_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0020",
+    "case_id": "C01_location_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0021",
+    "case_id": "C01_conditional_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0022",
+    "case_id": "C01_conditional_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0023",
+    "case_id": "C01_conditional_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0024",
+    "case_id": "C01_conditional_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0025",
+    "case_id": "C01_mixed_asserted_event_helper",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "나래",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0026",
+    "case_id": "C01_mixed_asserted_event_recipient",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0027",
+    "case_id": "C01_mixed_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0028",
+    "case_id": "C01_mixed_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0029",
+    "case_id": "C01_mixed_paraphrase_asserted_event_helper",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "나래",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0030",
+    "case_id": "C01_mixed_paraphrase_asserted_event_recipient",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0031",
+    "case_id": "C01_mixed_paraphrase_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "민수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0032",
+    "case_id": "C01_mixed_paraphrase_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "지수",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0033",
+    "case_id": "C02_active_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0034",
+    "case_id": "C02_active_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "수아",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0035",
+    "case_id": "C02_active_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0036",
+    "case_id": "C02_active_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0037",
+    "case_id": "C02_paraphrase_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0038",
+    "case_id": "C02_paraphrase_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "수아",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0039",
+    "case_id": "C02_paraphrase_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0040",
+    "case_id": "C02_paraphrase_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0041",
+    "case_id": "C02_passive_asserted_event_helper",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0042",
+    "case_id": "C02_passive_asserted_event_recipient",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "수아",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0043",
+    "case_id": "C02_passive_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0044",
+    "case_id": "C02_passive_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0045",
+    "case_id": "C02_negated_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0046",
+    "case_id": "C02_negated_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0047",
+    "case_id": "C02_negated_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0048",
+    "case_id": "C02_negated_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0049",
+    "case_id": "C02_location_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0050",
+    "case_id": "C02_location_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0051",
+    "case_id": "C02_location_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0052",
+    "case_id": "C02_location_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0053",
+    "case_id": "C02_conditional_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0054",
+    "case_id": "C02_conditional_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0055",
+    "case_id": "C02_conditional_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0056",
+    "case_id": "C02_conditional_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "수아",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0057",
+    "case_id": "C02_mixed_asserted_event_helper",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "지호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0058",
+    "case_id": "C02_mixed_asserted_event_recipient",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0059",
+    "case_id": "C02_mixed_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0060",
+    "case_id": "C02_mixed_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "수아",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0061",
+    "case_id": "C02_mixed_paraphrase_asserted_event_helper",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "지호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0062",
+    "case_id": "C02_mixed_paraphrase_asserted_event_recipient",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0063",
+    "case_id": "C02_mixed_paraphrase_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "유나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0064",
+    "case_id": "C02_mixed_paraphrase_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "수아",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0065",
+    "case_id": "C03_active_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0066",
+    "case_id": "C03_active_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "주호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0067",
+    "case_id": "C03_active_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0068",
+    "case_id": "C03_active_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0069",
+    "case_id": "C03_paraphrase_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0070",
+    "case_id": "C03_paraphrase_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "주호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0071",
+    "case_id": "C03_paraphrase_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0072",
+    "case_id": "C03_paraphrase_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0073",
+    "case_id": "C03_passive_asserted_event_helper",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0074",
+    "case_id": "C03_passive_asserted_event_recipient",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "주호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0075",
+    "case_id": "C03_passive_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0076",
+    "case_id": "C03_passive_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0077",
+    "case_id": "C03_negated_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0078",
+    "case_id": "C03_negated_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0079",
+    "case_id": "C03_negated_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0080",
+    "case_id": "C03_negated_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0081",
+    "case_id": "C03_location_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0082",
+    "case_id": "C03_location_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0083",
+    "case_id": "C03_location_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0084",
+    "case_id": "C03_location_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0085",
+    "case_id": "C03_conditional_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0086",
+    "case_id": "C03_conditional_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0087",
+    "case_id": "C03_conditional_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0088",
+    "case_id": "C03_conditional_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "주호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0089",
+    "case_id": "C03_mixed_asserted_event_helper",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "하루",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0090",
+    "case_id": "C03_mixed_asserted_event_recipient",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0091",
+    "case_id": "C03_mixed_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0092",
+    "case_id": "C03_mixed_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "주호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0093",
+    "case_id": "C03_mixed_paraphrase_asserted_event_helper",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "하루",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0094",
+    "case_id": "C03_mixed_paraphrase_asserted_event_recipient",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0095",
+    "case_id": "C03_mixed_paraphrase_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "예나",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0096",
+    "case_id": "C03_mixed_paraphrase_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "주호",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0097",
+    "case_id": "C04_active_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0098",
+    "case_id": "C04_active_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "다희",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0099",
+    "case_id": "C04_active_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0100",
+    "case_id": "C04_active_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0101",
+    "case_id": "C04_paraphrase_asserted_event_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0102",
+    "case_id": "C04_paraphrase_asserted_event_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "다희",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0103",
+    "case_id": "C04_paraphrase_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0104",
+    "case_id": "C04_paraphrase_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0105",
+    "case_id": "C04_passive_asserted_event_helper",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0106",
+    "case_id": "C04_passive_asserted_event_recipient",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "다희",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0107",
+    "case_id": "C04_passive_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0108",
+    "case_id": "C04_passive_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0109",
+    "case_id": "C04_negated_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0110",
+    "case_id": "C04_negated_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0111",
+    "case_id": "C04_negated_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0112",
+    "case_id": "C04_negated_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0113",
+    "case_id": "C04_location_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0114",
+    "case_id": "C04_location_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0115",
+    "case_id": "C04_location_conditional_role_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0116",
+    "case_id": "C04_location_conditional_role_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0117",
+    "case_id": "C04_conditional_asserted_event_helper",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0118",
+    "case_id": "C04_conditional_asserted_event_recipient",
+    "author_span": null,
+    "author_answer": null,
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0119",
+    "case_id": "C04_conditional_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0120",
+    "case_id": "C04_conditional_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "다희",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0121",
+    "case_id": "C04_mixed_asserted_event_helper",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "재우",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0122",
+    "case_id": "C04_mixed_asserted_event_recipient",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0123",
+    "case_id": "C04_mixed_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0124",
+    "case_id": "C04_mixed_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "다희",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0125",
+    "case_id": "C04_mixed_paraphrase_asserted_event_helper",
+    "author_span": [
+      27,
+      29
+    ],
+    "author_answer": "재우",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0126",
+    "case_id": "C04_mixed_paraphrase_asserted_event_recipient",
+    "author_span": [
+      23,
+      25
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0127",
+    "case_id": "C04_mixed_paraphrase_conditional_role_helper",
+    "author_span": [
+      0,
+      2
+    ],
+    "author_answer": "보라",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "review_id": "R0128",
+    "case_id": "C04_mixed_paraphrase_conditional_role_recipient",
+    "author_span": [
+      4,
+      6
+    ],
+    "author_answer": "다희",
+    "author_assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  }
+]

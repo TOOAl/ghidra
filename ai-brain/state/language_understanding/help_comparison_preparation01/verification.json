@@ -1,0 +1,20 @@
+{
+  "local_tests_passed": 40,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "snapshot_roundtrips": "temporary tiny fixture models only; not trained artifacts",
+  "finite_difference": {
+    "epsilon": 1e-05,
+    "atol": 2e-08,
+    "scope": "separate-head combined losses with/without state; tiny model non-embedding and used embedding coordinates"
+  },
+  "sha256": {
+    "brain_engine/help_comparison_model.py": "3241f4825572e7a15022ed7bd49e8622b0926096e88f607d53a919c25e079c90",
+    "brain_engine/help_inference_snapshot.py": "6dca9479836fd42603eaaa0225e2d1b4e16405bfce190cf55347bb9fde127299",
+    "tools/run_help_role_comparison.py": "35f483f1dc16a6c21c728412ff80343a69de04d5f122ed6bf794b635a58c782a",
+    "tools/test_help_comparison_model.py": "2acb64be20f94383976b8ebd1d4021b61fb47ee86ead6fef87daccc720bfea80",
+    "tools/test_help_inference_snapshot.py": "54151c62e0b39dd6ba7363e406fcd36ea34d9529203970c13079106a1a38963f",
+    "tools/test_help_role_comparison_runner.py": "df639153b0e95da3553484e6ae85394c1e7e9612dce5aa207be956c7ae278eaa",
+    "state/language_understanding/help_comparison_preparation01/TESTS.txt": "946b4ea1038c03f6bdbe983ca58d9e898181d4871e5d24d4b3833fad62ccff30"
+  }
+}

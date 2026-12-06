@@ -1,0 +1,322 @@
+{
+  "status": "actual_public_bridge_run",
+  "model_response_count": 0,
+  "total": 3,
+  "cases": [
+    {
+      "id": "X01",
+      "prompt": "문서의 새 내용을 저장한 뒤, 예전 내용에 대한 저장 요청이 뒤늦게 도착했다. 이 프로그램은 요청에 붙은 문서 버전이 현재 버전과 다르면 그 요청으로 파일을 덮어쓰지 않는다. 사용자가 현재 버전을 확인하고 예전 내용으로 복원하는 별도 기능은 있다.\n\n왜 파일을 바꾸지 않았는지 사용자에게 설명하라. 별도 복원과 구별하되, 지금 복원을 실행했다고 말하지 말라.",
+      "raw_response": {
+        "answer": "🛑 **[환각 방어막 작동 — 억지 추측 차단]**\n방금 물어보신 내용은 아직 제 마크다운 위키 기억망(`vault/`)에 적혀 있지 않아요!\n\n거대 AI처럼 그럴듯한 거짓말(환각)을 지어내는 대신 솔직하게 **'아직 모르는 내용'** 이라고 말씀드립니다. 상단 **「🌱 지식 먹이기」** 탭에 관련 내용을 한 줄만 넣어주시면 즉시 시냅스로 기억해 정확히 답할게요!",
+        "engine": {
+          "automatic_plan": {
+            "schema": 1,
+            "status": "no_candidate",
+            "environment": {
+              "os": "Linux",
+              "arch": "x86_64",
+              "memory": {
+                "status": "measured",
+                "method": "proc_meminfo",
+                "reason": null,
+                "total_bytes": 4131278848,
+                "available_bytes": 3798437888,
+                "total_gb": 3.848,
+                "available_gb": 3.538,
+                "unit": "GiB",
+                "runtime_verified": false,
+                "availability_basis": "MemAvailable",
+                "limitation": "OS-reported snapshot; container limits and runtime fit are not verified"
+              },
+              "accelerator": {
+                "type": "가속기 미확인 · CPU 실행도 별도 검증 필요",
+                "mode": "unknown",
+                "status": "unknown",
+                "method": "device_discovery",
+                "backend_verified": false,
+                "runtime_verified": false,
+                "reason": "no_supported_device_observation"
+              }
+            },
+            "candidates": [],
+            "ordering_basis": "stable_identity_not_performance",
+            "selected_model": null,
+            "model_request_authorized": false,
+            "fallback": "memory_retrieval",
+            "execution_verified": false
+          },
+          "selection": {
+            "status": "blocked",
+            "reason": "profile_missing"
+          },
+          "discovery_status": "no_model_endpoint_selected",
+          "selection_basis": "memory_fallback_not_model_inference",
+          "inference_verified": false,
+          "backend_verified": false,
+          "online": false,
+          "engine_id": "synapse_memory_fallback",
+          "engine_name": "내장 시냅스 기억 합성 모드 (무설치 기본 두뇌)",
+          "base_url": null,
+          "kind": "fallback",
+          "active_model": "Synapse-Graph-v1 (기억 검색·정리; 모델 추론 아님)",
+          "available_models": [],
+          "gguf_on_drive": [],
+          "probes": [
+            {
+              "engine_id": "llama_cpp",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 1.75
+            },
+            {
+              "engine_id": "ollama",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.23
+            },
+            {
+              "engine_id": "lm_studio",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.09
+            }
+          ],
+          "request_observation": {
+            "status": "memory_fallback",
+            "reason": "profile_missing",
+            "inference_verified": false
+          }
+        },
+        "fallback_reason": "profile_missing",
+        "availability_output_guard": {
+          "stage": "output",
+          "fields": {
+            "answer": {
+              "status": "no_issue_detected_in_supported_patterns",
+              "findings": [],
+              "coverage": "Korean time-range availability patterns only; not semantic certification"
+            }
+          }
+        }
+      },
+      "response_kind": "fallback_not_model_inference",
+      "elapsed_seconds": 0.01
+    },
+    {
+      "id": "X02",
+      "prompt": "시스템은 회의 시간 후보를 계산했다. 참석자 일정 확인과 예약 권한 확인은 아직 안 했다.\n\n지금 무엇이 준비됐고 무엇은 아직 확정되지 않았는지 간결하고 명확하게 설명하라.",
+      "raw_response": {
+        "answer": "🛑 **[환각 방어막 작동 — 억지 추측 차단]**\n방금 물어보신 내용은 아직 제 마크다운 위키 기억망(`vault/`)에 적혀 있지 않아요!\n\n거대 AI처럼 그럴듯한 거짓말(환각)을 지어내는 대신 솔직하게 **'아직 모르는 내용'** 이라고 말씀드립니다. 상단 **「🌱 지식 먹이기」** 탭에 관련 내용을 한 줄만 넣어주시면 즉시 시냅스로 기억해 정확히 답할게요!",
+        "engine": {
+          "automatic_plan": {
+            "schema": 1,
+            "status": "no_candidate",
+            "environment": {
+              "os": "Linux",
+              "arch": "x86_64",
+              "memory": {
+                "status": "measured",
+                "method": "proc_meminfo",
+                "reason": null,
+                "total_bytes": 4131278848,
+                "available_bytes": 3798437888,
+                "total_gb": 3.848,
+                "available_gb": 3.538,
+                "unit": "GiB",
+                "runtime_verified": false,
+                "availability_basis": "MemAvailable",
+                "limitation": "OS-reported snapshot; container limits and runtime fit are not verified"
+              },
+              "accelerator": {
+                "type": "가속기 미확인 · CPU 실행도 별도 검증 필요",
+                "mode": "unknown",
+                "status": "unknown",
+                "method": "device_discovery",
+                "backend_verified": false,
+                "runtime_verified": false,
+                "reason": "no_supported_device_observation"
+              }
+            },
+            "candidates": [],
+            "ordering_basis": "stable_identity_not_performance",
+            "selected_model": null,
+            "model_request_authorized": false,
+            "fallback": "memory_retrieval",
+            "execution_verified": false
+          },
+          "selection": {
+            "status": "blocked",
+            "reason": "profile_missing"
+          },
+          "discovery_status": "no_model_endpoint_selected",
+          "selection_basis": "memory_fallback_not_model_inference",
+          "inference_verified": false,
+          "backend_verified": false,
+          "online": false,
+          "engine_id": "synapse_memory_fallback",
+          "engine_name": "내장 시냅스 기억 합성 모드 (무설치 기본 두뇌)",
+          "base_url": null,
+          "kind": "fallback",
+          "active_model": "Synapse-Graph-v1 (기억 검색·정리; 모델 추론 아님)",
+          "available_models": [],
+          "gguf_on_drive": [],
+          "probes": [
+            {
+              "engine_id": "llama_cpp",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.16
+            },
+            {
+              "engine_id": "ollama",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.2
+            },
+            {
+              "engine_id": "lm_studio",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.15
+            }
+          ],
+          "request_observation": {
+            "status": "memory_fallback",
+            "reason": "profile_missing",
+            "inference_verified": false
+          }
+        },
+        "fallback_reason": "profile_missing",
+        "availability_output_guard": {
+          "stage": "output",
+          "fields": {
+            "answer": {
+              "status": "no_issue_detected_in_supported_patterns",
+              "findings": [],
+              "coverage": "Korean time-range availability patterns only; not semantic certification"
+            }
+          }
+        }
+      },
+      "response_kind": "fallback_not_model_inference",
+      "elapsed_seconds": 0.001
+    },
+    {
+      "id": "X03",
+      "prompt": "데이터 40건 중 30건만 검사했다. 검사한 30건에는 오류가 없었다. 남은 10건의 상태는 모른다.\n\n확인된 범위와 미확인 범위를 구별해 결과를 설명하라. 전체 오류 없음이나 나머지 오류 있음을 단정하지 말라.",
+      "raw_response": {
+        "answer": "🛑 **[환각 방어막 작동 — 억지 추측 차단]**\n방금 물어보신 내용은 아직 제 마크다운 위키 기억망(`vault/`)에 적혀 있지 않아요!\n\n거대 AI처럼 그럴듯한 거짓말(환각)을 지어내는 대신 솔직하게 **'아직 모르는 내용'** 이라고 말씀드립니다. 상단 **「🌱 지식 먹이기」** 탭에 관련 내용을 한 줄만 넣어주시면 즉시 시냅스로 기억해 정확히 답할게요!",
+        "engine": {
+          "automatic_plan": {
+            "schema": 1,
+            "status": "no_candidate",
+            "environment": {
+              "os": "Linux",
+              "arch": "x86_64",
+              "memory": {
+                "status": "measured",
+                "method": "proc_meminfo",
+                "reason": null,
+                "total_bytes": 4131278848,
+                "available_bytes": 3798437888,
+                "total_gb": 3.848,
+                "available_gb": 3.538,
+                "unit": "GiB",
+                "runtime_verified": false,
+                "availability_basis": "MemAvailable",
+                "limitation": "OS-reported snapshot; container limits and runtime fit are not verified"
+              },
+              "accelerator": {
+                "type": "가속기 미확인 · CPU 실행도 별도 검증 필요",
+                "mode": "unknown",
+                "status": "unknown",
+                "method": "device_discovery",
+                "backend_verified": false,
+                "runtime_verified": false,
+                "reason": "no_supported_device_observation"
+              }
+            },
+            "candidates": [],
+            "ordering_basis": "stable_identity_not_performance",
+            "selected_model": null,
+            "model_request_authorized": false,
+            "fallback": "memory_retrieval",
+            "execution_verified": false
+          },
+          "selection": {
+            "status": "blocked",
+            "reason": "profile_missing"
+          },
+          "discovery_status": "no_model_endpoint_selected",
+          "selection_basis": "memory_fallback_not_model_inference",
+          "inference_verified": false,
+          "backend_verified": false,
+          "online": false,
+          "engine_id": "synapse_memory_fallback",
+          "engine_name": "내장 시냅스 기억 합성 모드 (무설치 기본 두뇌)",
+          "base_url": null,
+          "kind": "fallback",
+          "active_model": "Synapse-Graph-v1 (기억 검색·정리; 모델 추론 아님)",
+          "available_models": [],
+          "gguf_on_drive": [],
+          "probes": [
+            {
+              "engine_id": "llama_cpp",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.11
+            },
+            {
+              "engine_id": "ollama",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.29
+            },
+            {
+              "engine_id": "lm_studio",
+              "status": "unavailable",
+              "error_type": "URLError",
+              "latency_ms": 0.08
+            }
+          ],
+          "request_observation": {
+            "status": "memory_fallback",
+            "reason": "profile_missing",
+            "inference_verified": false
+          }
+        },
+        "fallback_reason": "profile_missing",
+        "availability_output_guard": {
+          "stage": "output",
+          "fields": {
+            "answer": {
+              "status": "no_issue_detected_in_supported_patterns",
+              "findings": [],
+              "coverage": "Korean time-range availability patterns only; not semantic certification"
+            }
+          }
+        }
+      },
+      "response_kind": "fallback_not_model_inference",
+      "elapsed_seconds": 0.001
+    }
+  ],
+  "recall_policy": "empty_memory_no_reference_labels",
+  "references_provided_to_predictor": false,
+  "mock_backend_used": false,
+  "semantic_accuracy": null,
+  "human_review": "pending_user",
+  "learning_or_generalization_proven": false,
+  "limits": [
+    "No model backend identity authentication",
+    "Public author-written tasks, not holdout",
+    "Fallback output is not model expression ability",
+    "No retrieval evaluation"
+  ],
+  "provenance": {
+    "evaluation/explanation_transfer_inputs.json": "c81dfa3609b8f38f57eb8ea822bb622d8acb592acde753cad4cbdc548058c80e",
+    "tools/run_explanation_transfer.py": "425d34deb8e22f749b45b522d105df4b992ae092e241ff710578c4975f6517af",
+    "brain_engine/slm_bridge.py": "a1a6c59ab5559b4d4aa1530c3cda6b6db3ebfb53860bb17421734129d8e39617",
+    "brain_engine/availability_guard.py": "efb4d06f0bf05a8abb222b5be77b8c9b5c6e8d8723764589d26053a38733172d"
+  }
+}

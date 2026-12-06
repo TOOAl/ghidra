@@ -1,0 +1,241 @@
+{
+  "status": "manually_injected_candidate_errors_not_model_predictions",
+  "cases": [
+    {
+      "change": "author_annotation",
+      "input_document": {
+        "source_id": "synthetic:contract-test",
+        "text": "나래가 민수를 돕지 않았다."
+      },
+      "supplied_candidate": [
+        {
+          "id": "r1",
+          "kind": "asserted_negative",
+          "evidence": {
+            "start": 0,
+            "end": 15,
+            "quote": "나래가 민수를 돕지 않았다."
+          },
+          "relation": {
+            "predicate": "help",
+            "arguments": {
+              "helper": {
+                "start": 0,
+                "end": 2,
+                "quote": "나래"
+              },
+              "recipient": {
+                "start": 4,
+                "end": 6,
+                "quote": "민수"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "candidate_provenance": "oracle_annotation",
+        "structural_validation_passed": true,
+        "semantic_validated": false,
+        "evaluation_ready": false,
+        "training_authorized": false,
+        "judgment": {
+          "mode": "candidate_interpretation_diagnostic",
+          "revision": 1,
+          "query": [
+            "help",
+            "나래",
+            "민수"
+          ],
+          "status": "refuted",
+          "positive_witness": [],
+          "negative_witness": [
+            "r1"
+          ],
+          "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+          "world_truth_verified": false,
+          "learned_understanding_demonstrated": false,
+          "assumptions": [
+            "Caller supplied correct atom identity, polarity and rule scope.",
+            "Positive rules are treated as material sufficient conditions within this restricted probe.",
+            "Negative facts do not trigger contraposition or negate other atoms.",
+            "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+          ]
+        },
+        "evidence_links": {
+          "r1": {
+            "source_id": "synthetic:contract-test",
+            "evidence": {
+              "start": 0,
+              "end": 15,
+              "quote": "나래가 민수를 돕지 않았다."
+            }
+          }
+        },
+        "limitations": [
+          "Quoted text exists, but does not certify scope, polarity or participant roles.",
+          "Argument surface strings are atom identities; coreference, event identity, time and normalization unresolved.",
+          "This adapter neither generates interpretations nor handles ambiguity coverage.",
+          "No world verification, training or operational action authorization."
+        ]
+      }
+    },
+    {
+      "change": "swapped_roles",
+      "input_document": {
+        "source_id": "synthetic:contract-test",
+        "text": "나래가 민수를 돕지 않았다."
+      },
+      "supplied_candidate": [
+        {
+          "id": "r1",
+          "kind": "asserted_negative",
+          "evidence": {
+            "start": 0,
+            "end": 15,
+            "quote": "나래가 민수를 돕지 않았다."
+          },
+          "relation": {
+            "predicate": "help",
+            "arguments": {
+              "helper": {
+                "start": 4,
+                "end": 6,
+                "quote": "민수"
+              },
+              "recipient": {
+                "start": 0,
+                "end": 2,
+                "quote": "나래"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "candidate_provenance": "oracle_annotation",
+        "structural_validation_passed": true,
+        "semantic_validated": false,
+        "evaluation_ready": false,
+        "training_authorized": false,
+        "judgment": {
+          "mode": "candidate_interpretation_diagnostic",
+          "revision": 1,
+          "query": [
+            "help",
+            "나래",
+            "민수"
+          ],
+          "status": "unknown",
+          "positive_witness": [],
+          "negative_witness": [],
+          "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+          "world_truth_verified": false,
+          "learned_understanding_demonstrated": false,
+          "assumptions": [
+            "Caller supplied correct atom identity, polarity and rule scope.",
+            "Positive rules are treated as material sufficient conditions within this restricted probe.",
+            "Negative facts do not trigger contraposition or negate other atoms.",
+            "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+          ]
+        },
+        "evidence_links": {
+          "r1": {
+            "source_id": "synthetic:contract-test",
+            "evidence": {
+              "start": 0,
+              "end": 15,
+              "quote": "나래가 민수를 돕지 않았다."
+            }
+          }
+        },
+        "limitations": [
+          "Quoted text exists, but does not certify scope, polarity or participant roles.",
+          "Argument surface strings are atom identities; coreference, event identity, time and normalization unresolved.",
+          "This adapter neither generates interpretations nor handles ambiguity coverage.",
+          "No world verification, training or operational action authorization."
+        ]
+      }
+    },
+    {
+      "change": "missed_negation",
+      "input_document": {
+        "source_id": "synthetic:contract-test",
+        "text": "나래가 민수를 돕지 않았다."
+      },
+      "supplied_candidate": [
+        {
+          "id": "r1",
+          "kind": "asserted_positive",
+          "evidence": {
+            "start": 0,
+            "end": 15,
+            "quote": "나래가 민수를 돕지 않았다."
+          },
+          "relation": {
+            "predicate": "help",
+            "arguments": {
+              "helper": {
+                "start": 0,
+                "end": 2,
+                "quote": "나래"
+              },
+              "recipient": {
+                "start": 4,
+                "end": 6,
+                "quote": "민수"
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "candidate_provenance": "oracle_annotation",
+        "structural_validation_passed": true,
+        "semantic_validated": false,
+        "evaluation_ready": false,
+        "training_authorized": false,
+        "judgment": {
+          "mode": "candidate_interpretation_diagnostic",
+          "revision": 1,
+          "query": [
+            "help",
+            "나래",
+            "민수"
+          ],
+          "status": "supported",
+          "positive_witness": [
+            "r1"
+          ],
+          "negative_witness": [],
+          "proof_coverage": "one_witness_per_polarity_not_all_proofs",
+          "world_truth_verified": false,
+          "learned_understanding_demonstrated": false,
+          "assumptions": [
+            "Caller supplied correct atom identity, polarity and rule scope.",
+            "Positive rules are treated as material sufficient conditions within this restricted probe.",
+            "Negative facts do not trigger contraposition or negate other atoms.",
+            "Conflicting evidence is retained; no arbitrary conclusions from contradiction."
+          ]
+        },
+        "evidence_links": {
+          "r1": {
+            "source_id": "synthetic:contract-test",
+            "evidence": {
+              "start": 0,
+              "end": 15,
+              "quote": "나래가 민수를 돕지 않았다."
+            }
+          }
+        },
+        "limitations": [
+          "Quoted text exists, but does not certify scope, polarity or participant roles.",
+          "Argument surface strings are atom identities; coreference, event identity, time and normalization unresolved.",
+          "This adapter neither generates interpretations nor handles ambiguity coverage.",
+          "No world verification, training or operational action authorization."
+        ]
+      }
+    }
+  ],
+  "new_training_runs": 0
+}

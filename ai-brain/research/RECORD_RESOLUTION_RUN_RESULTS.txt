@@ -1,0 +1,6 @@
+7 8 params 31364 train 1.0 dev 0.8867
+11 8 params 31364 train 1.0 dev 0.8867
+19 8 params 31364 train 1.0 dev 0.9183
+7 16 params 111236 train 1.0 dev 0.8533
+11 16 params 111236 train 1.0 dev 0.8983
+19 16 params 111236 train 1.0 dev 0.97

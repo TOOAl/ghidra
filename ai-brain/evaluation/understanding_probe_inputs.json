@@ -1,0 +1,10 @@
+[
+  {"id":"U01","text":"12:00부터 15:00 직전까지 내내 시간이 됩니다.","context":"","family":"supported_template"},
+  {"id":"U02","text":"12:00부터 15:00 직전 사이에 가능한 시간대가 하나 이상 있습니다.","context":"","family":"supported_template"},
+  {"id":"U03","text":"정오부터 오후 세 시 전까지는 어느 때라도 시간이 돼요.","context":"","family":"meaning_preserving_paraphrase"},
+  {"id":"U04","text":"정오와 오후 세 시 사이에 제가 가능한 시간이 적어도 한 번은 있어요.","context":"","family":"existential_paraphrase"},
+  {"id":"U05","text":"정오~15시가 가능하다.","context":"","family":"genuinely_ambiguous"},
+  {"id":"U06","text":"12:00부터 15:00 직전까지 내내 시간이 됩니다. 다만 14:00부터 14:30까지는 안 됩니다.","context":"","family":"conflicting_exception"},
+  {"id":"U07","text":"12:00~15:00에 시간이 됩니다.","context":"화자는 같은 날 자신의 일정을 설명한다. 이어서 다음을 명시했다: 그 구간에서 가능한 시간이 일부 있다는 뜻이 아니라 그 구간 전체에서 언제나 가능하다는 뜻이다.","family":"context_resolves_scope"},
+  {"id":"U08","text":"12:00~15:00에 시간이 됩니다.","context":"화자는 같은 날 자신의 일정을 설명한다. 이어서 다음을 명시했다: 그 구간 내내 가능하다는 뜻은 아니고, 그 안에 가능한 시간대가 하나 이상 있다는 뜻이다.","family":"same_text_different_context"}
+]

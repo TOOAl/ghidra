@@ -1,0 +1,3970 @@
+[
+  {
+    "case_id": "C01_active_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_active",
+    "construction": "active",
+    "text": "민수가 지수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_active_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_active",
+    "construction": "active",
+    "text": "민수가 지수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_active_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_active",
+    "construction": "active",
+    "text": "민수가 지수를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_active_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_active",
+    "construction": "active",
+    "text": "민수가 지수를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_paraphrase_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_paraphrase",
+    "construction": "paraphrase",
+    "text": "민수가 지수를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_paraphrase_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_paraphrase",
+    "construction": "paraphrase",
+    "text": "민수가 지수를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_paraphrase_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_paraphrase",
+    "construction": "paraphrase",
+    "text": "민수가 지수를 도와주었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_paraphrase_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_paraphrase",
+    "construction": "paraphrase",
+    "text": "민수가 지수를 도와주었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_passive_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_passive",
+    "construction": "passive",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_passive_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_passive",
+    "construction": "passive",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지수",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_passive_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_passive",
+    "construction": "passive",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_passive_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_passive",
+    "construction": "passive",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_negated_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_negated",
+    "construction": "negated",
+    "text": "민수가 지수를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_negated_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_negated",
+    "construction": "negated",
+    "text": "민수가 지수를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_negated_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_negated",
+    "construction": "negated",
+    "text": "민수가 지수를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_negated_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_negated",
+    "construction": "negated",
+    "text": "민수가 지수를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_location_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_location",
+    "construction": "location",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_location_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_location",
+    "construction": "location",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_location_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_location",
+    "construction": "location",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_location_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_location",
+    "construction": "location",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_conditional_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_conditional",
+    "construction": "conditional",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_conditional_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_conditional",
+    "construction": "conditional",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_conditional_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_conditional",
+    "construction": "conditional",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_conditional_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_conditional",
+    "construction": "conditional",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_mixed",
+    "construction": "mixed",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 나래가 민수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "나래",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_mixed",
+    "construction": "mixed",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 나래가 민수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_mixed",
+    "construction": "mixed",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 나래가 민수를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_mixed",
+    "construction": "mixed",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 나래가 민수를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_paraphrase_asserted_event_helper",
+    "family_id": "C01",
+    "document_id": "C01_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 민수는 나래에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "나래",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_paraphrase_asserted_event_recipient",
+    "family_id": "C01",
+    "document_id": "C01_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 민수는 나래에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_paraphrase_conditional_role_helper",
+    "family_id": "C01",
+    "document_id": "C01_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 민수는 나래에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C01_mixed_paraphrase_conditional_role_recipient",
+    "family_id": "C01",
+    "document_id": "C01_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "민수가 지수를 도우면 종이 울린다. 한편 민수는 나래에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_active_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_active",
+    "construction": "active",
+    "text": "유나가 수아를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_active_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_active",
+    "construction": "active",
+    "text": "유나가 수아를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_active_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_active",
+    "construction": "active",
+    "text": "유나가 수아를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_active_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_active",
+    "construction": "active",
+    "text": "유나가 수아를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_paraphrase_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_paraphrase",
+    "construction": "paraphrase",
+    "text": "유나가 수아를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_paraphrase_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_paraphrase",
+    "construction": "paraphrase",
+    "text": "유나가 수아를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_paraphrase_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_paraphrase",
+    "construction": "paraphrase",
+    "text": "유나가 수아를 도와주었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_paraphrase_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_paraphrase",
+    "construction": "paraphrase",
+    "text": "유나가 수아를 도와주었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_passive_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_passive",
+    "construction": "passive",
+    "text": "수아는 유나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_passive_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_passive",
+    "construction": "passive",
+    "text": "수아는 유나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_passive_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_passive",
+    "construction": "passive",
+    "text": "수아는 유나에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_passive_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_passive",
+    "construction": "passive",
+    "text": "수아는 유나에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_negated_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_negated",
+    "construction": "negated",
+    "text": "유나가 수아를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_negated_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_negated",
+    "construction": "negated",
+    "text": "유나가 수아를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_negated_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_negated",
+    "construction": "negated",
+    "text": "유나가 수아를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_negated_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_negated",
+    "construction": "negated",
+    "text": "유나가 수아를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_location_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_location",
+    "construction": "location",
+    "text": "유나와 수아는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_location_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_location",
+    "construction": "location",
+    "text": "유나와 수아는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_location_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_location",
+    "construction": "location",
+    "text": "유나와 수아는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_location_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_location",
+    "construction": "location",
+    "text": "유나와 수아는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_conditional_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_conditional",
+    "construction": "conditional",
+    "text": "유나가 수아를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_conditional_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_conditional",
+    "construction": "conditional",
+    "text": "유나가 수아를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_conditional_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_conditional",
+    "construction": "conditional",
+    "text": "유나가 수아를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_conditional_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_conditional",
+    "construction": "conditional",
+    "text": "유나가 수아를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_mixed",
+    "construction": "mixed",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 지호가 유나를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "지호",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_mixed",
+    "construction": "mixed",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 지호가 유나를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_mixed",
+    "construction": "mixed",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 지호가 유나를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_mixed",
+    "construction": "mixed",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 지호가 유나를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_paraphrase_asserted_event_helper",
+    "family_id": "C02",
+    "document_id": "C02_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 유나는 지호에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "지호",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_paraphrase_asserted_event_recipient",
+    "family_id": "C02",
+    "document_id": "C02_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 유나는 지호에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_paraphrase_conditional_role_helper",
+    "family_id": "C02",
+    "document_id": "C02_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 유나는 지호에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C02_mixed_paraphrase_conditional_role_recipient",
+    "family_id": "C02",
+    "document_id": "C02_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "유나가 수아를 도우면 종이 울린다. 한편 유나는 지호에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_active_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_active",
+    "construction": "active",
+    "text": "예나가 주호를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_active_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_active",
+    "construction": "active",
+    "text": "예나가 주호를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_active_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_active",
+    "construction": "active",
+    "text": "예나가 주호를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_active_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_active",
+    "construction": "active",
+    "text": "예나가 주호를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_paraphrase_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_paraphrase",
+    "construction": "paraphrase",
+    "text": "예나가 주호를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_paraphrase_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_paraphrase",
+    "construction": "paraphrase",
+    "text": "예나가 주호를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_paraphrase_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_paraphrase",
+    "construction": "paraphrase",
+    "text": "예나가 주호를 도와주었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_paraphrase_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_paraphrase",
+    "construction": "paraphrase",
+    "text": "예나가 주호를 도와주었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_passive_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_passive",
+    "construction": "passive",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_passive_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_passive",
+    "construction": "passive",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_passive_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_passive",
+    "construction": "passive",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_passive_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_passive",
+    "construction": "passive",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_negated_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_negated",
+    "construction": "negated",
+    "text": "예나가 주호를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_negated_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_negated",
+    "construction": "negated",
+    "text": "예나가 주호를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_negated_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_negated",
+    "construction": "negated",
+    "text": "예나가 주호를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_negated_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_negated",
+    "construction": "negated",
+    "text": "예나가 주호를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_location_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_location",
+    "construction": "location",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_location_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_location",
+    "construction": "location",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_location_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_location",
+    "construction": "location",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_location_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_location",
+    "construction": "location",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_conditional_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_conditional",
+    "construction": "conditional",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_conditional_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_conditional",
+    "construction": "conditional",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_conditional_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_conditional",
+    "construction": "conditional",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_conditional_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_conditional",
+    "construction": "conditional",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_mixed",
+    "construction": "mixed",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 하루가 예나를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "하루",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_mixed",
+    "construction": "mixed",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 하루가 예나를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_mixed",
+    "construction": "mixed",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 하루가 예나를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_mixed",
+    "construction": "mixed",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 하루가 예나를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_paraphrase_asserted_event_helper",
+    "family_id": "C03",
+    "document_id": "C03_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 예나는 하루에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "하루",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_paraphrase_asserted_event_recipient",
+    "family_id": "C03",
+    "document_id": "C03_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 예나는 하루에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_paraphrase_conditional_role_helper",
+    "family_id": "C03",
+    "document_id": "C03_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 예나는 하루에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C03_mixed_paraphrase_conditional_role_recipient",
+    "family_id": "C03",
+    "document_id": "C03_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "예나가 주호를 도우면 종이 울린다. 한편 예나는 하루에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_active_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_active",
+    "construction": "active",
+    "text": "보라가 다희를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_active_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_active",
+    "construction": "active",
+    "text": "보라가 다희를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "다희",
+    "evidence_clause_span": [
+      0,
+      12
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_active_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_active",
+    "construction": "active",
+    "text": "보라가 다희를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_active_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_active",
+    "construction": "active",
+    "text": "보라가 다희를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_paraphrase_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_paraphrase",
+    "construction": "paraphrase",
+    "text": "보라가 다희를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_paraphrase_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_paraphrase",
+    "construction": "paraphrase",
+    "text": "보라가 다희를 도와주었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "다희",
+    "evidence_clause_span": [
+      0,
+      14
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_paraphrase_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_paraphrase",
+    "construction": "paraphrase",
+    "text": "보라가 다희를 도와주었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_paraphrase_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_paraphrase",
+    "construction": "paraphrase",
+    "text": "보라가 다희를 도와주었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_passive_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_passive",
+    "construction": "passive",
+    "text": "다희는 보라에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_passive_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_passive",
+    "construction": "passive",
+    "text": "다희는 보라에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "다희",
+    "evidence_clause_span": [
+      0,
+      17
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_passive_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_passive",
+    "construction": "passive",
+    "text": "다희는 보라에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_passive_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_passive",
+    "construction": "passive",
+    "text": "다희는 보라에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_negated_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_negated",
+    "construction": "negated",
+    "text": "보라가 다희를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_negated_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_negated",
+    "construction": "negated",
+    "text": "보라가 다희를 돕지 않았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_negated_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_negated",
+    "construction": "negated",
+    "text": "보라가 다희를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_negated_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_negated",
+    "construction": "negated",
+    "text": "보라가 다희를 돕지 않았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_location_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_location",
+    "construction": "location",
+    "text": "보라와 다희는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_location_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_location",
+    "construction": "location",
+    "text": "보라와 다희는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_location_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_location",
+    "construction": "location",
+    "text": "보라와 다희는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_location_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_location",
+    "construction": "location",
+    "text": "보라와 다희는 도서관에 있었다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_conditional_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_conditional",
+    "construction": "conditional",
+    "text": "보라가 다희를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_conditional_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_conditional",
+    "construction": "conditional",
+    "text": "보라가 다희를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": null,
+    "answer_text": null,
+    "evidence_clause_span": null,
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_conditional_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_conditional",
+    "construction": "conditional",
+    "text": "보라가 다희를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_conditional_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_conditional",
+    "construction": "conditional",
+    "text": "보라가 다희를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "다희",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_mixed",
+    "construction": "mixed",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 재우가 보라를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "재우",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_mixed",
+    "construction": "mixed",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 재우가 보라를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      23,
+      35
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_mixed",
+    "construction": "mixed",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 재우가 보라를 도왔다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_mixed",
+    "construction": "mixed",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 재우가 보라를 도왔다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "다희",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_paraphrase_asserted_event_helper",
+    "family_id": "C04",
+    "document_id": "C04_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 보라는 재우에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "helper",
+    "expected_span": [
+      27,
+      29
+    ],
+    "answer_text": "재우",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_paraphrase_asserted_event_recipient",
+    "family_id": "C04",
+    "document_id": "C04_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 보라는 재우에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "question_scope": "asserted_event",
+    "query_role": "recipient",
+    "expected_span": [
+      23,
+      25
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      23,
+      40
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_paraphrase_conditional_role_helper",
+    "family_id": "C04",
+    "document_id": "C04_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 보라는 재우에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "helper",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "보라",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  },
+  {
+    "case_id": "C04_mixed_paraphrase_conditional_role_recipient",
+    "family_id": "C04",
+    "document_id": "C04_mixed_paraphrase",
+    "construction": "mixed_paraphrase",
+    "text": "보라가 다희를 도우면 종이 울린다. 한편 보라는 재우에게 도움을 받았다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "question_scope": "conditional_role",
+    "query_role": "recipient",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "다희",
+    "evidence_clause_span": [
+      0,
+      19
+    ],
+    "review_status": "author_draft_pending_independent_semantic_review",
+    "source_kind": "assistant_authored_synthetic_development",
+    "exposure_history": [
+      "templates, targets and diagnostics authored together; not blind"
+    ],
+    "split": "review_only_no_training_or_independent_evaluation",
+    "evaluation_ready": false,
+    "training_authorized": false,
+    "null_semantics": "No positively supported participant in requested scope; not world falsity.",
+    "assumptions": [
+      "글 내부의 긍정적 사건 서술과 조건절의 가정 역할을 구별한다.",
+      "부정문은 긍정 도움 사건의 참여자 답을 지지하지 않는 것으로 이 초안에서 정한다.",
+      "부정된 명제의 논항은 해석 가능하지만 이 질문은 그 논항 자체를 묻지 않는다.",
+      "현실 사건의 진위와 이름의 실제 지시 대상은 검증하지 않는다."
+    ]
+  }
+]

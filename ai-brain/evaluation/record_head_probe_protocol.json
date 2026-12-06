@@ -1,0 +1,13 @@
+{
+ "status":"fixed_after_exact_collision_diagnostic_before_probe_training",
+ "seeds":[7,11,19],
+ "arms":["head_only","full"],
+ "parent":"record_augmentation01 combined final, same per seed",
+ "optimizer":"fresh Adam BOTH arms rate0.001; this is a new diagnostic optimization, NOT preserved-moment continuation",
+ "steps":1500,
+ "batch":64,
+ "sampling":"same original indices and independent50% event/near transform coins as combined augmentation; source/class budget unchanged; seed+4700",
+ "frozen":"head_only updates out/bias only, embedding/w/b bit-identical; full updates all",
+ "measure":"fixed train-table accuracy/CE and original/legacy/development probes before and final; train-table includes duplicated rows and is not weighted sampling loss",
+ "limits":["one LR and budget; failure cannot prove nonseparability","no best endpoint selection","diagnostic exact collision absence does not imply linear separability","all evaluation development only; no deployment or CSAT training"]
+}

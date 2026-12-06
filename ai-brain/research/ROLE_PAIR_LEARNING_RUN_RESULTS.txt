@@ -1,0 +1,9 @@
+7 independent_ce train 0.5 audit 0.5 CE 0.69692 both 0.0
+7 paired_ce train 1.0 audit 0.8214 CE 0.47063 both 0.6429
+7 paired_ce_plus_rank train 1.0 audit 0.9286 CE 0.22057 both 0.8571
+11 independent_ce train 0.506 audit 0.4821 CE 0.69354 both 0.0714
+11 paired_ce train 1.0 audit 1.0 CE 0.0089 both 1.0
+11 paired_ce_plus_rank train 1.0 audit 0.9464 CE 0.0768 both 0.8929
+19 independent_ce train 0.5 audit 0.5 CE 0.69394 both 0.0714
+19 paired_ce train 1.0 audit 1.0 CE 0.01072 both 1.0
+19 paired_ce_plus_rank train 1.0 audit 0.9286 CE 0.22316 both 0.8571

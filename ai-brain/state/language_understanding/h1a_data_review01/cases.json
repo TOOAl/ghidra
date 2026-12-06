@@ -1,0 +1,2810 @@
+[
+  {
+    "case_id": "F01_ab_active_old_helper",
+    "family_id": "F01",
+    "document_id": "F01_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수가 지수를 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ab_active_old_recipient",
+    "family_id": "F01",
+    "document_id": "F01_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수가 지수를 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ab_passive_old_helper",
+    "family_id": "F01",
+    "document_id": "F01_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ab_passive_old_recipient",
+    "family_id": "F01",
+    "document_id": "F01_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ba_active_old_helper",
+    "family_id": "F01",
+    "document_id": "F01_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지수가 민수를 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ba_active_old_recipient",
+    "family_id": "F01",
+    "document_id": "F01_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지수가 민수를 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ba_passive_old_helper",
+    "family_id": "F01",
+    "document_id": "F01_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수는 지수에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_ba_passive_old_recipient",
+    "family_id": "F01",
+    "document_id": "F01_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수는 지수에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_no_event_old_helper",
+    "family_id": "F01",
+    "document_id": "F01_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_no_event_old_recipient",
+    "family_id": "F01",
+    "document_id": "F01_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_conditional_old_helper",
+    "family_id": "F01",
+    "document_id": "F01_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F01_conditional_old_recipient",
+    "family_id": "F01",
+    "document_id": "F01_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F01",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ab_active_old_helper",
+    "family_id": "F02",
+    "document_id": "F02_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래가 유나를 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ab_active_old_recipient",
+    "family_id": "F02",
+    "document_id": "F02_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래가 유나를 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ab_passive_old_helper",
+    "family_id": "F02",
+    "document_id": "F02_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "유나는 나래에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ab_passive_old_recipient",
+    "family_id": "F02",
+    "document_id": "F02_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "유나는 나래에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ba_active_old_helper",
+    "family_id": "F02",
+    "document_id": "F02_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "유나가 나래를 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ba_active_old_recipient",
+    "family_id": "F02",
+    "document_id": "F02_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "유나가 나래를 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ba_passive_old_helper",
+    "family_id": "F02",
+    "document_id": "F02_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래는 유나에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_ba_passive_old_recipient",
+    "family_id": "F02",
+    "document_id": "F02_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래는 유나에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_no_event_old_helper",
+    "family_id": "F02",
+    "document_id": "F02_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래와 유나는 도서관에 있었다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_no_event_old_recipient",
+    "family_id": "F02",
+    "document_id": "F02_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래와 유나는 도서관에 있었다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_conditional_old_helper",
+    "family_id": "F02",
+    "document_id": "F02_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F02_conditional_old_recipient",
+    "family_id": "F02",
+    "document_id": "F02_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F02",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_active_old_helper",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아가 지호를 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_active_old_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_active_new_helper",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아가 지호를 도왔다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_active_new_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도왔다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_passive_old_helper",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_passive_old_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_passive_new_helper",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ab_passive_new_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_active_old_helper",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지호가 수아를 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_active_old_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지호가 수아를 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_active_new_helper",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "지호가 수아를 도왔다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_active_new_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "지호가 수아를 도왔다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_passive_old_helper",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_passive_old_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_passive_new_helper",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_ba_passive_new_recipient",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_no_event_old_helper",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_no_event_old_recipient",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_no_event_new_helper",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_no_event_new_recipient",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_conditional_old_helper",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_conditional_old_recipient",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_conditional_new_helper",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F03_conditional_new_recipient",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F03",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_active_old_helper",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "주호를 예나가 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_active_old_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "주호를 예나가 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_active_new_helper",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "주호를 예나가 도왔다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_active_new_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "주호를 예나가 도왔다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_passive_old_helper",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_passive_old_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_passive_new_helper",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ab_passive_new_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_active_old_helper",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나를 주호가 도왔다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_active_old_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나를 주호가 도왔다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_active_new_helper",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나를 주호가 도왔다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_active_new_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나를 주호가 도왔다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_passive_old_helper",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_passive_old_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_passive_new_helper",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_ba_passive_new_recipient",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_no_event_old_helper",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_no_event_old_recipient",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_no_event_new_helper",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_no_event_new_recipient",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_conditional_old_helper",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_conditional_old_recipient",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_conditional_new_helper",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  },
+  {
+    "case_id": "F04_conditional_new_recipient",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review01/F04",
+    "review_status": "assistant_draft_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind"
+    ],
+    "null_semantics": "No asserted help event supports either requested participant; not denial of real events.",
+    "assumptions": [
+      "원문만을 근거로 삼고 실제 도움 사건을 추가로 가정하지 않는다.",
+      "받은 도움의 제공자와 수혜자를 구분하며 이름 뒤 조사는 답 구간에서 제외한다."
+    ]
+  }
+]

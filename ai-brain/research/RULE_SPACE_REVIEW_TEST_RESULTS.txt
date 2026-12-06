@@ -1,0 +1,28 @@
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.009s
+
+OK
+Candidate family sizes: {'conjunction': 8, 'expanded': 18, 'universal': 256}
+all
+conjunction {'correct': 173, 'wrong': 38, 'abstained': 141, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+expanded {'correct': 106, 'wrong': 0, 'abstained': 246, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+universal {'correct': 0, 'wrong': 0, 'abstained': 352, 'total': 352, 'positive_targets': 168, 'negative_targets': 184}
+within_positive_conjunction_class
+conjunction {'correct': 158, 'wrong': 0, 'abstained': 98, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+expanded {'correct': 87, 'wrong': 0, 'abstained': 169, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+universal {'correct': 0, 'wrong': 0, 'abstained': 256, 'total': 256, 'positive_targets': 108, 'negative_targets': 148}
+outside_symbolic_rule_class
+conjunction {'correct': 15, 'wrong': 38, 'abstained': 43, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+expanded {'correct': 19, 'wrong': 0, 'abstained': 77, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}
+universal {'correct': 0, 'wrong': 0, 'abstained': 96, 'total': 96, 'positive_targets': 60, 'negative_targets': 36}

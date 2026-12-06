@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "status": "TEMPLATE_NOT_APPROVED",
+  "model": {"path": "models/REPLACE_WITH_MODEL.gguf", "sha256": "REPLACE_WITH_VERIFIED_SHA256"},
+  "runtime": {"path": "runtime/REPLACE_WITH_LLAMA_SERVER", "sha256": "REPLACE_WITH_VERIFIED_SHA256"},
+  "license_files": [
+    {"path": "licenses/REPLACE_WITH_MODEL_LICENSE.txt", "sha256": "REPLACE_WITH_VERIFIED_SHA256"},
+    {"path": "licenses/REPLACE_WITH_RUNTIME_LICENSE.txt", "sha256": "REPLACE_WITH_VERIFIED_SHA256"}
+  ],
+  "additional_files": [],
+  "rights": {
+    "status": "not_reviewed",
+    "reviewer": "",
+    "model_source_url": "",
+    "runtime_source_url": "",
+    "local_inference_permitted": false,
+    "portable_copy_permitted": false,
+    "redistribution": "not_reviewed",
+    "notes": "Verify exact model variant, derivatives and runtime terms separately. Copy dependencies and their notices into the same folder and list them under additional_files. A local copy is not a transfer of ownership of third-party IP."
+  }
+}

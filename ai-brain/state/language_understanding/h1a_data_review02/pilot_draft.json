@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "status": "data_review_draft_not_training_authorization",
+  "hypothesis": "question_conditioned_span_selection_preserves_helper_recipient_across_voice_and_word_order",
+  "source_policy": "assistant_authored_synthetic_development_only",
+  "dataset": "state/language_understanding/h1a_data_review02/cases.json",
+  "model_candidate": "brain_engine.h1a_span.H1aSpan",
+  "seed_candidates": [
+    7,
+    11,
+    19
+  ],
+  "comparison_conditions": [
+    "trainable_sequence_model",
+    "same_architecture_frozen_encoder_control"
+  ],
+  "proposed_training": {
+    "optimizer": "Adam",
+    "rate": 0.003,
+    "updates": 1000,
+    "batch_size": 8
+  },
+  "training_parameters_status": "proposal_not_executed_or_selected_from_model_results",
+  "training_input_fields": [
+    "text",
+    "question"
+  ],
+  "training_targets": [
+    "answer_span_or_null"
+  ],
+  "forbidden_model_inputs": [
+    "family_id",
+    "construction",
+    "query_role",
+    "split",
+    "answer_text",
+    "expected_span",
+    "answerability",
+    "question_scope"
+  ],
+  "metrics": [
+    "exact_span_accuracy",
+    "answerable_accuracy",
+    "false_null_on_answerable",
+    "false_span_on_unanswerable",
+    "both_questions_correct",
+    "role_swap_both_correct",
+    "voice_pair_both_correct",
+    "old_question_vs_new_question",
+    "per_construction_and_family",
+    "seed_variation",
+    "same_conditional_text_asserted_vs_assumed_question_both_correct"
+  ],
+  "adoption_thresholds": null,
+  "gates": {
+    "independent_semantic_review": "pending",
+    "rights_and_reuse_review": "pending_not_blanket_permission",
+    "split_audit": "requires_review",
+    "model_runner": "not_implemented",
+    "budget_and_adoption_criteria": "not_finalized"
+  },
+  "independent_evaluation_available": false,
+  "new_training_runs": 0,
+  "supersedes": "evaluation/h1a_pilot_draft.json"
+}

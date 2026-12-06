@@ -1,0 +1,65 @@
+[
+  {
+    "documents": 1,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 1.0,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  },
+  {
+    "documents": 1,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 1.0,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  },
+  {
+    "documents": 1,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 1.0,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  },
+  {
+    "documents": 1,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 1.0,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  },
+  {
+    "documents": 6,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 0.17647058823529413,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  },
+  {
+    "documents": 1,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 1.0,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  },
+  {
+    "documents": 1,
+    "intrusion_rate": 0.0,
+    "consistency_ratio": 1.0,
+    "intrinsic_score": 0.0,
+    "ece": 0.09999999999999998,
+    "detected_language": "ko",
+    "structural_weight": 1.425
+  }
+]

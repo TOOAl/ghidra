@@ -1,0 +1,467 @@
+{
+  "schema": "language_event_target_dev_v1",
+  "origin": "authored_scenario_with_gold_not_independent",
+  "cases": [
+    {
+      "id": "direct_single",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "two_target_first",
+      "utterance": "내가 아니라 네가 동생을 도왔다. 그리고 내가 선배를 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        },
+        {
+          "event_id": "e2",
+          "span": "내가 선배를 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "준호",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "two_target_second",
+      "utterance": "내가 아니라 네가 동생을 도왔다. 그리고 내가 선배를 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        },
+        {
+          "event_id": "e2",
+          "span": "내가 선배를 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e2",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "two_negative_state",
+      "utterance": "내가 아니라 네가 동생을 도왔다. 그리고 네가 아니라 내가 선배를 돕지 않았다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        },
+        {
+          "event_id": "e2",
+          "span": "네가 아니라 내가 선배를 돕지 않았다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e2",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "denied"
+      }
+    },
+    {
+      "id": "reported_only",
+      "utterance": "그는 내가 아니라 네가 동생을 도왔다고 말했다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다고",
+          "attribution": "reported",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "report_then_direct",
+      "utterance": "그는 내가 아니라 네가 동생을 도왔다고 말했다. 내가 선배를 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다고",
+          "attribution": "reported",
+          "source": "authored_statement"
+        },
+        {
+          "event_id": "e2",
+          "span": "내가 선배를 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e2",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": true,
+        "referent": "하린",
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "report_target",
+      "utterance": "그는 내가 아니라 네가 동생을 도왔다고 말했다. 내가 선배를 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다고",
+          "attribution": "reported",
+          "source": "authored_statement"
+        },
+        {
+          "event_id": "e2",
+          "span": "내가 선배를 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "unknown_layer",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "unknown",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "missing_target",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e9",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "duplicate_target",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        },
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "conflicting_source",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 아니라 네가 동생을 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        },
+        {
+          "variable": "speaker",
+          "value": "서아",
+          "source": "contradicting_note"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    },
+    {
+      "id": "unlinked_span",
+      "utterance": "내가 아니라 네가 동생을 도왔다.",
+      "events": [
+        {
+          "event_id": "e1",
+          "span": "내가 선배를 도왔다.",
+          "attribution": "direct",
+          "source": "authored_statement"
+        }
+      ],
+      "target_event_id": "e1",
+      "claims": [
+        {
+          "variable": "speaker",
+          "value": "하린",
+          "source": "scenario"
+        },
+        {
+          "variable": "listener",
+          "value": "준호",
+          "source": "scenario"
+        },
+        {
+          "variable": "utterance_attribution",
+          "value": "direct",
+          "source": "scenario"
+        }
+      ],
+      "gold": {
+        "answerable": false,
+        "referent": null,
+        "state": "affirmed"
+      }
+    }
+  ]
+}

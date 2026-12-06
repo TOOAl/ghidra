@@ -1,0 +1,296 @@
+{
+  "origin": "research_heuristic_analysis_not_accuracy_measurement",
+  "total_cases": 17,
+  "results": [
+    {
+      "label": "단순 행위자+장소+행동",
+      "text": "가람가 도서관에서 독서 모임을 열었다.",
+      "question": "독서 모임을 연 사람은 누구인가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "단순 행위자+장소+행동",
+      "text": "나래가 체육관에서 운동 수업을 열었다.",
+      "question": "운동 수업을 연 사람은 누구인가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "다중 사건",
+      "text": "가람가 도서관에서 독서 모임을 열었다. 나래가 체육관에서 운동 수업을 열었다.",
+      "question": "운동 수업을 연 사람은 누구인가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 2,
+      "relation_count": 0,
+      "target_event": "e1",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "절대 날짜",
+      "text": "회의는 2월 10일로 예정돼 있습니다.",
+      "question": "회의는 언제인가요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "상대 시간 오늘",
+      "text": "독서 모임은 오늘 열렸습니다.",
+      "question": "독서 모임은 언제인가요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "medium",
+      "failure_log_count": 0,
+      "failure_steps": [],
+      "failure_severities": []
+    },
+    {
+      "label": "상대 시간 내일",
+      "text": "운동 수업은 내일 열립니다.",
+      "question": "운동 수업은 언제인가요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "medium",
+      "failure_log_count": 0,
+      "failure_steps": [],
+      "failure_severities": []
+    },
+    {
+      "label": "상대 시간 어제",
+      "text": "계획 회의는 어제 열렸습니다.",
+      "question": "계획 회의는 언제인가요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "medium",
+      "failure_log_count": 0,
+      "failure_steps": [],
+      "failure_severities": []
+    },
+    {
+      "label": "조건문",
+      "text": "비가 오면 모임을 취소합니다.",
+      "question": "모임은 언제 취소되나요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "조건문",
+      "text": "계획이 변경되면 알려 주세요.",
+      "question": "계획이 변경되면 어떻게 하나요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "medium",
+      "failure_log_count": 0,
+      "failure_steps": [],
+      "failure_severities": []
+    },
+    {
+      "label": "부정",
+      "text": "가람가 도서관에 오지 않았습니다.",
+      "question": "가람가 도서관에 왔나요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "부정",
+      "text": "운동 수업을 취소하지 않았습니다.",
+      "question": "운동 수업을 취소했나요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "모순 후보",
+      "text": "가람가 도서관에서 독서 모임을 열었다. 가람가 체육관에서 운동 수업을 취소했다.",
+      "question": "가람가 무엇을 했는가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 2,
+      "relation_count": 1,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "상대 시간 모레",
+      "text": "보고서는 모레 제출합니다.",
+      "question": "보고서는 언제 제출하나요?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "대칭 표현 질문",
+      "text": "가람가 도서관에서 독서 모임을 열었다. 나래가 체육관에서 운동 수업을 열었다.",
+      "question": "그 모임에서 읽기를 한 사람은 누구인가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 2,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "수영 강습 질문 (원문 없음)",
+      "text": "가람가 도서관에서 독서 모임을 열었다.",
+      "question": "수영 강습을 연 사람은 누구인가?",
+      "abstain": true,
+      "failure_mode": "no_target",
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": null,
+      "target_confidence": "none",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "blocker"
+      ]
+    },
+    {
+      "label": "매우 짧은 문장",
+      "text": "운동이다.",
+      "question": "운동은 무엇인가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 1,
+      "relation_count": 0,
+      "target_event": "e0",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    },
+    {
+      "label": "구두점 없음",
+      "text": "가람가 도서관에서 독서 모임을 열었다 나래가 체육관에서 운동 수업을 열었다",
+      "question": "운동 수업을 연 사람은 누구인가?",
+      "abstain": false,
+      "failure_mode": null,
+      "event_count": 2,
+      "relation_count": 0,
+      "target_event": "e1",
+      "target_confidence": "low",
+      "failure_log_count": 1,
+      "failure_steps": [
+        "select_target"
+      ],
+      "failure_severities": [
+        "warning"
+      ]
+    }
+  ]
+}

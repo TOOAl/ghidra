@@ -1,0 +1,124 @@
+{
+  "scope": "temporary_fixtures_only",
+  "cases": [
+    {
+      "schema": 1,
+      "scope": "cooperative_temporary_fixture_policy",
+      "state": "cancelled_before_commit",
+      "timeout_seconds": null,
+      "timeout_kind": "cooperative_checkpoint_only",
+      "cancellation": "observed_before_commit",
+      "deadline": "not_observed",
+      "max_automatic_retries": 0,
+      "automatic_retries": 0,
+      "retry_decision": "new_explicit_request_required",
+      "checkpoints": [
+        {
+          "event": "before_start",
+          "elapsed_seconds": 1.8190000332651834e-06,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "started",
+          "elapsed_seconds": 0.001102391000017633,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "staged",
+          "elapsed_seconds": 0.0022304810000264297,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "commit_intent",
+          "elapsed_seconds": 0.002688191000004281,
+          "cancel_requested": true,
+          "expired": false
+        }
+      ],
+      "operation": {
+        "operation_id": "9f26a6ee35a34771bb3aceff1875caa7",
+        "journal": "journal-9f26a6ee35a34771bb3aceff1875caa7.jsonl",
+        "state": "needs_attention",
+        "replace_returned": false,
+        "durability": "not_proven",
+        "model_evaluation": false,
+        "error_type": "CancelBeforeCommit"
+      },
+      "model_evaluation": false,
+      "case": "cancel_before_commit",
+      "observed_target": "original"
+    },
+    {
+      "schema": 1,
+      "scope": "cooperative_temporary_fixture_policy",
+      "state": "completed_in_observed_run",
+      "timeout_seconds": null,
+      "timeout_kind": "cooperative_checkpoint_only",
+      "cancellation": "observed_after_commit_not_rolled_back",
+      "deadline": "not_observed",
+      "max_automatic_retries": 0,
+      "automatic_retries": 0,
+      "retry_decision": "do_not_repeat_completed_operation",
+      "checkpoints": [
+        {
+          "event": "before_start",
+          "elapsed_seconds": 1.837000013438228e-06,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "started",
+          "elapsed_seconds": 0.000706092000029912,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "staged",
+          "elapsed_seconds": 0.0015839760000062597,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "commit_intent",
+          "elapsed_seconds": 0.002022022999994988,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "replaced",
+          "elapsed_seconds": 0.002474234000032993,
+          "cancel_requested": true,
+          "expired": false
+        },
+        {
+          "event": "verified",
+          "elapsed_seconds": 0.0028962229999933697,
+          "cancel_requested": false,
+          "expired": false
+        },
+        {
+          "event": "completed",
+          "elapsed_seconds": 0.003290246999995361,
+          "cancel_requested": false,
+          "expired": false
+        }
+      ],
+      "operation": {
+        "operation_id": "0d232cf7687d41d3a09b5294d3a68fe4",
+        "journal": "journal-0d232cf7687d41d3a09b5294d3a68fe4.jsonl",
+        "state": "completed_in_observed_run",
+        "replace_returned": true,
+        "durability": "not_proven",
+        "model_evaluation": false
+      },
+      "model_evaluation": false,
+      "case": "cancel_after_commit",
+      "observed_target": "new"
+    }
+  ],
+  "temporary_files_removed": true,
+  "model_evaluation": false
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "sandbox_observation_and_separate_simulated_os",
+  "unsupported_os_fixture": {
+    "status": "unsupported",
+    "method": "unsupported_os",
+    "reason": "no_memory_adapter",
+    "total_bytes": null,
+    "available_bytes": null,
+    "total_gb": null,
+    "available_gb": null,
+    "unit": "GiB",
+    "runtime_verified": false,
+    "availability_basis": null,
+    "limitation": "OS-reported snapshot; container limits and runtime fit are not verified"
+  },
+  "current_sandbox_memory_snapshot": {
+    "status": "measured",
+    "method": "proc_meminfo",
+    "reason": null,
+    "total_bytes": 4131278848,
+    "available_bytes": 3813912576,
+    "total_gb": 3.848,
+    "available_gb": 3.552,
+    "unit": "GiB",
+    "runtime_verified": false,
+    "availability_basis": "MemAvailable",
+    "limitation": "OS-reported snapshot; container limits and runtime fit are not verified"
+  },
+  "user_pc_measurement": false,
+  "model_executed": false
+}

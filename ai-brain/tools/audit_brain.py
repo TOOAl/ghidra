@@ -213,7 +213,9 @@ def audit_ownership(files: Iterable[Path]) -> None:
     print("── 4) 두뇌 소유 (git 위생 + 이식성) ──")
     # 4a) 커밋 트리에 런타임 상태·무거운 바이너리 없음
     leaked = []
-    allf = _git_files() if _in_git() else list(BRAIN.rglob("*"))
+    allf = _git_files() if _in_git() else []
+    if not _in_git():
+        print("  참고: git 없는 배포본 — 커밋 위생 검사는 해당 없음; 이식 manifest 로 검증")
     for f in allf:
         rel = f.relative_to(BRAIN).as_posix() if f.is_relative_to(BRAIN) else str(f)
         if any(pat in rel for pat in RUNTIME_PATTERNS):

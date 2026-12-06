@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "purpose": "Local-only diagnostic smoke test, not held-out scoring or training",
+  "dataset": "evaluation/bilingual_context_revision_r2.json",
+  "cases": [
+    "B04-r2",
+    "B06-r2"
+  ],
+  "languages": [
+    "ko",
+    "en"
+  ],
+  "seed": 0,
+  "temperature": 0,
+  "max_tokens": 256,
+  "context_size": 4096,
+  "threads": 2,
+  "startup_timeout_seconds": 60,
+  "request_timeout_seconds": 30,
+  "max_response_bytes": 65536,
+  "max_input_chars": 16000,
+  "max_requests": 4,
+  "safety": {
+    "network_transport": "127.0.0.1 only; managed llama-server; no proxy or redirects",
+    "outputs": "untrusted data only; never execute or write to production memory",
+    "promotion": "forbidden from this run",
+    "scoring": "disabled; all revision labels/translations remain unapproved",
+    "factual_verification": "not performed by model; outputs must not claim external verification",
+    "limits": "Host process is not OS-sandboxed. Hashes attest bytes, not trustworthiness. Deterministic settings do not guarantee identical outputs across hardware."
+  },
+  "dataset_sha256": "b1f6bddeb07802d3a0b078f4c5eaa8c164eebcb644035593aee6b868240dc8bb"
+}

@@ -1,0 +1,370 @@
+{
+  "status": "fixed_formal_audit_demonstration_not_learning",
+  "model_updates": 0,
+  "external_model_calls": 0,
+  "candidate_space": [
+    {
+      "atoms": {
+        "a": "X",
+        "b": "Y"
+      },
+      "repeat": 2,
+      "order": "LR"
+    },
+    {
+      "atoms": {
+        "a": "X",
+        "b": "Y"
+      },
+      "repeat": 2,
+      "order": "RL"
+    },
+    {
+      "atoms": {
+        "a": "X",
+        "b": "Y"
+      },
+      "repeat": 3,
+      "order": "LR"
+    },
+    {
+      "atoms": {
+        "a": "X",
+        "b": "Y"
+      },
+      "repeat": 3,
+      "order": "RL"
+    },
+    {
+      "atoms": {
+        "a": "Y",
+        "b": "X"
+      },
+      "repeat": 2,
+      "order": "LR"
+    },
+    {
+      "atoms": {
+        "a": "Y",
+        "b": "X"
+      },
+      "repeat": 2,
+      "order": "RL"
+    },
+    {
+      "atoms": {
+        "a": "Y",
+        "b": "X"
+      },
+      "repeat": 3,
+      "order": "LR"
+    },
+    {
+      "atoms": {
+        "a": "Y",
+        "b": "X"
+      },
+      "repeat": 3,
+      "order": "RL"
+    }
+  ],
+  "cases": [
+    {
+      "name": "repetition_underdetermined",
+      "support": [
+        {
+          "input": [
+            "atom",
+            "a"
+          ],
+          "output": [
+            "X"
+          ]
+        },
+        {
+          "input": [
+            "atom",
+            "b"
+          ],
+          "output": [
+            "Y"
+          ]
+        }
+      ],
+      "query": [
+        "repeat",
+        [
+          "atom",
+          "a"
+        ]
+      ],
+      "expected_status": "ambiguous",
+      "result": {
+        "status": "ambiguous",
+        "candidate_count": 8,
+        "compatible_count": 4,
+        "possible_query_outputs": [
+          [
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "X"
+          ]
+        ],
+        "scope": "declared_finite_candidate_space_only"
+      }
+    },
+    {
+      "name": "query_unique_grammar_not_unique",
+      "support": [
+        {
+          "input": [
+            "atom",
+            "a"
+          ],
+          "output": [
+            "X"
+          ]
+        },
+        {
+          "input": [
+            "atom",
+            "b"
+          ],
+          "output": [
+            "Y"
+          ]
+        }
+      ],
+      "query": [
+        "atom",
+        "a"
+      ],
+      "expected_status": "identifiable",
+      "result": {
+        "status": "identifiable",
+        "candidate_count": 8,
+        "compatible_count": 4,
+        "possible_query_outputs": [
+          [
+            "X"
+          ]
+        ],
+        "scope": "declared_finite_candidate_space_only"
+      }
+    },
+    {
+      "name": "order_underdetermined",
+      "support": [
+        {
+          "input": [
+            "atom",
+            "a"
+          ],
+          "output": [
+            "X"
+          ]
+        },
+        {
+          "input": [
+            "atom",
+            "b"
+          ],
+          "output": [
+            "Y"
+          ]
+        },
+        {
+          "input": [
+            "repeat",
+            [
+              "atom",
+              "a"
+            ]
+          ],
+          "output": [
+            "X",
+            "X"
+          ]
+        }
+      ],
+      "query": [
+        "pair",
+        [
+          "atom",
+          "a"
+        ],
+        [
+          "atom",
+          "b"
+        ]
+      ],
+      "expected_status": "ambiguous",
+      "result": {
+        "status": "ambiguous",
+        "candidate_count": 8,
+        "compatible_count": 2,
+        "possible_query_outputs": [
+          [
+            "X",
+            "Y"
+          ],
+          [
+            "Y",
+            "X"
+          ]
+        ],
+        "scope": "declared_finite_candidate_space_only"
+      }
+    },
+    {
+      "name": "nested_composition_determined",
+      "support": [
+        {
+          "input": [
+            "atom",
+            "a"
+          ],
+          "output": [
+            "X"
+          ]
+        },
+        {
+          "input": [
+            "atom",
+            "b"
+          ],
+          "output": [
+            "Y"
+          ]
+        },
+        {
+          "input": [
+            "repeat",
+            [
+              "atom",
+              "a"
+            ]
+          ],
+          "output": [
+            "X",
+            "X"
+          ]
+        },
+        {
+          "input": [
+            "pair",
+            [
+              "atom",
+              "a"
+            ],
+            [
+              "atom",
+              "b"
+            ]
+          ],
+          "output": [
+            "X",
+            "Y"
+          ]
+        }
+      ],
+      "query": [
+        "repeat",
+        [
+          "pair",
+          [
+            "atom",
+            "b"
+          ],
+          [
+            "atom",
+            "a"
+          ]
+        ]
+      ],
+      "expected_status": "identifiable",
+      "result": {
+        "status": "identifiable",
+        "candidate_count": 8,
+        "compatible_count": 1,
+        "possible_query_outputs": [
+          [
+            "Y",
+            "X",
+            "Y",
+            "X"
+          ]
+        ],
+        "scope": "declared_finite_candidate_space_only"
+      }
+    },
+    {
+      "name": "contradictory_support",
+      "support": [
+        {
+          "input": [
+            "atom",
+            "a"
+          ],
+          "output": [
+            "X"
+          ]
+        },
+        {
+          "input": [
+            "atom",
+            "b"
+          ],
+          "output": [
+            "Y"
+          ]
+        },
+        {
+          "input": [
+            "atom",
+            "a"
+          ],
+          "output": [
+            "Y"
+          ]
+        }
+      ],
+      "query": [
+        "atom",
+        "a"
+      ],
+      "expected_status": "inconsistent",
+      "result": {
+        "status": "inconsistent",
+        "candidate_count": 8,
+        "compatible_count": 0,
+        "possible_query_outputs": [],
+        "scope": "declared_finite_candidate_space_only"
+      }
+    }
+  ],
+  "surface_disjoint_family_shared": {
+    "surface_input_overlap": [],
+    "operator_family_overlap": [
+      [
+        2,
+        "LR"
+      ]
+    ],
+    "note": "surface inputs and declared operator families are separate axes; not a universal equivalence proof"
+  },
+  "limitations": [
+    "finite declared hypothesis space only",
+    "no natural-language parsing",
+    "no learned model accuracy or paper reproduction",
+    "family signature is not general structural equivalence checking"
+  ],
+  "source_sha256": {
+    "tools/run_compositional_audit.py": "c1dc1e95e5711216d033191dc030c232021cdf588a8d85153c1e0a6be5cbc44e",
+    "brain_engine/compositional_audit.py": "aef3c33f30aff7601deab57104288963cab46aa45730ac6b73ddb0004df228a3"
+  }
+}

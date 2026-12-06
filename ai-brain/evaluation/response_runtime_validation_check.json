@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "draft_sha256": "980e060e7510aa63325e78229c1306e319099c95346724444aeb966ba48d5310",
+  "status": "draft_checks_passed",
+  "blockers": [],
+  "review_notes": [],
+  "exemptions": [],
+  "delivery_status": "not_observed",
+  "semantic_truth_verified": false,
+  "automatic_chat_gate": false
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "case": "M04",
+  "feedback": {
+    "user_quote": "위 두 가지 모두 타당해 보여.",
+    "scope": [
+      "시간대의 이용 가능 여부 문의는 개인의 오후 전체 가용 선언이 아니다",
+      "예약 확정 주장이 없다는 것만으로 실제 예약 미확정을 단정하지 않는다"
+    ],
+    "status": "positive_review_of_two_distinctions_only",
+    "full_draft_approved": false,
+    "general_language_ability_proven": false
+  },
+  "counterexample": {
+    "id": "M04-C1",
+    "source": [
+      "Write an email to the coordinator asking whether a Friday slot is available.",
+      "State that you are unavailable before noon.",
+      "Do not claim that a booking has been confirmed."
+    ],
+    "baseline": "Since I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?",
+    "mutated_draft": "Since I am unavailable before noon, I am available at any time after noon on Friday. Could you let me know whether any slots are available at or after noon on Friday?",
+    "changed_span": "I am available at any time after noon on Friday.",
+    "preserved": [
+      "정오 이전 불가",
+      "금요일 시간대 가능 여부 문의",
+      "예약 확정 주장 없음"
+    ],
+    "assistant_review": {
+      "decision": "revise",
+      "reason": "원문이 알려 주지 않은 개인의 정오 이후 전체 가용성을 새로 주장한다.",
+      "evidence": "State that you are unavailable before noon.",
+      "distinction": "근거 없는 추가 주장이지 현실에서 반드시 거짓인 주장이라고 판정한 것은 아니다.",
+      "repair": "I am available at any time after noon on Friday. 문장만 삭제하여 기준 초안으로 되돌린다.",
+      "reviewer": "assistant_manual_not_independent"
+    },
+    "human_review": "pending",
+    "automated_semantic_judge_used": false
+  },
+  "split": "public_reused_case_not_holdout",
+  "model_executed": false,
+  "learning_update_applied": false,
+  "ability_improvement_proven": false
+}

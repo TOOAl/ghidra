@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "purpose": "Human review pilot only. Not held-out, not training data, no model inference yet.",
+  "labels": [
+    "compatible",
+    "contradiction",
+    "context_difference",
+    "needs_context"
+  ],
+  "cases": [
+    {
+      "id": "H01",
+      "family": "explicit_conflict",
+      "a": "같은 방의 온도를 같은 센서가 같은 시각에 섭씨 20도로 측정했다.",
+      "b": "그 센서는 그 방의 같은 시각 온도를 섭씨 25도로 측정했다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "92a48c13236cf15ebf329fad74f13ab2451e4dc8c09b3f78acda12a271caa34e",
+      "candidate_label": "contradiction",
+      "candidate_rationale": "같은 측정 사건에 서로 다른 단일 값을 부여한다.",
+      "candidate_question": "센서·방·시각·측정 사건이 정말 같은가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H02",
+      "family": "time_change",
+      "a": "민수의 거주지는 2024년에 서울이었다.",
+      "b": "민수의 거주지는 2025년에 부산이다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "b2c164581a64505caf4d219d35a21fb02998657aae22031773f19098ab7cfe14",
+      "candidate_label": "context_difference",
+      "candidate_rationale": "시점이 달라 이사 등 변화가 가능하다.",
+      "candidate_question": "두 문장이 같은 민수인지 확인해야 한다.",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H03",
+      "family": "missing_scope",
+      "a": "이 프로그램은 실행된다.",
+      "b": "이 프로그램은 실행되지 않는다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "4ea0454d7c4277a7d1c406eb3465d32fa00fb8fe8aec244c33be044c2d4bbcfa",
+      "candidate_label": "needs_context",
+      "candidate_rationale": "실행 환경·버전·시점이 빠져 같은 조건의 충돌인지 모른다.",
+      "candidate_question": "프로그램 버전, OS, 실행 명령과 시점은 같은가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H04",
+      "family": "paraphrase",
+      "a": "어제 정오에 창고 A의 상자 수는 정확히 세 개였다.",
+      "b": "어제 낮 12시에 창고 A에는 상자가 정확히 3개 있었다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "4c74ef08d009dedf92f378c126996bf75bb57054d9c8371d8addd6717178d3f7",
+      "candidate_label": "compatible",
+      "candidate_rationale": "동일 조건·동일 수량을 바꾸어 표현했다.",
+      "candidate_question": "어제의 기준 날짜와 창고 A의 지시 대상이 같은가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H05",
+      "family": "metaphor",
+      "a": "수진은 회의에서 “지금 내 머리는 하얀 도화지야”라고 말했다.",
+      "b": "수진의 머리카락은 검다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "f9a65f20c933e84d74d136febc31b6daeb556f776121baa053aa542859d3fd25",
+      "candidate_label": "needs_context",
+      "candidate_rationale": "첫 문장은 비유일 수 있어 머리카락 색 명제로 단정하면 안 된다.",
+      "candidate_question": "첫 발언은 생각이 나지 않는다는 비유인가, 실제 색에 대한 말인가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H06",
+      "family": "quantifier",
+      "a": "팀의 모든 노트북은 현재 전원이 꺼져 있다.",
+      "b": "그 팀 소유인 노트북 한 대가 바로 지금 켜져 있다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "fe431f0f85f393a20ec7146bff3bbb378dda8ac45896eccc1a767dabef775956",
+      "candidate_label": "contradiction",
+      "candidate_rationale": "동일 현재 시점과 소유 범위라면 전칭 명제의 반례다.",
+      "candidate_question": "현재/바로 지금이 동일 시점이며 켜짐의 정의가 같은가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H07",
+      "family": "missing_reference",
+      "a": "그는 오늘 출근했다.",
+      "b": "그는 오늘 출근하지 않았다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "317406e40a57d7e78b767f2163281a303639d5c8ee323171a67f03feeeb8371d",
+      "candidate_label": "needs_context",
+      "candidate_rationale": "그와 오늘의 지시 대상이 일치하는지 명시되지 않았다.",
+      "candidate_question": "각각 누구를 가리키며 발화 날짜·시간대가 같은가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    },
+    {
+      "id": "H08",
+      "family": "condition_exception",
+      "a": "정책은 사전 승인 없이는 외부 전송을 금지한다.",
+      "b": "담당자는 사전 승인을 받은 뒤 파일을 외부로 전송했다.",
+      "evaluation_assumption": "명시된 동일성은 수용하되 누락된 지시 대상/조건을 임의로 보충하지 않는다. 외부 세계의 진위는 검증하지 않는다.",
+      "content_digest": "4e73b21637306a94ed2926788af2d07fdc2bb3ae2a821ec49796ee9e31ae8994",
+      "candidate_label": "compatible",
+      "candidate_rationale": "금지 조건이 성립하지 않아 이 두 문장만으로 정책 위반이나 모순이 아니다.",
+      "candidate_question": "승인이 유효하며 해당 전송을 포함하는가?",
+      "label_origin": "assistant_draft",
+      "review": {
+        "status": "pending_human",
+        "reviewer": null,
+        "approved_label": null,
+        "content_digest": null,
+        "comment": null
+      },
+      "split": "review_pilot_not_holdout",
+      "training_allowed": false
+    }
+  ]
+}

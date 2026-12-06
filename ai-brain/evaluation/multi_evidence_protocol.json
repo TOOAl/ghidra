@@ -1,0 +1,14 @@
+{
+ "status":"development_protocol_before_execution",
+ "labels":["supported","contradicted","unknown","conflict"],
+ "task":"authored explicit single-valued role per event; evidence of matching and different values for same event/role is conflict for a claim",
+ "conditions":["single","distractor_first","distractor_last","only_other_event","missing_role","empty","conflict","duplicate"],
+ "source":"roles01 original pair split and role_evidence01 diverse_unknown trained models",
+ "seeds":[7,11,19],
+ "model":"same8-bin character-product encoder; copy prior3-class weights and append random conflict column; expand train-only vocabulary",
+ "training":{"steps":1500,"batch":64,"per_class":16,"optimizer":"Adam","rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8},
+ "evaluation":"initial and fixed final on full audit and literal-unseen subset, no endpoint selection; include legacy3-class audit regression",
+ "guard":"exact typed record event/role/value evaluator; compares predicted state with structured records, returns checked/blocked. It solves this typed task and shares generation assumptions; never counted as learned reasoning or independent world-truth validation",
+ "metrics":["accuracy","macro recall","4x4 confusion","per-condition accuracy","conflict mistaken as supported/contradicted","guard accepted/blocked coverage","legacy accuracy"],
+ "limits":["Known synthetic grammar and event IDs, held-out name combinations only","No source priority, time revision, negation or free-text citation understanding","Duplicate observations are not independent evidence","No CSAT originals, general hallucination guarantee or deployed runtime changes"]
+}

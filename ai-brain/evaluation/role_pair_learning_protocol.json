@@ -1,0 +1,13 @@
+{
+ "status":"post_failure_development_protocol_before_run",
+ "source":"roles01 full168 train and56 audit; role_interactions01 seed-specific position_cross_products first8 initial checkpoint",
+ "architecture":"unchanged position-binned character model with component products",
+ "arms":["independent_ce","paired_ce","paired_ce_plus_rank"],
+ "seeds":[7,11,19],
+ "training":{"steps":1500,"case_batch":64,"pair_batch":32,"optimizer":"Adam","rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8,"rank_weight":1.0},
+ "pair_definition":"adjacent authored cases with identical premise and role, complementary labels; grouping is training metadata, never model input",
+ "ranking_loss":"mean softplus(-(score_positive-score_negative)); score=logit1-logit0; add to ordinary per-case cross entropy",
+ "controls":"paired_ce isolates paired batch composition; paired_ce_plus_rank adds supervised relative-score objective; same seed-specific parameters/RNG, total cases per update and update counts",
+ "evaluation":{"steps":[0,500,1500],"sets":["train","audit"],"metrics":["per-case accuracy","cross entropy","binary Brier","both complementary claims correct","wrong prediction score","coverage and wrong counts at0.9"],"inference":"each case independently scored, no pair or answer labels supplied at inference","selection":"fixed final checkpoints; no best-stage selection"},
+ "limits":["Paired supervision is extra authored structure, not a discovery by the model","Development audit reused after inspected failures","One synthetic grammar, closed-world role consistency only","No exam material, no generic NLI or deployed core claim","Only pair construction and this ranking weight tested"]
+}

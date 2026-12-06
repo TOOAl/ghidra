@@ -15,6 +15,8 @@ original skill is still 100% healthy. The journal UI shows everything as
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import threading
 import time
 from datetime import datetime, timezone
@@ -347,6 +349,8 @@ class EvolutionHeartbeat:
             DREAM_QUEST_CATALOG[quest["id"]] = quest
 
         self._lock = threading.Lock()
+        self.last_error = ""
+        self._lifecycle_lock = threading.Lock()
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self._next_ts = time.time() + self.interval_sec
@@ -365,26 +369,40 @@ class EvolutionHeartbeat:
         if self.journal_path.exists():
             try:
                 return json.loads(self.journal_path.read_text(encoding="utf-8"))
-            except Exception:
-                pass
+            except Exception as exc:
+                raise RuntimeError(f"Unreadable evolution journal: {self.journal_path.name}") from exc
         return {}
 
     def _save(self) -> None:
-        self.journal_path.write_text(
-            json.dumps({"meta": self.meta, "entries": self.entries[-60:]}, ensure_ascii=False, indent=2),
-            encoding="utf-8",
-        )
+        self.journal_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = json.dumps({"meta": self.meta, "entries": self.entries[-60:]},
+                             ensure_ascii=False, indent=2)
+        fd, name = tempfile.mkstemp(prefix="journal_", dir=self.journal_path.parent)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as out:
+                out.write(payload)
+                out.flush()
+                os.fsync(out.fileno())
+            os.replace(name, self.journal_path)
+        finally:
+            if os.path.exists(name):
+                os.unlink(name)
 
-    # ------------------------------------------------------------------
     def start(self) -> None:
-        if self._thread and self._thread.is_alive():
-            return
-        self._stop.clear()
-        self._thread = threading.Thread(target=self._loop, name="evo-heartbeat", daemon=True)
-        self._thread.start()
+        with self._lifecycle_lock:
+            if self._thread and self._thread.is_alive():
+                return
+            self._stop.clear()
+            self._thread = threading.Thread(target=self._loop, name="evo-heartbeat", daemon=True)
+            self._thread.start()
 
-    def stop(self) -> None:
-        self._stop.set()
+    def stop(self, timeout: float = 30) -> bool:
+        with self._lifecycle_lock:
+            self._stop.set()
+            worker = self._thread
+            if worker and worker is not threading.current_thread():
+                worker.join(timeout=timeout)
+            return not (worker and worker.is_alive())
 
     def _loop(self) -> None:
         while not self._stop.is_set():
@@ -397,7 +415,9 @@ class EvolutionHeartbeat:
                 continue
             try:
                 self.beat_once(trigger="auto")
-            except Exception as exc:  # keep dreaming no matter what
+            except Exception as exc:  # durable run receipt is written by runtime wrapper
+                self.last_error = f"{type(exc).__name__}: {exc}"
+                self._next_ts = time.time() + self.interval_sec
                 with self._lock:
                     self._append_entry(
                         {
@@ -847,6 +867,13 @@ class EvolutionHeartbeat:
                 "heartbeat": self.status(),
             }
 
+        from .availability_guard import input_clarification, guard_response
+        clarification = input_clarification(msg)
+        if clarification is not None:
+            self._push_chat("master", msg)
+            self._push_chat("brain", clarification["answer"])
+            return {"reply": clarification["answer"], "availability_guard": clarification["availability_guard"],
+                    "action": "clarification", "pose": "02_curious", "entry": None, "heartbeat": self.status()}
         self._push_chat("master", msg)
         entry: Optional[Dict[str, Any]] = None
         low = msg.lower()
@@ -899,8 +926,10 @@ class EvolutionHeartbeat:
             self.soul.poke()
         except Exception:
             pass
+        guarded = guard_response({"reply": reply})
+        reply = guarded["reply"]
         self._push_chat("brain", reply)
-        return {"reply": reply, "action": action, "pose": pose, "entry": entry, "heartbeat": self.status()}
+        return {**guarded, "reply": reply, "action": action, "pose": pose, "entry": entry, "heartbeat": self.status()}
 
     def status(self) -> Dict[str, Any]:
         installed_ids = {x.get("skill_id") for x in self.forge.state.get("installed_skills", [])}
@@ -908,6 +937,8 @@ class EvolutionHeartbeat:
         paused = bool(self.meta.get("paused"))
         return {
             "running": bool(self._thread and self._thread.is_alive()),
+            "last_error": self.last_error,
+            "stop_requested": self._stop.is_set(),
             "paused": paused,
             "interval_sec": self.interval_sec,
             "beats_total": int(self.meta.get("beats_total", 0)),

@@ -1,0 +1,9 @@
+7 shared_head dev 0.7733 single 0.75 false_conflict 0.0 aux 1.0
+7 split_heads dev 0.8333 single 0.825 false_conflict 0.0 aux 1.0
+7 split_detached dev 0.9133 single 0.8375 false_conflict 0.0 aux 0.9991
+11 shared_head dev 0.78 single 0.775 false_conflict 0.0 aux 1.0
+11 split_heads dev 0.8417 single 0.8 false_conflict 0.0 aux 1.0
+11 split_detached dev 0.9083 single 0.8875 false_conflict 0.0 aux 0.9983
+19 shared_head dev 0.7317 single 0.7 false_conflict 0.0 aux 1.0
+19 split_heads dev 0.8033 single 0.7625 false_conflict 0.0 aux 1.0
+19 split_detached dev 0.98 single 0.9625 false_conflict 0.0 aux 0.9983

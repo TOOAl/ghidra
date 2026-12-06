@@ -1,0 +1,7 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
+Candidate counts: [7, 3, 2, 1]
+Wrong/incomplete model example: inconsistent_under_supplied_model

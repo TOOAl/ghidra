@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "draft_not_training_authorization",
+  "hypothesis": "H1_evidence_linked_interpretation_generation",
+  "input_fields": ["text", "question", "allowed_context"],
+  "context_fields": ["context_id", "text"],
+  "output_fields": ["candidates", "unresolved_questions", "coverage", "abstention_reason"],
+  "candidate_fields": ["candidate_id", "interpretation", "evidence_spans", "assumptions"],
+  "span_fields": ["source_id", "start", "end", "quote"],
+  "modes": ["raw_text", "oracle_candidates_diagnostic"],
+  "raw_input_forbidden_metadata": ["source_label", "expected", "candidate_count", "gold_candidates", "parse_tree", "rationale", "diagnostic_axis", "split"],
+  "coverage": "not_established",
+  "semantic_validation": "not_implemented",
+  "training_blockers": ["rights_and_reuse_review", "independent_semantic_review", "exposure_and_source_family_split", "model_and_budget", "predeclared_adoption_and_regression_metrics"],
+  "new_training_runs": 0,
+  "model_runs": 0
+}

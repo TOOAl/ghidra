@@ -526,6 +526,12 @@ html, body {
   flex-shrink: 0;
 }
 
+.env-grade.unknown {
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+}
+
 .env-grade.optimal {
   background: rgba(16, 185, 129, 0.16);
   color: #6ee7b7;

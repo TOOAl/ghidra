@@ -1,0 +1,64 @@
+{
+  "status": "resource_measurement_not_model_quality_or_training_authorization",
+  "python": "3.11.2",
+  "numpy": "2.4.6",
+  "existing_parameter_count": 62147,
+  "existing_parameter_bytes_float64": 497176,
+  "proposed_status_head": {
+    "implemented": false,
+    "summary_width": 128,
+    "classes": 3,
+    "formula": "summary_width * 3 + 3",
+    "additional_parameters": 387,
+    "combined_parameter_count_if_shared": 62534,
+    "weights_plus_two_adam_moments_bytes_float64_only": 1500816
+  },
+  "measurements": [
+    {
+      "text": "나래가 민수를 도왔다.",
+      "text_utf8_bytes": 30,
+      "two_question_forward_seconds": [
+        0.43362107099892455,
+        0.008144377999997232,
+        0.008046234997891588
+      ],
+      "median_seconds": 0.008144377999997232
+    },
+    {
+      "text": "나래가 민수를 돕지 않았다.",
+      "text_utf8_bytes": 37,
+      "two_question_forward_seconds": [
+        0.012195445000543259,
+        0.00911393299975316,
+        0.009595805997378193
+      ],
+      "median_seconds": 0.009595805997378193
+    },
+    {
+      "text": "나래가 민수를 도우면 문이 열린다.",
+      "text_utf8_bytes": 47,
+      "two_question_forward_seconds": [
+        0.011056940998969367,
+        0.011549728998943465,
+        0.01106273999903351
+      ],
+      "median_seconds": 0.01106273999903351
+    }
+  ],
+  "forward_calls": 18,
+  "parameters_unchanged": true,
+  "accuracy_computed": false,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "limitations": [
+    "Forward timings only; exclude backward, optimizer, new head, checkpoint and evaluation.",
+    "No encoder cache shared between the two questions in this measurement.",
+    "No training wall-clock extrapolation or peak RAM claim from these measurements.",
+    "Random initialization with authored examples; not an independent quality evaluation.",
+    "Proposed head consumes a pooled text representation that is not implemented yet."
+  ],
+  "source_sha256": {
+    "tools/inspect_single_help_feasibility.py": "70e29f53bad9777d0f2b965de79eefc1a528e93321450d3c88cf9b978e4056c5",
+    "brain_engine/h1a_span.py": "87239c487c06d1b43b4668b1ce3f0ae6a70c5a15bef20ff5a7cc51a7268e753d"
+  }
+}

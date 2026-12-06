@@ -1,0 +1,12 @@
+{
+  "local_tests_passed": 28,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "independent_semantic_review": false,
+  "sha256": {
+    "tools/audit_h1a_shortcuts.py": "38da3d99cbe4067f10cc6fdf4308109dd6c3b0f767124dea8e3258d0a1d0ad92",
+    "tools/test_h1a_shortcuts.py": "fefa6c7e88b7cd10cff0992f0d26ec836a97b751f512ae5bfb8965bf76f7fe18",
+    "state/language_understanding/h1a_shortcut_audit01/observations.json": "38b7e5332dbbd1a19930cb45de959a30d2809f8614ef805ff58797e48e94d30d",
+    "state/language_understanding/h1a_shortcut_audit01/TESTS.txt": "ea0a220e6196638ac450738fc693d0f4ad2e6114eab3319db7379c3e83726a38"
+  }
+}

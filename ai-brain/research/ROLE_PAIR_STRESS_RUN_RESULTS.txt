@@ -1,0 +1,9 @@
+7 independent_ce {'original': 0.5, 'reverse_record_field_order': 0.5, 'extra_spaces_in_record_and_claim': 0.5}
+7 paired_ce {'original': 0.8214, 'reverse_record_field_order': 0.2143, 'extra_spaces_in_record_and_claim': 0.7857}
+7 paired_ce_plus_rank {'original': 0.9286, 'reverse_record_field_order': 0.0714, 'extra_spaces_in_record_and_claim': 0.8214}
+11 independent_ce {'original': 0.4821, 'reverse_record_field_order': 0.5, 'extra_spaces_in_record_and_claim': 0.5179}
+11 paired_ce {'original': 1.0, 'reverse_record_field_order': 0.1071, 'extra_spaces_in_record_and_claim': 0.6786}
+11 paired_ce_plus_rank {'original': 0.9464, 'reverse_record_field_order': 0.1964, 'extra_spaces_in_record_and_claim': 0.7679}
+19 independent_ce {'original': 0.5, 'reverse_record_field_order': 0.5, 'extra_spaces_in_record_and_claim': 0.5}
+19 paired_ce {'original': 1.0, 'reverse_record_field_order': 0.0, 'extra_spaces_in_record_and_claim': 0.8036}
+19 paired_ce_plus_rank {'original': 0.9286, 'reverse_record_field_order': 0.125, 'extra_spaces_in_record_and_claim': 0.7321}

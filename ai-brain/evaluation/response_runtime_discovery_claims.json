@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "이번에는 **장치 발견·모델 목록 조회·실제 요청 결과를 서로 다른 상태로 구분하도록** 보완했습니다.\n\n- NVIDIA 장치가 보이거나 Apple Silicon으로 확인돼도, 이를 CUDA·Metal 실행 성공으로 표시하지 않습니다. 도구가 없을 때도 “GPU 없음”으로 단정하지 않습니다.\n- 모델 목록을 받았다는 이유만으로 `ready`라고 표시하던 상태를 `models_listed`로 바꾸고, 추론과 백엔드는 미검증임을 명시했습니다.\n- 기억 응답 경로에서는 응답 수신과 요청 실패 후 기억 검색 대체를 구별합니다. **응답을 받았다는 사실과 내용이 정확하다는 판단도 분리**했습니다.\n\n신규 **9개 테스트**, 관련 검사까지 이번에 **총 122개 테스트가 통과**했습니다. 장치·HTTP 응답은 모사했으며 실제 GPU나 모델 추론을 검증한 것은 아닙니다.\n\n아직 **첫 번째 모델을 자동 선택하는 기존 동작은 남아 있습니다.** 이를 숨기지 않고 ‘미검증 자동선택’으로 기록하도록 했습니다. 다음은 이 부분을 명시적인 모델·실행기 프로필과 호환성 판단으로 교체하는 작업입니다. 특정 PC 사양을 설계의 전제로 삼지는 않습니다.\n\n상세 범위와 남은 작업은 `RUNTIME_DISCOVERY_CONTRACT.md`에 정리했습니다.",
+  "claims": [
+    {
+      "claim_text": "총 122개 테스트가 통과",
+      "source_path": "research/RUNTIME_DISCOVERY_TEST_RESULTS.txt",
+      "source_sha256": "05c3fc3e402d32f703b149d657f61212a323f973dd1c55dfadefd4f72ba9b5b3",
+      "source_quote": "Ran 9 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "9+18+23+19+22+8+13+10=122, 각OK.",
+        "conditions": "모사 테스트 및 변경 API 범위",
+        "limits": "실제 GPU/모델 실행 미검증"
+      }
+    },
+    {
+      "claim_text": "`models_listed`로 바꾸고",
+      "source_path": "brain_engine/slm_bridge.py",
+      "source_sha256": "a76c1e29cfb7f30d1ef7fe683ae9a4637b15114fc713501eeeebce37813d564a",
+      "source_quote": "probe[\"status\"] = \"models_listed\" if models else \"no_models\"",
+      "review": {
+        "status": "reviewed",
+        "support": "목록조회는 모델실행증거 아님.",
+        "conditions": "모사 테스트 및 변경 API 범위",
+        "limits": "실제 GPU/모델 실행 미검증"
+      }
+    },
+    {
+      "claim_text": "첫 번째 모델을 자동 선택하는 기존 동작은 남아",
+      "source_path": "brain_engine/slm_bridge.py",
+      "source_sha256": "a76c1e29cfb7f30d1ef7fe683ae9a4637b15114fc713501eeeebce37813d564a",
+      "source_quote": "\"selection_basis\": \"legacy_first_listed_unverified\"",
+      "review": {
+        "status": "reviewed",
+        "support": "models[0] 유지, 호환성판정 구현완료 아님.",
+        "conditions": "모사 테스트 및 변경 API 범위",
+        "limits": "실제 GPU/모델 실행 미검증"
+      }
+    },
+    {
+      "claim_text": "CUDA·Metal 실행 성공으로 표시하지 않습니다",
+      "source_path": "brain_engine/host_probe.py",
+      "source_sha256": "5ea67776be3fd69ac472a850b99b39ae13cf56c19d23f1c743e24765d6612e63",
+      "source_quote": "\"backend_verified\": False, \"runtime_verified\": False",
+      "review": {
+        "status": "reviewed",
+        "support": "해당 장치관측 API의 후보/장치발견 상태 검토. 전체UI 보증 아님.",
+        "conditions": "모사 테스트 및 변경 API 범위",
+        "limits": "실제 GPU/모델 실행 미검증"
+      }
+    }
+  ]
+}

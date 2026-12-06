@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "draft_sha256": "ddb193299a43e86c3ec14d1e55828fae72cd5f2cdf9beeedac596a65eb064e0c",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "tools/check_claim_evidence.py",
+      "source_sha256": "271f31c4b467d1b16d4f5a93cace54b333daddd60ffeed6e07578ef8c44c1f16"
+    },
+    {
+      "index": 1,
+      "source_path": "research/RESPONSE_REVIEW_TEST_RESULTS.txt",
+      "source_sha256": "844f09292d9ea8bf5b6f66d5e83e556bf1525e584b5bc30df9b64bd05aea515a"
+    },
+    {
+      "index": 2,
+      "source_path": "research/RESPONSE_PREVIOUS_RECONCILIATION.json",
+      "source_sha256": "7eddc4a4896a3e7900b261a1489b248683fc8197d499e94ceeabddee50d4acc6"
+    },
+    {
+      "index": 3,
+      "source_path": "tools/check_claim_evidence.py",
+      "source_sha256": "271f31c4b467d1b16d4f5a93cace54b333daddd60ffeed6e07578ef8c44c1f16"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

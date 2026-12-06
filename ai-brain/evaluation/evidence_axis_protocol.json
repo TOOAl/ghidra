@@ -1,0 +1,16 @@
+{
+ "status":"fixed_before_training",
+ "seeds":[7,11,19],
+ "arms":["four_ce","four_plus_bits","two_axes"],
+ "initialization":"scratch8bin minmax encoder same per seed; ALL output heads zero, initial four-state probabilities uniform; unlike prior random-head experiments",
+ "steps":1500,
+ "batch":64,
+ "rate":0.01,
+ "optimizer":"fresh same Adam beta1.9 beta2.999 epsilon1e-8; no optimizer change",
+ "sampling":"16/class, replacement, seed+12700; same exact sample indices across arms",
+ "targets":"supported(1,0),contradicted(0,1),unknown(0,0),conflict(1,1); author-provided evidence-state targets, not world truth",
+ "objectives":"four_ce:4-way CE; four_plus_bits:CE+0.5*(support marginal BCE+refute marginal BCE), same4 logits; two_axes:sum2 BCE, implies factorized4-state joint distribution",
+ "decision":"argmax four-state probabilities for ALL arms, no tuned thresholds or rule masks",
+ "endpoints":"fixed final train/development600, per-condition, false support, singleton false conflict, joint CE and bit BCE; no best seed/endpoint selection",
+ "limits":["two_axes has194 fewer head parameters and conditional independence restriction","four_plus_bits changes loss scale as well as geometry","same inspected name-pair split, development only","no symbolic evidence oracle at inference","no CSAT or deployment"]
+}

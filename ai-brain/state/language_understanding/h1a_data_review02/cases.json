@@ -1,0 +1,3626 @@
+[
+  {
+    "case_id": "v2_F01_ab_active_old_helper_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수가 지수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ab_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ab_active_old_recipient_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수가 지수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ab_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ab_passive_old_helper_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ab_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ab_passive_old_recipient_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지수는 민수에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ab_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ba_active_old_helper_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지수가 민수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ba_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ba_active_old_recipient_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지수가 민수를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지수",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ba_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ba_passive_old_helper_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수는 지수에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ba_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_ba_passive_old_recipient_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수는 지수에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_ba_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_no_event_old_helper_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_no_event_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_no_event_old_recipient_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수와 지수는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_no_event_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_conditional_old_helper_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_conditional_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_conditional_old_helper_conditional_role",
+    "family_id": "F01",
+    "document_id": "F01_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "민수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_conditional_old_helper",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F01_conditional_old_recipient_asserted_event",
+    "family_id": "F01",
+    "document_id": "F01_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_conditional_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F01_conditional_old_recipient_conditional_role",
+    "family_id": "F01",
+    "document_id": "F01_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "민수가 지수를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지수",
+    "entity_spans": [
+      {
+        "name": "민수",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지수",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F01",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F01_conditional_old_recipient",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F02_ab_active_old_helper_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래가 유나를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ab_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ab_active_old_recipient_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ab_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래가 유나를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ab_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ab_passive_old_helper_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "유나는 나래에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ab_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ab_passive_old_recipient_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ab_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "유나는 나래에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ab_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ba_active_old_helper_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "유나가 나래를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ba_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ba_active_old_recipient_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ba_active",
+    "split": "train_candidate",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "유나가 나래를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "유나",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ba_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ba_passive_old_helper_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래는 유나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ba_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_ba_passive_old_recipient_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_ba_passive",
+    "split": "train_candidate",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래는 유나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_ba_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_no_event_old_helper_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래와 유나는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_no_event_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_no_event_old_recipient_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_no_event",
+    "split": "train_candidate",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래와 유나는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_no_event_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_conditional_old_helper_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_conditional_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_conditional_old_helper_conditional_role",
+    "family_id": "F02",
+    "document_id": "F02_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "나래",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_conditional_old_helper",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F02_conditional_old_recipient_asserted_event",
+    "family_id": "F02",
+    "document_id": "F02_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_conditional_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F02_conditional_old_recipient_conditional_role",
+    "family_id": "F02",
+    "document_id": "F02_conditional",
+    "split": "train_candidate",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "나래가 유나를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "유나",
+    "entity_spans": [
+      {
+        "name": "나래",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "유나",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F02",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F02_conditional_old_recipient",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F03_ab_active_old_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아가 지호를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_active_old_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_active_new_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아가 지호를 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_active_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_active_new_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_active_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_passive_old_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_passive_old_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_passive_new_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_passive_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ab_passive_new_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ab_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "지호는 수아에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ab_passive_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_active_old_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "지호가 수아를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_active_old_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "지호가 수아를 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_active_new_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "지호가 수아를 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_active_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_active_new_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_active",
+    "split": "observed_development_names",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "지호가 수아를 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "지호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_active_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_passive_old_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_passive_old_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_passive_new_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_passive_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_ba_passive_new_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_ba_passive",
+    "split": "observed_development_names",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아는 지호에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_ba_passive_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_no_event_old_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_no_event_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_no_event_old_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_no_event_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_no_event_new_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_no_event_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_no_event_new_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_no_event",
+    "split": "observed_development_names",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아와 지호는 도서관에 있었다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_no_event_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_conditional_old_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_conditional_old_helper_conditional_role",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_old_helper",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F03_conditional_old_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_conditional_old_recipient_conditional_role",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_old_recipient",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F03_conditional_new_helper_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_conditional_new_helper_conditional_role",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글의 조건이 성립할 때 누가 도움을 주는 것으로 가정되나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "수아",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_new_helper",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F03_conditional_new_recipient_asserted_event",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F03_conditional_new_recipient_conditional_role",
+    "family_id": "F03",
+    "document_id": "F03_conditional",
+    "split": "observed_development_names",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "수아가 지호를 도우면 종이 울린다.",
+    "question": "글의 조건이 성립할 때 누가 도움을 받는 것으로 가정되나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "지호",
+    "entity_spans": [
+      {
+        "name": "수아",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "지호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F03",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F03_conditional_new_recipient",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F04_ab_active_old_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "주호를 예나가 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_active_old_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "주호를 예나가 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_active_new_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "주호를 예나가 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_active_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_active_new_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "주호를 예나가 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_active_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_passive_old_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_passive_old_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_passive_new_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_passive_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ab_passive_new_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ab_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "주호는 예나에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "name": "주호",
+        "start": 0,
+        "end": 2
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ab_passive_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_active_old_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나를 주호가 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_active_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_active_old_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나를 주호가 도왔다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_active_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_active_new_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나를 주호가 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_active_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_active_new_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_active",
+    "split": "observed_development_order",
+    "construction": "active",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나를 주호가 도왔다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_active_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_passive_old_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_passive_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_passive_old_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_passive_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_passive_new_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_passive_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_ba_passive_new_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_ba_passive",
+    "split": "observed_development_order",
+    "construction": "receive_help",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나는 주호에게 도움을 받았다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_ba_passive_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_no_event_old_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_no_event_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_no_event_old_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_no_event_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_no_event_new_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_no_event_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_no_event_new_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_no_event",
+    "split": "observed_development_order",
+    "construction": "location_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나와 주호는 도서관에 있었다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_no_event_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_conditional_old_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 준 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_old_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_conditional_old_helper_conditional_role",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "helper",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 주는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_old_helper",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F04_conditional_old_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글이 실제로 일어났다고 서술한 도움에서, 도움을 받은 사람은 누구인가요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_old_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_conditional_old_recipient_conditional_role",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "old",
+    "query_role": "recipient",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글의 조건절에서 도움을 받는 것으로 가정된 사람은 누구인가요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_old_recipient",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F04_conditional_new_helper_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 주었나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_new_helper",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_conditional_new_helper_conditional_role",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "helper",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글의 조건이 성립할 때 누가 도움을 주는 것으로 가정되나요?",
+    "expected_span": [
+      0,
+      2
+    ],
+    "answer_text": "예나",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_new_helper",
+    "question_scope": "conditional_role"
+  },
+  {
+    "case_id": "v2_F04_conditional_new_recipient_asserted_event",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글에 사실로 제시된 도움 사건에서 누가 도움을 받았나요?",
+    "expected_span": null,
+    "answer_text": null,
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_new_recipient",
+    "question_scope": "asserted_event"
+  },
+  {
+    "case_id": "v2_F04_conditional_new_recipient_conditional_role",
+    "family_id": "F04",
+    "document_id": "F04_conditional",
+    "split": "observed_development_order",
+    "construction": "conditional_only",
+    "question_variant": "new",
+    "query_role": "recipient",
+    "text": "예나가 주호를 도우면 종이 울린다.",
+    "question": "글의 조건이 성립할 때 누가 도움을 받는 것으로 가정되나요?",
+    "expected_span": [
+      4,
+      6
+    ],
+    "answer_text": "주호",
+    "entity_spans": [
+      {
+        "name": "예나",
+        "start": 0,
+        "end": 2
+      },
+      {
+        "name": "주호",
+        "start": 4,
+        "end": 6
+      }
+    ],
+    "source_kind": "assistant_authored_synthetic_development",
+    "source_reference": "synthetic:h1a_data_review02/F04",
+    "review_status": "scope_revised_by_author_pending_independent_semantic_review",
+    "evaluation_ready": false,
+    "exposure_history": [
+      "case, annotation and split authored and inspected together; not blind",
+      "v2 question scope revised before student predictions; paired conditional role targets authored"
+    ],
+    "null_semantics": "No source-supported participant for this question scope; neither world falsity nor absence of interpretable conditional roles.",
+    "assumptions": [
+      "원문과 질문 범위만 근거로 삼으며 현실의 사건 발생은 검증하지 않는다.",
+      "조건절 역할 질문은 가정 안의 참여자를, 사실 서술 질문은 발생했다고 단정된 사건의 참여자를 묻는다.",
+      "이름 뒤 조사는 정답 구간에서 제외한다."
+    ],
+    "parent_case_id": "F04_conditional_new_recipient",
+    "question_scope": "conditional_role"
+  }
+]

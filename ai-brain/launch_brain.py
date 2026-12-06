@@ -50,6 +50,9 @@ GAP_COS_MIN = 0.45
 class BrainState:
     def __init__(self, root: Path) -> None:
         self.root = root
+        from brain_engine.runtime_audit import RuntimeAudit
+        self.runtime_audit = RuntimeAudit(root / "state")
+        from brain_engine.evidence_monitor import scan_documents
         self.web_dir = root / "web"
         self.gardener = WikiGardener(root / "vault", root / "state" / "wiki_index.db")
         from brain_engine import quest_runners  # noqa: F401  러너 등록(기동 전!)
@@ -61,6 +64,8 @@ class BrainState:
         self.rl_gym = PortableRLGym(root / "state", root / "models")
         self.pantheon = GeniusPantheon(root / "state", root / "models")
         self.evo_forge = SelfEvolvingForge(root)
+        from brain_engine.language_workshop import LanguageWorkshop
+        self.language_workshop = LanguageWorkshop(root)
         self.abilities = CoreAbilityEngine(root)
         self.heartbeat = EvolutionHeartbeat(
             self.evo_forge,
@@ -70,6 +75,30 @@ class BrainState:
             interval_sec=int(__import__('os').environ.get('HEARTBEAT_INTERVAL_SEC', '120')),
             ability=self.abilities,
         )
+        self.slm.answer_with_memories = self.runtime_audit.wrap(
+            "inference.chat", self.slm.answer_with_memories)
+        self.slm.synthesize_python = self.runtime_audit.wrap(
+            "inference.synthesis", self.slm.synthesize_python)
+        self.rl_gym.train_episodes = self.runtime_audit.wrap(
+            "learning.rl", self.rl_gym.train_episodes, exclusive=True)
+        self.heartbeat.beat_once = self.runtime_audit.wrap(
+            "learning.heartbeat", self.heartbeat.beat_once, exclusive=True)
+        self.heartbeat.field_sortie = self.runtime_audit.wrap(
+            "learning.field", self.heartbeat.field_sortie, exclusive=True)
+        self.abilities.train_session = self.runtime_audit.wrap(
+            "learning.ability", self.abilities.train_session, exclusive=True)
+        self.ledger.run = self.runtime_audit.wrap("brain.quest", self.ledger.run)
+        from brain_engine.evidence_monitor import EvidenceMonitor
+        self.runtime_audit.store_document_scan(scan_documents(root / "vault"))
+        self.evidence_monitor = EvidenceMonitor(self.runtime_audit, root / "vault", self.slm)
+        original_rebuild = self.gardener.rebuild_index
+
+        def rebuild_with_audit():
+            result = original_rebuild()
+            self.runtime_audit.store_document_scan(scan_documents(root / "vault"))
+            return result
+
+        self.gardener.rebuild_index = self.runtime_audit.wrap("brain.index", rebuild_with_audit)
         self.host_info = probe_host(root)
         self.soul.register_host(self.host_info)
 
@@ -92,6 +121,8 @@ class BrainState:
         )
         return {
             "ui_version": "7.0",
+            "runtime_audit": self.runtime_audit.snapshot(),
+            "evidence_monitor": self.evidence_monitor.status(),
             "soul": self.soul.snapshot(graph["stats"], env_grade=env_grade),
             "hallucination": hallucination,
             "host": self.host_info,
@@ -109,6 +140,30 @@ class BrainState:
         }
 
 
+def _decode_workshop_confirmation(raw):
+    """Reject malformed UTF-8 instead of silently dropping bytes."""
+    return json.loads(raw.decode("utf-8", errors="strict"))
+
+
+def _language_workshop_request_check(headers):
+    """Reject unauthorized/oversized training POSTs before reading the body."""
+    origin = headers.get("Origin", "")
+    host = headers.get("Host", "")
+    if not host or origin not in ("http://" + host, "https://" + host):
+        return 403, "same-origin browser action required"
+    if headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
+        return 415, "JSON content type required"
+    try:
+        length = int(headers.get("Content-Length", ""))
+    except (ValueError, TypeError):
+        return 400, "valid Content-Length required"
+    if length <= 0:
+        return 400, "nonempty confirmation required"
+    if length > 256:
+        return 413, "confirmation body too large"
+    return None
+
+
 def make_handler(state: BrainState):
     class BrainHTTPHandler(BaseHTTPRequestHandler):
         def log_message(self, fmt: str, *args: Any) -> None:
@@ -116,6 +171,8 @@ def make_handler(state: BrainState):
             sys.stdout.flush()
 
         def _send_json(self, payload: Any, status: int = 200) -> None:
+            from brain_engine.availability_guard import guard_response
+            payload = guard_response(payload)
             data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -145,8 +202,21 @@ def make_handler(state: BrainState):
             parsed = urlparse(self.path)
             route = parsed.path
 
+            if route == "/api/runtime-audit":
+                self._send_json({**state.runtime_audit.snapshot(),
+                                 "monitor": state.evidence_monitor.status()})
+                return
             if route == "/api/status":
                 self._send_json(state.full_status())
+                return
+            if route == "/api/evo/language-workshop":
+                self._send_json(state.language_workshop.status())
+                return
+            if route == "/api/evo/language-acceptance":
+                from brain_engine.language_forge_acceptance import load_contract, assess_receipt
+                contract = load_contract(state.root / "evaluation" / "language_forge_acceptance_v2.json")
+                self._send_json({"contract": contract, "assessment": assess_receipt(contract, {}),
+                                 "status": "guidance_only_no_weight_installation"})
                 return
             if route == "/api/evo/heartbeat":
                 self._send_json(state.heartbeat.status())
@@ -302,10 +372,57 @@ def make_handler(state: BrainState):
         def do_POST(self) -> None:  # noqa: N802
             parsed = urlparse(self.path)
             route = parsed.path
+            if route == "/api/evo/language-workshop/start":
+                rejected = _language_workshop_request_check(self.headers)
+                if rejected is not None:
+                    code, reason = rejected
+                    self._send_json({"error": reason}, status=code)
+                    return
             try:
-                body = self._read_json_body()
+                if route == "/api/evo/language-workshop/start":
+                    length = int(self.headers["Content-Length"])
+                    body = _decode_workshop_confirmation(self.rfile.read(length))
+                else:
+                    body = self._read_json_body()
             except Exception as exc:
                 self._send_json({"error": f"Invalid JSON: {exc}"}, status=400)
+                return
+
+            if route == "/api/evo/language-workshop/start":
+                if body != {"confirm_development_only": True}:
+                    self._send_json({"error": "explicit development-only confirmation required"}, status=400)
+                    return
+                try:
+                    job = state.language_workshop.start()
+                except RuntimeError as exc:
+                    self._send_json({"error": str(exc)}, status=409)
+                    return
+                self._send_json(job, status=202)
+                return
+
+            # Clarify before recall, experience logging, task creation or code audit.
+            from brain_engine.availability_guard import input_clarification
+            field = {"/api/chat": "question", "/api/reason": "question",
+                     "/api/evo/trace-chat": "message"}.get(route)
+            if route == "/api/quests" and isinstance(body, dict) and body.get("kind") == "chain":
+                field = "question"
+            if field is not None and isinstance(body, dict):
+                clarification = input_clarification(str(body.get(field) or ""))
+                if clarification is not None:
+                    clarification.update(reply=clarification["answer"], action="clarification", entry=None)
+                    self._send_json(clarification)
+                    return
+
+            if route == "/api/runtime-audit/claims":
+                try:
+                    if not isinstance(body, dict):
+                        raise ValueError("JSON object required")
+                    cid = state.runtime_audit.observe(
+                        body.get("scope"), body.get("key"), body.get("value"), body.get("evidence"))
+                except (ValueError, TypeError) as exc:
+                    self._send_json({"error": str(exc)}, status=400)
+                    return
+                self._send_json({"claim_id": cid, "audit": state.runtime_audit.snapshot()})
                 return
 
             if route == "/api/feed":
@@ -449,8 +566,9 @@ def make_handler(state: BrainState):
                 self._send_json(
                     {
                         "answer": result["answer"],
+                        "availability_output_guard": result.get("availability_output_guard"),
                         "engine": result["engine"],
-                        "hallucination_audit": audit,
+                        "hallucination_audit": result.get("hallucination_audit", audit),
                         "recalled": [
                             {"slug": n["slug"], "title": n["title"], "category": n["category"]}
                             for n in recall_bundle["recalled"]
@@ -1118,25 +1236,60 @@ def main() -> None:
     (BRAIN_ROOT / "runtime" / ".gitkeep").parent.mkdir(parents=True, exist_ok=True)
     (BRAIN_ROOT / "runtime" / ".gitkeep").touch(exist_ok=True)
 
+    from brain_engine.runtime_audit import ProcessLease, RuntimeAudit
+    import signal
+
+    def terminate(signum, frame):
+        raise KeyboardInterrupt
+
+    with ProcessLease(BRAIN_ROOT / "state" / "brain.lock"):
+        audit = RuntimeAudit(BRAIN_ROOT / "state")
+        audit.recover_interrupted()
+        previous = signal.signal(signal.SIGTERM, terminate)
+        try:
+            from brain_engine.evidence_monitor import thread_failure_observation
+            with thread_failure_observation(audit):
+                audit.wrap("brain.server", _serve)(args)
+        finally:
+            signal.signal(signal.SIGTERM, previous)
+
+
+def _serve(args) -> None:
     state = BrainState(BRAIN_ROOT)
     env = state.host_info["environment"]
     server = ThreadingHTTPServer((args.host, args.port), make_handler(state))
+    server.daemon_threads = False  # server_close waits for active HTTP requests
     print("============================================================")
     print(f" 🧠 Portable Living AI Brain awake at http://{args.host}:{args.port}")
     print(f" 📂 Habitat Root : {BRAIN_ROOT}")
-    print(f" 💻 Host Sensor  : {state.host_info['cpu_cores']} cores | Free RAM {state.host_info['ram_available_gb']} GB")
-    print(f" 🌡️ Workspace    : {env['label']} ({env['score']}/100)")
+    ram = state.host_info['ram_available_gb']
+    ram_text = f"{ram} GiB" if ram is not None else "unknown"
+    score_text = f"{env['score']}/100 (heuristic)" if env['score'] is not None else "unknown"
+    print(f" 💻 Host Sensor  : {state.host_info['cpu_cores']} cores | Free RAM {ram_text}")
+    print(f" 🌡️ Workspace    : {env['label']} ({score_text})")
     print("============================================================", flush=True)
-    state.heartbeat.start()
     import threading as _threading
-    _threading.Thread(target=state.ledger.resume_all, daemon=True,
-                      name="quest-resume").start()
+    resume_worker = _threading.Thread(
+        target=state.runtime_audit.wrap("brain.resume", state.ledger.resume_all),
+        daemon=True, name="quest-resume")
     print(f" 💓 Heartbeat    : every {state.heartbeat.interval_sec}s (dream quests: {state.heartbeat.status()['pool_size']})")
     try:
+        state.evidence_monitor.start()
+        state.heartbeat.start()
+        resume_worker.start()
         server.serve_forever()
     except KeyboardInterrupt:
-        state.heartbeat.stop()
+        pass
+    finally:
+        state.language_workshop.stop()
+        monitor_stopped = state.evidence_monitor.stop(timeout=10)
+        stopped = state.heartbeat.stop(timeout=30)
         server.server_close()
+        if resume_worker.ident is not None:
+            resume_worker.join(timeout=30)
+        drained = state.runtime_audit.drain(timeout=30)
+        if not monitor_stopped or not stopped or resume_worker.is_alive() or not drained:
+            raise RuntimeError("Learning worker still active; shutdown incomplete")
 
 
 if __name__ == "__main__":

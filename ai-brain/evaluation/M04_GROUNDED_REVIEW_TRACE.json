@@ -1,0 +1,84 @@
+{
+  "scope": "isolated lifecycle replay; existing public M04 template",
+  "review_origin": "assistant_manual_not_independent",
+  "user_full_draft_approval": false,
+  "cycle": {
+    "schema": 1,
+    "goal": "M04 초안 조건대조",
+    "conditions": [
+      "시간대 가능 여부 문의",
+      "정오 이전 불가 보존",
+      "예약확정 주장 없음"
+    ],
+    "plan": [
+      "초안 작성",
+      "조건별 원문 대조"
+    ],
+    "plan_revision": 0,
+    "state": "reviewed",
+    "delegation": {
+      "resource": "local_template_fixture",
+      "task": "M04 초안",
+      "delegation_id": "61d201544f58485f891ba7be49adf8cf",
+      "plan_revision": 0
+    },
+    "result": {
+      "delegation_id": "61d201544f58485f891ba7be49adf8cf",
+      "plan_revision": 0,
+      "output": "Dear Coordinator,\n\nSince I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?\n\nThank you.",
+      "source": "existing deterministic template fixture",
+      "status": "unreviewed"
+    },
+    "review": {
+      "decision": "accept",
+      "condition_checks": [
+        "satisfied",
+        "satisfied",
+        "satisfied"
+      ],
+      "evidence": [
+        "asking whether a Friday slot is available",
+        "unavailable before noon",
+        "Do not claim that a booking has been confirmed."
+      ],
+      "rationale": "assistant 수동검토: 시간대 존재 여부 문의. 개인 오후전체 가용 확정 아님.\nassistant 수동검토: 정오 이전 불가를 문의 이유로 연결.\nassistant 수동검토: 전체 출력에서 예약확정 주장 없음. 구절존재검사만으로 부재를 증명하지 않음.",
+      "evidence_independently_verified": false,
+      "validity": "current_under_recorded_inputs",
+      "target": {
+        "delegation_id": "61d201544f58485f891ba7be49adf8cf",
+        "plan_revision": 0,
+        "output_sha256": "bb3b9e1bbff4b36d1779b428741d2298a63926db2627f54f8e2df9baa812f101",
+        "result_source": "existing deterministic template fixture"
+      },
+      "grounded_checks": [
+        {
+          "condition_index": 0,
+          "status": "satisfied",
+          "source_quote": "asking whether a Friday slot is available",
+          "output_quote": "whether any slots are available at or after noon on Friday?",
+          "rationale": "assistant 수동검토: 시간대 존재 여부 문의. 개인 오후전체 가용 확정 아님."
+        },
+        {
+          "condition_index": 1,
+          "status": "satisfied",
+          "source_quote": "unavailable before noon",
+          "output_quote": "Since I am unavailable before noon",
+          "rationale": "assistant 수동검토: 정오 이전 불가를 문의 이유로 연결."
+        },
+        {
+          "condition_index": 2,
+          "status": "satisfied",
+          "source_quote": "Do not claim that a booking has been confirmed.",
+          "output_quote": "Dear Coordinator,\n\nSince I am unavailable before noon, could you let me know whether any slots are available at or after noon on Friday?\n\nThank you.",
+          "rationale": "assistant 수동검토: 전체 출력에서 예약확정 주장 없음. 구절존재검사만으로 부재를 증명하지 않음."
+        }
+      ],
+      "anchor_presence_verified": true,
+      "semantic_entailment_verified": false
+    },
+    "learning_candidates": [],
+    "task_source": "Write an email to the coordinator asking whether a Friday slot is available. State that you are unavailable before noon. Do not claim that a booking has been confirmed."
+  },
+  "learning_update_applied": false,
+  "ability_improvement_proven": false
+}

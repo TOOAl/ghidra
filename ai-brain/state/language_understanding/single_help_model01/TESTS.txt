@@ -1,0 +1,113 @@
+$ test_single_help_model.py -v
+test_all_tiny_state_gradients_finite_difference (__main__.SingleHelpModelTests.test_all_tiny_state_gradients_finite_difference) ... ok
+test_default_parameter_count_and_inherited_initialization (__main__.SingleHelpModelTests.test_default_parameter_count_and_inherited_initialization) ... ok
+test_forward_gradient_and_predictions_do_not_update_weights (__main__.SingleHelpModelTests.test_forward_gradient_and_predictions_do_not_update_weights) ... ok
+test_invalid_targets_and_empty_text_rejected_without_mutation (__main__.SingleHelpModelTests.test_invalid_targets_and_empty_text_rejected_without_mutation) ... ok
+test_joint_gradient_reaches_roles_encoder_and_state (__main__.SingleHelpModelTests.test_joint_gradient_reaches_roles_encoder_and_state) ... ok
+test_nonfinite_state_head_rejected (__main__.SingleHelpModelTests.test_nonfinite_state_head_rejected) ... ok
+test_state_loss_does_not_use_role_heads (__main__.SingleHelpModelTests.test_state_loss_does_not_use_role_heads) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.476s
+
+OK
+
+$ test_single_help_proposal.py -v
+test_budget_and_threshold_proposals_do_not_authorize_execution (__main__.SingleHelpProposalTests.test_budget_and_threshold_proposals_do_not_authorize_execution) ... ok
+test_data_denominators (__main__.SingleHelpProposalTests.test_data_denominators) ... ok
+test_forward_only_measurements_and_hashes (__main__.SingleHelpProposalTests.test_forward_only_measurements_and_hashes) ... ok
+test_parameter_and_storage_estimates (__main__.SingleHelpProposalTests.test_parameter_and_storage_estimates) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+
+$ test_single_help_output.py -v
+test_bad_schema_and_inconsistent_evidence_rejected (__main__.SingleHelpOutputTests.test_bad_schema_and_inconsistent_evidence_rejected) ... ok
+test_component_scores_expose_polarity_error_hidden_by_roles (__main__.SingleHelpOutputTests.test_component_scores_expose_polarity_error_hidden_by_roles) ... ok
+test_conditional_retains_roles_without_emitting_occurrence (__main__.SingleHelpOutputTests.test_conditional_retains_roles_without_emitting_occurrence) ... ok
+test_denied_relation_retains_roles_and_bridges_as_negative (__main__.SingleHelpOutputTests.test_denied_relation_retains_roles_and_bridges_as_negative) ... ok
+test_missing_targets_not_rewarded_and_outputs_copied (__main__.SingleHelpOutputTests.test_missing_targets_not_rewarded_and_outputs_copied) ... ok
+test_partial_roles_and_unresolved_are_not_false (__main__.SingleHelpOutputTests.test_partial_roles_and_unresolved_are_not_false) ... ok
+test_swapped_roles_and_repeated_name_positions_not_string_only (__main__.SingleHelpOutputTests.test_swapped_roles_and_repeated_name_positions_not_string_only) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ test_relation_interpretation_contract.py -v
+test_bad_quote_boolean_offset_and_outside_argument_rejected (__main__.RelationContractTests.test_bad_quote_boolean_offset_and_outside_argument_rejected) ... ok
+test_conditional_and_consequent_do_not_support_antecedent (__main__.RelationContractTests.test_conditional_and_consequent_do_not_support_antecedent) ... ok
+test_metadata_unknown_scope_and_duplicate_ids_rejected (__main__.RelationContractTests.test_metadata_unknown_scope_and_duplicate_ids_rejected) ... ok
+test_missed_negation_passes_structure_but_reverses_judgment (__main__.RelationContractTests.test_missed_negation_passes_structure_but_reverses_judgment) ... ok
+test_negative_roles_remain_present_but_occurrence_refuted (__main__.RelationContractTests.test_negative_roles_remain_present_but_occurrence_refuted) ... ok
+test_provenance_modes_never_certify_and_outputs_are_copies (__main__.RelationContractTests.test_provenance_modes_never_certify_and_outputs_are_copies) ... ok
+test_swapped_roles_pass_structure_but_break_answer (__main__.RelationContractTests.test_swapped_roles_pass_structure_but_break_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ test_evidence_relation_probe.py -v
+test_chain_cycle_and_other_subject_do_not_leak (__main__.EvidenceRelationTests.test_chain_cycle_and_other_subject_do_not_leak) ... ok
+test_condition_roles_do_not_establish_occurrence (__main__.EvidenceRelationTests.test_condition_roles_do_not_establish_occurrence) ... ok
+test_consequent_cannot_establish_antecedent (__main__.EvidenceRelationTests.test_consequent_cannot_establish_antecedent) ... ok
+test_invalid_input_does_not_mutate_state (__main__.EvidenceRelationTests.test_invalid_input_does_not_mutate_state) ... ok
+test_multiple_supports_survive_one_retraction (__main__.EvidenceRelationTests.test_multiple_supports_survive_one_retraction) ... ok
+test_negative_is_not_unknown_or_contraposition (__main__.EvidenceRelationTests.test_negative_is_not_unknown_or_contraposition) ... ok
+test_new_support_conflict_and_retraction_recompute (__main__.EvidenceRelationTests.test_new_support_conflict_and_retraction_recompute) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+
+$ test_h1_io_contract.py -v
+test_context_ids_and_source_scope (__main__.H1ContractTests.test_context_ids_and_source_scope) ... ok
+test_duplicates_and_exhaustiveness_claim_rejected (__main__.H1ContractTests.test_duplicates_and_exhaustiveness_claim_rejected) ... ok
+test_empty_candidates_explicit_abstention_not_success (__main__.H1ContractTests.test_empty_candidates_explicit_abstention_not_success) ... ok
+test_forbidden_top_level_metadata_rejected (__main__.H1ContractTests.test_forbidden_top_level_metadata_rejected) ... ok
+test_oracle_explicit_separate_and_no_shared_mutation (__main__.H1ContractTests.test_oracle_explicit_separate_and_no_shared_mutation) ... ok
+test_raw_view_invariant_under_supervision_changes (__main__.H1ContractTests.test_raw_view_invariant_under_supervision_changes) ... ok
+test_span_validation_and_accounting (__main__.H1ContractTests.test_span_validation_and_accounting) ... ok
+test_text_embedded_leakage_is_not_certified_away (__main__.H1ContractTests.test_text_embedded_leakage_is_not_certified_away) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+
+$ test_h1a_span.py -v
+test_can_retain_global_order_on_previous_feature_collision (__main__.H1aSpanTests.test_can_retain_global_order_on_previous_feature_collision) ... ok
+test_empty_text_has_only_null_and_zero_loss_gradient (__main__.H1aSpanTests.test_empty_text_has_only_null_and_zero_loss_gradient) ... ok
+test_forward_and_gradient_do_not_apply_optimizer_updates (__main__.H1aSpanTests.test_forward_and_gradient_do_not_apply_optimizer_updates) ... ok
+test_full_tiny_gradients_for_span_and_null (__main__.H1aSpanTests.test_full_tiny_gradients_for_span_and_null) ... ok
+test_invalid_target_spans_rejected (__main__.H1aSpanTests.test_invalid_target_spans_rejected) ... ok
+test_parameter_count_matches_design_and_dtype_is_explicit (__main__.H1aSpanTests.test_parameter_count_matches_design_and_dtype_is_explicit) ... ok
+test_rejects_invalid_input_and_silent_truncation (__main__.H1aSpanTests.test_rejects_invalid_input_and_silent_truncation) ... ok
+test_seed_reproducibility_and_question_changes_distribution (__main__.H1aSpanTests.test_seed_reproducibility_and_question_changes_distribution) ... ok
+test_unicode_boundaries_no_partial_bytes (__main__.H1aSpanTests.test_unicode_boundaries_no_partial_bytes) ... ok
+test_valid_joint_span_space_and_probabilities (__main__.H1aSpanTests.test_valid_joint_span_space_and_probabilities) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.468s
+
+OK
+
+$ test_h1a_checkpoint.py -v
+numeric_fixture_optimizer_updates=17; language_training_runs=0
+test_array_corruption_rejected (__main__.CheckpointTests.test_array_corruption_rejected) ... ok
+test_exact_uninterrupted_vs_resumed_updates (__main__.CheckpointTests.test_exact_uninterrupted_vs_resumed_updates) ... ok
+test_failed_atomic_replace_preserves_previous_snapshot (__main__.CheckpointTests.test_failed_atomic_replace_preserves_previous_snapshot) ... ok
+test_initial_state_roundtrip_and_byte_limits (__main__.CheckpointTests.test_initial_state_roundtrip_and_byte_limits) ... ok
+test_invalid_state_does_not_overwrite_snapshot (__main__.CheckpointTests.test_invalid_state_does_not_overwrite_snapshot) ... ok
+test_resetting_adam_is_not_a_valid_resume (__main__.CheckpointTests.test_resetting_adam_is_not_a_valid_resume) ... ok
+test_wrong_stream_source_numpy_and_cursor_rejected (__main__.CheckpointTests.test_wrong_stream_source_numpy_and_cursor_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.167s
+
+OK

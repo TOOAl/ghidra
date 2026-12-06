@@ -1,0 +1,6 @@
+7 question_present {'train': (1.0, 1.0), 'development': (0.75, 0.125), 'development_question_removed': (0.25, 0.0)}
+7 question_masked {'train': (0.25, 0.0), 'development': (0.25, 0.0)}
+11 question_present {'train': (1.0, 1.0), 'development': (0.59375, 0.0), 'development_question_removed': (0.25, 0.0)}
+11 question_masked {'train': (0.25, 0.0), 'development': (0.25, 0.0)}
+19 question_present {'train': (1.0, 1.0), 'development': (0.59375, 0.0), 'development_question_removed': (0.25, 0.0)}
+19 question_masked {'train': (0.25, 0.0), 'development': (0.25, 0.0)}

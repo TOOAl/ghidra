@@ -1,0 +1,196 @@
+{
+  "scope": "hypothetical_structured_fixture_not_actual_schedule",
+  "natural_language_extraction": false,
+  "learning_update_applied": false,
+  "trace": {
+    "claim": {
+      "person": "hypothetical-person",
+      "date": "2030-01-04",
+      "start": 720,
+      "end": 1440,
+      "meaning": "available_at_every_time_in_half_open_interval"
+    },
+    "history": [
+      {
+        "revision": 0,
+        "reason": "initial",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {},
+        "verdict": "unsupported_not_established_false",
+        "conflict_evidence": [],
+        "unresolved_scope": [],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 1,
+        "reason": "evidence_added:ambiguous_person",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "ambiguous_person": {
+            "person": null,
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical; identity unresolved",
+            "active": true
+          }
+        },
+        "verdict": "unsupported_not_established_false",
+        "conflict_evidence": [],
+        "unresolved_scope": [
+          "ambiguous_person"
+        ],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 2,
+        "reason": "evidence_added:busy_same_scope",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "ambiguous_person": {
+            "person": null,
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical; identity unresolved",
+            "active": true
+          },
+          "busy_same_scope": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical busy means unavailable, 14:00-15:00",
+            "active": true
+          }
+        },
+        "verdict": "contradicted_under_recorded_assumptions",
+        "conflict_evidence": [
+          "busy_same_scope"
+        ],
+        "unresolved_scope": [
+          "ambiguous_person"
+        ],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      },
+      {
+        "revision": 3,
+        "reason": "evidence_withdrawn:busy_same_scope:hypothetical source corrected",
+        "claim": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 720,
+          "end": 1440,
+          "meaning": "available_at_every_time_in_half_open_interval"
+        },
+        "evidence_snapshot": {
+          "ambiguous_person": {
+            "person": null,
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical; identity unresolved",
+            "active": true
+          },
+          "busy_same_scope": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 840,
+            "end": 900,
+            "source": "hypothetical busy means unavailable, 14:00-15:00",
+            "active": false
+          }
+        },
+        "verdict": "unsupported_not_established_false",
+        "conflict_evidence": [],
+        "unresolved_scope": [
+          "ambiguous_person"
+        ],
+        "irrelevant_to_claim": [],
+        "assumptions": [
+          "busy interval means unavailable",
+          "caller resolved person/date and same local clock",
+          "source correctness is not independently verified"
+        ],
+        "world_truth_verified": false
+      }
+    ],
+    "current": {
+      "revision": 3,
+      "reason": "evidence_withdrawn:busy_same_scope:hypothetical source corrected",
+      "claim": {
+        "person": "hypothetical-person",
+        "date": "2030-01-04",
+        "start": 720,
+        "end": 1440,
+        "meaning": "available_at_every_time_in_half_open_interval"
+      },
+      "evidence_snapshot": {
+        "ambiguous_person": {
+          "person": null,
+          "date": "2030-01-04",
+          "start": 840,
+          "end": 900,
+          "source": "hypothetical; identity unresolved",
+          "active": true
+        },
+        "busy_same_scope": {
+          "person": "hypothetical-person",
+          "date": "2030-01-04",
+          "start": 840,
+          "end": 900,
+          "source": "hypothetical busy means unavailable, 14:00-15:00",
+          "active": false
+        }
+      },
+      "verdict": "unsupported_not_established_false",
+      "conflict_evidence": [],
+      "unresolved_scope": [
+        "ambiguous_person"
+      ],
+      "irrelevant_to_claim": [],
+      "assumptions": [
+        "busy interval means unavailable",
+        "caller resolved person/date and same local clock",
+        "source correctness is not independently verified"
+      ],
+      "world_truth_verified": false
+    }
+  }
+}

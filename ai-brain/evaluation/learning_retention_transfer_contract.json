@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "status": "draft_not_execution_authorization",
+  "research_spec": "research/LEARNING_RETENTION_TRANSFER_SPEC.md",
+  "new_training_runs": 0,
+  "conditions": {
+    "A": "current_context_use",
+    "B": "stored_information_reuse",
+    "C": "experience_contribution_to_transfer",
+    "D": "update_and_preservation"
+  },
+  "evidence_statuses": {
+    "supported": [
+      true,
+      false
+    ],
+    "refuted": [
+      false,
+      true
+    ],
+    "unknown": [
+      false,
+      false
+    ],
+    "conflict": [
+      true,
+      true
+    ]
+  },
+  "case_required_fields": [
+    "case_id",
+    "source_kind",
+    "source_reference",
+    "text",
+    "question",
+    "target_proposition",
+    "scope_and_time",
+    "allowed_background",
+    "evidence_support",
+    "evidence_refute",
+    "expected_status",
+    "alternative_interpretations",
+    "review_status",
+    "family_id",
+    "intervention_axis",
+    "paired_case_id",
+    "exposure_history",
+    "judgment_scope",
+    "verification_requirement",
+    "textual_status",
+    "world_assessment"
+  ],
+  "state_components": [
+    "weights",
+    "optimizer",
+    "external_memory",
+    "session_context",
+    "cache"
+  ],
+  "required_metrics": [
+    "per_status_accuracy",
+    "false_abstention_on_sufficient_evidence",
+    "unsupported_assertion_on_unknown",
+    "missed_conflict",
+    "meaning_preserving_pair_both_correct",
+    "meaning_changing_pair_both_correct",
+    "targeted_update_accuracy",
+    "historical_judgment_preservation",
+    "unrelated_regression",
+    "pre_post_and_control_difference",
+    "resume_failures"
+  ],
+  "execution_blockers": [
+    "semantic_review_incomplete",
+    "exposure_split_unresolved",
+    "rights_or_resource_permission_unresolved",
+    "state_and_control_plan_missing",
+    "metric_denominators_or_uncertainty_plan_missing"
+  ],
+  "adoption_blockers": [
+    "thresholds_not_fixed_before_results",
+    "regression_criteria_missing",
+    "no_independent_evaluation"
+  ],
+  "adoption_thresholds": null,
+  "dataset": null,
+  "model": null,
+  "training_budget": null,
+  "scope_spec": "research/TEXTUAL_SUPPORT_AND_WORLD_VERIFICATION.md",
+  "judgment_scopes": [
+    "text_internal",
+    "world_claim",
+    "both"
+  ],
+  "verification_requirements": [
+    "not_requested",
+    "required",
+    "conditional"
+  ],
+  "world_assessment_required_fields": [
+    "status",
+    "as_of",
+    "evidence_records",
+    "remaining_uncertainties"
+  ],
+  "world_assessment_statuses": [
+    "not_checked",
+    "insufficient_evidence",
+    "corroborated",
+    "counterevidence",
+    "contested"
+  ],
+  "scope_invariants": [
+    "textual_support_is_not_world_confirmation",
+    "not_checked_is_not_refuted",
+    "corroborated_is_not_absolute_truth",
+    "verification_need_is_not_action_authorization",
+    "source_dependence_must_be_recorded",
+    "relevant_source_reliability_is_not_provider_brand_bias"
+  ]
+}

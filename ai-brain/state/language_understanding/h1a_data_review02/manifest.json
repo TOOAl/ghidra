@@ -1,0 +1,14 @@
+{
+  "status": "scope_revision_not_semantic_certification_or_training_authorization",
+  "cases": 84,
+  "documents": 24,
+  "source_v1_sha256": "5de85584002e931dbe1c30ec3d71f49ec0e808931ebf9a7193603fec5618b815",
+  "source_protocol_sha256": "0c3dbd33c03da7765a7b78513cc28964ebfb2daf693dcdfe8f86baf6e968cc57",
+  "code_sha256": {
+    "tools/prepare_h1a_scope_revision.py": "9755e0e03aa0ccfa83875103b80d5d844677cd87e9bbcb9bf1b38833797906c5",
+    "tools/prepare_h1a_data_review.py": "31c42601fbcfd26450690a862f4403dcbb7d7e80641c67665f9f839573a0cbf3"
+  },
+  "cases_sha256": "eb74d55babe6592dc96a1e5a3002dcb61c2ae7ad92788f0d6778c6c85fc4e0e4",
+  "independent_review": false,
+  "new_training_runs": 0
+}

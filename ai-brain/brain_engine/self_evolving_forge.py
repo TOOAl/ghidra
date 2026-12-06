@@ -1081,6 +1081,13 @@ class SelfEvolvingForge:
             "installed_skills": self.state.get("installed_skills", []),
             "total_dissections": self.state.get("total_dissections", 0),
             "total_repairs": self.state.get("total_repairs", 0),
+            # Read-only contract pointer. Code-skill tests and heartbeat do not
+            # authorize language-model training or weight promotion.
+            "language_weight_acceptance": {
+                "status": "guidance_only_not_connected_to_training_or_installation",
+                "contract": "evaluation/language_forge_acceptance_v2.json",
+                "may_install_weights": False,
+            },
         }
 
     # ------------------------------------------------------------------

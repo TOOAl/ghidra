@@ -1,0 +1,12 @@
+{
+  "local_tests_passed": 22,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "student_predictions": 0,
+  "sha256": {
+    "brain_engine/relation_interpretation_contract.py": "2fbf43a0b8b1919d258596a75e637658a2f8b693cd5ff02c91abe44aecf23ff5",
+    "tools/test_relation_interpretation_contract.py": "09743c11171d17bbdf820dda501ae892b8ab30ec3f224119bc90763e1887a7c4",
+    "state/language_understanding/relation_interpretation_contract01/observations.json": "26cd183d8bb6690f9a98210176149b77758fd17811468707adf82a7ee50ce558",
+    "state/language_understanding/relation_interpretation_contract01/TESTS.txt": "861c762b5a70adb20119588401d507a09953f980525eef3f8624283393390c57"
+  }
+}

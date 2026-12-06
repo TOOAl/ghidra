@@ -1,0 +1,6 @@
+7 uniform dev 0.85 single 0.6375 false_conflict 0.3625
+7 single_focus dev 0.8533 single 0.65 false_conflict 0.35
+11 uniform dev 0.9 single 0.825 false_conflict 0.025
+11 single_focus dev 0.8933 single 0.825 false_conflict 0.025
+19 uniform dev 0.9633 single 0.9 false_conflict 0.0625
+19 single_focus dev 0.9633 single 0.9 false_conflict 0.0625

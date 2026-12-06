@@ -1,0 +1,14 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"question_intent_aux01",
+ "arms":["selection_only","selection_plus_intent"],
+ "seeds":[7,11,19],
+ "main_model":"unchanged QuestionFocusLearner16512params and six-candidate primary softmax; primary inference unchanged",
+ "auxiliary":"linear4class head on existing question projection q@Wq; CE(kind), coefficient0 versus0.5; head initialized from independent seed+45000 so primary arrays match previous",
+ "labels":"assistant-assigned purpose/reason/time/place from existing question training pool; TRAINING ONLY, never input to model.forward",
+ "data_and_streams":"same192pairedvariants and varied_question training text/indices from question_paraphrase01; base seed+39000 and phrase seed+42000;1000steps,batch32,Adam.003",
+ "evaluation":"original training wording,old development wording,train-like wording on dev texts,fresh held wording on dev texts; primary paired success/false abstention plus question-intent accuracy independently",
+ "selection":"final step only, all3seeds, no threshold tuning",
+ "reproduction":"selection_only must reproduce all previously reported varied_question primary predictions/metrics/exposures/losses exactly",
+ "limits":["additional semantic supervision from template author; not unsupervised discovery","same allocated count but baseline auxiliary-only head inactive","new multiobjective gradient and loss scale, no equal-information causal claim","intent classification is not sentence evidence understanding","previously inspected synthetic documents, not independent language evaluation","no external/exam data training, no symbolic answer overwrite"]
+}

@@ -1,0 +1,15 @@
+{
+ "status":"post_failure_development_protocol_before_execution",
+ "parents":"multi_evidence01 trained4-class models, not tuning endpoints",
+ "arms":["flat_character_bins","record_minmax"],
+ "seeds":[7,11,19],
+ "record_model":"split explicit record lines at newline only; shared8-bin character encoder and record-claim component products; shared tanh48; concatenate componentwise min and max across valid record vectors;4-way classifier",
+ "prior":"record order and exact duplicate multiplicity must not change this typed task; not appropriate for all time/source-weighted evidence",
+ "initialization":"copy parent embedding/shared w,b; new pooled head duplicates parent output weights at half scale in min and max halves; singleton probabilities should match parent",
+ "optimizer":"reset Adam for BOTH arms because changed head shape; not continuation of prior moments",
+ "training":{"steps":1500,"batch":64,"rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8,"class_counts":[16,16,16,16],"replay":"for classes0/1/2 take8 old and8 new, class3 take16 new","sampling_seed_offset":1700},
+ "sampling":"same separate RNG per seed drives identical example indices across both arms",
+ "evaluation":"fixed parent/initial/final; multi audit448, old audit280; raw model only; no independent test or best checkpoint selection",
+ "metrics":["accuracy","per-condition accuracy","duplicate false-conflict fraction","legacy accuracy","singleton equality","order and duplication architecture invariance"],
+ "limits":["Explicit newline record boundaries supplied by authored format","Minmax is a manual aggregation assumption, not discovered semantics","Same inspected corpora and typed label oracle","No CSAT originals, free-text hallucination guarantee or deployment"]
+}

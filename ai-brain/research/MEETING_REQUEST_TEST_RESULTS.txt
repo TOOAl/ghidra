@@ -1,0 +1,30 @@
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+complete conditional_proposal_only
+missing needs_clarification
+too_long requested_time_not_supported
+booking request_interpretation_unresolved
+invalid_date needs_clarification

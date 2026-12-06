@@ -1,0 +1,45 @@
+$ test_h1a_data_review.py -v
+test_counts_and_saved_generation (__main__.H1aDataTests.test_counts_and_saved_generation) ... ok
+test_family_disjoint_but_development_is_not_blind (__main__.H1aDataTests.test_family_disjoint_but_development_is_not_blind) ... ok
+test_public_input_excludes_all_annotation_metadata (__main__.H1aDataTests.test_public_input_excludes_all_annotation_metadata) ... ok
+test_question_pair_requires_different_spans_when_answerable (__main__.H1aDataTests.test_question_pair_requires_different_spans_when_answerable) ... ok
+test_same_development_texts_share_old_new_question_partition (__main__.H1aDataTests.test_same_development_texts_share_old_new_question_partition) ... ok
+test_shortcut_audit_and_null_denominators (__main__.H1aDataTests.test_shortcut_audit_and_null_denominators) ... ok
+test_unicode_targets_and_byte_limits (__main__.H1aDataTests.test_unicode_targets_and_byte_limits) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.013s
+
+OK
+
+$ test_h1a_span.py -v
+test_can_retain_global_order_on_previous_feature_collision (__main__.H1aSpanTests.test_can_retain_global_order_on_previous_feature_collision) ... ok
+test_empty_text_has_only_null_and_zero_loss_gradient (__main__.H1aSpanTests.test_empty_text_has_only_null_and_zero_loss_gradient) ... ok
+test_forward_and_gradient_do_not_apply_optimizer_updates (__main__.H1aSpanTests.test_forward_and_gradient_do_not_apply_optimizer_updates) ... ok
+test_full_tiny_gradients_for_span_and_null (__main__.H1aSpanTests.test_full_tiny_gradients_for_span_and_null) ... ok
+test_invalid_target_spans_rejected (__main__.H1aSpanTests.test_invalid_target_spans_rejected) ... ok
+test_parameter_count_matches_design_and_dtype_is_explicit (__main__.H1aSpanTests.test_parameter_count_matches_design_and_dtype_is_explicit) ... ok
+test_rejects_invalid_input_and_silent_truncation (__main__.H1aSpanTests.test_rejects_invalid_input_and_silent_truncation) ... ok
+test_seed_reproducibility_and_question_changes_distribution (__main__.H1aSpanTests.test_seed_reproducibility_and_question_changes_distribution) ... ok
+test_unicode_boundaries_no_partial_bytes (__main__.H1aSpanTests.test_unicode_boundaries_no_partial_bytes) ... ok
+test_valid_joint_span_space_and_probabilities (__main__.H1aSpanTests.test_valid_joint_span_space_and_probabilities) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.418s
+
+OK
+
+$ test_h1_io_contract.py -v
+test_context_ids_and_source_scope (__main__.H1ContractTests.test_context_ids_and_source_scope) ... ok
+test_duplicates_and_exhaustiveness_claim_rejected (__main__.H1ContractTests.test_duplicates_and_exhaustiveness_claim_rejected) ... ok
+test_empty_candidates_explicit_abstention_not_success (__main__.H1ContractTests.test_empty_candidates_explicit_abstention_not_success) ... ok
+test_forbidden_top_level_metadata_rejected (__main__.H1ContractTests.test_forbidden_top_level_metadata_rejected) ... ok
+test_oracle_explicit_separate_and_no_shared_mutation (__main__.H1ContractTests.test_oracle_explicit_separate_and_no_shared_mutation) ... ok
+test_raw_view_invariant_under_supervision_changes (__main__.H1ContractTests.test_raw_view_invariant_under_supervision_changes) ... ok
+test_span_validation_and_accounting (__main__.H1ContractTests.test_span_validation_and_accounting) ... ok
+test_text_embedded_leakage_is_not_certified_away (__main__.H1ContractTests.test_text_embedded_leakage_is_not_certified_away) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK

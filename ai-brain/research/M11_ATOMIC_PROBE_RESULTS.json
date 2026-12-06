@@ -1,0 +1,64 @@
+{
+  "scope": "temporary_fixture_only",
+  "receipt": {
+    "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+    "journal": "journal-6e81b3cb65404fc6834432e817d4f2a2.jsonl",
+    "state": "completed_in_observed_run",
+    "replace_returned": true,
+    "durability": "not_proven",
+    "model_evaluation": false
+  },
+  "inspection": {
+    "journal": "journal-6e81b3cb65404fc6834432e817d4f2a2.jsonl",
+    "last_event": "completed",
+    "malformed": false,
+    "target_observation": "expected",
+    "state": "recorded_complete_and_current_match",
+    "durability": "not_proven",
+    "automatic_repair": false,
+    "model_evaluation": false
+  },
+  "journal_events": [
+    {
+      "before_sha256": "25718360e05d3c2d0963d1381e9dd4dae5fca789244ee4b9f861adcc0cc96218",
+      "event": "started",
+      "expected_sha256": "8c6e111af27d700b3b4af5e30d41132f33e7e9ffdde291a4b709f10f083552d9",
+      "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+      "schema": 1,
+      "sequence": 0,
+      "stage": ".stage-6e81b3cb65404fc6834432e817d4f2a2",
+      "target": "document.txt"
+    },
+    {
+      "event": "staged",
+      "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+      "schema": 1,
+      "sequence": 1
+    },
+    {
+      "event": "commit_intent",
+      "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+      "schema": 1,
+      "sequence": 2
+    },
+    {
+      "event": "replaced",
+      "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+      "schema": 1,
+      "sequence": 3
+    },
+    {
+      "event": "verified",
+      "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+      "schema": 1,
+      "sequence": 4
+    },
+    {
+      "event": "completed",
+      "operation_id": "6e81b3cb65404fc6834432e817d4f2a2",
+      "schema": 1,
+      "sequence": 5
+    }
+  ],
+  "temporary_files_removed": true
+}

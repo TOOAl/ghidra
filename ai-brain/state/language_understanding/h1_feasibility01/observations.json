@@ -1,0 +1,71 @@
+{
+  "status": "feasibility_observation_not_model_improvement",
+  "branch": "arena/b72e98e3-ghidra",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.4.6",
+    "cpu_count": 2,
+    "packages": {
+      "torch": false,
+      "transformers": false,
+      "tokenizers": false
+    }
+  },
+  "existing_feature_witness": {
+    "texts": [
+      "가나가다가",
+      "가다가나가"
+    ],
+    "synthetic_nonsemantic_strings": true,
+    "same_unhashed_unigram_bigram_counts": true,
+    "counts": [
+      {
+        "1": {
+          "가": 3,
+          "나": 1,
+          "다": 1
+        },
+        "2": {
+          "가나": 1,
+          "나가": 1,
+          "가다": 1,
+          "다가": 1
+        }
+      },
+      {
+        "1": {
+          "가": 3,
+          "다": 1,
+          "나": 1
+        },
+        "2": {
+          "가다": 1,
+          "다가": 1,
+          "가나": 1,
+          "나가": 1
+        }
+      }
+    ],
+    "exact_feature_equality": true,
+    "feature_sha256": "524c0c320aac469190bd4ad34540539cfb98e6a14ff3154cc0be62ee68193e9a",
+    "limit": "Only this feature map and readouts restricted to it; not every model or all language tasks."
+  },
+  "proposed_span_encoder_estimate": {
+    "not_implemented_or_benchmarked": true,
+    "parameter_assumptions": {
+      "byte_embedding": 8192,
+      "shared_bidirectional_gru": 37248,
+      "question_conditioned_span_mlp": 16578,
+      "question_null_head": 129
+    },
+    "total_parameters": 62147,
+    "float32_parameter_bytes": 248588,
+    "scope": "Two pointer logits plus null only; no candidate generator, pretrained weights, grammar labels or tokenizer weights."
+  },
+  "source_sha256": {
+    "brain_engine/question_focus_learner.py": "2601f33ee423cd3752ee05a57bc14576ce26c93c53efc8894eb466c284770bd0",
+    "brain_engine/intent_interface.py": "a05a2608503149d40409abd6c2f756458ff52bd9d00514f20b4265a6bbf9b1c3",
+    "evaluation/h1_io_contract.json": "969209eed2457000715535c559372d81e60c48c2288efde6b2f9b02468d29bfa"
+  },
+  "new_training_runs": 0
+}

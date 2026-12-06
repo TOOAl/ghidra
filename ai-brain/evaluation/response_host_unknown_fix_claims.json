@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "앞서 발견한 **메모리 미관측을 고정값으로 대체하던 문제를 코드와 화면에서 함께 수정했습니다.**\n\n### 달라진 점\n- 메모리를 확인하지 못하면 **4GB·2GB를 반환하지 않고**, 미확인·미지원·오류 상태와 원인을 구별합니다. 수치에는 `null`을 남깁니다.\n- 미확인 메모리로 **환경 점수나 모델별 메모리 적합성 참고치를 계산하지 않도록** 했습니다.\n- 화면에서도 미확인을 **80점·70% 같은 기본값으로 바꾸지 않습니다.** 실제 관측값인 0과 미확인을 구별합니다.\n- 자원이 관측됐어도 **모델의 실행 가능성이 검증된 것은 아니라는 점**을 표시합니다.\n\n신규 **18개 테스트**, 기존 관련 검사까지 이번 실행에서 **총 172개 테스트가 통과**했습니다. 수정 전 재현 자료는 그대로 두고 수정 후 결과를 별도로 보존했습니다.\n\n다만 Windows·macOS는 모사 자료로 검사했고, 화면은 최소 DOM을 사용한 검사입니다. 실제 해당 OS나 전체 브라우저에서 검증한 것은 아닙니다. CPU·가속기 감지와 실행기 선택도 아직 같은 계약으로 모두 바꾸지는 않았습니다.\n\n이번 보완은 **낯선 환경에서 모르는 자원을 아는 것처럼 취급하지 않게 하는 환경 적응 계층의 첫 구현**입니다. 다음은 장치 발견과 실제 실행기 호환·동작 검증을 분리하는 단계입니다. 상세 내용은 `ENVIRONMENT_OBSERVATION_CONTRACT.md`에 정리했습니다.",
+  "claims": [
+    {
+      "claim_text": "미확인·미지원·오류 상태와 원인",
+      "source_path": "brain_engine/host_probe.py",
+      "source_sha256": "a75939afc03405c9c592dc9423e682a542a0a6c6a63aab298be6cc766ae326f0",
+      "source_quote": "return _memory_result(\"unsupported\", method, \"no_memory_adapter\")",
+      "review": {
+        "status": "reviewed",
+        "support": "unknown/error 각 경로와 수치None 생성 _memory_result를 함께 대조.",
+        "conditions": "메모리계약 및 해당 소비자 범위.",
+        "limits": "모델실행/환경보편지원 보증 아님."
+      }
+    },
+    {
+      "claim_text": "총 172개 테스트가 통과",
+      "source_path": "research/HOST_OBSERVATION_TEST_RESULTS.txt",
+      "source_sha256": "79db785b542f82644646ef5ebd7775da024ef37586dfd3499b649a429e83cdf9",
+      "source_quote": "Ran 18 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "12개 Ran 합 18+16+12+21+12+13+22+8+13+10+19+8=172, 각OK 확인.",
+        "conditions": "메모리계약 및 해당 소비자 범위.",
+        "limits": "모델실행/환경보편지원 보증 아님."
+      }
+    },
+    {
+      "claim_text": "실제 관측값인 0과 미확인을 구별",
+      "source_path": "tools/test_host_observation.py",
+      "source_sha256": "a550bdb0a27b6a008ae08a4f1a10301af6d1f45fbee6cb7ddf9af00436cde239",
+      "source_quote": "assert.equal(n.envRamText.textContent,'0 / 4 GiB');",
+      "review": {
+        "status": "reviewed",
+        "support": "두 JS helper/render DOMstub와 unknown 문자열/0% 표시 및 0점 유지 assertion 실행 확인.",
+        "conditions": "메모리계약 및 해당 소비자 범위.",
+        "limits": "모델실행/환경보편지원 보증 아님."
+      }
+    },
+    {
+      "claim_text": "수정 후 결과를 별도로 보존",
+      "source_path": "research/ENVIRONMENT_MEMORY_AFTER_FIX.json",
+      "source_sha256": "e0dd8ea237841a4cfe4332172f6d7033b65ceefd84808eb6e44e0881f559aed3",
+      "source_quote": "\"total_gb\": null",
+      "review": {
+        "status": "reviewed",
+        "support": "미지원모사와 현재sandbox실측을 별도키로 보존. 이전beforefix파일 유지 확인.",
+        "conditions": "메모리계약 및 해당 소비자 범위.",
+        "limits": "모델실행/환경보편지원 보증 아님."
+      }
+    }
+  ]
+}

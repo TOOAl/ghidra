@@ -1,0 +1,67 @@
+{
+  "schema": "attribution_review_responses_v1",
+  "source_sha256": "315e5c7a90a0f6cfa124098e34352cf2894a84a4ba7690285e6d5d5e022ec3e1",
+  "prior_exposure": "unanswered",
+  "responses": [
+    {
+      "review_id": "R01",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R02",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R03",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R04",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R05",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R06",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R07",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R08",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R09",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    },
+    {
+      "review_id": "R10",
+      "label": "pending",
+      "evidence_span": null,
+      "reason": ""
+    }
+  ]
+}

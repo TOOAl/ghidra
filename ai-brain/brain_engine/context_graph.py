@@ -37,11 +37,28 @@ CONTEXT_DEPENDENCY_RULES: list[tuple[str, str, str, str]] = [
 ]
 
 # 모순 패턴 (맥락과 모순되는 변수 조합)
+# (선행 값, 후행 값, 관계 타입, 설명)
 CONTEXT_CONTRADICTIONS: list[tuple[str, str, str, str]] = [
+    # 장소-목적 모순 (spatial)
     ('집', '회의실 예약', 'spatial', '집에서 회의실 예약 목적은 모순'),
     ('도서관', '수면', 'spatial', '도서관에서 수면 목적은 모순'),
-    ('밤', '수면', 'temporal', '밤에 수면 목적은 타당함 (모순 아님)'),
+    ('회의실', '수면', 'spatial', '회의실에서 수면 목적은 모순'),
+    ('화장실', '식사', 'spatial', '화장실에서 식사 목적은 모순'),
+    ('침대', '운동', 'spatial', '침대에서 운동 목적은 모순'),
+    # 시간-목적 모순 (temporal)
     ('밤', '회의', 'temporal', '밤에 회의 목적은 의심스러움'),
+    ('새벽', '운동', 'temporal', '새벽에 운동 목적은 의심스러움'),
+    ('점심', '수면', 'temporal', '점심에 수면 목적은 의심스러움'),
+    # 행위자-목적 모순 (agentive)
+    ('어린이', '음주', 'agentive', '어린이의 음주 목적은 모순'),
+    ('강아지', '운전', 'agentive', '강아지의 운전 목적은 모순'),
+    # 수단-목적 모순 (instrumental)
+    ('도보', '해외여행', 'instrumental', '도보로 해외여행 목적은 모순'),
+    ('자전거', '장거리운송', 'instrumental', '자전거로 장거리운송 목적은 모순'),
+    # 조건-결과 모순 (conditional)
+    ('비', '야외운동', 'conditional', '비 오는 날 야외운동 결과는 모순'),
+    # 목적-결과 모순 (teleological)
+    ('수면', '활동', 'teleological', '수면 목적으로 활동 결과는 모순'),
 ]
 
 
@@ -190,6 +207,43 @@ class ContextGraph:
         }
 
 
+def _is_context_contradiction(
+    source_var: str,
+    source_value: str,
+    target_var: str,
+    target_value: str,
+    relation: str,
+) -> bool:
+    """변수 값 조합이 모순 패턴과 일치하는지 확인한다."""
+    for c_source, c_target, c_type, _c_desc in CONTEXT_CONTRADICTIONS:
+        if (
+            source_value == c_source
+            and target_value == c_target
+            and relation == c_type
+        ):
+            return True
+    return False
+
+
+def _add_context_edge(
+    graph: ContextGraph,
+    source_var: str,
+    source_value: str,
+    target_var: str,
+    target_value: str,
+    relation: str,
+    weight: float = 1.0,
+) -> None:
+    """모순 검증을 적용하여 컨텍스트 그래프 에지를 추가한다."""
+    consistent = not _is_context_contradiction(
+        source_var, source_value, target_var, target_value, relation
+    )
+    graph.add_edge(
+        source_var, source_value, target_var, target_value,
+        relation, weight=weight, consistent=consistent,
+    )
+
+
 def build_context_graph(
     binding,
     language: str = 'ko',
@@ -216,41 +270,31 @@ def build_context_graph(
         for v in values:
             graph.add_node(var_type, v)
 
-    # 에지 추가 (변수 간 의존성)
+    # 에지 추가 (변수 간 의존성) - 모순 검증 적용
     # 장소 → 목적
     for place in var_mapping['장소']:
         for purpose in var_mapping['목적']:
-            graph.add_edge(
-                '장소', place, '목적', purpose, 'spatial', weight=1.0, consistent=True
-            )
+            _add_context_edge(graph, '장소', place, '목적', purpose, 'spatial', weight=1.0)
 
     # 행위자 → 목적
     for agent in var_mapping['행위자']:
         for purpose in var_mapping['목적']:
-            graph.add_edge(
-                '행위자', agent, '목적', purpose, 'agentive', weight=1.0, consistent=True
-            )
+            _add_context_edge(graph, '행위자', agent, '목적', purpose, 'agentive', weight=1.0)
 
     # 행위자 → 결과
     for agent in var_mapping['행위자']:
         for result in var_mapping['결과']:
-            graph.add_edge(
-                '행위자', agent, '결과', result, 'causal', weight=1.0, consistent=True
-            )
+            _add_context_edge(graph, '행위자', agent, '결과', result, 'causal', weight=1.0)
 
     # 시간 → 목적
     for time_val in var_mapping['시간']:
         for purpose in var_mapping['목적']:
-            graph.add_edge(
-                '시간', time_val, '목적', purpose, 'temporal', weight=1.0, consistent=True
-            )
+            _add_context_edge(graph, '시간', time_val, '목적', purpose, 'temporal', weight=1.0)
 
     # 목적 → 결과
     for purpose in var_mapping['목적']:
         for result in var_mapping['결과']:
-            graph.add_edge(
-                '목적', purpose, '결과', result, 'teleological', weight=1.0, consistent=True
-            )
+            _add_context_edge(graph, '목적', purpose, '결과', result, 'teleological', weight=1.0)
 
     # 점수 계산
     graph.compute_consistency()

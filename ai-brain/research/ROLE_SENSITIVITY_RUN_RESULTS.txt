@@ -1,0 +1,9 @@
+7 canonical_only order_both 0.1786 swap_both 0.6786 empty_accept90 4
+7 both_orders order_both 0.9286 swap_both 0.8929 empty_accept90 0
+7 orders_and_spaces order_both 0.8036 swap_both 0.7857 empty_accept90 0
+11 canonical_only order_both 0.1071 swap_both 1.0 empty_accept90 20
+11 both_orders order_both 0.9821 swap_both 1.0 empty_accept90 10
+11 orders_and_spaces order_both 0.7321 swap_both 0.6786 empty_accept90 20
+19 canonical_only order_both 0.0 swap_both 1.0 empty_accept90 2
+19 both_orders order_both 0.8214 swap_both 0.8929 empty_accept90 4
+19 orders_and_spaces order_both 0.9286 swap_both 0.8929 empty_accept90 14

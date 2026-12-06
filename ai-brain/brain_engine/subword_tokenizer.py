@@ -121,37 +121,86 @@ class SubwordTokenizer:
         Returns:
             토큰 ID 리스트
         """
-        # BPE 병합 규칙 적용
-        splits = [list(text)]
+        ids, _ = self.encode_with_offsets(text, add_special=add_special)
+        return ids
+
+    def encode_with_offsets(
+        self, text: str, add_special: bool = True
+    ) -> tuple[list[int], list[tuple[int, int]]]:
+        """
+        텍스트를 토큰 ID 시퀀스와 문자 오프셋으로 인코딩합니다.
+
+        각 토큰이 원본 텍스트의 어떤 문자 범위를覆盖하는지 추적하여,
+        서브워드 분할로 인한 문자-토큰 위치 불일치를 근본적으로 해결합니다.
+
+        Args:
+            text: 인코딩할 텍스트
+            add_special: BOS/EOS 토큰 추가 여부
+
+        Returns:
+            (토큰 ID 리스트, [(start_char, end_char), ...] 오프셋 리스트)
+            special 토큰의 오프셋은 (-1, -1)로 표기
+        """
+        # BPE 병합 규칙 적용 (문자 단위 분할 유지)
+        # 각 문자의 원래 문자 인덱스를 함께 추적
+        char_splits = [[(ch, i, i + 1) for i, ch in enumerate(text)]]
+
         for first, second in self.merges:
             new_split = []
-            for word in splits:
+            for word in char_splits:
                 i = 0
                 new_word = []
                 while i < len(word):
                     if (
                         i < len(word) - 1
-                        and word[i] == first
-                        and word[i + 1] == second
+                        and word[i][0] == first
+                        and word[i + 1][0] == second
                     ):
-                        new_word.append(first + second)
+                        # 두 문자를 병합: 새 토큰의 오프셋은 첫 번째 문자의 시작부터 두 번째 문자의 끝까지
+                        merged_char = first + second
+                        start_char = word[i][1]
+                        end_char = word[i + 1][2]
+                        new_word.append((merged_char, start_char, end_char))
                         i += 2
                     else:
                         new_word.append(word[i])
                         i += 1
                 new_split.append(new_word)
-            splits = new_split
+            char_splits = new_split
 
-        # 단일 텍스트이므로 splits[0] 사용
-        tokens = splits[0] if splits else []
+        # 단일 텍스트이므로 char_splits[0] 사용
+        char_tokens = char_splits[0] if char_splits else []
 
-        # ID 변환
-        ids = [self.vocab.get(t, self.vocab["<UNK>"]) for t in tokens]
+        # 토큰 ID와 오프셋 추출
+        ids = []
+        offsets = []
+        for token_str, start_char, end_char in char_tokens:
+            ids.append(self.vocab.get(token_str, self.vocab["<UNK>"]))
+            offsets.append((start_char, end_char))
 
         if add_special:
-            ids = [self.vocab["<BOS>"]] + ids + [self.vocab["<EOS>"]]
+            bos_id = self.vocab["<BOS>"]
+            eos_id = self.vocab["<EOS>"]
+            ids = [bos_id] + ids + [eos_id]
+            offsets = [(-1, -1)] + offsets + [(-1, -1)]
 
-        return ids
+        return ids, offsets
+
+    def char_to_token_offset(self, char_idx: int, offsets: list[tuple[int, int]]) -> int:
+        """
+        문자 인덱스를 해당하는 토큰 인덱스로 변환합니다.
+
+        Args:
+            char_idx: 원본 텍스트의 문자 인덱스
+            offsets: encode_with_offsets()에서 반환한 오프셋 리스트
+
+        Returns:
+            해당하는 토큰 인덱스, 없으면 -1
+        """
+        for token_idx, (start, end) in enumerate(offsets):
+            if start <= char_idx < end:
+                return token_idx
+        return -1
 
     def decode(self, ids: list[int]) -> str:
         """

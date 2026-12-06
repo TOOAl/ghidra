@@ -1,0 +1,9 @@
+7 four_ce train 1.0 dev 0.9783 jointCE 0.0747 false_support 13 single_fc 0.0
+7 four_plus_bits train 1.0 dev 0.91 jointCE 0.2075 false_support 36 single_fc 0.0625
+7 two_axes train 1.0 dev 0.875 jointCE 0.4568 false_support 35 single_fc 0.2
+11 four_ce train 1.0 dev 0.86 jointCE 0.2842 false_support 22 single_fc 0.325
+11 four_plus_bits train 1.0 dev 0.96 jointCE 0.0761 false_support 16 single_fc 0.0
+11 two_axes train 1.0 dev 0.8317 jointCE 0.4678 false_support 11 single_fc 0.3375
+19 four_ce train 1.0 dev 0.92 jointCE 0.1606 false_support 27 single_fc 0.075
+19 four_plus_bits train 1.0 dev 0.8733 jointCE 0.2581 false_support 72 single_fc 0.0
+19 two_axes train 1.0 dev 0.8283 jointCE 0.686 false_support 55 single_fc 0.1875

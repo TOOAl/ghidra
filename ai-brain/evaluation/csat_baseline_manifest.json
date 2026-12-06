@@ -1,0 +1,677 @@
+{
+  "schema": 1,
+  "status": "all_supplied_reading_material_designated_for_study_prepared_not_trained",
+  "target": "대학수학능력시험 국어 및 영어 독해의 외부 기준선",
+  "source_index": "https://www.suneung.re.kr/boardCnts/list.do?boardID=1500234&m=0403&s=suneung",
+  "source_observation": "공식 게시판의 검색 추출에서 2024~2026학년도 국어·영어 문제지와 정답표 목록 확인. PDF 원본 다운로드·전문검토·정답확정/정정공지는 미검증.",
+  "candidates": [
+    {
+      "academic_year": 2026,
+      "subject": "국어",
+      "question_pdf_sha256": null,
+      "answer_pdf_sha256": null
+    },
+    {
+      "academic_year": 2026,
+      "subject": "영어",
+      "question_pdf_sha256": null,
+      "answer_pdf_sha256": null
+    },
+    {
+      "academic_year": 2025,
+      "subject": "국어",
+      "question_pdf_sha256": null,
+      "answer_pdf_sha256": null
+    },
+    {
+      "academic_year": 2025,
+      "subject": "영어",
+      "question_pdf_sha256": null,
+      "answer_pdf_sha256": null
+    },
+    {
+      "academic_year": 2024,
+      "subject": "국어",
+      "question_pdf_sha256": null,
+      "answer_pdf_sha256": null
+    },
+    {
+      "academic_year": 2024,
+      "subject": "영어",
+      "question_pdf_sha256": null,
+      "answer_pdf_sha256": null
+    }
+  ],
+  "rights": {
+    "status": "unresolved",
+    "assessment": "공식 게시판은 저작권 및 무단 복제·배포 등에 대한 제한을 고지한다. 공개 열람과 모델 학습·저장·재배포 허용을 동일시하지 않는다. 구체적 이용의 허용/예외는 아직 판단하지 않았다.",
+    "evaluation_use_decision": null,
+    "training_use_decision": null,
+    "redistribution_decision": null
+  },
+  "evaluation_design": {
+    "unit_of_split": "passage_group",
+    "listening_included": false,
+    "first_focus": "국어 공통 독서의 한 지문 묶음, 영어 독해의 한 지문 묶음. 구체 문항은 미선정.",
+    "test_contamination": "public_past_exams_may_be_in_pretraining",
+    "holdout_claim": "none_all_supplied_material_now_designated_for_study_by_user"
+  },
+  "actual_exam_item_count": 0,
+  "model_response_count": 0,
+  "accuracy": null,
+  "blockers": [
+    "usage_decision_unresolved_for_training",
+    "actual_inference_model_unavailable_at_last_probe",
+    "full_item_transcription_and_visual_verification_incomplete"
+  ],
+  "received_files": [
+    {
+      "filename": "2026-csat-english-a.pdf.pdf",
+      "sha256": "363ce5277acb4fda6a6499fc546d2bf8e51a4d584bcaa6944e4885cbe22de58d",
+      "page_count": 2,
+      "characters_per_page": [
+        375,
+        361
+      ],
+      "origin": "user_attachment",
+      "text_status": "extracted_unverified_reading_order",
+      "text_filename": "2026-csat-english-a.pdf.pdf.plain.txt"
+    },
+    {
+      "filename": "2026-csat-english-q.pdf.pdf",
+      "sha256": "788830081bb2a3adef1014c1625b7cc9562ad0af4438edafb8449782595af88a",
+      "page_count": 16,
+      "characters_per_page": [
+        2083,
+        4402,
+        5573,
+        3970,
+        4645,
+        4913,
+        5096,
+        4775,
+        2083,
+        4402,
+        5573,
+        3970,
+        4645,
+        4913,
+        5096,
+        4775
+      ],
+      "origin": "user_attachment",
+      "text_status": "extracted_unverified_reading_order",
+      "text_filename": "2026-csat-english-q.pdf.pdf.plain.txt"
+    },
+    {
+      "filename": "2026-csat-korean-a.pdf.pdf",
+      "sha256": "e5912f96dca0cb54d05b6c5f3147cb79ab34f9a931462264a5b57f90e581aac8",
+      "page_count": 2,
+      "characters_per_page": [
+        449,
+        451
+      ],
+      "origin": "user_attachment",
+      "text_status": "extracted_unverified_reading_order",
+      "text_filename": "2026-csat-korean-a.pdf.pdf.plain.txt"
+    },
+    {
+      "filename": "2026-csat-korean-q.pdf.pdf",
+      "sha256": "ddb1ede52e317cb67c94172b39aad24b0150bf888455be33f8e333010ce16a0a",
+      "page_count": 40,
+      "characters_per_page": [
+        2541,
+        2720,
+        2372,
+        2862,
+        2934,
+        2775,
+        2314,
+        2358,
+        2375,
+        2778,
+        2092,
+        2050,
+        2406,
+        3087,
+        2172,
+        2280,
+        2534,
+        1270,
+        1669,
+        2242,
+        2541,
+        2720,
+        2372,
+        2862,
+        2934,
+        2775,
+        2314,
+        2358,
+        2375,
+        2778,
+        2092,
+        2050,
+        2406,
+        3087,
+        2172,
+        2280,
+        2534,
+        1270,
+        1669,
+        2242
+      ],
+      "origin": "user_attachment",
+      "text_status": "extracted_unverified_reading_order",
+      "text_filename": "2026-csat-korean-q.pdf.pdf.plain.txt"
+    }
+  ],
+  "item_count_note": "PDFs received; structured and verified item bank not yet built. Zero is not exam question count.",
+  "development_passage_groups": [
+    "2026_korean_odd_1_3"
+  ],
+  "assistant_review_count": 24,
+  "study_preparation": {
+    "page_units": 54,
+    "reading_answer_entries_including_forms_and_both_korean_electives": 168,
+    "unit": "page_not_verified_passage",
+    "detailed_explanations_received": true,
+    "model_updates": 0,
+    "local_corpus": "state/external_exams/2026/study_corpus.json"
+  },
+  "review_status": {
+    "batch": "state/external_exams/2026/review_batch_01.json",
+    "scope": [
+      "korean_odd_1_3",
+      "english_odd_18_24"
+    ],
+    "key_matches": 10,
+    "blind": false,
+    "semantic_approval": "pending",
+    "external_explanations_verified": false,
+    "model_updates": 0,
+    "external_explanations_comparison": "10 assistant comparisons completed against user-supplied solutions; not source authentication or approval"
+  },
+  "supplement": {
+    "files": [
+      {
+        "filename": "2026학년도 수능_국어(언매) 문제.pdf",
+        "sha256": "d885efc0f436383942d5a83d95823675d746c5add8b00203d8a47bf7600e4d80",
+        "pages": 16,
+        "characters_per_page": [
+          2541,
+          2720,
+          2372,
+          2862,
+          2934,
+          2775,
+          2314,
+          2358,
+          2375,
+          2778,
+          2092,
+          2050,
+          2534,
+          1270,
+          1669,
+          2242
+        ],
+        "origin": "user_attachment",
+        "text_status": "machine_extracted_not_fully_verified"
+      },
+      {
+        "filename": "2026학년도 수능_국어(언매) 정답,해설.pdf",
+        "sha256": "6847ad73c2919053f544597680d2ca26ef9fef3288da85466ae8e290008ad690",
+        "pages": 30,
+        "characters_per_page": [
+          1335,
+          1349,
+          1384,
+          1342,
+          1544,
+          1200,
+          1363,
+          1423,
+          1422,
+          1480,
+          1361,
+          1462,
+          1597,
+          1666,
+          1235,
+          1548,
+          1535,
+          1286,
+          1443,
+          1508,
+          1258,
+          1488,
+          1261,
+          1464,
+          1292,
+          1520,
+          1490,
+          1494,
+          1320,
+          1195
+        ],
+        "origin": "user_attachment",
+        "text_status": "machine_extracted_not_fully_verified"
+      },
+      {
+        "filename": "2026학년도 수능_국어(화작) 문제.pdf",
+        "sha256": "f9466527df1171fe8b236a49fcb412be946a7cdfc9cc551804855de553117b9a",
+        "pages": 16,
+        "characters_per_page": [
+          2541,
+          2720,
+          2372,
+          2862,
+          2934,
+          2775,
+          2314,
+          2358,
+          2375,
+          2778,
+          2092,
+          2050,
+          2406,
+          3087,
+          2172,
+          2280
+        ],
+        "origin": "user_attachment",
+        "text_status": "machine_extracted_not_fully_verified"
+      },
+      {
+        "filename": "2026학년도 수능_국어(화작) 정답,해설.pdf",
+        "sha256": "13131a0f3798b0e8bb3765e5d5e1673339309c9067b54f39511fa767882f57c3",
+        "pages": 29,
+        "characters_per_page": [
+          1335,
+          1349,
+          1384,
+          1342,
+          1544,
+          1200,
+          1363,
+          1423,
+          1422,
+          1480,
+          1361,
+          1462,
+          1597,
+          1666,
+          1235,
+          1548,
+          1535,
+          1286,
+          1443,
+          1508,
+          1258,
+          1488,
+          1261,
+          1464,
+          1449,
+          1511,
+          1328,
+          1513,
+          1031
+        ],
+        "origin": "user_attachment",
+        "text_status": "machine_extracted_not_fully_verified"
+      },
+      {
+        "filename": "2026학년도 수능_영어 정답,해설.pdf",
+        "sha256": "cfe0c6b5495258610e7c027d5b091fd12d6d955792015bf6122c7deb205555c3",
+        "pages": 30,
+        "characters_per_page": [
+          1336,
+          1131,
+          1118,
+          1093,
+          1172,
+          1206,
+          1052,
+          1163,
+          1141,
+          1343,
+          1048,
+          1244,
+          1382,
+          1469,
+          1377,
+          1346,
+          1278,
+          881,
+          1408,
+          1415,
+          1306,
+          1352,
+          1378,
+          1507,
+          1503,
+          1512,
+          1362,
+          1281,
+          1538,
+          799
+        ],
+        "origin": "user_attachment",
+        "text_status": "machine_extracted_not_fully_verified"
+      }
+    ],
+    "detailed_explanations_received": true,
+    "source_origin": "user_attachment_not_independently_authenticated",
+    "compared_review_count": 10,
+    "semantic_approval": "pending",
+    "model_updates": 0,
+    "mapping_caution": "Korean language-media solution PDF also has speech-writing headings 35-37 before language-media 35-45; filename alone is not reliable section identification"
+  },
+  "review_batches": [
+    {
+      "scope": [
+        "korean_odd_1_3",
+        "english_odd_18_24"
+      ],
+      "count": 10,
+      "file": "state/external_exams/2026/review_batch_01.json"
+    },
+    {
+      "scope": [
+        "korean_odd_4_9"
+      ],
+      "count": 6,
+      "file": "state/external_exams/2026/review_batch_02.json",
+      "provided_solution_compared": true,
+      "semantic_approval": "pending",
+      "model_updates": 0
+    },
+    {
+      "scope": [
+        "korean_odd_10_13",
+        "english_odd_25_28"
+      ],
+      "count": 8,
+      "file": "state/external_exams/2026/review_batch_03.json",
+      "provided_solution_compared": true,
+      "semantic_approval": "pending",
+      "model_updates": 0,
+      "visual_checks": [
+        "korean_pdf_page4_gripper",
+        "english_pdf_page4_chart_and_pass_table"
+      ],
+      "unresolved": [
+        "korean12_contact_stop_vs_unconstrained_completion_in_explanation"
+      ]
+    }
+  ],
+  "separate_text_weight_pilot": {
+    "status": "executed_400_steps",
+    "model_type": "random_initialized_character_embedding_mlp",
+    "parameters": 19011,
+    "data": "newly_authored_generic_sentences_only",
+    "exam_originals_used": false,
+    "supplied_solutions_used": false,
+    "exam_training_updates": 0,
+    "integrated_with_core": false,
+    "report": "research/TEXT_WEIGHT_PILOT.md",
+    "continuation": {
+      "status": "executed_three_matched_budget_arms",
+      "extra_steps_per_arm": 200,
+      "each_final_checkpoint_updates": 600,
+      "exam_training_updates": 0,
+      "semantic_correction_measured": false,
+      "report": "research/TEXT_CONTINUATION.md",
+      "deployed_model_changed": false
+    },
+    "role_consistency_experiment": {
+      "status": "executed_failed_to_beat_50_percent_baseline",
+      "arms": [
+        "mean_bag",
+        "position_bins"
+      ],
+      "updates_per_arm": 1500,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "semantic_understanding_improved": false,
+      "report": "research/ROLE_TEXT_WEIGHT_PILOT.md"
+    },
+    "role_diagnostics": {
+      "status": "executed_8_runs_all_50_percent",
+      "steps_per_run": 1500,
+      "bag_representation_ceiling": 0.5,
+      "position_representation_exact_collision_count": 0,
+      "tiny8_fit_succeeded": false,
+      "report": "research/ROLE_DIAGNOSTICS.md",
+      "exam_material_used": false,
+      "deployed_core_changed": false
+    },
+    "role_interactions": {
+      "status": "executed_18_development_runs",
+      "tiny8_perfect_fit_runs": 1,
+      "full_training_success": false,
+      "independent_semantic_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/ROLE_INTERACTIONS.md"
+    },
+    "role_scaling": {
+      "status": "executed_9_development_runs",
+      "fit_sizes": [
+        8,
+        32,
+        168
+      ],
+      "seeds": [
+        7,
+        11,
+        19
+      ],
+      "full_training_success": false,
+      "output_probability_not_calibrated": true,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/ROLE_SCALING.md"
+    },
+    "role_pair_learning": {
+      "status": "executed_9_development_runs_plus_no_training_stress",
+      "original_audit_mean_accuracy": {
+        "independent_ce": 0.49404761904761907,
+        "paired_ce": 0.9404761904761905,
+        "paired_ce_plus_rank": 0.9345238095238095
+      },
+      "field_order_stress_passed": false,
+      "independent_semantic_generalization_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/ROLE_PAIR_LEARNING.md"
+    },
+    "role_invariance": {
+      "status": "executed_9_development_runs",
+      "field_order_development_improved": true,
+      "untrained_compact_format_regressed_in_accuracy": true,
+      "independent_semantic_generalization_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/ROLE_INVARIANCE.md"
+    },
+    "role_sensitivity": {
+      "status": "executed_no_training_audit_of_9_models",
+      "extra_training_updates": 0,
+      "unique_empty_record_inputs": 16,
+      "trained_unknown_head": false,
+      "whitespace_deletion_globally_safe": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/ROLE_SENSITIVITY.md"
+    },
+    "role_evidence": {
+      "status": "executed_6_three_class_development_runs",
+      "labels": [
+        "supported",
+        "contradicted",
+        "unknown"
+      ],
+      "audit_literal_overlap_reported": true,
+      "independent_semantic_generalization_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/ROLE_EVIDENCE.md"
+    },
+    "multi_evidence": {
+      "status": "executed_3_four_class_runs_and_typed_guard",
+      "labels": [
+        "supported",
+        "contradicted",
+        "unknown",
+        "conflict"
+      ],
+      "legacy_regression_detected": true,
+      "duplicate_false_conflict_detected": true,
+      "guard_uses_label_generation_contract": true,
+      "general_hallucination_prevention_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/MULTI_EVIDENCE.md"
+    },
+    "multi_evidence_tuning": {
+      "status": "executed_12_factorial_continuations",
+      "additional_steps_per_run": 1000,
+      "simultaneous_duplicate_and_legacy_fix_proved": false,
+      "exact_encoding_label_conflicts": 0,
+      "general_hallucination_prevention_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/MULTI_EVIDENCE_TUNING.md"
+    },
+    "record_set": {
+      "status": "executed_6_architecture_comparison_runs",
+      "duplicate_development_improved": true,
+      "conflict_accuracy_regressed": true,
+      "legacy_better_than_matched_flat_control": false,
+      "hand_designed_order_duplicate_invariance": true,
+      "general_hallucination_prevention_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_SET_PILOT.md"
+    },
+    "record_conflict": {
+      "status": "executed_6_continuation_runs",
+      "conflict_mean_improved": false,
+      "one_role_conflict_probe_hard_mean": 69.05,
+      "event_swap_probe_hard_mean": 79.17,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_CONFLICT.md"
+    },
+    "record_augmentation": {
+      "status": "executed_12_factorial_continuations",
+      "event_swap_development_improved": true,
+      "one_role_and_combined_regressions": true,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_AUGMENTATION.md"
+    },
+    "record_representation": {
+      "status": "executed_15_checkpoint_diagnostics_and_6_training_probes",
+      "exact_label_collision_groups": 0,
+      "combined_parent_train_table_accuracy": 1.0,
+      "development_generalization_gap_remains": true,
+      "development_cross_entropy_worsened": true,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_REPRESENTATION.md"
+    },
+    "record_pair_split": {
+      "status": "executed_6_scratch_training_runs",
+      "train_pair_groups": 23,
+      "development_pair_groups": 5,
+      "canonical_encoded_overlap": 0,
+      "previously_inspected_synthetic_templates": true,
+      "independent_blind_evaluation": false,
+      "pretrained_checkpoint_initialization": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_PAIR_SPLIT.md"
+    },
+    "record_resolution": {
+      "status": "executed_6_scratch_runs_including_3_exact_reproductions",
+      "finer_bins_parameters_increased": true,
+      "conflict_development_improved": true,
+      "single_evidence_development_regressed": true,
+      "independent_blind_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_RESOLUTION.md"
+    },
+    "record_single_focus": {
+      "status": "executed_6_continuation_runs",
+      "single_false_conflict_increased_with_resolution": true,
+      "focus_recovered_parent_performance": false,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_SINGLE_FOCUS.md"
+    },
+    "record_center_spread": {
+      "status": "executed_6_coordinate_comparison_runs",
+      "invertible_reparameterization": true,
+      "initial_function_equal_within_tolerance": true,
+      "parent_performance_recovered": false,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_CENTER_SPREAD.md"
+    },
+    "record_auxiliary": {
+      "status": "executed_6_scratch_multitask_runs",
+      "additional_record_level_annotations": 1148,
+      "single_false_conflict_zero_but_false_support_increased": true,
+      "overall_development_regressed": true,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_AUXILIARY.md"
+    },
+    "auxiliary_gradient_literature": {
+      "status": "literature_review_and_9_frozen_checkpoint_diagnostics",
+      "new_weight_updates": 0,
+      "causal_explanation_proved": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/AUXILIARY_LEARNING_LITERATURE.md"
+    },
+    "record_task_heads": {
+      "status": "executed_9_scratch_runs_including_3_exact_reproductions",
+      "split_heads_partially_recovered": true,
+      "detached_auxiliary_best_development": true,
+      "useful_auxiliary_knowledge_transfer_proved": false,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/RECORD_TASK_HEADS.md"
+    },
+    "mathematical_core_candidate_review": {
+      "status": "literature_and_code_review_only",
+      "new_weight_updates": 0,
+      "model_implementation_changed": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/MATHEMATICAL_CORE_CANDIDATES.md",
+      "candidate_review": "evaluation/mathematical_core_candidate_review.json"
+    },
+    "evidence_axes": {
+      "status": "executed_9_scratch_objective_comparison_runs",
+      "optimizer": "unchanged_Adam",
+      "two_axis_generalization_improved": false,
+      "four_plus_bits_false_support_increased": true,
+      "independent_evaluation": false,
+      "exam_material_used": false,
+      "deployed_core_changed": false,
+      "report": "research/WEIGHT_MATHEMATICS_AND_EVIDENCE_AXES.md"
+    }
+  }
+}

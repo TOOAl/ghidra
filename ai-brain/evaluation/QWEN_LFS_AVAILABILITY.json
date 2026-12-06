@@ -1,0 +1,16 @@
+{
+  "status": "full_weight_download_not_verified",
+  "repository": "DEXTR-GROUP/QwenWeights",
+  "path": "control/qwen2.5-0.5b/model.safetensors",
+  "expected_object": {"sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342", "bytes": 988097824},
+  "observations": [
+    {"operation":"public_lfs_batch_download_request","host":"github.com","http_status":403,"response_message":"Resource not accessible by integration","download_action_received":false},
+    {"operation":"contents_metadata","host":"api.github.com","reported_size":988097824,"reported_download_host":"media.githubusercontent.com"},
+    {"operation":"raw_contents_with_range_0_1023","host":"api.github.com","http_status":200,"content_length":134,"bytes_read":134,"content_kind":"git_lfs_pointer_not_weights","pointer_matches_expected_oid_and_size":true}
+  ],
+  "disallowed_download_host_contacted": false,
+  "full_weight_file_downloaded": false,
+  "weight_file_integrity_verified": false,
+  "model_executed": false,
+  "limits": ["403 establishes failure with current integration, not global object absence", "Actual media host outside allowed outbound hosts was not contacted", "Metadata and LFS pointer are not proof of successful weight download", "No credentials requested, profile changed, executable run or full-weight storage allocated"]
+}

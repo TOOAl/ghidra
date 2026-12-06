@@ -1,0 +1,33 @@
+{
+  "schema": "review_claims_v1",
+  "purpose": "developmental_disagreement_preservation_not_gold",
+  "source": "two_answer_blocks_forwarded_by_user; direct agent identity and independence not authenticated",
+  "reuse": "user_forwarded_self_reported_private_local_review_consent_only",
+  "sentences": [
+    {
+      "id": "S1",
+      "text": "오래된 지도는 여행자의 길 찾기에 도움이 되었다.",
+      "claims": [
+        {"answer_block": "A", "helper_surface": "오래된 지도는", "helper_head": "오래된 지도", "direct_argument_surface": "여행자의 길 찾기에", "direct_argument_head": "여행자의 길 찾기", "outcome_goal_surface": null, "sentence_state": "affirmed", "world_truth": "not_verified"},
+        {"answer_block": "B", "helper_surface": "오래된 지도는", "helper_head": "오래된 지도", "direct_argument_surface": "여행자의 길 찾기에", "direct_argument_head": "여행자의 길 찾기", "outcome_goal_surface": null, "sentence_state": "affirmed", "world_truth": "not_verified"}
+      ]
+    },
+    {
+      "id": "S2",
+      "text": "도서관의 안내문을 도왔다고 말한 사람은 없었다.",
+      "claims": [
+        {"answer_block": "A", "helper_surface": null, "helper_head": null, "direct_argument_surface": "도서관의 안내문을", "direct_argument_head": "도서관의 안내문", "outcome_goal_surface": null, "sentence_state": "quoted_help_not_asserted", "world_truth": "not_verified"},
+        {"answer_block": "B", "helper_surface": null, "helper_head": null, "direct_argument_surface": "도서관의 안내문을", "direct_argument_head": "도서관의 안내문", "outcome_goal_surface": null, "sentence_state": "quoted_help_not_asserted", "world_truth": "not_verified"}
+      ]
+    },
+    {
+      "id": "S3",
+      "text": "그가 도왔다면 마을의 다리는 더 빨리 완성되었을 것이다.",
+      "claims": [
+        {"answer_block": "A", "helper_surface": "그가", "helper_head": "그", "direct_argument_surface": null, "direct_argument_head": null, "outcome_goal_surface": null, "sentence_state": "conditional_help_not_asserted", "world_truth": "not_verified", "note": "A discussed bridge completion as a possible goal but did not enter it in C"},
+        {"answer_block": "B", "helper_surface": "그가", "helper_head": "그", "direct_argument_surface": null, "direct_argument_head": null, "outcome_goal_surface": "마을의 다리는", "sentence_state": "conditional_help_not_asserted", "world_truth": "not_verified", "note": "B entered the result-clause subject in C but explicitly denied it is the direct object of 도왔다"}
+      ],
+      "rubric_issue": "C combined direct argument with inferred goal; do not score A vs B under a revised rubric"
+    }
+  ]
+}

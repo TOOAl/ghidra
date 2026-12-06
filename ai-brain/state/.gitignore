@@ -8,3 +8,9 @@ semantic.json
 # reboot). It is per-machine runtime state, never source, so never committed.
 quests.json
 quest_markers/
+
+# OS-held server lease (never remove while the server is running)
+brain.lock
+
+# Rebuildable isolated numeric learning measurements and checkpoints
+learning_lab/

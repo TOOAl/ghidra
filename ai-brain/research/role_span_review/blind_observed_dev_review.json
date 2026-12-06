@@ -1,0 +1,200 @@
+{
+  "schema": "blind_role_span_review_v1",
+  "source_split": "observed_development",
+  "prior_exposure": "model developer previously observed all 24; reviewer should not inspect prior answers",
+  "instructions": "Independently mark character half-open spans excluding particles for the person who helps and person who receives help, plus clause state affirmed/denied/conditional/ambiguous. Use null if not determinable. Do not consult model predictions or proposed labels. For negation/conditional mark semantic participants even if event is not asserted, and report disagreement with this convention.",
+  "cases": [
+    {
+      "case_id": "T4_0_affirmed_0",
+      "text": "보라가 다희를 도왔다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_0_affirmed_1",
+      "text": "다희는 보라에게 도움을 받았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_0_denied_0",
+      "text": "보라가 다희를 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_0_denied_1",
+      "text": "다희를 보라가 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_0_conditional_0",
+      "text": "보라가 다희를 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_0_conditional_1",
+      "text": "다희를 보라가 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_1_affirmed_0",
+      "text": "다희가 보라를 도왔다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_1_affirmed_1",
+      "text": "보라는 다희에게 도움을 받았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_1_denied_0",
+      "text": "다희가 보라를 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_1_denied_1",
+      "text": "보라를 다희가 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_1_conditional_0",
+      "text": "다희가 보라를 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T4_1_conditional_1",
+      "text": "보라를 다희가 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_0_affirmed_0",
+      "text": "하루가 재우를 도왔다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_0_affirmed_1",
+      "text": "재우는 하루에게 도움을 받았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_0_denied_0",
+      "text": "하루가 재우를 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_0_denied_1",
+      "text": "재우를 하루가 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_0_conditional_0",
+      "text": "하루가 재우를 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_0_conditional_1",
+      "text": "재우를 하루가 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_1_affirmed_0",
+      "text": "재우가 하루를 도왔다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_1_affirmed_1",
+      "text": "하루는 재우에게 도움을 받았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_1_denied_0",
+      "text": "재우가 하루를 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_1_denied_1",
+      "text": "하루를 재우가 돕지 않았다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_1_conditional_0",
+      "text": "재우가 하루를 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    },
+    {
+      "case_id": "T5_1_conditional_1",
+      "text": "하루를 재우가 도우면 종이 울린다.",
+      "helper": null,
+      "recipient": null,
+      "clause_state": null,
+      "ambiguity_note": null
+    }
+  ]
+}

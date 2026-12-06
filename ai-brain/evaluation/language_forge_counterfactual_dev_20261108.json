@@ -1,0 +1,12 @@
+{
+  "status": "author_created_development_pre_inference_not_independent",
+  "purpose": "compare role and scope interventions without retraining or promotion",
+  "cases": [
+    {"id":"A1", "family":"library_support", "text":"서연이 도윤을 도왔다.", "helper":"서연", "recipient":"도윤", "state":"affirmed"},
+    {"id":"A2", "family":"library_support", "text":"도윤이 서연을 도왔다.", "helper":"도윤", "recipient":"서연", "state":"affirmed"},
+    {"id":"B1", "family":"parcel_help", "text":"유림이 태호를 도왔다.", "helper":"유림", "recipient":"태호", "state":"affirmed"},
+    {"id":"B2", "family":"parcel_help", "text":"유림이 태호를 돕지 않았다.", "helper":"유림", "recipient":"태호", "state":"denied"},
+    {"id":"C1", "family":"schedule_help", "text":"가은이 시우를 도왔다.", "helper":"가은", "recipient":"시우", "state":"affirmed"},
+    {"id":"C2", "family":"schedule_help", "text":"가은이 시우를 도우면 종이 울린다.", "helper":"가은", "recipient":"시우", "state":"conditional"}
+  ]
+}

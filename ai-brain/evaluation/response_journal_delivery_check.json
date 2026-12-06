@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "draft_sha256": "0c386f5f4fb48ef0c324dead27ab41bc2cb291148e9af9ee119cdb643d4edbea",
+  "observed_sha256": "0c386f5f4fb48ef0c324dead27ab41bc2cb291148e9af9ee119cdb643d4edbea",
+  "exact_match": true,
+  "source_note": "현재 대화에 보이는 직전 최종 답변을 assistant가 수동 전사. 플랫폼 자동 캡처/인증 아님.",
+  "source_authenticated": false,
+  "state": "matches_supplied_observation",
+  "observed_language_check": {
+    "schema": 1,
+    "draft_sha256": "0c386f5f4fb48ef0c324dead27ab41bc2cb291148e9af9ee119cdb643d4edbea",
+    "status": "draft_checks_passed",
+    "blockers": [],
+    "review_notes": [],
+    "exemptions": [],
+    "delivery_status": "not_observed",
+    "semantic_truth_verified": false,
+    "automatic_chat_gate": false
+  },
+  "automatic_chat_capture": false
+}

@@ -1,0 +1,16 @@
+{
+ "status":"post_failure_development_protocol_before_run",
+ "source":"roles01 corpus; role_interactions01 position_cross_products seed-specific first8 initial checkpoints",
+ "architecture_change":false,
+ "seeds":[7,11,19],
+ "fit_sizes":[8,32,168],
+ "subset":"first N existing train rows, multiples of8 preserve paired directions and all role claims",
+ "training":{"steps":1500,"batch":64,"optimizer":"Adam","rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8},
+ "measurement_steps":[0,100,500,1500],
+ "metrics":["accuracy","cross_entropy","binary_brier","mean confidence among correct and incorrect","both complementary claims correct","global gradient norm on fit set","hidden tanh saturation abs>0.99"],
+ "abstention_thresholds":[0.6,0.8,0.9],
+ "endpoint_selection":"all fixed stages retained; final only checkpoints; no best-stage promotion",
+ "controls":"same seed-specific weights and RNG at all fit sizes, fixed 96000 sampled targets each; unequal effective passes per example",
+ "claims_excluded":["causal proof of failure mechanism","independent generalization","calibrated confidence","new successful brain","optimal abstention policy"],
+ "limits":["Inspected synthetic development corpus reused","Nested prefix size also changes name coverage, not size alone","Repeated metrics do not influence fixed training schedule","Single authored grammar and vocabulary; no CSAT training"]
+}

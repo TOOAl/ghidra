@@ -19,6 +19,7 @@ from typing import Optional
 
 import torch
 
+from brain_engine.config_loader import ConfigLoader
 from brain_engine.state import BrainState, CuriosityItemRecord
 
 
@@ -57,21 +58,50 @@ class CuriosityEngine:
     def __init__(
         self,
         brain_state: BrainState,
-        max_buffer_size: int = 1000,
-        curiosity_threshold: float = 0.6,
-        novelty_weight: float = 0.4,
-        uncertainty_weight: float = 0.4,
-        gain_weight: float = 0.2,
+        config_loader=None,
+        max_buffer_size: Optional[int] = None,
+        curiosity_threshold: Optional[float] = None,
+        novelty_weight: Optional[float] = None,
+        uncertainty_weight: Optional[float] = None,
+        gain_weight: Optional[float] = None,
     ) -> None:
         self.brain_state = brain_state
-        self.max_buffer_size = max_buffer_size
-        self.curiosity_threshold = curiosity_threshold
-        self.novelty_weight = novelty_weight
-        self.uncertainty_weight = uncertainty_weight
-        self.gain_weight = gain_weight
+        if config_loader is None:
+            raise ValueError(
+                "CuriosityEngine requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
+        self.config_loader = config_loader
+
+        # 설정 파일에서 기본값 로드 (명시적 인자가 우선)
+        self.max_buffer_size = (
+            max_buffer_size
+            if max_buffer_size is not None
+            else self.config_loader.get_int("curiosity", "max_buffer_size", 1000)
+        )
+        self.curiosity_threshold = (
+            curiosity_threshold
+            if curiosity_threshold is not None
+            else self.config_loader.get_float("curiosity", "curiosity_threshold", 0.6)
+        )
+        self.novelty_weight = (
+            novelty_weight
+            if novelty_weight is not None
+            else self.config_loader.get_float("curiosity", "novelty_weight", 0.4)
+        )
+        self.uncertainty_weight = (
+            uncertainty_weight
+            if uncertainty_weight is not None
+            else self.config_loader.get_float("curiosity", "uncertainty_weight", 0.4)
+        )
+        self.gain_weight = (
+            gain_weight
+            if gain_weight is not None
+            else self.config_loader.get_float("curiosity", "gain_weight", 0.2)
+        )
 
         # BrainState에서 임계값 동기화
-        brain_state.curiosity_threshold = curiosity_threshold
+        brain_state.curiosity_threshold = self.curiosity_threshold
 
     def _text_hash(self, text: str, lang: str) -> str:
         """텍스트와 언어의 해시값을 계산 (중복 방지용)."""

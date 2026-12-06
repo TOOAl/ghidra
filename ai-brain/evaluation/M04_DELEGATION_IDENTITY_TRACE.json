@@ -1,0 +1,477 @@
+{
+  "scope": "hypothetical fixture, not model execution",
+  "old_id": "b3be516468d3461ab056c366386f5e31",
+  "new_id": "0bf8c4a9929942658cef382036abdeff",
+  "old_receipt_error": "result must identify the current delegation",
+  "after_rejected_old_result": {
+    "schema": 1,
+    "goal": "M04 가용성 과장 검토",
+    "conditions": [
+      "조건과 근거 보존"
+    ],
+    "plan": [
+      "가용성 단정 삭제·원문 대조"
+    ],
+    "plan_revision": 1,
+    "state": "delegated",
+    "delegation": {
+      "resource": "fixture_worker",
+      "task": "new plan task",
+      "delegation_id": "0bf8c4a9929942658cef382036abdeff",
+      "plan_revision": 1
+    },
+    "result": null,
+    "review": null,
+    "learning_candidates": [],
+    "judgment_dependencies": {
+      "availability": {
+        "step_indices": [
+          0
+        ],
+        "observed": {
+          "revision": 1,
+          "reason": "evidence_added:busy",
+          "claim": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 1440,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {
+            "busy": {
+              "person": "hypothetical-person",
+              "date": "2030-01-04",
+              "start": 840,
+              "end": 900,
+              "source": "hypothetical unavailable interval",
+              "active": true
+            }
+          },
+          "verdict": "contradicted_under_recorded_assumptions",
+          "conflict_evidence": [
+            "busy"
+          ],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        }
+      }
+    },
+    "invalidated_cycles": [
+      {
+        "schema": 1,
+        "goal": "M04 가용성 과장 검토",
+        "conditions": [
+          "조건과 근거 보존"
+        ],
+        "plan": [
+          "가용성 문장 검토"
+        ],
+        "plan_revision": 0,
+        "state": "delegated",
+        "delegation": {
+          "resource": "fixture_worker",
+          "task": "old plan task",
+          "delegation_id": "b3be516468d3461ab056c366386f5e31",
+          "plan_revision": 0
+        },
+        "result": null,
+        "review": null,
+        "learning_candidates": [],
+        "judgment_dependencies": {
+          "availability": {
+            "step_indices": [
+              0
+            ],
+            "observed": {
+              "revision": 0,
+              "reason": "initial",
+              "claim": {
+                "person": "hypothetical-person",
+                "date": "2030-01-04",
+                "start": 720,
+                "end": 1440,
+                "meaning": "available_at_every_time_in_half_open_interval"
+              },
+              "evidence_snapshot": {},
+              "verdict": "unsupported_not_established_false",
+              "conflict_evidence": [],
+              "unresolved_scope": [],
+              "irrelevant_to_claim": [],
+              "assumptions": [
+                "busy interval means unavailable",
+                "caller resolved person/date and same local clock",
+                "source correctness is not independently verified"
+              ],
+              "world_truth_verified": false
+            }
+          }
+        }
+      }
+    ],
+    "judgment_changes": [
+      {
+        "judgment_id": "availability",
+        "from": {
+          "revision": 0,
+          "reason": "initial",
+          "claim": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 1440,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {},
+          "verdict": "unsupported_not_established_false",
+          "conflict_evidence": [],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        },
+        "to": {
+          "revision": 1,
+          "reason": "evidence_added:busy",
+          "claim": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 1440,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {
+            "busy": {
+              "person": "hypothetical-person",
+              "date": "2030-01-04",
+              "start": 840,
+              "end": 900,
+              "source": "hypothetical unavailable interval",
+              "active": true
+            }
+          },
+          "verdict": "contradicted_under_recorded_assumptions",
+          "conflict_evidence": [
+            "busy"
+          ],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        },
+        "affected_step_indices": [
+          0
+        ],
+        "cause": "evidence_revision_requires_reassessment"
+      }
+    ],
+    "steps_needing_review": [],
+    "reassessments": [
+      {
+        "reason": "근거 갱신 수동 검토",
+        "previous_plan": [
+          "가용성 문장 검토"
+        ],
+        "new_plan": [
+          "가용성 단정 삭제·원문 대조"
+        ],
+        "reviewed_step_indices": [
+          0
+        ],
+        "dependencies": {
+          "availability": {
+            "step_indices": [
+              0
+            ],
+            "observed": {
+              "revision": 1,
+              "reason": "evidence_added:busy",
+              "claim": {
+                "person": "hypothetical-person",
+                "date": "2030-01-04",
+                "start": 720,
+                "end": 1440,
+                "meaning": "available_at_every_time_in_half_open_interval"
+              },
+              "evidence_snapshot": {
+                "busy": {
+                  "person": "hypothetical-person",
+                  "date": "2030-01-04",
+                  "start": 840,
+                  "end": 900,
+                  "source": "hypothetical unavailable interval",
+                  "active": true
+                }
+              },
+              "verdict": "contradicted_under_recorded_assumptions",
+              "conflict_evidence": [
+                "busy"
+              ],
+              "unresolved_scope": [],
+              "irrelevant_to_claim": [],
+              "assumptions": [
+                "busy interval means unavailable",
+                "caller resolved person/date and same local clock",
+                "source correctness is not independently verified"
+              ],
+              "world_truth_verified": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "after_current_result": {
+    "schema": 1,
+    "goal": "M04 가용성 과장 검토",
+    "conditions": [
+      "조건과 근거 보존"
+    ],
+    "plan": [
+      "가용성 단정 삭제·원문 대조"
+    ],
+    "plan_revision": 1,
+    "state": "awaiting_review",
+    "delegation": {
+      "resource": "fixture_worker",
+      "task": "new plan task",
+      "delegation_id": "0bf8c4a9929942658cef382036abdeff",
+      "plan_revision": 1
+    },
+    "result": {
+      "delegation_id": "0bf8c4a9929942658cef382036abdeff",
+      "plan_revision": 1,
+      "output": "new reviewed-scope draft",
+      "source": "fixture",
+      "status": "unreviewed"
+    },
+    "review": null,
+    "learning_candidates": [],
+    "judgment_dependencies": {
+      "availability": {
+        "step_indices": [
+          0
+        ],
+        "observed": {
+          "revision": 1,
+          "reason": "evidence_added:busy",
+          "claim": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 1440,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {
+            "busy": {
+              "person": "hypothetical-person",
+              "date": "2030-01-04",
+              "start": 840,
+              "end": 900,
+              "source": "hypothetical unavailable interval",
+              "active": true
+            }
+          },
+          "verdict": "contradicted_under_recorded_assumptions",
+          "conflict_evidence": [
+            "busy"
+          ],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        }
+      }
+    },
+    "invalidated_cycles": [
+      {
+        "schema": 1,
+        "goal": "M04 가용성 과장 검토",
+        "conditions": [
+          "조건과 근거 보존"
+        ],
+        "plan": [
+          "가용성 문장 검토"
+        ],
+        "plan_revision": 0,
+        "state": "delegated",
+        "delegation": {
+          "resource": "fixture_worker",
+          "task": "old plan task",
+          "delegation_id": "b3be516468d3461ab056c366386f5e31",
+          "plan_revision": 0
+        },
+        "result": null,
+        "review": null,
+        "learning_candidates": [],
+        "judgment_dependencies": {
+          "availability": {
+            "step_indices": [
+              0
+            ],
+            "observed": {
+              "revision": 0,
+              "reason": "initial",
+              "claim": {
+                "person": "hypothetical-person",
+                "date": "2030-01-04",
+                "start": 720,
+                "end": 1440,
+                "meaning": "available_at_every_time_in_half_open_interval"
+              },
+              "evidence_snapshot": {},
+              "verdict": "unsupported_not_established_false",
+              "conflict_evidence": [],
+              "unresolved_scope": [],
+              "irrelevant_to_claim": [],
+              "assumptions": [
+                "busy interval means unavailable",
+                "caller resolved person/date and same local clock",
+                "source correctness is not independently verified"
+              ],
+              "world_truth_verified": false
+            }
+          }
+        }
+      }
+    ],
+    "judgment_changes": [
+      {
+        "judgment_id": "availability",
+        "from": {
+          "revision": 0,
+          "reason": "initial",
+          "claim": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 1440,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {},
+          "verdict": "unsupported_not_established_false",
+          "conflict_evidence": [],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        },
+        "to": {
+          "revision": 1,
+          "reason": "evidence_added:busy",
+          "claim": {
+            "person": "hypothetical-person",
+            "date": "2030-01-04",
+            "start": 720,
+            "end": 1440,
+            "meaning": "available_at_every_time_in_half_open_interval"
+          },
+          "evidence_snapshot": {
+            "busy": {
+              "person": "hypothetical-person",
+              "date": "2030-01-04",
+              "start": 840,
+              "end": 900,
+              "source": "hypothetical unavailable interval",
+              "active": true
+            }
+          },
+          "verdict": "contradicted_under_recorded_assumptions",
+          "conflict_evidence": [
+            "busy"
+          ],
+          "unresolved_scope": [],
+          "irrelevant_to_claim": [],
+          "assumptions": [
+            "busy interval means unavailable",
+            "caller resolved person/date and same local clock",
+            "source correctness is not independently verified"
+          ],
+          "world_truth_verified": false
+        },
+        "affected_step_indices": [
+          0
+        ],
+        "cause": "evidence_revision_requires_reassessment"
+      }
+    ],
+    "steps_needing_review": [],
+    "reassessments": [
+      {
+        "reason": "근거 갱신 수동 검토",
+        "previous_plan": [
+          "가용성 문장 검토"
+        ],
+        "new_plan": [
+          "가용성 단정 삭제·원문 대조"
+        ],
+        "reviewed_step_indices": [
+          0
+        ],
+        "dependencies": {
+          "availability": {
+            "step_indices": [
+              0
+            ],
+            "observed": {
+              "revision": 1,
+              "reason": "evidence_added:busy",
+              "claim": {
+                "person": "hypothetical-person",
+                "date": "2030-01-04",
+                "start": 720,
+                "end": 1440,
+                "meaning": "available_at_every_time_in_half_open_interval"
+              },
+              "evidence_snapshot": {
+                "busy": {
+                  "person": "hypothetical-person",
+                  "date": "2030-01-04",
+                  "start": 840,
+                  "end": 900,
+                  "source": "hypothetical unavailable interval",
+                  "active": true
+                }
+              },
+              "verdict": "contradicted_under_recorded_assumptions",
+              "conflict_evidence": [
+                "busy"
+              ],
+              "unresolved_scope": [],
+              "irrelevant_to_claim": [],
+              "assumptions": [
+                "busy interval means unavailable",
+                "caller resolved person/date and same local clock",
+                "source correctness is not independently verified"
+              ],
+              "world_truth_verified": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "learning_update_applied": false
+}

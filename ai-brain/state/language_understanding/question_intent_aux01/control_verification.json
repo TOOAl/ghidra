@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "seed": 7,
+      "same_initial_parameters": true,
+      "same_evidence_question_stream_and_exposures": true,
+      "prior_primary_baseline_exact": true
+    },
+    {
+      "seed": 11,
+      "same_initial_parameters": true,
+      "same_evidence_question_stream_and_exposures": true,
+      "prior_primary_baseline_exact": true
+    },
+    {
+      "seed": 19,
+      "same_initial_parameters": true,
+      "same_evidence_question_stream_and_exposures": true,
+      "prior_primary_baseline_exact": true
+    }
+  ]
+}

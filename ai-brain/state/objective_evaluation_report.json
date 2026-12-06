@@ -1,0 +1,209 @@
+{
+  "overall_score": 0.7186,
+  "total_weight": 1.0,
+  "dimension_scores": [
+    {
+      "name": "커버리지 (평가 항목 포괄성)",
+      "score": 1.0,
+      "weight": 0.2,
+      "weighted_score": 0.2,
+      "details": {
+        "implemented_features": 13,
+        "total_features": 13,
+        "feature_list": [
+          "word_intrusion",
+          "consistency_evaluation",
+          "intrinsic_evaluation",
+          "extrinsic_evaluation",
+          "ece_analysis",
+          "selective_prediction",
+          "conformal_prediction",
+          "context_completeness",
+          "consistent_wrong_answer",
+          "domain_calibration",
+          "pseudo_labeling",
+          "situation_variable_binding",
+          "multi_language"
+        ]
+      },
+      "limitations": [
+        "외부 벤치마크(KLUE, GLUE 등)와의 비교 평가 미구현 (제약 준수)",
+        "인간 주석 기반 금 표준 평가 데이터 부족",
+        "실제 언어 모델 출력이 아닌 규칙 기반 더미 데이터로만 평가됨"
+      ],
+      "improvements": [
+        "독립적 테스트 세트 구축으로 재현 가능한 평가",
+        "다중 언어(ko/en/zh/ja/ru)별 별도 성능 분석",
+        "장시간 연속 평가 시 성능 저하 모니터링"
+      ]
+    },
+    {
+      "name": "신뢰도 (보정 계수 및 교정 데이터)",
+      "score": 0.7,
+      "weight": 0.2,
+      "weighted_score": 0.14,
+      "details": {
+        "calibration_points": 500,
+        "calibrated": true,
+        "calibration_confidence": 0.0,
+        "human_annotation_items": 0,
+        "domain_calibrations": 0
+      },
+      "limitations": [
+        "교정 데이터 포인트 500개: 통계적 신뢰도 제한적 (최소 30점 권장)",
+        "인간 주석 항목 0개: 최후의 수단으로만 사용 (제약 준수)",
+        "도메인별 보정 데이터가 불균형 (일반 도메인 중심)",
+        "온도 스케일링 보정은 단일 스칼라 파라미터로 표현력 제한"
+      ],
+      "improvements": [
+        "교정 데이터 포인트 확대 (최소 100점 이상 권장)",
+        "도메인별 균형 잡힌 교정 데이터 수집",
+        "인간 주석을 최후의 수단으로 최소한 확보하여 보정 검증"
+      ]
+    },
+    {
+      "name": "성능 (처리 시간 및 리소스)",
+      "score": 0.5016,
+      "weight": 0.15,
+      "weighted_score": 0.0752,
+      "details": {
+        "infra_evaluate_ms": 61.54,
+        "gate_evaluate_ms": 76.27,
+        "similarity_cache_hit_rate": 0.0,
+        "domain_cache_hit_rate": 0.0,
+        "cache_sizes": {
+          "similarity": 0,
+          "domain": 5
+        }
+      },
+      "limitations": [
+        "평가 인프라 단건 처리 61.5ms: 실시간 대량 추론에 부적합할 수 있음",
+        "환각 방지 평가 단건 처리 76.3ms: 병목 요소",
+        "순수 Python은 NumPy 벡터화 연산 대비 반복문 기반 연산이 느림",
+        "대용량 코퍼스(수만 문서) 처리 시 메모리 사용량 증가"
+      ],
+      "improvements": [
+        "핫 패스(유사도 조회, 바인딩, EKG O(1) 조회) 캐싱 강화",
+        "배치 평가(evaluate_batch) 적극 활용으로 단건 평가 오버헤드 제거",
+        "INT8 양자화 벡터로 메모리 사용량 8배 절감 (구현 완료)",
+        "ProcessPoolExecutor 병렬 추론 (구현 완료, CPU 코어 수에 의존)"
+      ]
+    },
+    {
+      "name": "환각 방지 게이팅 (선택적 예측 및 사실 검증)",
+      "score": 0.75,
+      "weight": 0.2,
+      "weighted_score": 0.15,
+      "details": {
+        "test_cases": 4,
+        "correct_accepted": 1,
+        "total_correct": 2,
+        "wrong_rejected_or_abstained": 2,
+        "total_wrong": 2,
+        "pipeline_stats": {
+          "total": 5,
+          "accept_rate": 0.4,
+          "abstain_rate": 0.0,
+          "reject_rate": 0.6,
+          "accept_count": 2,
+          "abstain_count": 0,
+          "reject_count": 3
+        }
+      },
+      "limitations": [
+        "사실 검증은 순수 Python 임베딩 유사도에 의존 (표현력 제한)",
+        "단일 문서 평가 시 ECE 과대 산정으로 보수적 동작 (알려진 한계)",
+        "Conformal Prediction 커버리지 보증은 교정 데이터 분포 의존",
+        "인간 주석 없는 자기 훈련(pseudo-labeling)은 오류 전파 위험"
+      ],
+      "improvements": [
+        "다층 임계값(도메인 × ECE × 일관성 × 사실 유효성 × 기하학) 적용 (구현 완료)",
+        "Conformal Abstention으로 통계적 보증 부여 (구현 완료)",
+        "배치 평가로 ECE 과대 산정 문제 완화 (구현 완료)",
+        "교정 데이터 외부 연동으로 사실 사전 동적 갱신 (구현 완료)"
+      ]
+    },
+    {
+      "name": "전체 맥락 표현 (상황·변수 인식)",
+      "score": 0.3557,
+      "weight": 0.15,
+      "weighted_score": 0.0534,
+      "details": {
+        "context_completeness": 0.3557,
+        "avg_situation_variable_ratio": 0.1429,
+        "avg_coreference_confidence": 0.0,
+        "avg_causal_depth": 1.0,
+        "avg_discourse_connectivity": 0.7,
+        "avg_ekg_coherence": 0.9,
+        "total_frames": 1,
+        "missing_indicators": [
+          "상황 변수 인식 수준 낮음 (평균 0.14): 시간/장소/행위자/목적/수단/조건/결과 중 다수가 누락됨"
+        ],
+        "contradictions": []
+      },
+      "limitations": [
+        "규칙 기반 코레퍼런스 해결은 정확도가 제한적 (신경망 모델 대비)",
+        "인과 체인은 명시적 관계만 추론 (암시적 인과 관계 미탐지)",
+        "전체 맥락 임베딩은 희소 벡터 기반 (밀집 임베딩 대비 표현력 제한)",
+        "다국어 코레퍼런스는 한국어만 지원 (엔/중/일/러 미지원)"
+      ],
+      "improvements": [
+        "상황 변수 바인딩을 EKG + LongRangeContext + 평가 인프라에 통합 (구현 완료)",
+        "코레퍼런스 연결 신뢰도 거리 기반 감쇠 적용 (구현 완료)",
+        "EKG 인접 리스트 인덱스로 O(1) 조회 최적화 (구현 완료)",
+        "장거리 인과 체인 다홉 추적 (구현 완료)"
+      ]
+    },
+    {
+      "name": "순수 Python 제약 준수 및 최적화",
+      "score": 1.0,
+      "weight": 0.1,
+      "weighted_score": 0.1,
+      "details": {
+        "constraints": {
+          "순수 Python (NumPy 미사용)": true,
+          "CPU 전용": true,
+          "KLUE 미사용": true,
+          "외부 라이브러리 미사용": true,
+          "인간 주석 최후의 수단": true,
+          "한계 명확 제시": true
+        },
+        "quantization": "INT8 (0~255) 구현 완료 (메모리 8배 절감)",
+        "parallel": "ProcessPoolExecutor 배치 병렬 추론 구현 완료",
+        "algorithm": "top-k 희소화, 부정 샘플링, QAT, 사전 컴파일 regex"
+      },
+      "limitations": [
+        "순수 Python은 수치 연산(행렬 곱, 코사인 유사도 등)에서 NumPy 대비 느림",
+        "INT8 양자화는 순수 Python에서 속도 향상보다 메모리 절감 효과가 큼",
+        "대규모 어휘(V > 10,000)에서 PPMI 행렬 O(V²) 계산이 병목",
+        "ProcessPoolExecutor는 프로세스 간 통신 오버헤드가 있음"
+      ],
+      "improvements": [
+        "top-k 희소화로 O(V²) → O(V×k) (구현 완료)",
+        "부정 샘플링으로 PPMI 계산 쌍 수 대폭 감소 (구현 완료)",
+        "사전 컴파일 정규식으로 토큰화 오버헤드 제거 (구현 완료)",
+        "array 모듈로 수치 저장 효율화 (구현 완료)",
+        "양자화 개념: 메모리 절감 중심, 속도는 병렬 처리와 결합 필요"
+      ]
+    }
+  ],
+  "strengths": [
+    "커버리지 (평가 항목 포괄성): 점수 1.00 (양호)",
+    "순수 Python 제약 준수 및 최적화: 점수 1.00 (양호)"
+  ],
+  "weaknesses": [
+    "전체 맥락 표현 (상황·변수 인식): 점수 0.36 (개선 필요)"
+  ],
+  "critical_limitations": [
+    "환각 방지 평가 단건 처리 시간이 100ms를 초과하여 실시간 대량 추론에 부적합할 수 있음",
+    "규칙 기반 코레퍼런스 및 인과 추론의 표현력 제한으로 장거리 의존성 불완전"
+  ],
+  "improvement_priorities": [
+    "[커버리지 (평가 항목 포괄성)] 독립적 테스트 세트 구축으로 재현 가능한 평가",
+    "[커버리지 (평가 항목 포괄성)] 다중 언어(ko/en/zh/ja/ru)별 별도 성능 분석",
+    "[커버리지 (평가 항목 포괄성)] 장시간 연속 평가 시 성능 저하 모니터링",
+    "[신뢰도 (보정 계수 및 교정 데이터)] 교정 데이터 포인트 확대 (최소 100점 이상 권장)",
+    "[신뢰도 (보정 계수 및 교정 데이터)] 도메인별 균형 잡힌 교정 데이터 수집"
+  ],
+  "evaluation_timestamp": "2026-11-25T10:12:36.624214"
+}

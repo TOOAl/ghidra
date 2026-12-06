@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "draft_sha256": "43c57f24d8efbde5321260d9b3f33a6b8a52322e108bbb667017429316e61692",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "evaluation/M04_COUNTEREXAMPLE_REVISION_TRACE.json",
+      "source_sha256": "1b1159ea387616c48523aceee3b5d1a4aa32342cb8a57751d5ce544cce855571"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

@@ -16,6 +16,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Optional
 
+from brain_engine.config_loader import ConfigLoader
 from brain_engine.state import BrainState
 
 
@@ -413,8 +414,16 @@ class SocialInteractionManager:
     전역 싱글톤이 아니므로, 여러 매니저 인스턴스가 독립적으로 동작할 수 있다.
     """
 
-    def __init__(self, brain_state: BrainState) -> None:
+    def __init__(
+        self, brain_state: BrainState, config_loader: Optional[ConfigLoader] = None
+    ) -> None:
+        if config_loader is None:
+            raise ValueError(
+                "SocialInteractionManager requires a config_loader instance. "
+                "Pass config_loader=ConfigLoader(...) or inject it from the model."
+            )
         self.brain_state = brain_state
+        self.config_loader = config_loader
         self.message_board = MessageBoard(brain_state)
         self.knowledge_sharing = KnowledgeSharing(brain_state)
         self.social_network = SocialNetwork(brain_state)

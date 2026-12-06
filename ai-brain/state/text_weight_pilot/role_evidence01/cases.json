@@ -1,0 +1,7846 @@
+{
+  "train": [
+    {
+      "record_group": "가람->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 다온.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 마루.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 바다.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 소리.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 소리.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 소리.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 소리.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 소리.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    }
+  ],
+  "audit": [
+    {
+      "record_group": "가람->나래",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 나래.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 나래.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 나래.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 나래.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 나래.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 가람.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 가람; 수신자: 바다.",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "가람->바다",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 0
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 가람.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 바다.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 1
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 바다; 수신자: 가람.",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "바다->가람",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 바다.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 라온.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 나래.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 나래; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "나래->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 나래.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 나래.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->나래",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 다온.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 다온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "다온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 다온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 다온.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->다온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 라온.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 라온; 수신자: 소리.",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "라온->소리",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 0
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 라온.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 소리.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 1
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 소리; 수신자: 라온.",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "소리->라온",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 소리.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "full",
+      "premise": "기록: 가; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "missing_role",
+      "premise": "기록: 가; 발신자: 마루.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "retained_role",
+      "premise": "기록: 가; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "other_event",
+      "premise": "기록: 나; 발신자: 마루; 수신자: 하늘.",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "마루->하늘",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 가; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 발신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 0
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 마루.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "full",
+      "premise": "기록: 나; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "missing_role",
+      "premise": "기록: 나; 발신자: 하늘.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "retained_role",
+      "premise": "기록: 나; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 1
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "other_event",
+      "premise": "기록: 가; 발신자: 하늘; 수신자: 마루.",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    },
+    {
+      "record_group": "하늘->마루",
+      "condition": "empty",
+      "premise": "",
+      "claim": "기록: 나; 수신자: 하늘.",
+      "label": 2
+    }
+  ]
+}

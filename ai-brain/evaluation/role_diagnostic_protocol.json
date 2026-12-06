@@ -1,0 +1,14 @@
+{
+ "status":"post_failure_development_protocol_written_before_execution",
+ "source":"state/text_weight_pilot/roles01/corpus.json and both saved initial checkpoints",
+ "purpose":"separate exact representation collisions, tiny-set fit, and optimizer-package behavior",
+ "diagnostics":["literal text-pair conflicting labels","encoded feature conflicting labels and best deterministic accuracy ceiling","fit first8 training rows versus full168"],
+ "arms":["mean_bag","position_bins"],
+ "optimizers":{"sgd":{"rate":0.1},"adam":{"rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8}},
+ "steps":1500,
+ "batch":64,
+ "initialization":"reload exact saved initial checkpoint for every optimizer and dataset scope",
+ "evaluation":"fixed step0 and step1500; full original train/audit plus fit subset; no audit-driven selection",
+ "claims":"optimizer packages include different fixed learning rates; cannot attribute differences solely to update rule",
+ "limits":["Prior audit set already inspected: development reuse, not independent test","One seed and one synthetic grammar","Adam is a comparison resource not an assumed final brain optimizer","No role parsing or correct labels given as model input","Tiny subset is first8 existing rows, selected without searching outcomes"]
+}

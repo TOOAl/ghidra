@@ -1,0 +1,7 @@
+{
+  "status": "record_link_checks_only_not_semantic_judgment",
+  "checks_passed": true,
+  "unique_items_across_two_rounds": 4,
+  "source_packet_unchanged": true,
+  "feedback_sha256": "60738e20164c55afac40ff4dcb9edcc9cda8196db920d16f7e9a8914d1192baf"
+}

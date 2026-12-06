@@ -1,3 +1,29 @@
+// BEGIN ENVIRONMENT VIEW CONTRACT
+function environmentTelemetryView(host) {
+  host = host || {};
+  const env = host.environment || {};
+  const valid = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+  const measured = host.memory && host.memory.status === "measured" &&
+    valid(host.ram_total_gb) && host.ram_total_gb > 0 &&
+    valid(host.ram_available_gb) && host.ram_available_gb <= host.ram_total_gb;
+  const pct = measured ? Math.round(host.ram_available_gb / host.ram_total_gb * 100) : null;
+  const knownScore = measured && valid(env.score);
+  return {
+    badgeClass: `env-grade ${knownScore ? (env.grade || "unknown") : "unknown"}`,
+    badgeText: knownScore ? `${env.label || "참고치"} · ${env.score}점 (참고)` : "환경 정보 미확인",
+    ramText: measured ? `${host.ram_available_gb} / ${host.ram_total_gb} GiB` : "미확인",
+    ramWidth: measured ? `${Math.min(100, pct)}%` : "0%",
+    ramAria: measured ? `관측 여유 ${pct}%` : "메모리 미확인 — 0은 측정값이 아닙니다",
+    cpuText: `${host.cpu_cores ?? "미확인"}코어 · ${host.accelerator || "가속기 미확인"}`,
+    osText: `${host.os || "OS 미확인"} · 여유 ${pct === null ? "미확인" : `${pct}%`}`,
+    diskText: valid(host.drive_free_gb) ? `${host.drive_free_gb} GiB 여유` : "미확인",
+    tierText: "실행 적합성 미검증",
+    tierSub: measured ? "모델·실행기별 검증 필요" : "환경 관측 확인 필요",
+    note: env.note || "자원 관측과 실제 실행 검증은 다릅니다.",
+  };
+}
+// END ENVIRONMENT VIEW CONTRACT
+
 /* Cosmic Bio-Capsule UI v3 — Cache-proof, SSR-hydrated, Relative URLs Only */
 
 const CATEGORY_COLORS = {
@@ -125,27 +151,19 @@ function renderStatus(data) {
   }
 
   // Environment Telemetry Cockpit
-  const env = (host && host.environment) || {};
+  const telemetry = environmentTelemetryView(host);
   const envBadge = document.getElementById("envBadge");
-  envBadge.className = `env-grade ${env.grade || "optimal"}`;
-  envBadge.textContent = `${env.label || "쾌적"} · ${env.score || 80}점`;
-
-  document.getElementById("envRamText").textContent =
-    `${host.ram_available_gb} / ${host.ram_total_gb} GB`;
-  document.getElementById("envRamBar").style.width =
-    `${Math.min(100, env.ram_free_pct || 70)}%`;
-  document.getElementById("envCpuText").textContent =
-    `${host.cpu_cores}코어 · ${host.accelerator.replace(" Mode", "")}`;
-  document.getElementById("envOsText").textContent =
-    `${host.os} · 여유 ${env.ram_free_pct || 0}%`;
-  document.getElementById("envDiskText").textContent =
-    `${host.drive_free_gb} GB 여유`;
-
-  const shortTier = env.max_custom_tier || "∞ 무제한 확장";
-  document.getElementById("envTierText").textContent = shortTier;
-  document.getElementById("envTierSub").textContent =
-    env.hot_slot_sub || "성좌 모듈 스왑 · 한계 없음";
-  document.getElementById("envComment").textContent = env.note || "";
+  envBadge.className = telemetry.badgeClass;
+  envBadge.textContent = telemetry.badgeText;
+  document.getElementById("envRamText").textContent = telemetry.ramText;
+  document.getElementById("envRamBar").style.width = telemetry.ramWidth;
+  document.getElementById("envRamBar").setAttribute("aria-label", telemetry.ramAria);
+  document.getElementById("envCpuText").textContent = telemetry.cpuText;
+  document.getElementById("envOsText").textContent = telemetry.osText;
+  document.getElementById("envDiskText").textContent = telemetry.diskText;
+  document.getElementById("envTierText").textContent = telemetry.tierText;
+  document.getElementById("envTierSub").textContent = telemetry.tierSub;
+  document.getElementById("envComment").textContent = telemetry.note;
 
   // KPI Dock (includes wiki .sbrain + modular constellation capsules + Stage C skill cartridges!)
   const brains = forged_brains || [];

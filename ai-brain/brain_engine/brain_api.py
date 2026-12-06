@@ -23,6 +23,8 @@ from typing import Any, Optional
 
 import torch
 
+from brain_engine.config_loader import ConfigLoader
+
 
 def _get_hybrid_modules():
     """순환 임포트를 피하기 위한 지연 임포트."""
@@ -254,26 +256,50 @@ class BrainAPI:
         start = time.time()
         try:
             m = self.model.brain_state.mood
+            config_loader = self.model.config_loader
+            mood_cfg = config_loader.get_section("mood")
+            # mood dynamics weights from config
+            ib_cfg = mood_cfg.get("inference_bonus", {})
+            focus_w = float(ib_cfg.get("focus_weight", 0.35))
+            stability_w = float(ib_cfg.get("stability_weight", 0.25))
+            fatigue_w = float(ib_cfg.get("fatigue_weight", 0.25))
+            curiosity_w = float(ib_cfg.get("curiosity_weight", 0.15))
+            overall_health = round(
+                focus_w * m.focus
+                + stability_w * m.stability
+                + fatigue_w * (1.0 - m.fatigue)
+                + curiosity_w * m.curiosity,
+                3,
+            )
+            inference_bonus_cfg = mood_cfg.get("inference_bonus", {})
+            ib_focus_weight = float(inference_bonus_cfg.get("focus_weight", 0.3))
+            ib_focus_center = float(inference_bonus_cfg.get("focus_center", 0.5))
+            ib_fatigue_weight = float(inference_bonus_cfg.get("fatigue_weight", 0.4))
+            ib_fatigue_center = float(inference_bonus_cfg.get("fatigue_center", 0.3))
+            ib_min = float(inference_bonus_cfg.get("min", 0.5))
+            ib_max = float(inference_bonus_cfg.get("max", 1.5))
+            inference_bonus = round(
+                1.0 + ib_focus_weight * (m.focus - ib_focus_center) - ib_fatigue_weight * (m.fatigue - ib_fatigue_center),
+                3,
+            )
+            lr_cfg = mood_cfg.get("learning_rate_modifier", {})
+            lr_fatigue_weight = float(lr_cfg.get("fatigue_weight", 0.3))
+            lr_curiosity_weight = float(lr_cfg.get("curiosity_weight", 0.2))
+            lr_curiosity_center = float(lr_cfg.get("curiosity_center", 0.5))
+            lr_min = float(lr_cfg.get("min", 0.5))
+            lr_max = float(lr_cfg.get("max", 1.5))
+            lr_modifier = round(
+                max(lr_min, min(lr_max, 1.0 - lr_fatigue_weight * m.fatigue + lr_curiosity_weight * (m.curiosity - lr_curiosity_center))),
+                3,
+            )
             summary = {
                 "focus": round(m.focus, 3),
                 "fatigue": round(m.fatigue, 3),
                 "curiosity": round(m.curiosity, 3),
                 "stability": round(m.stability, 3),
-                "overall_health": round(
-                    0.35 * m.focus
-                    + 0.25 * m.stability
-                    + 0.25 * (1.0 - m.fatigue)
-                    + 0.15 * m.curiosity,
-                    3,
-                ),
-                "inference_bonus": round(
-                    1.0 + 0.3 * (m.focus - 0.5) - 0.4 * (m.fatigue - 0.3),
-                    3,
-                ),
-                "learning_rate_modifier": round(
-                    1.0 - 0.3 * m.fatigue + 0.2 * (m.curiosity - 0.5),
-                    3,
-                ),
+                "overall_health": overall_health,
+                "inference_bonus": round(max(ib_min, min(ib_max, inference_bonus)), 3),
+                "learning_rate_modifier": lr_modifier,
                 "ready_for_inference": m.fatigue < 0.85 and m.focus > 0.2,
                 "ready_for_training": m.fatigue < 0.9,
                 "history_length": 0,
@@ -300,11 +326,44 @@ class BrainAPI:
         start = time.time()
         try:
             m = self.model.brain_state.mood
+            config_loader = self.model.config_loader
+            mood_cfg = config_loader.get_section("mood")
+            ib_cfg = mood_cfg.get("inference_bonus", {})
+            focus_w = float(ib_cfg.get("focus_weight", 0.35))
+            stability_w = float(ib_cfg.get("stability_weight", 0.25))
+            fatigue_w = float(ib_cfg.get("fatigue_weight", 0.25))
+            curiosity_w = float(ib_cfg.get("curiosity_weight", 0.15))
             overall_health = round(
-                0.35 * m.focus
-                + 0.25 * m.stability
-                + 0.25 * (1.0 - m.fatigue)
-                + 0.15 * m.curiosity,
+                focus_w * m.focus
+                + stability_w * m.stability
+                + fatigue_w * (1.0 - m.fatigue)
+                + curiosity_w * m.curiosity,
+                3,
+            )
+            ib_cfg = mood_cfg.get("inference_bonus", {})
+            inference_bonus = round(
+                max(
+                    float(ib_cfg.get("min", 0.5)),
+                    min(
+                        float(ib_cfg.get("max", 1.5)),
+                        1.0
+                        + float(ib_cfg.get("focus_weight", 0.3)) * (m.focus - float(ib_cfg.get("focus_center", 0.5)))
+                        - float(ib_cfg.get("fatigue_weight", 0.4)) * (m.fatigue - float(ib_cfg.get("fatigue_center", 0.3))),
+                    ),
+                ),
+                3,
+            )
+            lr_cfg = mood_cfg.get("learning_rate_modifier", {})
+            lr_modifier = round(
+                max(
+                    float(lr_cfg.get("min", 0.5)),
+                    min(
+                        float(lr_cfg.get("max", 1.5)),
+                        1.0
+                        - float(lr_cfg.get("fatigue_weight", 0.3)) * m.fatigue
+                        + float(lr_cfg.get("curiosity_weight", 0.2)) * (m.curiosity - float(lr_cfg.get("curiosity_center", 0.5))),
+                    ),
+                ),
                 3,
             )
             cycle_stats = {}
@@ -330,14 +389,8 @@ class BrainAPI:
                         "curiosity": round(m.curiosity, 3),
                         "stability": round(m.stability, 3),
                     },
-                    "inference_bonus": round(
-                        1.0 + 0.3 * (m.focus - 0.5) - 0.4 * (m.fatigue - 0.3),
-                        3,
-                    ),
-                    "learning_rate_modifier": round(
-                        1.0 - 0.3 * m.fatigue + 0.2 * (m.curiosity - 0.5),
-                        3,
-                    ),
+                    "inference_bonus": inference_bonus,
+                    "learning_rate_modifier": lr_modifier,
                     "ready_for_inference": m.fatigue < 0.85 and m.focus > 0.2,
                     "ready_for_training": m.fatigue < 0.9,
                     "cycle_stats": cycle_stats,

@@ -1,0 +1,7 @@
+7 flat train 1.0 held_pair_dev 0.855
+7 record_set train 1.0 held_pair_dev 0.8867
+11 flat train 1.0 held_pair_dev 0.8667
+11 record_set train 1.0 held_pair_dev 0.8867
+19 flat train 1.0 held_pair_dev 0.9217
+19 record_set train 1.0 held_pair_dev 0.9183
+{'pair_groups': {'train': ['가람|나래', '가람|다온', '가람|라온', '가람|마루', '가람|바다', '가람|소리', '가람|하늘', '나래|다온', '나래|마루', '나래|바다', '나래|소리', '다온|마루', '다온|바다', '다온|소리', '라온|마루', '라온|바다', '라온|소리', '라온|하늘', '마루|바다', '마루|소리', '바다|소리', '바다|하늘', '소리|하늘'], 'development': ['나래|라온', '나래|하늘', '다온|라온', '다온|하늘', '마루|하늘']}, 'shared_canonical_text_keys_removed': 40, 'before_counts': {'train': 2824, 'development': 640}, 'after_counts': {'train': 2784, 'development': 600}, 'canonical_encoded_overlap': 0, 'oov_development_chars': []}

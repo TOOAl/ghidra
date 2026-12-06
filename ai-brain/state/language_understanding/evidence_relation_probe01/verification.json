@@ -1,0 +1,11 @@
+{
+  "local_tests_passed": 7,
+  "new_training_runs": 0,
+  "optimizer_updates": 0,
+  "sha256": {
+    "brain_engine/evidence_relation_probe.py": "98ea522df2ef374bb49210bb7dc436e87cedb428417fe16b56296a2e91b97c98",
+    "tools/test_evidence_relation_probe.py": "af804dcc2dfc870d367c83c2a555b4496c36f61472cce426abd8b18f5f6a7471",
+    "state/language_understanding/evidence_relation_probe01/observations.json": "98826370050e84395d10e48626f954d81541bce5c546591e55a05e7b0c8ed517",
+    "state/language_understanding/evidence_relation_probe01/TESTS.txt": "27df4a40e660dc5b75cafe3bf172010145cc14ca75b56a6c7e2d8839e69837d7"
+  }
+}

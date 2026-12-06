@@ -1,6 +1,6 @@
 """
 Portable Quantized SLM Bridge.
-Automatically detects local inference engines running on the host computer:
+Discovers local endpoints; requests require an explicit runtime_profile.json:
   1. Portable llama.cpp (`llama-server`) at 127.0.0.1:8080  [Zero-install USB favorite!]
   2. Ollama at 127.0.0.1:11434                              [OLLAMA_MODELS=./models]
   3. LM Studio at 127.0.0.1:1234
@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import ast
 import json
+import math
+import time
 import re
 import urllib.error
 import urllib.request
@@ -95,7 +97,8 @@ def _http_post_json(url: str, payload: Dict[str, Any], timeout: float = 45.0) ->
 
 
 class PortableSLMBridge:
-    def __init__(self, models_dir: Path) -> None:
+    def __init__(self, models_dir: Path, profile_path: Optional[Path] = None) -> None:
+        self.profile_path = profile_path if profile_path is not None else models_dir.parent / "state" / "runtime_profile.json"
         self.models_dir = models_dir
         self.models_dir.mkdir(parents=True, exist_ok=True)
 
@@ -106,53 +109,120 @@ class PortableSLMBridge:
             files.append({"name": p.name, "size_mb": size_mb, "path": str(p.name)})
         return files
 
+    def _selection_contract(self) -> Dict[str, Any]:
+        """Explicit local policy, not a claim that resource estimates are correct."""
+        try:
+            profile = json.loads(self.profile_path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return {"status": "blocked", "reason": "profile_missing"}
+        except Exception as exc:
+            return {"status": "blocked", "reason": "profile_unreadable", "error_type": type(exc).__name__}
+        fields = {"schema", "engine_id", "model", "min_available_gib"}
+        if (not isinstance(profile, dict) or set(profile) != fields or
+                type(profile.get("schema")) is not int or profile["schema"] != 1 or
+                not isinstance(profile.get("engine_id"), str) or
+                profile.get("engine_id") not in {ep["id"] for ep in ENDPOINTS} or
+                not isinstance(profile.get("model"), str) or not profile["model"].strip() or
+                type(profile.get("min_available_gib")) not in (int, float) or
+                not math.isfinite(profile["min_available_gib"]) or profile["min_available_gib"] <= 0):
+            return {"status": "blocked", "reason": "profile_invalid"}
+        # Relative import keeps the observation adapter separate from selection policy.
+        from .host_probe import _detect_memory_gb
+        memory = _detect_memory_gb()
+        available = memory.get("available_gb")
+        contract = {"status": "eligible_for_request", "reason": None, "profile": profile,
+                    "resource_observation": memory, "runtime_verified": False,
+                    "limits": "Caller-declared RAM floor only; not model fit or container-limit proof"}
+        if memory.get("status") != "measured" or type(available) not in (int, float) or not math.isfinite(available):
+            return {**contract, "status": "blocked", "reason": "memory_unknown"}
+        if available < profile["min_available_gib"]:
+            return {**contract, "status": "blocked", "reason": "memory_below_profile_floor"}
+        return contract
+
     def detect_active_engine(self) -> Dict[str, Any]:
         ggufs = self.scan_local_gguf_files()
+        probes = []
+        candidates = []
+        active = None
+        selection = self._selection_contract()
         for ep in ENDPOINTS:
+            started = time.monotonic()
+            probe = {"engine_id": ep["id"], "status": "unavailable"}
             try:
-                if ep["kind"] == "ollama":
-                    data = _http_get_json(f"{ep['base']}/api/tags")
-                    models = [m.get("name", "") for m in data.get("models", []) if m.get("name")]
-                    if models:
-                        return {
-                            "online": True,
-                            "engine_id": ep["id"],
-                            "engine_name": ep["name"],
-                            "base_url": ep["base"],
-                            "kind": "ollama",
-                            "active_model": models[0],
-                            "available_models": models,
-                            "gguf_on_drive": ggufs,
-                        }
-                else:
-                    data = _http_get_json(f"{ep['base']}/v1/models")
-                    models = [m.get("id", "") for m in data.get("data", []) if m.get("id")]
-                    return {
-                        "online": True,
-                        "engine_id": ep["id"],
-                        "engine_name": ep["name"],
-                        "base_url": ep["base"],
-                        "kind": "openai",
-                        "active_model": models[0] if models else "local-gguf",
-                        "available_models": models or ["local-gguf"],
+                suffix = "/api/tags" if ep["kind"] == "ollama" else "/v1/models"
+                data = _http_get_json(f"{ep['base']}{suffix}")
+                field = "models" if ep["kind"] == "ollama" else "data"
+                key = "name" if ep["kind"] == "ollama" else "id"
+                if not isinstance(data, dict) or not isinstance(data.get(field), list):
+                    raise ValueError("Invalid model-list schema")
+                if not all(isinstance(m, dict) for m in data[field]):
+                    raise ValueError("Invalid model-list entries")
+                models = [m[key] for m in data[field] if isinstance(m.get(key), str) and m[key].strip()]
+                probe["status"] = "models_listed" if models else "no_models"
+                probe["inference_verified"] = False
+                candidates.extend({"engine_id": ep["id"], "model": model,
+                                   "protocol": ep["kind"], "evidence": "model_list_only"}
+                                  for model in models)
+                selected = selection.get("profile", {})
+                if (selection["status"] == "eligible_for_request" and
+                        ep["id"] == selected["engine_id"] and selected["model"] in models):
+                    active = {
+                        "online": True, "engine_id": ep["id"], "engine_name": ep["name"],
+                        "base_url": ep["base"], "kind": ep["kind"],
+                        "active_model": selected["model"], "available_models": models,
+                        "discovery_status": "models_listed",
+                        "selection_basis": "explicit_profile",
+                        "selection": selection,
+                        "inference_verified": False,
+                        "backend_verified": False,
                         "gguf_on_drive": ggufs,
                     }
-            except Exception:
-                continue
-
+            except Exception as exc:
+                probe["error_type"] = type(exc).__name__
+            probe["latency_ms"] = round((time.monotonic() - started) * 1000, 2)
+            probes.append(probe)
+        from .environment_plan import build_environment_plan
+        from .host_probe import _detect_memory_gb, _detect_accelerator
+        import platform
+        observation = {"os": platform.system(), "arch": platform.machine(),
+                       "memory": selection.get("resource_observation") or _detect_memory_gb(),
+                       "accelerator": _detect_accelerator()}
+        # No model request, binary launch, download or persisted success cache.
+        automatic_plan = build_environment_plan(observation, candidates)
+        if active is not None:
+            active["automatic_plan"] = automatic_plan
+            active["probes"] = probes
+            return active
+        if selection["status"] == "eligible_for_request":
+            selection = {**selection, "status": "blocked", "reason": "selected_model_or_endpoint_unavailable"}
         return {
+            "automatic_plan": automatic_plan,
+            "selection": selection,
+            "discovery_status": "no_model_endpoint_selected",
+            "selection_basis": "memory_fallback_not_model_inference",
+            "inference_verified": False,
+            "backend_verified": False,
             "online": False,
             "engine_id": "synapse_memory_fallback",
             "engine_name": "내장 시냅스 기억 합성 모드 (무설치 기본 두뇌)",
             "base_url": None,
             "kind": "fallback",
-            "active_model": "Synapse-Graph-v1 (GGUF 연결 시 자동 승격)",
+            "active_model": "Synapse-Graph-v1 (기억 검색·정리; 모델 추론 아님)",
             "available_models": [],
             "gguf_on_drive": ggufs,
+            "probes": probes,
         }
 
     def answer_with_memories(self, question: str, recall_bundle: Dict[str, Any]) -> Dict[str, Any]:
+        from .availability_guard import input_clarification, guard_response
+        clarification = input_clarification(question)
+        if clarification is not None:
+            return clarification
+        return guard_response(self._answer_with_memories(question, recall_bundle))
+
+    def _answer_with_memories(self, question: str, recall_bundle: Dict[str, Any]) -> Dict[str, Any]:
         engine = self.detect_active_engine()
+        fallback_reason = engine.get("selection", {}).get("reason") or "SLM dormant"
         recalled: List[Dict[str, Any]] = recall_bundle.get("recalled", [])
 
         context_blocks = []
@@ -196,11 +266,18 @@ class PortableSLMBridge:
                     )
                     reply = resp["choices"][0]["message"]["content"].strip()
                 if reply:
+                    engine = {**engine, "request_observation": {
+                        "status": "nonempty_response_received", "scope": "this_request_only",
+                        "semantic_correctness_verified": False, "backend_verified": False}}
                     return {"answer": reply, "engine": engine}
-            except Exception:
-                pass
+                fallback_reason = "LLM returned empty output"
+            except Exception as exc:
+                fallback_reason = f"LLM call failed: {type(exc).__name__}"
 
-        # Built-in Synapse Graph Memory Synthesizer (100% grounded, zero fabrication!)
+        engine = {**engine, "request_observation": {
+            "status": "memory_fallback", "reason": fallback_reason,
+            "inference_verified": False}}
+        # Memory retrieval fallback is not successful model inference.
         if not recalled:
             answer = (
                 "🛑 **[환각 방어막 작동 — 억지 추측 차단]**\n"
@@ -224,7 +301,7 @@ class PortableSLMBridge:
                 lines.append(f"\n🔗 **연결된 시냅스 고리**: " + ", ".join(f"`[[{c}]]`" for c in connected[:4]))
             answer = "\n".join(lines)
 
-        return {"answer": answer, "engine": engine}
+        return {"answer": answer, "engine": engine, "fallback_reason": fallback_reason}
 
     # ── Stage N3: 코드 합성 oracle hook (부채⑤ — dormant SLM 에 실제 역할 부여) ──
     def synthesize_python(self, c_text: str, sig_hint: str = "") -> Dict[str, Any]:

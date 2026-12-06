@@ -1,0 +1,40 @@
+{
+  "status": "literature_and_code_review_only_not_training_protocol",
+  "review_date": "2026-11-08",
+  "report": "research/MATHEMATICAL_CORE_CANDIDATES.md",
+  "new_model_implementations": 0,
+  "new_weight_updates": 0,
+  "deployment_changed": false,
+  "candidate_priority": [
+    {
+      "id": "two_evidence_axes",
+      "state": "proposed_not_implemented",
+      "code_targets": ["brain_engine/typed_evidence.py", "brain_engine/record_set_learner.py", "brain_engine/multi_evidence_learner.py"],
+      "requirements": ["evidence_state_not_world_truth", "no_oracle_bits_as_model_input", "disclose_joint_probability_factorization_and_head_capacity"],
+      "reject_if": ["false_support_or_unknown_confusion_regresses", "teacher_rule_output_counted_as_learned_understanding"]
+    },
+    {
+      "id": "learned_role_filler_binding",
+      "state": "proposed_not_implemented",
+      "code_targets": ["brain_engine/role_interaction_learner.py", "brain_engine/record_set_learner.py"],
+      "requirements": ["no_answer_role_parser_as_input", "capacity_matched_control", "full_tensor_and_hadamard_guarantees_distinguished"],
+      "reject_if": ["only_oracle_slots_succeed", "latent_roles_named_without_validation"]
+    },
+    {
+      "id": "symmetry_contract",
+      "state": "proposed_evaluation_contract_not_general_equivariance_implementation",
+      "code_targets": ["tools/run_record_augmentation.py", "tools/run_record_pair_split.py"],
+      "requirements": ["global_bijective_identity_renaming_only_in_id_semantics", "split_orbit_leakage_audit", "role_value_swap_not_confused_with_renaming"],
+      "reject_if": ["constant_predictions_pass_consistency_only", "semantic_values_or_time_erased"]
+    },
+    {
+      "id": "set_aggregation_alternative",
+      "state": "proposed_not_implemented",
+      "code_targets": ["brain_engine/record_set_learner.py"],
+      "requirements": ["set_multiset_and_source_time_contract", "sum_theorems_not_claimed_for_minmax", "permutation_invariance_not_duplicate_idempotence"],
+      "reject_if": ["source_count_or_revision_information_lost", "finite_zero_collisions_claimed_as_universal_guarantee"]
+    }
+  ],
+  "independent_validation_claimed": false,
+  "csat_training_used": false
+}

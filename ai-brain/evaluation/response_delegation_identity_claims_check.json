@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "draft_sha256": "d856942125ab9d7d3cbe70d995cbbe8a65451c89343e4a8674f6141028bcc0f4",
+  "status": "evidence_links_checked",
+  "checked": [
+    {
+      "index": 0,
+      "source_path": "research/DELEGATION_IDENTITY_TEST_RESULTS.txt",
+      "source_sha256": "888af700e406b9f5b9fecbdf2fe8201837233556b8abb4c4aca9fcf7ea061ef4"
+    },
+    {
+      "index": 1,
+      "source_path": "evaluation/M04_DELEGATION_IDENTITY_TRACE.json",
+      "source_sha256": "805f27ff99f514841ea4d94ae5f0c473486bfd392e1ff6993618955b44a71439"
+    },
+    {
+      "index": 2,
+      "source_path": "brain_engine/cognitive_cycle.py",
+      "source_sha256": "38c90f1fb9fc7a37da835ae38e223bfb7dd894edafcd4f5b83e1bac260719cff"
+    }
+  ],
+  "issues": [],
+  "semantic_entailment_verified": false,
+  "all_claims_covered_automatically": false,
+  "delivery_status": "not_observed"
+}

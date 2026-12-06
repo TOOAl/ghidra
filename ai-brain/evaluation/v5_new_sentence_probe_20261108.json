@@ -1,0 +1,9 @@
+{
+  "status": "author_written_pre_inference_probe_not_independently_reviewed",
+  "model": "existing V5-Joint final inference snapshot",
+  "cases": [
+    {"id": "N1", "family": "moving_belongings", "text": "지연이 민호의 이삿짐을 옮겨 주었다.", "helper": "지연", "recipient": "민호", "state": "affirmed"},
+    {"id": "N2", "family": "injury_support_denied", "text": "수빈은 다친 현우를 부축하지 않았다.", "helper": "수빈", "recipient": "현우", "state": "denied"},
+    {"id": "N3", "family": "schedule_conditional_help", "text": "하린이 준호를 도와주면 일정이 빨라질 것이다.", "helper": "하린", "recipient": "준호", "state": "conditional"}
+  ]
+}

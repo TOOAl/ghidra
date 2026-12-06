@@ -1,0 +1,16 @@
+{
+ "status":"post_failure_development_protocol_before_execution",
+ "source":"roles01 train/audit, seed-specific role_interactions01 initial checkpoints",
+ "arms":["canonical_only","both_orders","orders_and_spaces"],
+ "train_variants":{"canonical_only":["canonical"],"both_orders":["canonical","reverse"],"orders_and_spaces":["canonical","reverse","spaced","reverse_spaced"]},
+ "seeds":[7,11,19],
+ "model":"unchanged position-bin8 component-products character classifier",
+ "training":{"steps":1500,"case_batch":64,"optimizer":"Adam","rate":0.01,"beta1":0.9,"beta2":0.999,"epsilon":1e-8,"objective":"per-case CE","sampling":"32 complementary pairs uniformly from variant-expanded training rows"},
+ "evaluation_sets":["old_audit_canonical","old_audit_reverse","old_audit_spaced","old_audit_reverse_spaced","old_audit_compact","new_names_canonical","new_names_reverse","new_names_compact"],
+ "new_names":["가나","나다","바마","마바","소하","하소","라다","다라"],
+ "compact":"remove spaces in record and claim, preserve all non-space characters and labels",
+ "new_name_cases":"all ordered distinct pairs of new names; same single-record grammar; all supervised labels generated before evaluation, never trained",
+ "measurement":"initial and final only; all endpoints retained, no evaluation-based tuning or checkpoint promotion",
+ "controls":"same seed-specific parameters/RNG and96000 total case exposures; augmentation changes exposure per underlying case",
+ "limits":["Order and space stress results were already inspected; expanded development training not independent validation","New names are authored recombinations of known characters, not natural-language generalization","Same closed-world role semantics and templates","No parser-produced role features used as model input","No exam originals, supplied solutions or deployed core replacement"]
+}

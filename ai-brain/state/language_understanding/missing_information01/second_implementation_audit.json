@@ -1,0 +1,9 @@
+{
+  "calculation_matches": true,
+  "errors": [],
+  "independence_limit": "Different code; same assistant and author-supplied formulas, not independent semantic review.",
+  "semantic_certification": false,
+  "learning_improvement_established": false,
+  "input_sha256": "5411e138e1ce84d6c187f7cdcb46627542654437c60515913cf7df633e47baf9",
+  "audit_source_sha256": "eacc8a0ed9d3fbb42681be54e7205ee19075d1404962e9b7c3d1d2241149256b"
+}

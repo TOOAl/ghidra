@@ -1,0 +1,14 @@
+{
+  "status": "unreviewed_packet_not_blind_or_independent_certification",
+  "prompt_count": 128,
+  "source_sha256": "bdaf3d687e3c7993d33f3298099d0ffbc313e8361562d62a78b8fcb14fdc88b1",
+  "generator_sha256": "157c37f0be66d255c9f381b25698680a2cc361d801cb500b9e0632264ba8f95f",
+  "new_training_runs": 0,
+  "reviewers_completed": 0,
+  "file_sha256": {
+    "prompts.json": "eba437988b5bbca7188858c3bd3550648b606ad7b2179367db92f2d0ab66f8cb",
+    "author_key.json": "6afe596e6f4d7e6310df9114b97994f4ef8e02eb7e857f2e25a0073d57530d5d",
+    "responses_template.json": "e892270adbe1907fd25d023d544872d99798bb46242624649c7fb10cd0d7bdfd",
+    "validation.json": "89017298e302d3c96d05b4acbb2bc2fc48f39f2319ea487635d67d0a8f9a97db"
+  }
+}

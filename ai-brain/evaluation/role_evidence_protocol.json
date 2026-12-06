@@ -1,0 +1,60 @@
+{
+  "status": "development_protocol_before_execution",
+  "task": "three-way evidence consistency in authored single-event typed records",
+  "labels": {
+    "0": "supported",
+    "1": "contradicted",
+    "2": "unknown_no_relevant_evidence"
+  },
+  "arms": [
+    "empty_only_unknown",
+    "diverse_unknown"
+  ],
+  "data": "roles01 name-pair split; for each claim, full relevant record, relevant partial missing queried role, relevant partial retaining queried role, other event record, empty record",
+  "event_ids": [
+    "가",
+    "나"
+  ],
+  "event_assignment": "ordered record index modulo2, shared train/audit IDs; alternative event uses other ID",
+  "known_supervision": "same queried event and explicit queried role; candidate is matching or other known distinct name",
+  "unknown_supervision": "no explicit queried role or no queried event evidence; do not infer missing role from other participant",
+  "training_selection": {
+    "empty_only_unknown": "full and retained-role partial known cases plus empty unknown cases",
+    "diverse_unknown": "all cases"
+  },
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "model": "same8-bin component-product encoder, expanded train-only character vocabulary and3-way output",
+  "initialization": "seed-specific original interaction initial checkpoint, copy common character embeddings and hidden layer; reorder old0/1 columns to contradiction/support and append random unknown column",
+  "training": {
+    "steps": 1500,
+    "batch": 63,
+    "per_class_per_batch": 21,
+    "optimizer": "Adam",
+    "rate": 0.01,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-08
+  },
+  "evaluation": "initial/final train and same fixed audit, all conditions; no tuning or best checkpoint selection",
+  "metrics": [
+    "accuracy",
+    "macro_class_recall",
+    "3x3 confusion",
+    "per_condition accuracy",
+    "unknown predicted supported fraction",
+    "known incorrectly predicted unknown fraction",
+    "cross_entropy"
+  ],
+  "limits": [
+    "Author-defined closed-world evidence semantics; missing information is not world falsity",
+    "Same grammar/event IDs/names, held-out name pairs only",
+    "Expanded task and classifier, not old-head competence retention proof",
+    "Unknown prevalence60% in evaluation, report always-unknown baseline",
+    "No exam originals, supplied solutions, natural-language inference benchmark or core deployment"
+  ],
+  "literal_overlap_policy": "Omitting context collapses distinct source records into identical inputs, including empty/retained-role audit cases. Preserve fixed source split but report overlap counts and novel-literal audit metrics separately; never call it independent test."
+}

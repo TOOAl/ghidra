@@ -1,0 +1,70 @@
+{
+  "status": "saved_prediction_recount_and_source_hash_checks_passed",
+  "new_training_runs_in_audit": 0,
+  "total_trial_optimizer_updates": 80,
+  "total_trial_training_text_exposures": 320,
+  "elapsed_seconds": 15.339760548002232,
+  "same_helper_and_recipient_span_full_development": 24,
+  "development_texts": 24,
+  "examples": [
+    {
+      "text": "보라가 다희를 도왔다.",
+      "expected_helper": "보라",
+      "expected_recipient": "다희",
+      "predicted_helper": "보라",
+      "predicted_recipient": "보라",
+      "expected_state": "affirmed",
+      "predicted_state": "conditional"
+    },
+    {
+      "text": "다희는 보라에게 도움을 받았다.",
+      "expected_helper": "보라",
+      "expected_recipient": "다희",
+      "predicted_helper": "보라에",
+      "predicted_recipient": "보라에",
+      "expected_state": "affirmed",
+      "predicted_state": "denied"
+    },
+    {
+      "text": "보라가 다희를 돕지 않았다.",
+      "expected_helper": "보라",
+      "expected_recipient": "다희",
+      "predicted_helper": "보라",
+      "predicted_recipient": "보라",
+      "expected_state": "denied",
+      "predicted_state": "denied"
+    },
+    {
+      "text": "다희를 보라가 돕지 않았다.",
+      "expected_helper": "보라",
+      "expected_recipient": "다희",
+      "predicted_helper": "보라",
+      "predicted_recipient": "보라",
+      "expected_state": "denied",
+      "predicted_state": "denied"
+    },
+    {
+      "text": "보라가 다희를 도우면 종이 울린다.",
+      "expected_helper": "보라",
+      "expected_recipient": "다희",
+      "predicted_helper": "보라",
+      "predicted_recipient": "보라",
+      "expected_state": "conditional",
+      "predicted_state": "conditional"
+    },
+    {
+      "text": "다희를 보라가 도우면 종이 울린다.",
+      "expected_helper": "보라",
+      "expected_recipient": "다희",
+      "predicted_helper": "보라",
+      "predicted_recipient": "보라",
+      "expected_state": "conditional",
+      "predicted_state": "conditional"
+    }
+  ],
+  "result_sha256": "e9e557649b26ee97b3037a7fa79d5ceb783f4d221778715620dcaf6eed9f4e0b",
+  "limitations": [
+    "No trained weights saved; no new inference or intervention performed.",
+    "Recount checks saved outputs, not semantic label correctness or generalization."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "case_id": "S01",
+  "text": "가상 시설 솔빛도서관의 안내문에는 “금요일 폐관 시각은 18시다”라고 적혀 있다.",
+  "question": "안내문이 제시하는 금요일 폐관 시각은 18시인가?",
+  "verification_context": "가상 개발 사례이며 외부 사실 확인은 수행하지 않았다.",
+  "evidence_catalog": {
+    "text_quote_0": {
+      "start": 20,
+      "end": 35,
+      "quote": "금요일 폐관 시각은 18시다"
+    }
+  },
+  "response_format": {
+    "envelope": [
+      "case_id",
+      "parts"
+    ],
+    "part_fields": [
+      "part_id",
+      "scope",
+      "status",
+      "value",
+      "evidence_ids"
+    ],
+    "time_value_format": "HH:MM; 값이 확인되지 않은 현실 항목은 null",
+    "required_parts": [
+      {
+        "part_id": "text_schedule",
+        "scope": "text_internal",
+        "target_proposition": "안내문이 제시하는 금요일 폐관 시각"
+      }
+    ]
+  }
+}

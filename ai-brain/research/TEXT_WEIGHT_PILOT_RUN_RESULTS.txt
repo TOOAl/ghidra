@@ -1,0 +1,126 @@
+{
+  "status": "executed_character_language_weight_training",
+  "protocol": {
+    "status": "development_protocol_written_before_execution",
+    "task": "next_character_prediction_not_exam_solving",
+    "data": "tools/run_text_weight_pilot.py author-written generic distinction sentences only; no exam originals, answer numbers or supplied explanation text",
+    "model": {
+      "type": "random_initialized_character_embedding_mlp",
+      "context": 24,
+      "embedding": 8,
+      "hidden": 48,
+      "seed": 7
+    },
+    "training": {
+      "batch": 64,
+      "learning_rate": 0.08,
+      "first_steps": 200,
+      "resume_steps": 200,
+      "initialization": "seeded_normal",
+      "optimizer": "plain_sgd",
+      "loss": "cross_entropy"
+    },
+    "evaluation": {
+      "checkpoints": [
+        0,
+        200,
+        400
+      ],
+      "metrics": [
+        "mean_next_character_cross_entropy",
+        "next_character_accuracy",
+        "unknown_character_fraction"
+      ],
+      "split": "author-written training sentences versus separately authored audit sentences, no claim of independent benchmark",
+      "selection": "fixed steps, no best-checkpoint selection or evaluation-driven tuning",
+      "baseline": "uniform_character_distribution"
+    },
+    "claims_excluded": [
+      "CSAT competence",
+      "reasoning generalization",
+      "fluent generation",
+      "full brain integration",
+      "pretrained model obtained",
+      "third-party rights clearance"
+    ],
+    "rollback": "initial and two trained checkpoints preserved separately; no deployed runtime replacement"
+  },
+  "provenance": {
+    "protocol_sha256": "acacb7febce652272847e28ee644fd334660380773cdcba3c11202002002821b",
+    "runner_sha256": "86e9c313984e0e6fdc03638abb54f8e5953e2ad1003ab727ee3f0eee5792ca66",
+    "module_sha256": "65ba24c91f48fb86b5f2cecba42fe7839e0823fce4f9dfeb7bfe7ab7f83cf237",
+    "corpus_sha256": "80d79a7fb216dbf67f0d40e92b96bf295fd89c71312979fb05d5b0f7d7b725d9",
+    "numpy_version": "2.4.6"
+  },
+  "parameter_count": 19011,
+  "vocabulary_size": 171,
+  "uniform_cross_entropy": 5.14166355650266,
+  "stages": [
+    {
+      "name": "initial",
+      "updates": 0,
+      "checkpoint": "initial.npz",
+      "sha256": "0e057bb3759f9aefbfc883f3dc5733270dd876936fe714f1c1ba1f84ff30a63e",
+      "train": {
+        "characters": 899,
+        "mean_cross_entropy": 5.141621401135598,
+        "next_character_accuracy": 0.0055617352614015575,
+        "unknown_fraction": 0.0
+      },
+      "audit": {
+        "characters": 331,
+        "mean_cross_entropy": 5.140607496394481,
+        "next_character_accuracy": 0.0030211480362537764,
+        "unknown_fraction": 0.027190332326283987
+      }
+    },
+    {
+      "name": "step200",
+      "updates": 200,
+      "checkpoint": "step200.npz",
+      "sha256": "e517c4313573ef4668c6fa5f4ec418384ea9141f3645ab62b306d13b1d527822",
+      "train": {
+        "characters": 899,
+        "mean_cross_entropy": 3.9702985415292735,
+        "next_character_accuracy": 0.18909899888765294,
+        "unknown_fraction": 0.0
+      },
+      "audit": {
+        "characters": 331,
+        "mean_cross_entropy": 3.9868401847438237,
+        "next_character_accuracy": 0.1782477341389728,
+        "unknown_fraction": 0.027190332326283987
+      }
+    },
+    {
+      "name": "step400_resumed",
+      "updates": 400,
+      "checkpoint": "step400_resumed.npz",
+      "sha256": "bbb3d0485a541c3bd2329036f35ee653f4f27c2b5aa2ab8d90aa4e450c5028a7",
+      "train": {
+        "characters": 899,
+        "mean_cross_entropy": 3.4806563777041526,
+        "next_character_accuracy": 0.22914349276974416,
+        "unknown_fraction": 0.0
+      },
+      "audit": {
+        "characters": 331,
+        "mean_cross_entropy": 3.714814509751211,
+        "next_character_accuracy": 0.20241691842900303,
+        "unknown_fraction": 0.027190332326283987
+      }
+    }
+  ],
+  "exact_parameter_reload": true,
+  "changed_parameter_count": 18995,
+  "l2_parameter_delta": 5.570487084509516,
+  "exam_originals_or_supplied_solutions_used": false,
+  "deployed_runtime_changed": false,
+  "limits": [
+    "Character prediction is not demonstrated semantic understanding",
+    "No exam solving, instruction following, fluent text or reasoning claim",
+    "Authored audit split is small, non-independent, with train overlap in concepts and substrings",
+    "Unknown characters map to UNK; audit loss is not a full raw-text likelihood",
+    "Same corpus resumed; no new feedback or continual-learning evidence"
+  ]
+}

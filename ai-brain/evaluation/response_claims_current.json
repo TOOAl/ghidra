@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "draft_text": "네. **의미·조건이 보존됐는지 원문과 실행 근거를 직접 대조하는 절차를 강화했습니다.** 다만 “오류가 절대 없다”고 보증하는 대신, 불일치나 미확인을 발견하면 주장을 수정하거나 보류하겠습니다.\n\n### 이번에 추가한 확인\n- **주장별 근거 연결:** 답변의 주요 주장에 출처 파일·해시·정확한 인용을 연결하고, 실제로 존재하는 근거인지 검사합니다.\n- **의미 대조:** 그 근거가 주장을 뒷받침하는지, 대상·시점·부정·조건·수량·한계가 유지됐는지 별도로 검토합니다.\n- **기록 대조:** 직전 실제 답변을 수동 전사해 사전 작성본과 일치하는지 확인하고, 출처가 수동 관측이라는 점도 남겼습니다.\n\n근거 연결 검사 신규 **10개**와 기존 답변 검사 **13개**, 이번에 **총 23개 테스트가 통과**했습니다.\n\n**중요한 한계도 검사에 명시했습니다.** 인용이 실제로 존재해도 결론이 틀릴 수 있습니다. 따라서 출처·문자열 검사 통과를 의미 정확성의 자동 인증으로 취급하지 않습니다. 주요 주장 목록을 빠짐없이 작성했는지도 수동 확인이 필요합니다.\n\n이번 답변도 주요 주장별 근거와 의미·조건 검토를 거쳐 초안 검사 결과를 기록했습니다. 실제 전송문과의 일치는 아직 미관측입니다. 이번에는 이 보완을 우선했으며, 저장 보완 ④는 진행하지 않았습니다.",
+  "claims": [
+    {
+      "claim_text": "실제로 존재하는 근거인지 검사합니다.",
+      "source_path": "tools/check_claim_evidence.py",
+      "source_sha256": "271f31c4b467d1b16d4f5a93cace54b333daddd60ffeed6e07578ef8c44c1f16",
+      "source_quote": "raise ValueError('exact source quote missing')",
+      "review": {
+        "status": "reviewed",
+        "support": "파일 해시/인용/초안 문구 확인 코드와 대조.",
+        "conditions": "파일은 내부 경로/1MiB 이내.",
+        "limits": "인용 논리적 타당성 자동 판정 아님."
+      }
+    },
+    {
+      "claim_text": "이번에 **총 23개 테스트가 통과**했습니다.",
+      "source_path": "research/RESPONSE_REVIEW_TEST_RESULTS.txt",
+      "source_sha256": "844f09292d9ea8bf5b6f66d5e83e556bf1525e584b5bc30df9b64bd05aea515a",
+      "source_quote": "Ran 10 tests",
+      "review": {
+        "status": "reviewed",
+        "support": "같은 로그의 Ran 13 tests/OK와 Ran 10 tests/OK를 대조해 23개 합산.",
+        "conditions": "이번 실행은 두 테스트 파일만.",
+        "limits": "모든 프로젝트 테스트/모델 평가 아님."
+      }
+    },
+    {
+      "claim_text": "사전 작성본과 일치하는지 확인하고",
+      "source_path": "research/RESPONSE_PREVIOUS_RECONCILIATION.json",
+      "source_sha256": "7eddc4a4896a3e7900b261a1489b248683fc8197d499e94ceeabddee50d4acc6",
+      "source_quote": "\"exact_match\": true",
+      "review": {
+        "status": "reviewed",
+        "support": "직전 실제 메시지를 수동 전사해 이전 초안과 일치 비교.",
+        "conditions": "source_authenticated=false 및 수동 기록 범위.",
+        "limits": "자동 캡처/플랫폼 인증 아님."
+      }
+    },
+    {
+      "claim_text": "의미 정확성의 자동 인증으로 취급하지 않습니다.",
+      "source_path": "tools/check_claim_evidence.py",
+      "source_sha256": "271f31c4b467d1b16d4f5a93cace54b333daddd60ffeed6e07578ef8c44c1f16",
+      "source_quote": "'semantic_entailment_verified': False",
+      "review": {
+        "status": "reviewed",
+        "support": "반대 의미도 형식 기록만 충족하면 통과하는 한계 테스트도 검토.",
+        "conditions": "근거 링크 검사와 별도 수동 검토를 분리.",
+        "limits": "의미 오류 0 보장 아님."
+      }
+    }
+  ]
+}

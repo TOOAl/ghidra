@@ -1,0 +1,15 @@
+{
+ "status":"fixed_before_training",
+ "seeds":[7,11,19],
+ "arms":["split_heads","split_detached","aux_projected"],
+ "architecture":"same two heads and shared8bin minmax encoder,31752 parameters; same scratch initialization per seed",
+ "steps":1500,
+ "rate":0.01,
+ "sampling":"exact two streams of record_task_heads01, seed+8700 main64 and seed+9700 auxiliary64,16/class/stream",
+ "projection":"shared encoder keys embedding,w,b flattened conceptually; if dot(g,h)<0 and norm(g)^2>0 use h'=h-dot(g,h)/norm(g)^2*g; else h'=h. Main gradient unchanged. Shared update input=(g+h')/2; each head gets half its own gradient. This is asymmetric main-priority projection, NOT full symmetric PCGrad.",
+ "controls":"split_heads averages unchanged shared gradients; split_detached excludes auxiliary shared gradient, both heads always updated",
+ "optimizer":"fresh unchanged Adam .01/.9/.999/1e-8 for all arms",
+ "diagnostics":"raw pre/post projection dot every step; sampled actual Adam parameter displacement dot main gradient at steps1,100,...1500, plus both losses/norms. Positive displacement dot is first-order ascent indicator, not actual loss increase proof.",
+ "endpoints":"fixed final train,aux,inspected development600; single confusion,false support,per-condition; no best seed/endpoint",
+ "limits":["raw nonconflict does not imply Adam-step nonconflict or generalization","projection changes auxiliary direction/magnitude; no complete cause isolation","same inspected synthetic split; no independent evaluation","no symbolic output overwrite,CSAT training or deployment"]
+}

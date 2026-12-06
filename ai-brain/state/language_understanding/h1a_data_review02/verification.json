@@ -1,0 +1,13 @@
+{
+  "status": "scope_revision_structure_checks_only",
+  "tests_passed": 23,
+  "optimizer_updates": 0,
+  "student_model_predictions_collected": 0,
+  "new_training_runs": 0,
+  "independent_semantic_review": false,
+  "source_sha256": {
+    "tools/prepare_h1a_scope_revision.py": "9755e0e03aa0ccfa83875103b80d5d844677cd87e9bbcb9bf1b38833797906c5",
+    "tools/test_h1a_scope_revision.py": "26dea8d7b8de98cb76545dbe42062ee75fb062cdf7913b28ac4c1e7d05fee463"
+  },
+  "test_log_sha256": "6755bd7dc93398126504ef1bcb18f3ec9e781e6813cf054b254500fbb56d510c"
+}

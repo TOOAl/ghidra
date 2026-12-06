@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "purpose": "boundary compatibility stress test; not semantic-role evaluation",
+  "natural_source": {
+    "repository": "https://github.com/korean-named-entity/konec",
+    "commit": "b6c98a457f9b13379a815bb153ae94dee2872cd4",
+    "file": "konec/konec-dev.tsv",
+    "sha256": "5345b4a62802307c71070c0666a04b454525dd1d13035b3853d883c62d4a7195",
+    "license": "Konec repository License.md: CC BY-SA 4.0; upstream KLUE/Wikitree/NSMC rights not independently resolved",
+    "attribution": "korean-named-entity contributors; KLUE benchmark contributors",
+    "raw_text_saved": false
+  },
+  "snapshot_sha256": "9870cca46ff080a59f98eddd3d32ee323cf5894603b6ffab9889dd1338db541a",
+  "snapshot_provenance": {
+    "condition": "V5-Joint",
+    "dataset_sha256": "a95c91dab5d1950cebb26319162816db803901e7a4b3ad342f2d5a8ffe4800d2",
+    "include_state_loss": true,
+    "stage": "final",
+    "state_weight": 0.3,
+    "updates": 80
+  },
+  "corpus_rows_parsed": 5000,
+  "v5_observed_development_before_after_guarded_repair": {
+    "raw": {
+      "helper": 24,
+      "recipient": 19,
+      "role_pair": 19
+    },
+    "repaired": {
+      "helper": 24,
+      "recipient": 24,
+      "role_pair": 24
+    },
+    "total": 24
+  },
+  "natural_ner_one_character_crop_stress": {
+    "eligible_person_mentions": 3708,
+    "one_char_edge_crops": 7416,
+    "recovered_exactly": 485,
+    "abstained": 6907,
+    "incorrect_repairs": 24,
+    "full_gold_span_changes": 0
+  },
+  "v5_predictions_on_natural_ner_text": {
+    "sentences": 4698,
+    "role_spans": 9387,
+    "raw_exact_any_person": 223,
+    "raw_overlaps_person": 2164,
+    "repaired_exact_any_person": 240,
+    "repaired_overlaps_person": 2164,
+    "repair_attempts": 89,
+    "repairs_matching_person": 19,
+    "repairs_not_matching_person": 70,
+    "no_person_mentions": 2113,
+    "over_byte_limit": 302
+  },
+  "limitations": [
+    "Konec supplies natural person-entity spans, not helper/recipient semantic-role labels.",
+    "NER exact-boundary matches are only a boundary-compatibility signal; a person entity need not be the requested helper or recipient.",
+    "The repair is limited to a one-codepoint edge fragment in the first whitespace token with a unique 2-3-codepoint suffix-derived stem.",
+    "The Konec corpus has its own annotation conventions and is not independent human review of the synthetic role labels.",
+    "Konec repository licenses its contribution CC BY-SA 4.0; original-sentence rights and any additional conditions have not been independently cleared. Do not redistribute raw text or adopt its data for training."
+  ]
+}

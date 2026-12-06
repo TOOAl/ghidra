@@ -1,0 +1,59 @@
+=== test_save_restore_probe.py ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.151s
+
+OK
+=== test_save_policy_probe.py ===
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.050s
+
+OK
+=== test_atomic_save_probe.py ===
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 0.196s
+
+OK
+=== test_save_lifecycle_probe.py ===
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK
+=== test_save_outcome_probe.py ===
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.007s
+
+OK
+=== test_local_model_pilot.py ===
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.046s
+
+OK
+Receipt: state/local_model_runs/20261113T101536Z-2090873745
+BLOCKED: No model/runtime manifest selected
+Receipt: state/local_model_runs/20261113T101536Z-36656d23c6
+Preflight passed. No server started; no model request made.
+Receipt: state/local_model_runs/20261113T101536Z-45c102b343
+=== test_portability.py ===
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+OK
+=== test_response_contract.py ===
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+OK
+=== test_claim_evidence.py ===
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK

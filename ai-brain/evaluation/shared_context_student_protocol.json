@@ -1,0 +1,16 @@
+{
+ "status":"fixed_before_training",
+ "experiment":"shared_context_student01",
+ "seeds":[7,11,19],
+ "arms":["shared_local","shared_mean_context"],
+ "data":"unchanged208rows and enriched120training rows of compositional_length_control01; same grammar audit, support slots and parsed queries",
+ "model":"shared token5->32 transform plus support144->32 at each query position; h=tanh(tokenW+supportU+b), masked PAD; z=tanh(h+sourceC), masked PAD; flattened7x32 ->36 independent output logits",
+ "difference":"source=h for local; source=mean of non-PAD query h broadcast to each query position for context. C shared and trainable in BOTH; all parameter shapes and initialization identical",
+ "scope":"local readout still sees all positions; mean pooling can lose order in context branch but ordered flattened readout retained; neither is learned attention or Gemma reproduction",
+ "training":{"steps":1500,"batch":64,"rate":0.003,"loss":"mean12positionCE including PAD","seed_offset":27000,"sampling":"same full row index stream per seed and arm"},
+ "primary":"same12 known-family repeat(pair) rows length-matched and target-novel under enriched data",
+ "secondary":"training fit,all24known-family repeat(pair),target-duplicate subset,nested repeat,excluded-family familiar and held queries",
+ "selection":"last step only; no validation tuning or seed selection",
+ "artifacts":"cases,audit,initial/final/Adam states,source/protocol/stream/artifact hashes,exposure counts,all group predictions",
+ "limits":["previously inspected formal families, not independent natural-language evaluation","manual trees and support slots","output readout position-specific, not fully recursive or universally compositional","no learned correctness verifier or external-model integration","different architecture/capacity from old MLP so old scores contextual only"]
+}

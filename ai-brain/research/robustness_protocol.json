@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "scope": "Exploratory follow-up, not an independent blinded replication; five seeds reused from initial pilot.",
+  "families": ["axis", "diagonal", "nonlinear"],
+  "orders": [[0,1,2], [0,2,1], [1,0,2], [1,2,0], [2,0,1], [2,1,0]],
+  "seeds": [11,23,37,53,71],
+  "hidden_units": 12,
+  "learning_rate": 0.08,
+  "replay": {
+    "conditions": ["sequential", "uniform_replay", "hard_replay"],
+    "updates_per_phase": 600,
+    "train_samples_per_task": 48,
+    "test_samples_per_task": 128,
+    "buffer_capacity": 32,
+    "replay_probability": 0.5
+  },
+  "comparisons": {
+    "baseline": "sequential",
+    "accuracy_gain_required": 0.0,
+    "max_new_task_accuracy_drop": 0.05,
+    "interpretation": "Strictly positive paired final accuracy gain AND new-task loss no greater than 5 percentage points for each family/order mean. Any failed cell blocks a universal robustness claim. Report per-seed regressions too; do not tune on these test results."
+  },
+  "data_policy": "Synthetic numeric examples only. No external training data. Same generated datasets within seed/family across conditions/orders.",
+  "limits": ["Equal updates, not equal FLOPs", "Offline buffer selection can revisit all prior training cases; not bounded-total-memory streaming", "Task identity is given", "Nonlinear family changes rule complexity, not a real-world domain shift", "No production promotion or natural-language understanding claim"]
+}

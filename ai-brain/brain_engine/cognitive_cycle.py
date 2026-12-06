@@ -852,12 +852,14 @@ class CognitiveCycleEngine:
         generalizer: Optional[NeuralRuleGeneralizer] = None,
         verifier: Optional[StaticVerificationLayer] = None,
         lang: str = "ko",
+        brain_state=None,
     ) -> None:
         self.kb = kb
         self.extractor = extractor
         self.generalizer = generalizer
         self.verifier = verifier
         self.lang = lang
+        self.brain_state = brain_state
 
         # 단계 인스턴스 생성
         self.stages: list[CycleStage] = [
@@ -879,13 +881,13 @@ class CognitiveCycleEngine:
             ResultAnalysisStage(kb, extractor, generalizer, verifier, lang),
         ]
 
-        # 실행 통계
-        self.stats = {
-            "total_cycles": 0,
-            "successful_cycles": 0,
-            "failed_cycles": 0,
-            "avg_stage_confidence": 0.0,
-        }
+        # 실행 통계는 BrainState에 집중 관리
+        self.brain_state.update_cognitive_cycle_stats(
+            total_cycles=0,
+            successful_cycles=0,
+            failed_cycles=0,
+            avg_stage_confidence=0.0,
+        )
 
     def run_cycle(
         self,
@@ -935,18 +937,17 @@ class CognitiveCycleEngine:
                 result.final_confidence = final_stage.confidence
                 result.success = True
 
-            # 통계 업데이트
-            self.stats["total_cycles"] += 1
-            if result.success:
-                self.stats["successful_cycles"] += 1
-            else:
-                self.stats["failed_cycles"] += 1
-
-            all_confidences = [s.confidence for s in result.stages]
-            self.stats["avg_stage_confidence"] = (
-                sum(all_confidences) / len(all_confidences)
-                if all_confidences
-                else 0.0
+            # 통계 업데이트 (BrainState를 통해)
+            current = self.brain_state.cognitive_cycle_stats
+            self.brain_state.update_cognitive_cycle_stats(
+                total_cycles=current.get("total_cycles", 0) + 1,
+                successful_cycles=current.get("successful_cycles", 0) + (1 if result.success else 0),
+                failed_cycles=current.get("failed_cycles", 0) + (0 if result.success else 1),
+                avg_stage_confidence=(
+                    sum(s.confidence for s in result.stages) / len(result.stages)
+                    if result.stages
+                    else 0.0
+                ),
             )
 
         except Exception as e:
@@ -961,7 +962,7 @@ class CognitiveCycleEngine:
     def get_stats(self) -> dict:
         """엔진 실행 통계를 반환합니다."""
         return {
-            **self.stats,
+            **self.brain_state.cognitive_cycle_stats,
             "stage_count": len(self.stages),
             "stage_names": [s.stage_name for s in self.stages],
         }
@@ -1138,6 +1139,7 @@ class MetacognitionModule:
 def create_cognitive_cycle_engine(
     model,
     lang: str = "ko",
+    brain_state=None,
 ) -> CognitiveCycleEngine:
     """
     HybridRuleNeuralModel에 인지 사이클 엔진을 연결합니다.
@@ -1145,6 +1147,7 @@ def create_cognitive_cycle_engine(
     Args:
         model: HybridRuleNeuralModel 인스턴스
         lang: 기본 언어 코드
+        brain_state: 통합 상태 관리 객체 (선택)
 
     Returns:
         CognitiveCycleEngine 인스턴스
@@ -1165,4 +1168,5 @@ def create_cognitive_cycle_engine(
         generalizer=model.rule_generalizer,
         verifier=model.static_verifier,
         lang=lang,
+        brain_state=brain_state,
     )

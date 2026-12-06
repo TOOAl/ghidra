@@ -283,9 +283,11 @@ def hybrid_predict(
             neural_conf = aggregator.compute_neural_confidence(
                 calibrated_prob_exist, confidence_head_val
             )
-            # 기분 상태 기반 추론 보너스 적용
-            if hasattr(model, "mood_dynamics") and model.mood_dynamics is not None:
-                neural_conf *= model.mood_dynamics.get_inference_bonus()
+            # 기분 상태 기반 추론 보너스 적용 (BrainState)
+            if hasattr(model, "brain_state") and model.brain_state is not None:
+                m = model.brain_state.mood
+                bonus = 1.0 + 0.3 * (m.focus - 0.5) - 0.4 * (m.fatigue - 0.3)
+                neural_conf *= max(0.5, min(1.5, bonus))
 
             # 호기심 기반 적응형 임계값 조정
             curiosity_score = 0.0
@@ -378,23 +380,28 @@ def hybrid_predict(
     if getattr(model, "idle_trainer", None) is not None:
         model.idle_trainer.record_activity()
 
-    # 기분 상태 업데이트 (예측 결과 기반)
-    if hasattr(model, "mood_dynamics") and model.mood_dynamics is not None:
-        # 배치 전체의 평균 신뢰도로 성공/실패 판단
+    # 기분 상태 업데이트 (예측 결과 기반, BrainState)
+    if hasattr(model, "brain_state") and model.brain_state is not None:
         avg_conf = sum(
             p.get("confidence", 0.0) for p in predictions
         ) / max(len(predictions), 1)
+        m = model.brain_state.mood
         if avg_conf > 0.5:
-            model.mood_dynamics.on_inference_success(
-                confidence=avg_conf,
-                reasoning_steps=len(model.var_names),
+            model.brain_state.update_mood(
+                focus=min(1.0, m.focus + 0.05 * avg_conf),
+                fatigue=min(1.0, m.fatigue + 0.02 * len(model.var_names) / 8.0),
+                curiosity=min(1.0, m.curiosity + 0.02),
+                stability=min(1.0, m.stability + 0.01),
             )
         else:
-            model.mood_dynamics.on_inference_failure(
-                error_type="low_avg_confidence"
+            model.brain_state.update_mood(
+                focus=max(0.0, m.focus - 0.08),
+                fatigue=min(1.0, m.fatigue + 0.05),
+                curiosity=max(0.0, m.curiosity - 0.02),
+                stability=max(0.0, m.stability - 0.03),
             )
 
-    # 호기심 버퍼: 낮은 신뢰도 예측을 탐색 대상으로 추가
+    # 호기심 버퍼: 낮은 신뢰도 예측을 탐색 대상으로 추가 (BrainState)
     if hasattr(model, "curiosity_engine") and model.curiosity_engine is not None:
         for i, pred in enumerate(predictions):
             text_i = texts[i] if texts is not None and i < len(texts) else ""

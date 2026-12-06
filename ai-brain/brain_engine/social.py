@@ -5,23 +5,18 @@
 
 순수 Python 구현, 외부 의존 없음.
 
-주요 구성요소:
-  - Agent: 개별 두뇌 에이전트 (고유 ID, 지식 베이스, 평판)
-  - MessageBoard: 에이전트 간 메시지 교환 게시판
-  - KnowledgeSharing: 에이전트 간 지식 조각 공유 및 병합
-  - SocialNetwork: 에이전트 간 관계 맵 (신뢰, 영향력)
-  - CollaborationSession: 공동 문제 해결 세션
+BrainState 기반 인스턴스 모듈: 더 이상 전역 싱글톤을 사용하지 않으며,
+BrainEngine이 생성한 SocialInteractionManager 인스턴스를 주입받아 사용한다.
 """
 
 from __future__ import annotations
 
-import hashlib
 import time
 import uuid
 from dataclasses import dataclass, field
 from typing import Optional
 
-import torch
+from brain_engine.state import BrainState
 
 
 @dataclass
@@ -36,11 +31,6 @@ class AgentProfile:
     knowledge_contribution_count: int = 0
     created_at: float = field(default_factory=time.time)
     last_active: float = field(default_factory=time.time)
-
-    def update_reputation(self, delta: float) -> None:
-        """평판 업데이트."""
-        self.reputation = max(0.0, min(1.0, self.reputation + delta))
-        self.last_active = time.time()
 
 
 @dataclass
@@ -61,13 +51,12 @@ class MessageBoard:
     """
     에이전트 간 메시지 교환 게시판.
 
-    에이전트들이 메시지를 게시하고, 다른 에이전트들이 조회·응답할 수 있다.
+    BrainState.social_messages에 메시지를 저장하며,
+    BrainState.lock로 보호된다.
     """
 
-    def __init__(self) -> None:
-        self.messages: list[Message] = []
-        self.message_index: dict[str, Message] = {}
-        self.unread_count: dict[str, int] = {}  # receiver_id -> unread count
+    def __init__(self, brain_state: BrainState) -> None:
+        self.brain_state = brain_state
 
     def post(
         self,
@@ -87,12 +76,18 @@ class MessageBoard:
             message_type=message_type,
             priority=priority,
         )
-        self.messages.append(msg)
-        self.message_index[msg_id] = msg
-
-        if receiver_id is not None:
-            self.unread_count[receiver_id] = self.unread_count.get(receiver_id, 0) + 1
-
+        self.brain_state.add_social_message(
+            {
+                "message_id": msg_id,
+                "sender_id": sender_id,
+                "receiver_id": receiver_id,
+                "content": content,
+                "message_type": message_type,
+                "timestamp": msg.timestamp,
+                "read": False,
+                "priority": priority,
+            }
+        )
         return msg_id
 
     def get_messages(
@@ -101,53 +96,56 @@ class MessageBoard:
         unread_only: bool = False,
         message_type: Optional[str] = None,
         limit: int = 50,
-    ) -> list[Message]:
+    ) -> list[dict]:
         """에이전트가 수신할 메시지를 조회."""
-        results = []
-        for msg in self.messages:
-            # 브로드캐스트(None) 또는 자신에게 온 메시지
-            if msg.receiver_id is None or msg.receiver_id == agent_id:
-                if unread_only and msg.read:
-                    continue
-                if message_type is not None and msg.message_type != message_type:
-                    continue
-                results.append(msg)
+        with self.brain_state._lock:
+            results = []
+            for msg in self.brain_state.social_messages:
+                # 브로드캐스트(None) 또는 자신에게 온 메시지
+                if msg["receiver_id"] is None or msg["receiver_id"] == agent_id:
+                    if unread_only and msg["read"]:
+                        continue
+                    if message_type is not None and msg["message_type"] != message_type:
+                        continue
+                    results.append(dict(msg))
 
-        # 우선순위 순, 시간 순으로 정렬
-        results.sort(key=lambda m: (-m.priority, m.timestamp))
-        return results[:limit]
+            # 우선순위 순, 시간 순으로 정렬
+            results.sort(key=lambda m: (-m["priority"], m["timestamp"]))
+            return results[:limit]
 
     def mark_read(self, message_id: str, agent_id: str) -> bool:
         """메시지를 읽음으로 표시."""
-        msg = self.message_index.get(message_id)
-        if msg is None:
-            return False
-        if msg.receiver_id is not None and msg.receiver_id != agent_id:
-            return False
-        if not msg.read:
-            msg.read = True
-            if msg.receiver_id is not None:
-                self.unread_count[msg.receiver_id] = max(
-                    0, self.unread_count.get(msg.receiver_id, 0) - 1
-                )
-        return True
+        with self.brain_state._lock:
+            for msg in self.brain_state.social_messages:
+                if msg["message_id"] == message_id:
+                    if msg["receiver_id"] is not None and msg["receiver_id"] != agent_id:
+                        return False
+                    if not msg["read"]:
+                        msg["read"] = True
+                    return True
+        return False
 
     def get_unread_count(self, agent_id: str) -> int:
         """읽지 않은 메시지 수를 반환."""
-        return self.unread_count.get(agent_id, 0)
+        with self.brain_state._lock:
+            return sum(
+                1
+                for m in self.brain_state.social_messages
+                if (m["receiver_id"] is None or m["receiver_id"] == agent_id)
+                and not m["read"]
+            )
 
 
 class KnowledgeSharing:
     """
     에이전트 간 지식 조각 공유 및 병합.
 
-    한 에이전트가 학습한 패턴을 다른 에이전트와 공유하고,
-    중복 제거 및 신뢰도 가중 병합을 수행한다.
+    BrainState.social_shared_patterns에 패턴을 저장하며,
+    BrainState.lock로 보호된다.
     """
 
-    def __init__(self) -> None:
-        self.shared_patterns: dict[str, list[dict]] = {}  # var_name -> list of shared patterns
-        self.share_history: list[dict] = []
+    def __init__(self, brain_state: BrainState) -> None:
+        self.brain_state = brain_state
 
     def share_pattern(
         self,
@@ -171,21 +169,7 @@ class KnowledgeSharing:
             "shared_at": time.time(),
             "used_by": [],  # 이 패턴을 사용한 에이전트 ID 목록
         }
-
-        if var_name not in self.shared_patterns:
-            self.shared_patterns[var_name] = []
-        self.shared_patterns[var_name].append(pattern)
-
-        self.share_history.append(
-            {
-                "share_id": share_id,
-                "sender_id": sender_id,
-                "var_name": var_name,
-                "value": value,
-                "shared_at": time.time(),
-            }
-        )
-
+        self.brain_state.add_shared_pattern(var_name, pattern)
         return share_id
 
     def get_shared_patterns(
@@ -195,15 +179,16 @@ class KnowledgeSharing:
         exclude_sender: Optional[str] = None,
     ) -> list[dict]:
         """공유된 패턴을 조회."""
-        patterns = self.shared_patterns.get(var_name, [])
-        results = []
-        for p in patterns:
-            if p["confidence"] >= min_confidence:
-                if exclude_sender is not None and p["sender_id"] == exclude_sender:
-                    continue
-                results.append(p)
-        results.sort(key=lambda x: x["confidence"], reverse=True)
-        return results
+        with self.brain_state._lock:
+            patterns = self.brain_state.social_shared_patterns.get(var_name, [])
+            results = []
+            for p in patterns:
+                if p["confidence"] >= min_confidence:
+                    if exclude_sender is not None and p["sender_id"] == exclude_sender:
+                        continue
+                    results.append(dict(p))
+            results.sort(key=lambda x: x["confidence"], reverse=True)
+            return results
 
     def merge_pattern(
         self,
@@ -220,59 +205,65 @@ class KnowledgeSharing:
         Returns:
             병합 결과 딕셔너리
         """
-        # 기존에 같은 값이 있는지 확인
-        existing = self.shared_patterns.get(var_name, [])
-        for p in existing:
-            if p["value"] == value:
-                # 이미 존재하면 신뢰도 가중 평균으로 업데이트
-                p["confidence"] = 0.7 * p["confidence"] + 0.3 * confidence
-                if receiver_id not in p["used_by"]:
-                    p["used_by"].append(receiver_id)
-                return {
-                    "action": "updated",
-                    "share_id": p["share_id"],
-                    "new_confidence": p["confidence"],
-                }
+        with self.brain_state._lock:
+            existing = self.brain_state.social_shared_patterns.get(var_name, [])
+            for p in existing:
+                if p["value"] == value:
+                    # 이미 존재하면 신뢰도 가중 평균으로 업데이트
+                    p["confidence"] = 0.7 * p["confidence"] + 0.3 * confidence
+                    if receiver_id not in p["used_by"]:
+                        p["used_by"].append(receiver_id)
+                    return {
+                        "action": "updated",
+                        "share_id": p["share_id"],
+                        "new_confidence": p["confidence"],
+                    }
 
-        # 새로 추가
-        share_id = self.share_pattern(
-            sender_id=receiver_id,  # 자기 자신도 공유자로 기록
-            var_name=var_name,
-            value=value,
-            confidence=confidence,
-            source_text=source_text,
-            lang=lang,
-        )
-        existing_pattern = self.shared_patterns[var_name][-1]
-        existing_pattern["used_by"].append(receiver_id)
+            # 새로 추가
+            share_id = self.share_pattern(
+                sender_id=receiver_id,  # 자기 자신도 공유자로 기록
+                var_name=var_name,
+                value=value,
+                confidence=confidence,
+                source_text=source_text,
+                lang=lang,
+            )
+            # 방금 추가된 패턴의 used_by에 receiver 추가
+            patterns = self.brain_state.social_shared_patterns.get(var_name, [])
+            if patterns:
+                patterns[-1]["used_by"].append(receiver_id)
 
-        return {
-            "action": "added",
-            "share_id": share_id,
-            "new_confidence": confidence,
-        }
+            return {
+                "action": "added",
+                "share_id": share_id,
+                "new_confidence": confidence,
+            }
 
     def get_stats(self) -> dict:
         """공유 통계를 반환."""
-        total_patterns = sum(len(v) for v in self.shared_patterns.values())
-        return {
-            "total_shared_patterns": total_patterns,
-            "vars_shared": len(self.shared_patterns),
-            "total_shares": len(self.share_history),
-        }
+        with self.brain_state._lock:
+            total_patterns = sum(
+                len(v) for v in self.brain_state.social_shared_patterns.values()
+            )
+            return {
+                "total_shared_patterns": total_patterns,
+                "vars_shared": len(self.brain_state.social_shared_patterns),
+                "total_shares": sum(
+                    len(v) for v in self.brain_state.social_shared_patterns.values()
+                ),
+            }
 
 
 class SocialNetwork:
     """
     에이전트 간 관계 맵.
 
-    신뢰도, 영향력, 상호 작용 빈도를 추적한다.
+    BrainState.social_agents, social_trust_matrix, social_interactions에
+    데이터를 저장하며, BrainState.lock로 보호된다.
     """
 
-    def __init__(self) -> None:
-        self.agents: dict[str, AgentProfile] = {}
-        self.trust_matrix: dict[str, dict[str, float]] = {}  # trust_matrix[a][b] = a가 b를 신뢰하는 정도
-        self.interaction_count: dict[str, dict[str, int]] = {}
+    def __init__(self, brain_state: BrainState) -> None:
+        self.brain_state = brain_state
 
     def register_agent(
         self,
@@ -281,15 +272,7 @@ class SocialNetwork:
         specialization: str = "general",
     ) -> None:
         """에이전트를 등록."""
-        self.agents[agent_id] = AgentProfile(
-            agent_id=agent_id,
-            name=name,
-            specialization=specialization,
-        )
-        if agent_id not in self.trust_matrix:
-            self.trust_matrix[agent_id] = {}
-        if agent_id not in self.interaction_count:
-            self.interaction_count[agent_id] = {}
+        self.brain_state.register_social_agent(agent_id, name, specialization)
 
     def set_trust(
         self,
@@ -298,9 +281,7 @@ class SocialNetwork:
         trust_value: float,
     ) -> None:
         """에이전트 간 신뢰도를 설정."""
-        if from_agent not in self.trust_matrix:
-            self.trust_matrix[from_agent] = {}
-        self.trust_matrix[from_agent][to_agent] = max(0.0, min(1.0, trust_value))
+        self.brain_state.set_social_trust(from_agent, to_agent, trust_value)
 
     def get_trust(
         self,
@@ -308,7 +289,10 @@ class SocialNetwork:
         to_agent: str,
     ) -> float:
         """에이전트 간 신뢰도를 조회."""
-        return self.trust_matrix.get(from_agent, {}).get(to_agent, 0.5)
+        with self.brain_state._lock:
+            return self.brain_state.social_trust_matrix.get(from_agent, {}).get(
+                to_agent, 0.5
+            )
 
     def record_interaction(
         self,
@@ -317,27 +301,7 @@ class SocialNetwork:
         success: bool = True,
     ) -> None:
         """두 에이전트 간의 상호 작용을 기록."""
-        for a, b in [(agent_a, agent_b), (agent_b, agent_a)]:
-            if a not in self.interaction_count:
-                self.interaction_count[a] = {}
-            self.interaction_count[a][b] = self.interaction_count[a].get(b, 0) + 1
-
-        # 성공하면 상호 신뢰도 상승, 실패하면 하락
-        delta = 0.02 if success else -0.02
-        if agent_a in self.trust_matrix and agent_b in self.trust_matrix.get(agent_a, {}):
-            self.trust_matrix[agent_a][agent_b] = max(
-                0.0, min(1.0, self.trust_matrix[agent_a][agent_b] + delta)
-            )
-        if agent_b in self.trust_matrix and agent_a in self.trust_matrix.get(agent_b, {}):
-            self.trust_matrix[agent_b][agent_a] = max(
-                0.0, min(1.0, self.trust_matrix[agent_b][agent_a] + delta)
-            )
-
-        # 평판 업데이트
-        if agent_a in self.agents:
-            self.agents[agent_a].update_reputation(delta * 0.5)
-        if agent_b in self.agents:
-            self.agents[agent_b].update_reputation(delta * 0.5)
+        self.brain_state.record_social_interaction(agent_a, agent_b, success)
 
     def get_trusted_agents(
         self,
@@ -345,30 +309,32 @@ class SocialNetwork:
         min_trust: float = 0.6,
     ) -> list[str]:
         """특정 에이전트가 신뢰하는 에이전트 목록을 반환."""
-        trusted = self.trust_matrix.get(agent_id, {})
-        return [
-            aid for aid, trust in trusted.items()
-            if trust >= min_trust
-        ]
+        with self.brain_state._lock:
+            trusted = self.brain_state.social_trust_matrix.get(agent_id, {})
+            return [
+                aid for aid, trust in trusted.items()
+                if trust >= min_trust
+            ]
 
     def get_stats(self) -> dict:
         """소셜 네트워크 통계를 반환."""
-        total_trust = 0.0
-        count = 0
-        for a, trusts in self.trust_matrix.items():
-            for b, t in trusts.items():
-                if a != b:
-                    total_trust += t
-                    count += 1
-        avg_trust = total_trust / max(count, 1)
+        with self.brain_state._lock:
+            total_trust = 0.0
+            count = 0
+            for a, trusts in self.brain_state.social_trust_matrix.items():
+                for b, t in trusts.items():
+                    if a != b:
+                        total_trust += t
+                        count += 1
+            avg_trust = total_trust / max(count, 1)
 
-        return {
-            "total_agents": len(self.agents),
-            "avg_trust": round(avg_trust, 3),
-            "total_interactions": sum(
-                sum(v.values()) for v in self.interaction_count.values()
-            ),
-        }
+            return {
+                "total_agents": len(self.brain_state.social_agents),
+                "avg_trust": round(avg_trust, 3),
+                "total_interactions": sum(
+                    sum(v.values()) for v in self.brain_state.social_interactions.values()
+                ),
+            }
 
 
 class CollaborationSession:
@@ -443,14 +409,15 @@ class SocialInteractionManager:
     """
     사회적 상호작용을 통합 관리하는 매니저.
 
-    에이전트 등록, 메시지 보드, 지식 공유, 소셜 네트워크,
-    협업 세션을 하나의 인터페이스로 제공한다.
+    BrainState를 참조해 모든 사회적 상태를 관리한다.
+    전역 싱글톤이 아니므로, 여러 매니저 인스턴스가 독립적으로 동작할 수 있다.
     """
 
-    def __init__(self) -> None:
-        self.message_board = MessageBoard()
-        self.knowledge_sharing = KnowledgeSharing()
-        self.social_network = SocialNetwork()
+    def __init__(self, brain_state: BrainState) -> None:
+        self.brain_state = brain_state
+        self.message_board = MessageBoard(brain_state)
+        self.knowledge_sharing = KnowledgeSharing(brain_state)
+        self.social_network = SocialNetwork(brain_state)
         self.collaboration_sessions: dict[str, CollaborationSession] = {}
 
     def register_agent(
@@ -486,20 +453,9 @@ class SocialInteractionManager:
         limit: int = 50,
     ) -> list[dict]:
         """메시지를 조회."""
-        msgs = self.message_board.get_messages(agent_id, unread_only=unread_only, limit=limit)
-        return [
-            {
-                "message_id": m.message_id,
-                "sender_id": m.sender_id,
-                "receiver_id": m.receiver_id,
-                "content": m.content,
-                "message_type": m.message_type,
-                "timestamp": m.timestamp,
-                "read": m.read,
-                "priority": m.priority,
-            }
-            for m in msgs
-        ]
+        return self.message_board.get_messages(
+            agent_id, unread_only=unread_only, limit=limit
+        )
 
     def mark_message_read(self, message_id: str, agent_id: str) -> bool:
         """메시지를 읽음으로 표시."""
@@ -629,8 +585,10 @@ class SocialInteractionManager:
         """전체 사회적 상호작용 통계를 반환."""
         return {
             "message_board": {
-                "total_messages": len(self.message_board.messages),
-                "unread_total": sum(self.message_board.unread_count.values()),
+                "total_messages": len(self.brain_state.social_messages),
+                "unread_total": sum(
+                    1 for m in self.brain_state.social_messages if not m["read"]
+                ),
             },
             "knowledge_sharing": self.knowledge_sharing.get_stats(),
             "social_network": self.social_network.get_stats(),
@@ -640,18 +598,3 @@ class SocialInteractionManager:
                 if s.status == "active"
             ),
         }
-
-
-# ---------------------------------------------------------------------------
-# 전역 사회적 상호작용 관리자 (싱글톤)
-# ---------------------------------------------------------------------------
-
-_global_social_manager: Optional[SocialInteractionManager] = None
-
-
-def get_global_social_manager() -> SocialInteractionManager:
-    """전역 사회적 상호작용 관리자 인스턴스를 반환 (싱글톤)."""
-    global _global_social_manager
-    if _global_social_manager is None:
-        _global_social_manager = SocialInteractionManager()
-    return _global_social_manager

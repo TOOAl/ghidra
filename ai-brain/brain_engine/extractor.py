@@ -7,6 +7,7 @@ NeuralRuleGeneralizer: 규칙 추출 결과를 누적해 패턴 추상화하는 
 from __future__ import annotations
 
 import re
+import threading
 from typing import Optional
 
 import torch
@@ -811,6 +812,7 @@ class NeuralRuleGeneralizer:
         self.centroid_sim_threshold = centroid_sim_threshold
         self.max_patterns_per_var = max_patterns_per_var
         self.device = device
+        self._lock = threading.RLock()
         self.patterns: dict[str, list[dict]] = {}
         self.centroids: dict[str, torch.Tensor] = {}
         self.stats = {
@@ -901,40 +903,46 @@ class NeuralRuleGeneralizer:
         새로운 값이면 패턴 리스트에 추가한다.
         """
         self._ensure_var(var_name)
-        self.stats["total_extractions"] += 1
-        neg_penalty = 1.0
-        if self._detect_negation(text, lang):
-            self.stats["negation_filtered"] += 1
-            neg_penalty = 0.3
-        hyp_penalty = 1.0
-        if self._detect_hypothesis(text, lang):
-            self.stats["hypothesis_filtered"] += 1
-            hyp_penalty = 0.5
-        adjusted_confidence = confidence * neg_penalty * hyp_penalty
-        emb = self._text_embedding(text)
-        for pat in self.patterns[var_name]:
-            if pat["value"] == value:
-                pat["count"] += 1
-                pat["confidence"] = 0.9 * pat["confidence"] + 0.1 * adjusted_confidence
-                pat["embedding"] = 0.9 * pat["embedding"] + 0.1 * emb
-                self._recompute_centroid(var_name)
-                return
-        self.patterns[var_name].append(
-            {
-                "value": value,
-                "embedding": emb,
-                "confidence": adjusted_confidence,
-                "count": 1,
-                "source_text": text,
-                "lang": lang,
-            }
-        )
-        if len(self.patterns[var_name]) > self.max_patterns_per_var:
-            self.patterns[var_name].sort(key=lambda p: p["confidence"] * p["count"])
-            self.patterns[var_name] = self.patterns[var_name][-self.max_patterns_per_var:]
-        self._recompute_centroid(var_name)
+        with self._lock:
+            self.stats["total_extractions"] += 1
+            neg_penalty = 1.0
+            if self._detect_negation(text, lang):
+                self.stats["negation_filtered"] += 1
+                neg_penalty = 0.3
+            hyp_penalty = 1.0
+            if self._detect_hypothesis(text, lang):
+                self.stats["hypothesis_filtered"] += 1
+                hyp_penalty = 0.5
+            adjusted_confidence = confidence * neg_penalty * hyp_penalty
+            emb = self._text_embedding(text)
+            for pat in self.patterns[var_name]:
+                if pat["value"] == value:
+                    pat["count"] += 1
+                    pat["confidence"] = 0.9 * pat["confidence"] + 0.1 * adjusted_confidence
+                    pat["embedding"] = 0.9 * pat["embedding"] + 0.1 * emb
+                    self._recompute_centroid_locked(var_name)
+                    return
+            self.patterns[var_name].append(
+                {
+                    "value": value,
+                    "embedding": emb,
+                    "confidence": adjusted_confidence,
+                    "count": 1,
+                    "source_text": text,
+                    "lang": lang,
+                }
+            )
+            if len(self.patterns[var_name]) > self.max_patterns_per_var:
+                self.patterns[var_name].sort(key=lambda p: p["confidence"] * p["count"])
+                self.patterns[var_name] = self.patterns[var_name][-self.max_patterns_per_var:]
+            self._recompute_centroid_locked(var_name)
 
     def _recompute_centroid(self, var_name: str) -> None:
+        with self._lock:
+            self._recompute_centroid_locked(var_name)
+
+    def _recompute_centroid_locked(self, var_name: str) -> None:
+        # Caller must hold self._lock
         if not self.patterns.get(var_name):
             self.centroids[var_name] = torch.zeros(self.d_model)
             return
@@ -953,7 +961,8 @@ class NeuralRuleGeneralizer:
             (값, 신뢰도, 발견 여부) 튜플
         """
         self._ensure_var(var_name)
-        patterns = self.patterns.get(var_name, [])
+        with self._lock:
+            patterns = list(self.patterns.get(var_name, []))
         if not patterns:
             return None, 0.0, False
 

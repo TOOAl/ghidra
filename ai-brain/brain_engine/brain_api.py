@@ -253,7 +253,31 @@ class BrainAPI:
         """현재 기분 상태를 조회한다."""
         start = time.time()
         try:
-            summary = self.model.mood_dynamics.get_summary()
+            m = self.model.brain_state.mood
+            summary = {
+                "focus": round(m.focus, 3),
+                "fatigue": round(m.fatigue, 3),
+                "curiosity": round(m.curiosity, 3),
+                "stability": round(m.stability, 3),
+                "overall_health": round(
+                    0.35 * m.focus
+                    + 0.25 * m.stability
+                    + 0.25 * (1.0 - m.fatigue)
+                    + 0.15 * m.curiosity,
+                    3,
+                ),
+                "inference_bonus": round(
+                    1.0 + 0.3 * (m.focus - 0.5) - 0.4 * (m.fatigue - 0.3),
+                    3,
+                ),
+                "learning_rate_modifier": round(
+                    1.0 - 0.3 * m.fatigue + 0.2 * (m.curiosity - 0.5),
+                    3,
+                ),
+                "ready_for_inference": m.fatigue < 0.85 and m.focus > 0.2,
+                "ready_for_training": m.fatigue < 0.9,
+                "history_length": 0,
+            }
             elapsed = (time.time() - start) * 1000
             self._record_call("mood_state", True, elapsed)
             return BrainAPIResult(
@@ -275,7 +299,14 @@ class BrainAPI:
         """두뇌 전체 건강도를 조회한다."""
         start = time.time()
         try:
-            mood = self.model.mood_dynamics.get_summary()
+            m = self.model.brain_state.mood
+            overall_health = round(
+                0.35 * m.focus
+                + 0.25 * m.stability
+                + 0.25 * (1.0 - m.fatigue)
+                + 0.15 * m.curiosity,
+                3,
+            )
             cycle_stats = {}
             if self.model.cognitive_cycle_engine is not None:
                 cycle_stats = self.model.cognitive_cycle_engine.get_stats()
@@ -292,17 +323,23 @@ class BrainAPI:
             return BrainAPIResult(
                 success=True,
                 data={
-                    "overall_health": mood["overall_health"],
+                    "overall_health": overall_health,
                     "mood_state": {
-                        "focus": mood["focus"],
-                        "fatigue": mood["fatigue"],
-                        "curiosity": mood["curiosity"],
-                        "stability": mood["stability"],
+                        "focus": round(m.focus, 3),
+                        "fatigue": round(m.fatigue, 3),
+                        "curiosity": round(m.curiosity, 3),
+                        "stability": round(m.stability, 3),
                     },
-                    "inference_bonus": mood["inference_bonus"],
-                    "learning_rate_modifier": mood["learning_rate_modifier"],
-                    "ready_for_inference": mood["ready_for_inference"],
-                    "ready_for_training": mood["ready_for_training"],
+                    "inference_bonus": round(
+                        1.0 + 0.3 * (m.focus - 0.5) - 0.4 * (m.fatigue - 0.3),
+                        3,
+                    ),
+                    "learning_rate_modifier": round(
+                        1.0 - 0.3 * m.fatigue + 0.2 * (m.curiosity - 0.5),
+                        3,
+                    ),
+                    "ready_for_inference": m.fatigue < 0.85 and m.focus > 0.2,
+                    "ready_for_training": m.fatigue < 0.9,
                     "cycle_stats": cycle_stats,
                     "verifier_stats": verifier_stats,
                     "generalizer_stats": generalizer_stats,

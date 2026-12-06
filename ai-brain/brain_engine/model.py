@@ -1,7 +1,10 @@
-"""모델 구성 및 하이브리드 규칙-신경망 모델 모듈.
+"""
+모델 구성 및 하이브리드 규칙-신경망 모델 모듈.
 
 HybridConfig: 모델 설정 데이터 클래스.
 HybridRuleNeuralModel: 메인 하이브리드 규칙+신경망 모델.
+
+모든 뇌 상태는 BrainState를 통해 중앙 집중 관리된다.
 """
 
 from __future__ import annotations
@@ -23,11 +26,10 @@ from brain_engine.cognitive_cycle import (
 )
 from brain_engine.encoder import NeuralEncoder
 from brain_engine.extractor import NeuralRuleGeneralizer, RuleBasedExtractor, TernaryLinear
-from brain_engine.curiosity import CuriosityEngine, get_global_curiosity_engine
+from brain_engine.curiosity import CuriosityEngine
 from brain_engine.idle_trainer import IdleTrainer, attach_idle_trainer
 from brain_engine.kb_manager import KnowledgeBaseManager
-from brain_engine.mood_state import MoodState, MoodDynamics
-from brain_engine.social import SocialInteractionManager, get_global_social_manager
+from brain_engine.state import BrainState
 from brain_engine.static_verifier import StaticVerificationLayer
 
 
@@ -65,6 +67,9 @@ class HybridRuleNeuralModel(nn.Module):
 
     규칙 기반 추출기(명시적 변수)와 신경망 모델(추상적 변수)을 결합하여,
     다국어 엔티티 추출을 수행한다.
+
+    모든 뇌 상태는 self.brain_state (BrainState)를 통해 중앙 집중 관리된다.
+    모듈 간 상태 분산, 싱글톤 남용, 순환 import 문제를 근본적으로 해결한다.
     """
 
     def __init__(
@@ -83,6 +88,11 @@ class HybridRuleNeuralModel(nn.Module):
     ) -> None:
         super().__init__()
         self.config = config
+
+        # ---- 통합 상태 관리 (BrainState) ----
+        self.brain_state = BrainState()
+
+        # ---- 모듈 인스턴스 (BrainState 주입) ----
         self.rule_extractor = rule_extractor if rule_extractor is not None else RuleBasedExtractor()
         self.rule_generalizer = (
             rule_generalizer
@@ -97,6 +107,8 @@ class HybridRuleNeuralModel(nn.Module):
                 device=None,
             )
         )
+        self.brain_state.generalizer_similarity_threshold = config.similarity_threshold
+
         self.var_names = config.variable_names if config.variable_names is not None else [
             "시간", "장소", "행위자", "목적", "수단", "조건", "결과",
         ]
@@ -105,6 +117,11 @@ class HybridRuleNeuralModel(nn.Module):
                 f"variable_names 길이({len(self.var_names)})가 "
                 f"num_vars({config.num_vars})와 일치하지 않음"
             )
+
+        # BrainState 일반화기 패턴 초기화 (var_names 기준)
+        self.brain_state.generalizer_patterns = {vn: [] for vn in self.var_names}
+        self.brain_state.generalizer_centroids = {vn: [] for vn in self.var_names}
+
         self.rule_calibrator = (
             rule_calibrator if rule_calibrator is not None else RuleConfidenceCalibrator(method="platt")
         )
@@ -165,17 +182,28 @@ class HybridRuleNeuralModel(nn.Module):
             format_mismatch_penalty=0.4,
             cross_variable_penalty=0.5,
         )
-        # 유휴 시간 배경 훈련 관리자 (언어 학습 공방 접목)
+        # BrainState에 검증기 상태 동기화
+        self.brain_state.verifier_var_format_patterns = dict(
+            self.static_verifier._VAR_FORMAT_PATTERNS
+        )
+
+        # 유휴 시간 배경 훈련 관리자 (BrainState 주입)
         self.idle_trainer: Optional[IdleTrainer] = None
-        # 인지 사이클 엔진 (문제 인식 → 해결 → 모순 → 결과 전체 흐름)
+
+        # 인지 사이클 엔진 (BrainState 주입)
         self.cognitive_cycle_engine: Optional[CognitiveCycleEngine] = None
-        # 감정/기분 상태 모델링 (두뇌의 내적 상태)
-        self.mood_state = MoodState()
-        self.mood_dynamics = MoodDynamics(self.mood_state)
-        # 호기심 기반 탐색 엔진 (미지 표현 탐색, 적응형 임계값)
-        self.curiosity_engine = CuriosityEngine()
-        # 사회적 상호작용 관리자 (에이전트 간 지식 공유, 협업)
-        self.social_manager = get_global_social_manager()
+
+        # 호기심 엔진 (BrainState 주입)
+        self.curiosity_engine = CuriosityEngine(
+            brain_state=self.brain_state,
+            curiosity_threshold=config.similarity_threshold,
+        )
+
+        # 사회적 상호작용 관리자 (BrainState 주입)
+        from brain_engine.social import SocialInteractionManager
+
+        self.social_manager = SocialInteractionManager(brain_state=self.brain_state)
+
         self._init_weights()
 
     def _init_weights(self) -> None:
@@ -209,51 +237,46 @@ class HybridRuleNeuralModel(nn.Module):
         }
 
     def get_extra_state(self) -> dict:
-        """비텐서 상태(캘리브레이터, 규칙 일반화자, 기분 상태 등)를 직렬화 가능한 딕셔너리로 반환."""
+        """비텐서 상태를 직렬화 가능한 딕셔너리로 반환.
+
+        BrainState.snapshot()을 통해 모든 모듈의 상태를 한 번에 캡처한다.
+        """
         return {
-            "rule_calibrator_state": self.rule_calibrator.get_state(),
-            "exist_calibrator_state": self.exist_calibrator.get_state(),
-            "rlvr_calibrator_state": self.rlvr_calibrator.get_state(),
-            "rule_generalizer_state": self.rule_generalizer.get_state(),
-            "mood_state": {
-                "focus": self.mood_state.focus,
-                "fatigue": self.mood_state.fatigue,
-                "curiosity": self.mood_state.curiosity,
-                "stability": self.mood_state.stability,
-            },
-            "curiosity_engine": {
-                "curiosity_threshold": self.curiosity_engine.curiosity_threshold,
-                "stats": self.curiosity_engine.stats,
-            },
+            "brain_state": self.brain_state.snapshot(),
         }
 
     def load_extra_state(self, extra_state: dict) -> None:
         """직렬화된 비텐서 상태를 모델에 복원."""
-        rule_cal_state = extra_state.get("rule_calibrator_state")
-        if rule_cal_state is not None:
-            self.rule_calibrator.load_state(rule_cal_state)
-        exist_cal_state = extra_state.get("exist_calibrator_state")
-        if exist_cal_state is not None:
-            self.exist_calibrator.load_state(exist_cal_state)
-        rlvr_cal_state = extra_state.get("rlvr_calibrator_state")
-        if rlvr_cal_state is not None:
-            self.rlvr_calibrator.load_state(rlvr_cal_state)
-        rg_state = extra_state.get("rule_generalizer_state")
-        if rg_state is not None:
-            self.rule_generalizer.load_state(rg_state)
-        mood_state = extra_state.get("mood_state")
-        if mood_state is not None:
-            self.mood_state.focus = mood_state.get("focus", 0.7)
-            self.mood_state.fatigue = mood_state.get("fatigue", 0.3)
-            self.mood_state.curiosity = mood_state.get("curiosity", 0.6)
-            self.mood_state.stability = mood_state.get("stability", 0.7)
+        brain_state_data = extra_state.get("brain_state")
+        if brain_state_data is not None:
+            self.brain_state.restore(brain_state_data)
 
-        curiosity_state = extra_state.get("curiosity_engine")
-        if curiosity_state is not None and self.curiosity_engine is not None:
-            self.curiosity_engine.curiosity_threshold = curiosity_state.get(
-                "curiosity_threshold", 0.6
+            # 복원 후 모듈과 BrainState 동기화
+            self.static_verifier._VAR_FORMAT_PATTERNS = dict(
+                self.brain_state.verifier_var_format_patterns
             )
-            self.curiosity_engine.stats = curiosity_state.get("stats", self.curiosity_engine.stats)
+            if self.rule_generalizer is not None:
+                self.rule_generalizer.patterns = {
+                    k: [
+                        {
+                            "value": p.value,
+                            "embedding": torch.tensor(p.embedding, dtype=torch.float32),
+                            "confidence": p.confidence,
+                            "count": p.count,
+                            "source_text": p.source_text,
+                            "lang": p.lang,
+                        }
+                        for p in v
+                    ]
+                    for k, v in self.brain_state.generalizer_patterns.items()
+                }
+                self.rule_generalizer.centroids = {
+                    k: torch.tensor(v, dtype=torch.float32)
+                    for k, v in self.brain_state.generalizer_centroids.items()
+                }
+                self.rule_generalizer.similarity_threshold = (
+                    self.brain_state.generalizer_similarity_threshold
+                )
 
     def start_idle_trainer(
         self, idle_threshold_seconds: float = 30.0
@@ -269,7 +292,9 @@ class HybridRuleNeuralModel(nn.Module):
         if self.idle_trainer is not None and self.idle_trainer.is_running():
             return None
         self.idle_trainer = attach_idle_trainer(
-            self, idle_threshold_seconds=idle_threshold_seconds
+            self.brain_state,
+            self,
+            idle_threshold_seconds=idle_threshold_seconds,
         )
         # 추출기에도 idle_trainer 연결 (직접 호출 시 활동 기록용)
         self.rule_extractor.idle_trainer = self.idle_trainer
@@ -278,12 +303,17 @@ class HybridRuleNeuralModel(nn.Module):
     def stop_idle_trainer(self) -> None:
         """유휴 시간 배경 훈련을 중지한다.
 
-        중지 시 기분 상태에서 휴식 효과를 반영한다.
+        중지 시 BrainState에서 기분 상태의 휴식 효과를 반영한다.
         """
         if self.idle_trainer is not None:
             # 유휴 기간 동안의 휴식 효과 반영
             idle_duration = self.idle_trainer.idle_detector.get_idle_duration()
-            self.mood_dynamics.on_idle_period(idle_duration)
+            current = self.brain_state.mood
+            self.brain_state.update_mood(
+                fatigue=max(0.0, current.fatigue - min(0.15, idle_duration / 600.0)),
+                stability=min(1.0, current.stability + min(0.1, min(0.15, idle_duration / 600.0) * 0.8)),
+                focus=min(1.0, current.focus + min(0.05, min(0.15, idle_duration / 600.0) * 0.5)),
+            )
             self.idle_trainer.stop()
             self.idle_trainer = None
 
@@ -296,7 +326,9 @@ class HybridRuleNeuralModel(nn.Module):
         Returns:
             생성된 CognitiveCycleEngine 인스턴스
         """
-        self.cognitive_cycle_engine = create_cognitive_cycle_engine(self, lang=lang)
+        self.cognitive_cycle_engine = create_cognitive_cycle_engine(
+            self, lang=lang, brain_state=self.brain_state
+        )
         return self.cognitive_cycle_engine
 
     def run_cognitive_cycle(
@@ -321,8 +353,12 @@ class HybridRuleNeuralModel(nn.Module):
         if self.cognitive_cycle_engine is None:
             self.init_cognitive_cycle_engine(lang=lang or "ko")
 
-        # 기분 상태 기반 추론 보너스 적용
-        inference_bonus = self.mood_dynamics.get_inference_bonus()
+        # 기분 상태 기반 추론 보너스
+        current_mood = self.brain_state.mood
+        inference_bonus = 1.0 + 0.3 * (current_mood.focus - 0.5) - 0.4 * (
+            current_mood.fatigue - 0.3
+        )
+        inference_bonus = max(0.5, min(1.5, inference_bonus))
 
         # 언어 학습 공방 활동 기록 (유휴 시간 배경 훈련용)
         if self.idle_trainer is not None:
@@ -335,19 +371,9 @@ class HybridRuleNeuralModel(nn.Module):
         # 기분 상태 업데이트 (추론 결과 반영)
         reasoning_steps = len(result.stages)
         if result.success and result.final_confidence > 0.5:
-            self.mood_dynamics.on_inference_success(
-                confidence=result.final_confidence,
-                reasoning_steps=reasoning_steps,
-            )
+            self._update_mood_on_success(result.final_confidence, reasoning_steps)
         else:
-            self.mood_dynamics.on_inference_failure(
-                error_type="low_confidence_or_failure"
-            )
-
-        # 기분 상태 정보를 결과 메타데이터에 추가
-        if result.stages:
-            result.stages[-1].metadata["mood_state"] = self.mood_dynamics.get_summary()
-            result.stages[-1].metadata["inference_bonus"] = inference_bonus
+            self._update_mood_on_failure("low_confidence_or_failure")
 
         # 호기심 엔진: 낮은 신뢰도 결과를 탐색 버퍼에 추가
         if (
@@ -361,12 +387,11 @@ class HybridRuleNeuralModel(nn.Module):
                 source="cognitive_cycle",
             )
 
-        # 사회적 상호작용: 인지 사이클 결과를 지식 공유 및 협업 세션에 기록
+        # 사회적 상호작용: 인지 사이클 결과를 지식 공유
         if self.social_manager is not None and result.stages:
             final_stage = result.stages[-1]
             final_result = final_stage.metadata.get("final_result", "")
             if final_result and final_result != "분석 결과 불충분":
-                # 지식 공유: 최종 결과를 다른 에이전트와 공유
                 for var_part in final_result.split(";"):
                     var_part = var_part.strip()
                     if "=" in var_part:
@@ -380,18 +405,44 @@ class HybridRuleNeuralModel(nn.Module):
                             lang=lang or "ko",
                         )
 
-            # 협업 세션에 기여 기록
-            collab_session_id = final_stage.metadata.get("collaboration_session_id")
-            if collab_session_id:
-                self.social_manager.add_collaboration_contribution(
-                    session_id=collab_session_id,
-                    agent_id="self",
-                    contribution_type="cognitive_cycle_result",
-                    content=final_result or "",
-                    confidence=result.final_confidence,
-                )
+        # 기분 상태를 결과 메타데이터에 추가
+        if result.stages:
+            result.stages[-1].metadata["mood_state"] = {
+                "focus": round(current_mood.focus, 3),
+                "fatigue": round(current_mood.fatigue, 3),
+                "curiosity": round(current_mood.curiosity, 3),
+                "stability": round(current_mood.stability, 3),
+                "overall_health": round(
+                    0.35 * current_mood.focus
+                    + 0.25 * current_mood.stability
+                    + 0.25 * (1.0 - current_mood.fatigue)
+                    + 0.15 * current_mood.curiosity,
+                    3,
+                ),
+            }
+            result.stages[-1].metadata["inference_bonus"] = inference_bonus
 
         return result
+
+    def _update_mood_on_success(self, confidence: float, reasoning_steps: int) -> None:
+        """추론 성공 시 기분 상태 업데이트."""
+        current = self.brain_state.mood
+        self.brain_state.update_mood(
+            focus=min(1.0, current.focus + 0.05 * confidence),
+            fatigue=min(1.0, current.fatigue + 0.02 * reasoning_steps / 8.0),
+            curiosity=min(1.0, current.curiosity + 0.02),
+            stability=min(1.0, current.stability + 0.01),
+        )
+
+    def _update_mood_on_failure(self, error_type: str) -> None:
+        """추론 실패 시 기분 상태 업데이트."""
+        current = self.brain_state.mood
+        self.brain_state.update_mood(
+            focus=max(0.0, current.focus - 0.08),
+            fatigue=min(1.0, current.fatigue + 0.05),
+            curiosity=max(0.0, current.curiosity - 0.02),
+            stability=max(0.0, current.stability - 0.03),
+        )
 
     def forward(
         self,

@@ -25,7 +25,9 @@
     "similarity_threshold": 0.75,
     "centroid_sim_threshold": 0.3,
     "use_compact_index": false,
-    "nli_classes": 3
+    "nli_classes": 3,
+    "low_rank_factorization": true,
+    "ffn_rank": 64
   },
 
   "static_verifier": {

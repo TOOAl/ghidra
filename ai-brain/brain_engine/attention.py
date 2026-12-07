@@ -12,6 +12,8 @@ from typing import Optional
 import torch
 import torch.nn as nn
 
+from brain_engine.efficient_layers import LowRankLinear, EfficientFeedForward
+
 
 class LNSAttention(nn.Module):
     """LayerNorm 기반 Scaled Dot-Product Attention.
@@ -60,17 +62,39 @@ class LNSAttention(nn.Module):
 
 
 class TransformerBlock(nn.Module):
-    """Transformer 블록: LNSAttention + FeedForward + LayerNorm + Residual."""
+    """Transformer 블록: LNSAttention + FeedForward + LayerNorm + Residual.
 
-    def __init__(self, d_model: int, n_heads: int, d_ff: int, dropout: float = 0.1) -> None:
+    저랭크 분해 FFN 옵션을 지원하여 파라미터 수를 대폭 줄일 수 있다.
+    """
+
+    def __init__(
+        self,
+        d_model: int,
+        n_heads: int,
+        d_ff: int,
+        dropout: float = 0.1,
+        use_low_rank: bool = False,
+        ffn_rank: Optional[int] = None,
+    ) -> None:
         super().__init__()
         self.attention = LNSAttention(d_model, n_heads, dropout)
-        self.feed_forward = nn.Sequential(
-            nn.Linear(d_model, d_ff),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(d_ff, d_model),
-        )
+        rank = ffn_rank if ffn_rank is not None else max(1, d_model // 2)
+
+        if use_low_rank:
+            self.feed_forward = nn.Sequential(
+                LowRankLinear(d_model, rank, rank),
+                nn.ReLU(),
+                nn.Dropout(dropout),
+                LowRankLinear(rank, d_model, rank),
+                nn.Dropout(dropout),
+            )
+        else:
+            self.feed_forward = nn.Sequential(
+                nn.Linear(d_model, d_ff),
+                nn.ReLU(),
+                nn.Dropout(dropout),
+                nn.Linear(d_ff, d_model),
+            )
         self.norm1 = nn.LayerNorm(d_model)
         self.norm2 = nn.LayerNorm(d_model)
         self.dropout = nn.Dropout(dropout)

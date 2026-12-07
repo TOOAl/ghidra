@@ -67,6 +67,8 @@ class HybridConfig:
         centroid_sim_threshold: Optional[float] = None,
         use_compact_index: Optional[bool] = None,
         nli_classes: Optional[int] = None,
+        low_rank_factorization: Optional[bool] = None,
+        ffn_rank: Optional[int] = None,
     ) -> None:
         if config_loader is None:
             raise ValueError(
@@ -104,6 +106,15 @@ class HybridConfig:
         self.centroid_sim_threshold = centroid_sim_threshold if centroid_sim_threshold is not None else _get("model", "centroid_sim_threshold", 0.3)
         self.use_compact_index = use_compact_index if use_compact_index is not None else _get("model", "use_compact_index", False)
         self.nli_classes = nli_classes if nli_classes is not None else _get("model", "nli_classes", 3)
+        self.low_rank_factorization = low_rank_factorization if low_rank_factorization is not None else _get("model", "low_rank_factorization", False)
+        self.ffn_rank = ffn_rank if ffn_rank is not None else _get("model", "ffn_rank", None)
+
+
+from brain_engine.efficient_layers import (
+    LowRankLinear,
+    EfficientFeedForward,
+    distill_loss,
+)
 
 
 class HybridRuleNeuralModel(nn.Module):
@@ -592,3 +603,240 @@ class HybridRuleNeuralModel(nn.Module):
     def calibrate_nli_confidence(self, raw_confidence: float) -> float:
         """플랫 스케일링으로 보정된 NLI 신뢰도를 반환한다. 미학습 시 원본 값을 반환한다."""
         return self.nli_calibrator.calibrate(float(raw_confidence))
+
+    # ------------------------------------------------------------------
+    # 지식 증류 (Knowledge Distillation) 지원
+    # ------------------------------------------------------------------
+
+    @classmethod
+    def create_student_model(
+        cls,
+        config_loader: ConfigLoader,
+        teacher_config: Optional[HybridConfig] = None,
+    ) -> "HybridRuleNeuralModel":
+        """
+        지식 증류용 학생 모델을 생성한다.
+
+        교사 모델보다 작게 설정하여 파라미터 수를 줄이고,
+        저랭크 분해 FFN을 적용해 CPU-only 학습에 최적화한다.
+
+        Args:
+            config_loader: 설정 로더
+            teacher_config: 교사 모델 설정 (None이면 기본 교사 설정 사용)
+
+        Returns:
+            학생 모델 인스턴스
+        """
+        if teacher_config is None:
+            # 교사 모델: 더 큰 설정 (vocab_size는 config_loader 값 사용)
+            teacher_config = HybridConfig(
+                config_loader=config_loader,
+                d_model=192,
+                n_heads=6,
+                n_layers=6,
+                d_ff=384,
+                max_len=256,
+                dropout=0.1,
+                low_rank_factorization=False,
+                ffn_rank=None,
+            )
+
+        # 학생 모델: 더 작은 설정 + 저랭크 분해
+        # vocab_size는 config_loader 값(예: 8000)을 그대로 사용
+        student_config = HybridConfig(
+            config_loader=config_loader,
+            d_model=128,
+            n_heads=4,
+            n_layers=4,
+            d_ff=256,
+            max_len=256,
+            dropout=0.1,
+            low_rank_factorization=True,
+            ffn_rank=64,  # d_model // 2
+        )
+
+        return cls(config=student_config, config_loader=config_loader)
+
+    def get_param_count(self) -> dict:
+        """모델 파라미터 수를 반환한다."""
+        total = sum(p.numel() for p in self.parameters())
+        trainable = sum(p.numel() for p in self.parameters() if p.requires_grad)
+        return {
+            "total": total,
+            "trainable": trainable,
+            "frozen": total - trainable,
+        }
+
+    def distill_from_teacher(
+        self,
+        teacher_model: "HybridRuleNeuralModel",
+        texts: list[str],
+        labels: list[int],
+        temperature: float = 2.0,
+        alpha: float = 0.5,
+        epochs: int = 3,
+        lr: float = 3e-4,
+        batch_size: int = 8,
+        device: str = "cpu",
+    ) -> dict:
+        """
+        교사 모델로부터 지식 증류를 수행한다.
+
+        교사 모델의 소프트맥스 출력을 학생 모델이 모방하도록 학습하며,
+        실제 라벨에 대한 태스크 손실도 함께 사용한다.
+
+        Args:
+            teacher_model: 교사 모델 (평가 모드)
+            texts: 학습용 텍스트 리스트
+            labels: NLI 라벨 리스트 (0=entailment, 1=contradiction, 2=neutral)
+            temperature: 증류 온도
+            alpha: 태스크 손실 가중치
+            epochs: 학습 에포크 수
+            lr: 학습률
+            batch_size: 배치 크기
+            device: 학습 장치
+
+        Returns:
+            학습 히스토리 딕셔너리
+        """
+        import time
+
+        self.to(device)
+        teacher_model.to(device)
+        teacher_model.eval()
+        self.train()
+
+        # 인코더 + nli_head만 학습
+        trainable = list(self.encoder.parameters()) + list(self.nli_head.parameters())
+        optimizer = torch.optim.Adam(trainable, lr=lr)
+        criterion = torch.nn.CrossEntropyLoss()
+
+        # 간단한 데이터셋 (문자 기반 토크나이저)
+        vocab_size = self.config.vocab_size
+        max_len = self.config.max_len
+
+        def _tokenize(text: str) -> list[int]:
+            ids = []
+            for ch in text:
+                code = ord(ch)
+                if 0xAC00 <= code <= 0xD7AF:
+                    token_id = (code - 0xAC00) % vocab_size
+                elif 0x4E00 <= code <= 0x9FFF:
+                    token_id = (code - 0x4E00 + 10000) % vocab_size
+                elif 0x3040 <= code <= 0x30FF:
+                    token_id = (code - 0x3040 + 20000) % vocab_size
+                elif code < 128:
+                    token_id = code % vocab_size
+                else:
+                    token_id = 0
+                ids.append(token_id)
+            return ids or [0]
+
+        def _pad_ids(ids: list[int]) -> tuple[torch.Tensor, torch.Tensor]:
+            if len(ids) > max_len:
+                ids = ids[:max_len]
+            mask = [1] * len(ids)
+            pad = max_len - len(ids)
+            ids = ids + [0] * pad
+            mask = mask + [0] * pad
+            return torch.tensor([ids], dtype=torch.long), torch.tensor(
+                [mask], dtype=torch.long
+            )
+
+        history = {
+            "train_loss": [],
+            "train_task_loss": [],
+            "train_kd_loss": [],
+            "train_acc": [],
+        }
+
+        n_samples = len(texts)
+        n_batches = max(1, n_samples // batch_size)
+
+        for epoch in range(epochs):
+            epoch_loss = 0.0
+            epoch_task_loss = 0.0
+            epoch_kd_loss = 0.0
+            correct = 0
+            total = 0
+
+            indices = list(range(n_samples))
+            import random
+
+            random.shuffle(indices)
+
+            for b in range(n_batches):
+                batch_idx = indices[b * batch_size : (b + 1) * batch_size]
+                if not batch_idx:
+                    continue
+
+                optimizer.zero_grad()
+
+                batch_task_loss = 0.0
+                batch_kd_loss = 0.0
+                batch_correct = 0
+                batch_total = 0
+
+                for idx in batch_idx:
+                    input_ids, mask = _pad_ids(_tokenize(texts[idx]))
+                    input_ids = input_ids.to(device)
+                    mask = mask.to(device)
+                    label = torch.tensor([labels[idx]], dtype=torch.long).to(device)
+
+                    with torch.set_grad_enabled(True):
+                        # 학생 모델 순전파
+                        student_output = self(input_ids, mask)
+                        student_logits = student_output["nli_logits"]
+
+                        # 교사 모델 순전파 (그래디언트 없음)
+                        with torch.no_grad():
+                            teacher_output = teacher_model(input_ids, mask)
+                            teacher_logits = teacher_output["nli_logits"]
+
+                        # 태스크 손실 (실제 라벨)
+                        task_loss = criterion(student_logits, label)
+
+                        # 증류 손실 (교사 출력 모방)
+                        kd_loss = distill_loss(
+                            student_logits, teacher_logits,
+                            temperature=temperature, alpha=alpha,
+                        )
+
+                        # 결합 손실: task_loss * alpha + kd_loss * (1-alpha)
+                        # distill_loss already returns kd_loss * (1-alpha)
+                        # So we need: task_loss * alpha + kd_loss
+                        combined_loss = task_loss * alpha + kd_loss
+
+                        combined_loss.backward()
+
+                    batch_task_loss += task_loss.item()
+                    batch_kd_loss += kd_loss.item()
+
+                    preds = student_logits.argmax(dim=1)
+                    batch_correct += (preds == label).sum().item()
+                    batch_total += label.size(0)
+
+                optimizer.step()
+
+                epoch_loss += batch_task_loss + batch_kd_loss
+                epoch_task_loss += batch_task_loss
+                epoch_kd_loss += batch_kd_loss
+                correct += batch_correct
+                total += batch_total
+
+            n_batches_actual = max(1, n_batches)
+            history["train_loss"].append(round(epoch_loss / n_batches_actual, 4))
+            history["train_task_loss"].append(round(epoch_task_loss / n_batches_actual, 4))
+            history["train_kd_loss"].append(round(epoch_kd_loss / n_batches_actual, 4))
+            history["train_acc"].append(round(correct / max(total, 1), 4))
+
+            print(
+                f"Distill Epoch {epoch+1}/{epochs}: "
+                f"loss={history['train_loss'][-1]:.4f}, "
+                f"task_loss={history['train_task_loss'][-1]:.4f}, "
+                f"kd_loss={history['train_kd_loss'][-1]:.4f}, "
+                f"acc={history['train_acc'][-1]:.4f}"
+            )
+
+        self.eval()
+        return history

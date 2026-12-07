@@ -22,7 +22,14 @@ class NeuralEncoder(nn.Module):
         self.pos_embedding = nn.Embedding(config.max_len, config.d_model)
         self.blocks = nn.ModuleList(
             [
-                TransformerBlock(config.d_model, config.n_heads, config.d_ff, config.dropout)
+                TransformerBlock(
+                    config.d_model,
+                    config.n_heads,
+                    config.d_ff,
+                    config.dropout,
+                    use_low_rank=getattr(config, "low_rank_factorization", False),
+                    ffn_rank=getattr(config, "ffn_rank", None),
+                )
                 for _ in range(config.n_layers)
             ]
         )

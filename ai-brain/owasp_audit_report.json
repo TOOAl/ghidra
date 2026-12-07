@@ -1,0 +1,175 @@
+{
+  "audit_date": "2026-12-07T09:29:28.677289+00:00",
+  "standard": "OWASP Top 10 (2021)",
+  "total_items": 10,
+  "status_summary": {
+    "양호": 2,
+    "부분 구현": 6,
+    "취약": 2
+  },
+  "high_severity_vulnerabilities": 2,
+  "results": [
+    {
+      "id": "A01:2021",
+      "name": "Broken Access Control",
+      "ko_name": "취약한 접근 제어",
+      "status": "부분 구현",
+      "severity": "높음",
+      "evidence": [
+        "인가/인증 관련 코드가 api_server.py에 존재함",
+        "인증/인가 모듈 존재: ['auth.py', 'test_auth.py']"
+      ],
+      "remediation": "FastAPI Depends(security.HTTPBearer 등)를 사용한 인증 의존성 추가, 역할 기반 접근 제어(RBAC) 도입",
+      "description": "인증된 사용자가 권한이 없는 기능/데이터에 접근할 수 있는 취약점."
+    },
+    {
+      "id": "A02:2021",
+      "name": "Cryptographic Failures",
+      "ko_name": "암호화 실패",
+      "status": "취약",
+      "severity": "높음",
+      "evidence": [
+        "암호화 관련 모듈 사용 파일: ['genius_pantheon.py', 'genius_scout.py', 'quant_forge.py', 'self_evolving_forge.py', 'semantic_memory.py']",
+        "평문 시크릿 하드코딩 의심: test_secret_scan.py"
+      ],
+      "remediation": "비밀번호 해싱(bcrypt/argon2), JWT 서명, 민감 데이터 암호화 저장 적용",
+      "description": "민감 데이터의 암호화 미적용, 약한 알고리즘 사용, 키 관리 부실 등."
+    },
+    {
+      "id": "A03:2021",
+      "name": "Injection",
+      "ko_name": "인젝션",
+      "status": "양호",
+      "severity": "높음",
+      "evidence": [
+        "입력 검증 모듈(input_validation.py)에 SQL/XSS/경로 traversal 방어 로직 구현됨",
+        "api_server.py field_validator 적용 수: 10"
+      ],
+      "remediation": "모든 사용자 입력에 대해 SQL/XSS/명령 인젝션 패턴 사전 차단, 매개변수화된 쿼리 사용",
+      "description": "SQL, NoSQL, LDAP, OS 명령 인젝션 등 비신뢰 데이터가 명령으로 해석되는 취약점."
+    },
+    {
+      "id": "A04:2021",
+      "name": "Insecure Design",
+      "ko_name": "안전하지 않은 설계",
+      "status": "부분 구현",
+      "severity": "중간",
+      "evidence": [
+        "보안 관련 문서: ['model_card_efficient_model.md']"
+      ],
+      "remediation": "위협 모델링(STRIDE 등) 수행, 보안 요구사항 정의 문서화, 보안 설계 검토 프로세스 도입",
+      "description": "보안 요구사항이 반영되지 않은 설계 결함, 위협 모델 부재 등."
+    },
+    {
+      "id": "A05:2021",
+      "name": "Security Misconfiguration",
+      "ko_name": "보안 잘못 구성",
+      "status": "부분 구현",
+      "severity": "중간",
+      "evidence": [
+        "CORS 미들웨어 구성 존재",
+        "보안 응답 헤더 설정 존재"
+      ],
+      "remediation": "CORS 허용 오리진 제한, 보안 헤더 추가, 운영 환경에서 debug=False, 불필요한 엔드포인트 비활성화",
+      "description": "기본 계정, 불필요한 기능, 오류 메시지 노출, 보안 헤더 누락 등."
+    },
+    {
+      "id": "A06:2021",
+      "name": "Vulnerable and Outdated Components",
+      "ko_name": "취약하고 오래된 컴포넌트",
+      "status": "양호",
+      "severity": "높음",
+      "evidence": [
+        "requirements.txt 고정 버전 패키지 수: 7",
+        "의존성 취약점 스캔 스크립트(dependency_audit.py) 존재"
+      ],
+      "remediation": "pip-audit 정기 실행, 의존성 버전 고정, 취약점 패치 적용",
+      "description": "취약점이 알려진 라이브러리, 프레임워크, 런타임 사용."
+    },
+    {
+      "id": "A07:2021",
+      "name": "Identification and Authentication Failures",
+      "ko_name": "식별 및 인증 실패",
+      "status": "취약",
+      "severity": "높음",
+      "evidence": [
+        "인증 관련 코드 존재",
+        "평문 비밀번호 하드코딩 의심: test_secret_scan.py"
+      ],
+      "remediation": "JWT/OAuth2 기반 인증 추가, 비밀번호 해싱, 세션 만료 시간 설정, 다중 인증(MFA) 고려",
+      "description": "약한 비밀번호, 세션 관리 부실, 다중 인증 부재 등."
+    },
+    {
+      "id": "A08:2021",
+      "name": "Software and Data Integrity Failures",
+      "ko_name": "소프트웨어 및 데이터 무결성 실패",
+      "status": "부분 구현",
+      "severity": "중간",
+      "evidence": [
+        "역직렬화 사용 파일: train_korean_nli.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: train_korean_multitask.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: api_server.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: quantize_efficient_model.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: export_onnx_efficient.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: io_utils.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: export_onnx.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: prune_quantize.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: ternary_quantization.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: ternary_snn_hybrid.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: brain_orchestrator.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: owasp_audit.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: dataset_batch.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: main.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: evaluate_hybrid_model.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: evaluate_integrated_model.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: evaluate_integrated_model_v2.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: test_korean_advanced.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: test_quantization_e2e.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: test_owasp_audit.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: korean_benchmark.py — 가짜 모델 파일로 코드 실행 위험",
+        "역직렬화 사용 파일: korquad_sample.py — 가짜 모델 파일로 코드 실행 위험",
+        "모델 가중치 로드(torch.load) 사용 — 파일 무결성 검증(서명/해시) 부재"
+      ],
+      "remediation": "모델 파일 해시 검증, 디지털 서명 검증, 안전한 역직렬화(allow_pickle=False 등) 적용",
+      "description": "서명되지 않은 업데이트, 무결성 검증 없는 데이터 역직렬화 등."
+    },
+    {
+      "id": "A09:2021",
+      "name": "Security Logging and Monitoring Failures",
+      "ko_name": "보안 로깅 및 모니터링 실패",
+      "status": "부분 구현",
+      "severity": "중간",
+      "evidence": [
+        "로깅/모니터링 모듈: ['korean_morphological_analyzer.py', 'myte_morphology.py', 'logical_reasoner.py']",
+        "로깅 사용 파일: owasp_audit.py",
+        "보안 이벤트 전용 로깅 존재"
+      ],
+      "remediation": "인증 실패/권한 오류 등 보안 이벤트 구조화 로깅, 실시간 알림, 로그 위조 방지(서명/전송) 적용",
+      "description": "보안 이벤트 로깅 부족, 실시간 모니터링 부재, 로그 위조 방지 미흡 등."
+    },
+    {
+      "id": "A10:2021",
+      "name": "Server-Side Request Forgery",
+      "ko_name": "서버사이드 요청 위조",
+      "status": "부분 구현",
+      "severity": "중간",
+      "evidence": [
+        "외부 HTTP 요청 사용 파일: slm_bridge.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: pretrained_transfer_learning.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: runtime_validation.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: download_portable_slm.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: owasp_audit.py — SSRF 위험 (URL 검증 필요)",
+        "URL 검증/리다이렉트 제어 존재: owasp_audit.py",
+        "외부 HTTP 요청 사용 파일: test_availability_guard.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: test_language_workshop_request.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: test_runtime_audit.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: crawl_ratings.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: utils.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: llm_teacher_distillation.py — SSRF 위험 (URL 검증 필요)",
+        "외부 HTTP 요청 사용 파일: test_owasp_audit.py — SSRF 위험 (URL 검증 필요)"
+      ],
+      "remediation": "허용 도메인 화이트리스트, 내부 IP(127.0.0.1, 169.254.x.x 등) 차단, URL 스키마 제한(http/https only)",
+      "description": "공격자가 서버로부터 내부 자원에 요청을 위조하게 하는 취약점."
+    }
+  ]
+}

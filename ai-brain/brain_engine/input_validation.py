@@ -99,8 +99,8 @@ def detect_sql_injection(text: str) -> Optional[str]:
         탐지된 패턴 설명 (탐지되지 않으면 None)
     """
     for pattern in _SQL_INJECTION_PATTERNS:
-        if pattern.search(text):
-            match = pattern.search(text)
+        match = pattern.search(text)
+        if match is not None:
             return f"SQL 인젝션 의심 패턴 탐지: {match.group(0)[:50]}"
     return None
 
@@ -115,8 +115,8 @@ def detect_xss(text: str) -> Optional[str]:
         탐지된 패턴 설명 (탐지되지 않으면 None)
     """
     for pattern in _XSS_PATTERNS:
-        if pattern.search(text):
-            match = pattern.search(text)
+        match = pattern.search(text)
+        if match is not None:
             return f"XSS 의심 패턴 탐지: {match.group(0)[:50]}"
     return None
 
@@ -131,8 +131,8 @@ def detect_path_traversal(text: str) -> Optional[str]:
         탐지된 패턴 설명 (탐지되지 않으면 None)
     """
     for pattern in _PATH_TRAVERSAL_PATTERNS:
-        if pattern.search(text):
-            match = pattern.search(text)
+        match = pattern.search(text)
+        if match is not None:
             return f"경로 traversal 의심 패턴 탐지: {match.group(0)[:50]}"
     return None
 
@@ -225,7 +225,6 @@ def create_text_validator(
     from pydantic import field_validator
 
     @field_validator(field_name)
-    @classmethod
     def _validate(cls, v: str) -> str:
         if v is None:
             return v

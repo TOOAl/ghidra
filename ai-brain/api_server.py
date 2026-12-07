@@ -28,7 +28,9 @@ from typing import Optional
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 try:
-    from fastapi import FastAPI, HTTPException
+    from fastapi import FastAPI, HTTPException, Depends, status
+    from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+    from fastapi.middleware.cors import CORSMiddleware
     from pydantic import BaseModel, field_validator
     import uvicorn
 except ImportError:
@@ -42,6 +44,15 @@ from brain_engine.input_validation import (
     MAX_PROBLEM_TEXT_LENGTH,
     MAX_TEXT_LENGTH,
     validate_text_input,
+)
+from brain_engine.auth import (
+    auth_store,
+    verify_access_token,
+    AuthenticationError,
+    AuthorizationError,
+    ROLE_ADMIN,
+    ROLE_USER,
+    ENDPOINT_ROLES,
 )
 from pydantic import BaseModel, field_validator
 from brain_engine.model import HybridConfig, HybridRuleNeuralModel
@@ -145,6 +156,87 @@ app = FastAPI(
     description="한국어 두뇌 추론 시스템 REST API",
     version="2.0.0",
 )
+
+# ---------------------------------------------------------------------------
+# CORS 미들웨어 (OWASP A05: 보안 잘못 구성 대응)
+# ---------------------------------------------------------------------------
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # 운영 환경에서는 구체적 도메인으로 제한
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
+
+
+# ---------------------------------------------------------------------------
+# 보안 응답 헤더 미들웨어 (OWASP A05 대응)
+# ---------------------------------------------------------------------------
+
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
+    response.headers["Content-Security-Policy"] = "default-src 'self'"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
+
+
+# ---------------------------------------------------------------------------
+# 인증 스키마 및 의존성 (OWASP A01, A07 대응)
+# ---------------------------------------------------------------------------
+
+security = HTTPBearer(auto_error=False)
+
+
+def get_current_user(
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+) -> Optional[dict]:
+    """요청의 Bearer 토큰을 검증하고 사용자 페이로드를 반환한다.
+
+    토큰이 없거나 유효하지 않으면 None을 반환한다.
+    엔드포인트에서 인증이 필요한 경우 현재 사용자 확인 후 401/403을 직접 처리한다.
+    """
+    if credentials is None:
+        return None
+    try:
+        payload = verify_access_token(credentials.credentials, auth_store._secret_key)
+        return payload
+    except AuthenticationError:
+        return None
+
+
+def require_auth(current_user: Optional[dict] = Depends(get_current_user)) -> dict:
+    """인증이 필요한 엔드포인트에서 사용한다. 인증 실패 시 401."""
+    if current_user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="인증이 필요합니다. Authorization: Bearer <token> 헤더를 포함하세요.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return current_user
+
+
+def require_role(required_role: str):
+    """특정 역할이 필요한 엔드포인트에서 사용한다."""
+
+    def _checker(current_user: dict = Depends(require_auth)) -> dict:
+        if current_user.get("role") != required_role and current_user.get("role") != ROLE_ADMIN:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"역할 '{required_role}'이(가) 필요합니다.",
+            )
+        return current_user
+
+    return _checker
+
+
+# ---------------------------------------------------------------------------
+# 전역 모델 및 오케스트레이터 (싱글톤)
+# ---------------------------------------------------------------------------
 
 
 # ---------------------------------------------------------------------------
@@ -413,7 +505,7 @@ def health():
 
 
 @app.get("/model/info", response_model=ModelInfoResponse)
-def model_info():
+def model_info(current_user: dict = Depends(require_auth)):
     model = _get_model()
     config = model.config
     total_params = sum(p.numel() for p in model.parameters())
@@ -430,7 +522,7 @@ def model_info():
 
 
 @app.post("/infer/nli", response_model=NLIResponse)
-def infer_nli(req: NLIRequest):
+def infer_nli(req: NLIRequest, current_user: dict = Depends(require_auth)):
     model = _get_model()
     reasoner = _get_reasoner()
 
@@ -476,7 +568,7 @@ def infer_nli(req: NLIRequest):
 
 
 @app.post("/infer/sts", response_model=STSResponse)
-def infer_sts(req: STSRequest):
+def infer_sts(req: STSRequest, current_user: dict = Depends(require_auth)):
     model = _get_model()
 
     ids_a = _simple_tokenize(req.sentence_a)
@@ -506,7 +598,7 @@ def infer_sts(req: STSRequest):
 
 
 @app.post("/infer/sentiment", response_model=SentimentResponse)
-def infer_sentiment(req: SentimentRequest):
+def infer_sentiment(req: SentimentRequest, current_user: dict = Depends(require_auth)):
     model = _get_model()
 
     ids = _simple_tokenize(req.text)
@@ -538,7 +630,7 @@ def infer_sentiment(req: SentimentRequest):
 
 
 @app.post("/infer/pipeline", response_model=PipelineResponse)
-def infer_pipeline(req: PipelineRequest):
+def infer_pipeline(req: PipelineRequest, current_user: dict = Depends(require_auth)):
     orch = _get_orchestrator()
     result = orch.run_full_pipeline(
         problem_text=req.problem_text,
@@ -566,7 +658,7 @@ def infer_pipeline(req: PipelineRequest):
 
 
 @app.post("/feedback", response_model=FeedbackResponse)
-def submit_feedback(req: FeedbackRequest):
+def submit_feedback(req: FeedbackRequest, current_user: dict = Depends(require_auth)):
     orch = _get_orchestrator()
 
     # 피드백 제출 (콜백을 통해 온라인 러너 업데이트)
@@ -590,14 +682,18 @@ def submit_feedback(req: FeedbackRequest):
 
 
 @app.get("/adaptation/signal")
-def get_adaptation_signal():
+def get_adaptation_signal(current_user: dict = Depends(require_auth)):
     """온라인 러너의 신경망 적응 신호를 반환한다."""
     orch = _get_orchestrator()
     return orch.online_learner.get_neural_adaptation_signal()
 
 
 @app.post("/adaptation/retrain")
-def record_retraining(model_path: str, reward_at_training: float):
+def record_retraining(
+    model_path: str,
+    reward_at_training: float,
+    current_user: dict = Depends(require_role(ROLE_ADMIN)),
+):
     """신경망 재학습 이벤트를 기록한다."""
     orch = _get_orchestrator()
     orch.online_learner.record_neural_training_event(
@@ -664,7 +760,9 @@ def _extract_uncertainty_areas(cycle_result) -> list[dict]:
 
 
 @app.post("/collaborate", response_model=CollaborateResponse)
-def collaborate(req: CollaborateRequest):
+def collaborate(
+    req: CollaborateRequest, current_user: dict = Depends(require_auth)
+):
     """인간-컴퓨터 협업 엔드포인트.
 
     인간이 문제 텍스트를 입력하면 두뇌가 인지 사이클 + 신경망 추론으로
@@ -753,7 +851,9 @@ def collaborate(req: CollaborateRequest):
 
 
 @app.post("/collaborate/uncertainty", response_model=UncertaintyResponse)
-def get_uncertainty_areas(req: CollaborateRequest):
+def get_uncertainty_areas(
+    req: CollaborateRequest, current_user: dict = Depends(require_auth)
+):
     """두뇌가 확신하지 못하는 영역을 제시한다.
 
     인간이 두뇌의 불확실한 영역에 대해 보완 정보를 제공할 수 있도록
@@ -803,7 +903,9 @@ def get_uncertainty_areas(req: CollaborateRequest):
 
 
 @app.post("/adaptation/auto-retrain", response_model=AutoRetrainResponse)
-def auto_retrain(req: AutoRetrainRequest):
+def auto_retrain(
+    req: AutoRetrainRequest, current_user: dict = Depends(require_role(ROLE_ADMIN))
+):
     """자동 재학습 트리거 엔드포인트.
 
     온라인 러너의 적응 신호를 바탕으로 신경망 모델 재학습이 필요한지

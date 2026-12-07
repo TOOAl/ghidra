@@ -25,6 +25,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from api_server import app, _get_orchestrator, _load_model
+from brain_engine.auth import auth_store, generate_api_key, ROLE_USER, ROLE_ADMIN
 from brain_engine.config_loader import ConfigLoader
 from brain_engine.model import HybridConfig, HybridRuleNeuralModel
 from brain_engine.brain_orchestrator import BrainOrchestrator
@@ -164,6 +165,32 @@ def efficient_model_and_orchestrator(efficient_config_loader):
 
 
 @pytest.fixture
+def auth_token():
+    """테스트용 인증 토큰을 발급한다 (일반 사용자)."""
+    auth_store.register_user("test_user", role=ROLE_USER)
+    return auth_store.issue_token("test_user", role=ROLE_USER)
+
+
+@pytest.fixture
+def admin_token():
+    """테스트용 인증 토큰을 발급한다 (관리자)."""
+    auth_store.register_user("test_admin", role=ROLE_ADMIN)
+    return auth_store.issue_token("test_admin", role=ROLE_ADMIN)
+
+
+@pytest.fixture
+def auth_headers(auth_token):
+    """인증 헤더를 반환한다."""
+    return {"Authorization": f"Bearer {auth_token}"}
+
+
+@pytest.fixture
+def admin_auth_headers(admin_token):
+    """관리자 인증 헤더를 반환한다."""
+    return {"Authorization": f"Bearer {admin_token}"}
+
+
+@pytest.fixture
 def client():
     """FastAPI TestClient."""
     return TestClient(app)
@@ -174,7 +201,7 @@ def client():
 # ---------------------------------------------------------------------------
 
 
-def test_collaborate_basic(client, efficient_model_and_orchestrator):
+def test_collaborate_basic(client, auth_headers, efficient_model_and_orchestrator):
     """기본 협업 요청이 정상 처리되어야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -185,7 +212,7 @@ def test_collaborate_basic(client, efficient_model_and_orchestrator):
     response = client.post("/collaborate", json={
         "problem_text": "오늘 회의는 성공했다",
         "lang": "ko",
-    })
+    }, headers=auth_headers)
 
     assert response.status_code == 200
     data = response.json()
@@ -203,7 +230,7 @@ def test_collaborate_basic(client, efficient_model_and_orchestrator):
     assert "adaptation_signal" in data
 
 
-def test_collaborate_with_human_correction(client, efficient_model_and_orchestrator):
+def test_collaborate_with_human_correction(client, auth_headers, efficient_model_and_orchestrator):
     """인간 수정 사항이 포함된 협업 요청이 정상 처리되어야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -215,7 +242,7 @@ def test_collaborate_with_human_correction(client, efficient_model_and_orchestra
         "lang": "ko",
         "human_correction": "오늘 회의는 성공적으로 끝났다",
         "user_id": "test_user",
-    })
+    }, headers=auth_headers)
 
     assert response.status_code == 200
     data = response.json()
@@ -224,7 +251,7 @@ def test_collaborate_with_human_correction(client, efficient_model_and_orchestra
     assert data["feedback_id"].startswith("fb_")
 
 
-def test_collaborate_contradiction_input(client, efficient_model_and_orchestrator):
+def test_collaborate_contradiction_input(client, auth_headers, efficient_model_and_orchestrator):
     """모순이 포함된 입력으로 협업 요청이 정상 처리되어야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -234,7 +261,7 @@ def test_collaborate_contradiction_input(client, efficient_model_and_orchestrato
     response = client.post("/collaborate", json={
         "problem_text": "오늘 회의는 성공했다. 하지만 오늘 회의는 실패했다.",
         "lang": "ko",
-    })
+    }, headers=auth_headers)
 
     assert response.status_code == 200
     data = response.json()
@@ -253,7 +280,7 @@ def test_collaborate_contradiction_input(client, efficient_model_and_orchestrato
 # ---------------------------------------------------------------------------
 
 
-def test_collaborate_uncertainty(client, efficient_model_and_orchestrator):
+def test_collaborate_uncertainty(client, auth_headers, efficient_model_and_orchestrator):
     """불확실성 영역 조회가 정상 작동해야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -263,7 +290,7 @@ def test_collaborate_uncertainty(client, efficient_model_and_orchestrator):
     response = client.post("/collaborate/uncertainty", json={
         "problem_text": "오늘 회의는 성공했다. 하지만 오늘 회의는 실패했다.",
         "lang": "ko",
-    })
+    }, headers=auth_headers)
 
     assert response.status_code == 200
     data = response.json()
@@ -278,7 +305,7 @@ def test_collaborate_uncertainty(client, efficient_model_and_orchestrator):
 # ---------------------------------------------------------------------------
 
 
-def test_adaptation_auto_retrain(client, efficient_model_and_orchestrator):
+def test_adaptation_auto_retrain(client, admin_auth_headers, efficient_model_and_orchestrator):
     """자동 재학습 엔드포인트가 정상 작동해야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -287,7 +314,7 @@ def test_adaptation_auto_retrain(client, efficient_model_and_orchestrator):
 
     response = client.post("/adaptation/auto-retrain", json={
         "force": False,
-    })
+    }, headers=admin_auth_headers)
 
     assert response.status_code == 200
     data = response.json()
@@ -298,7 +325,7 @@ def test_adaptation_auto_retrain(client, efficient_model_and_orchestrator):
     assert isinstance(data["should_retrain"], bool)
 
 
-def test_adaptation_auto_retrain_force(client, efficient_model_and_orchestrator):
+def test_adaptation_auto_retrain_force(client, admin_auth_headers, efficient_model_and_orchestrator):
     """강제 재학습 요청이 정상 처리되어야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -307,7 +334,7 @@ def test_adaptation_auto_retrain_force(client, efficient_model_and_orchestrator)
 
     response = client.post("/adaptation/auto-retrain", json={
         "force": True,
-    })
+    }, headers=admin_auth_headers)
 
     assert response.status_code == 200
     data = response.json()
@@ -321,7 +348,7 @@ def test_adaptation_auto_retrain_force(client, efficient_model_and_orchestrator)
 
 
 def test_collaboration_feedback_triggers_retrain_signal(
-    client, efficient_model_and_orchestrator
+    client, auth_headers, efficient_model_and_orchestrator
 ):
     """협업 피드백이 온라인 러너의 재학습 신호를 트리거해야 한다."""
     model, orch = efficient_model_and_orchestrator
@@ -333,7 +360,7 @@ def test_collaboration_feedback_triggers_retrain_signal(
     response = client.post("/collaborate", json={
         "problem_text": "학생이 도서관에서 책을 읽는다",
         "lang": "ko",
-    })
+    }, headers=auth_headers)
     assert response.status_code == 200
     data = response.json()
 
@@ -350,7 +377,7 @@ def test_collaboration_feedback_triggers_retrain_signal(
 # ---------------------------------------------------------------------------
 
 
-def test_collaborate_integrates_cognitive_cycle(client, efficient_model_and_orchestrator):
+def test_collaborate_integrates_cognitive_cycle(client, auth_headers, efficient_model_and_orchestrator):
     """협업 엔드포인트가 인지 사이클 8단계를 포함해야 한다."""
     model, orch = efficient_model_and_orchestrator
 
@@ -360,7 +387,7 @@ def test_collaborate_integrates_cognitive_cycle(client, efficient_model_and_orch
     response = client.post("/collaborate", json={
         "problem_text": "학생이 도서관에서 책을 읽는다",
         "lang": "ko",
-    })
+    }, headers=auth_headers)
 
     assert response.status_code == 200
     data = response.json()

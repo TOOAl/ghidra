@@ -104,6 +104,7 @@ class SearchResult:
     match_type: str  # "exact", "fuzzy", "prefix", "substring", "cycle_stage"
     fragment_type: str = ""
     delegated_to: Optional[str] = None
+    semantic_key: str = ""  # 의미적 키 (예: "장소", "시간") - 모순 탐지 등에서 그룹화용
 
 
 @dataclass
@@ -413,6 +414,34 @@ class CognitiveKnowledgeBase:
     # 검색
     # ------------------------------------------------------------------
 
+    def _extract_semantic_key(self, frag) -> str:
+        """지식 조각에서 의미적 키를 추출한다 (모순 탐지 등에서 그룹화용).
+
+        우선순위:
+          1. 태그에서 변수명 찾기 (시간, 장소, 행위자, 목적, 수단, 조건, 결과)
+          2. 태그에서 ":" 접두사 키 추출
+          3. content에서 ":" 앞부분 추출
+          4. fragment_id 반환 (fallback)
+        """
+        if frag is None:
+            return ""
+
+        # 1. 태그에서 의미적 키 후보 찾기
+        for tag in frag.tags:
+            if tag in (
+                "시간", "장소", "행위자", "목적", "수단", "조건", "결과",
+            ):
+                return tag
+            if ":" in tag:
+                return tag.split(":", 1)[0]
+
+        # 2. content에서 ":" 앞부분 추출
+        if frag.content and ":" in frag.content:
+            return frag.content.split(":", 1)[0].strip()
+
+        # 3. fragment_id 반환 (fallback)
+        return frag.id
+
     @staticmethod
     def _extract_query_words(query_text: str) -> list[str]:
         """
@@ -502,6 +531,7 @@ class CognitiveKnowledgeBase:
                         match_type="exact",
                         fragment_type=frag.type if frag else "",
                         delegated_to=frag.delegated_to if frag else None,
+                        semantic_key=self._extract_semantic_key(frag),
                     )
                 )
 
@@ -545,6 +575,7 @@ class CognitiveKnowledgeBase:
                             match_type="fuzzy",
                             fragment_type=frag.type if frag else "",
                             delegated_to=frag.delegated_to if frag else None,
+                            semantic_key=self._extract_semantic_key(frag),
                         )
                     )
 

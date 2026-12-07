@@ -494,32 +494,75 @@ class AnalysisStage(CycleStage):
 class ContradictionAnalysisStage(CycleStage):
     """분석 결과 간 모순 관계를 탐지합니다."""
 
+    # 한국어 반대어 쌍 (텍스트 기반 모순 탐지용)
+    _ANTONYM_PAIRS = [
+        ("성공", "실패"), ("성공하다", "실패하다"),
+        ("참", "거짓"), ("맞다", "틀리다"),
+        ("증가", "감소"), ("증가하다", "감소하다"),
+        ("상승", "하락"), ("상승하다", "하락하다"),
+        ("긍정", "부정"),
+        ("가능", "불가능"), ("가능하다", "불가능하다"),
+        ("완료", "미완료"), ("완료하다", "미완료하다"),
+        ("참이다", "거짓이다"),
+        ("성공", "파괴"), ("구축", "파괴"),
+        ("성공", "좌절"), ("달성", "포기"),
+    ]
+
     def __init__(self, *args, **kwargs):
         super().__init__(
             *args, stage_name="모순 분석", stage_type="contradiction", **kwargs
         )
 
+    def _detect_text_contradictions(self, input_text: str) -> list[dict[str, Any]]:
+        """입력 텍스트에서 반대어 쌍 기반 모순을 탐지한다."""
+        text_lower = input_text.lower()
+        contradictions: list[dict[str, Any]] = []
+
+        for word_a, word_b in self._ANTONYM_PAIRS:
+            has_a = word_a in text_lower
+            has_b = word_b in text_lower
+            if has_a and has_b:
+                contradictions.append(
+                    {
+                        "key": f"텍스트:{word_a}/{word_b}",
+                        "conflicting_values": [word_a, word_b],
+                        "confidences": [0.75, 0.75],
+                        "source": "text_antonym",
+                    }
+                )
+
+        return contradictions
+
     def run(self, input_text: str, context: dict[str, Any]) -> StageResult:
         prev_stage = context.get("previous_stage_result")
         verified_results = prev_stage.search_results if prev_stage else []
 
-        # 동일한 키에 서로 다른 값이 있는지 확인해 모순 탐지
+        # 1. KB 기반 모순 탐지 (동일한 의미적 키에 서로 다른 값)
+        # r.semantic_key가 비어 있으면 r.key를 fallback으로 사용
         value_map: dict[str, list[tuple[str, float]]] = {}
         for r in verified_results:
-            value_map.setdefault(r.key, []).append((r.value, r.confidence))
+            semantic_key = r.semantic_key or r.key
+            value_map.setdefault(semantic_key, []).append((r.value, r.confidence))
 
-        contradictions: list[dict[str, Any]] = []
+        kb_contradictions: list[dict[str, Any]] = []
         for key, entries in value_map.items():
             if len(entries) > 1:
                 values = [e[0] for e in entries]
                 if len(set(values)) > 1:
-                    contradictions.append(
+                    kb_contradictions.append(
                         {
                             "key": key,
                             "conflicting_values": values,
                             "confidences": [e[1] for e in entries],
+                            "source": "kb",
                         }
                     )
+
+        # 2. 입력 텍스트 기반 모순 탐지 (반대어 쌍)
+        text_contradictions = self._detect_text_contradictions(input_text)
+
+        # 통합
+        contradictions = kb_contradictions + text_contradictions
 
         # 설정에서 단계별 기본 신뢰도 로드
         defaults = getattr(self, "_stage_conf_defaults", {})

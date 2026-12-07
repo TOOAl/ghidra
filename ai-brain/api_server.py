@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 try:
     from fastapi import FastAPI, HTTPException
-    from pydantic import BaseModel
+    from pydantic import BaseModel, field_validator
     import uvicorn
 except ImportError:
     print("FastAPI/uvicorn이 설치되지 않았습니다. pip install fastapi uvicorn을 실행하세요.")
@@ -38,6 +38,12 @@ except ImportError:
 import torch
 
 from brain_engine.config_loader import ConfigLoader
+from brain_engine.input_validation import (
+    MAX_PROBLEM_TEXT_LENGTH,
+    MAX_TEXT_LENGTH,
+    validate_text_input,
+)
+from pydantic import BaseModel, field_validator
 from brain_engine.model import HybridConfig, HybridRuleNeuralModel
 from brain_engine.logical_reasoner import LogicalReasoner
 from brain_engine.brain_orchestrator import BrainOrchestrator
@@ -149,6 +155,13 @@ class NLIRequest(BaseModel):
     premise: str
     hypothesis: str
 
+    @field_validator("premise", "hypothesis")
+    @classmethod
+    def _validate_nli_text(cls, v: str) -> str:
+        if v is None:
+            return v
+        return validate_text_input(v, field_name="NLI 텍스트", max_length=MAX_TEXT_LENGTH)
+
 
 class NLIResponse(BaseModel):
     label: str
@@ -160,6 +173,13 @@ class STSRequest(BaseModel):
     sentence_a: str
     sentence_b: str
 
+    @field_validator("sentence_a", "sentence_b")
+    @classmethod
+    def _validate_sts_text(cls, v: str) -> str:
+        if v is None:
+            return v
+        return validate_text_input(v, field_name="STS 문장", max_length=MAX_TEXT_LENGTH)
+
 
 class STSResponse(BaseModel):
     score: float  # 0.0 ~ 5.0
@@ -168,6 +188,13 @@ class STSResponse(BaseModel):
 
 class SentimentRequest(BaseModel):
     text: str
+
+    @field_validator("text")
+    @classmethod
+    def _validate_sentiment_text(cls, v: str) -> str:
+        if v is None:
+            return v
+        return validate_text_input(v, field_name="감성 분석 텍스트", max_length=MAX_TEXT_LENGTH)
 
 
 class SentimentResponse(BaseModel):
@@ -180,6 +207,25 @@ class PipelineRequest(BaseModel):
     problem_text: str
     lang: str = "ko"
     use_external_tools: bool = False
+
+    @field_validator("problem_text")
+    @classmethod
+    def _validate_problem_text(cls, v: str) -> str:
+        if v is None:
+            return v
+        return validate_text_input(
+            v, field_name="문제 텍스트", max_length=MAX_PROBLEM_TEXT_LENGTH
+        )
+
+    @field_validator("lang")
+    @classmethod
+    def _validate_lang(cls, v: str) -> str:
+        if v is None:
+            return v
+        allowed = {"ko", "en", "zh", "ja", "ru"}
+        if v not in allowed:
+            raise ValueError(f"지원하지 않는 언어 코드입니다: {v} (허용: {allowed})")
+        return v
 
 
 class PipelineResponse(BaseModel):
@@ -200,6 +246,23 @@ class FeedbackRequest(BaseModel):
     usefulness_rating: Optional[float] = None
     comment: Optional[str] = None
     context: Optional[str] = None
+
+    @field_validator("output_id", "user_id", "comment", "context")
+    @classmethod
+    def _validate_feedback_text_fields(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return v
+        max_len = MAX_PROBLEM_TEXT_LENGTH if v == v else MAX_TEXT_LENGTH
+        return validate_text_input(v, field_name="피드백 필드", max_length=max_len)
+
+    @field_validator("rating", "accuracy_rating", "usefulness_rating")
+    @classmethod
+    def _validate_ratings(cls, v: Optional[float]) -> Optional[float]:
+        if v is None:
+            return v
+        if not (1.0 <= v <= 5.0):
+            raise ValueError("평점은 1.0 ~ 5.0 사이여야 합니다.")
+        return v
 
 
 class FeedbackResponse(BaseModel):
@@ -254,6 +317,32 @@ class CollaborateRequest(BaseModel):
     human_correction: Optional[str] = None  # 인간이 수정한 결과
     previous_output_id: Optional[str] = None  # 이전 협업 세션의 출력 ID
     user_id: Optional[str] = None
+
+    @field_validator("problem_text")
+    @classmethod
+    def _validate_collaborate_problem_text(cls, v: str) -> str:
+        if v is None:
+            return v
+        return validate_text_input(
+            v, field_name="협업 문제 텍스트", max_length=MAX_PROBLEM_TEXT_LENGTH
+        )
+
+    @field_validator("human_correction", "previous_output_id", "user_id")
+    @classmethod
+    def _validate_collaborate_optional_text(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return v
+        return validate_text_input(v, field_name="협업 선택 필드", max_length=MAX_TEXT_LENGTH)
+
+    @field_validator("lang")
+    @classmethod
+    def _validate_collaborate_lang(cls, v: str) -> str:
+        if v is None:
+            return v
+        allowed = {"ko", "en", "zh", "ja", "ru"}
+        if v not in allowed:
+            raise ValueError(f"지원하지 않는 언어 코드입니다: {v} (허용: {allowed})")
+        return v
 
 
 class CollaborateResponse(BaseModel):

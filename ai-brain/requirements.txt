@@ -10,3 +10,6 @@ numpy==2.4.6
 huggingface_hub==2.5.0
 mypy==1.15.0
 ruff==0.17.6
+# cleanlab: 라벨 오류 탐지 (선택적 의존성, scipy/scikit-learn/pandas 등 무거운 의존성 포함)
+# 라벨 오류 탐지 기능 사용 시에만 설치: pip install cleanlab==2.9.0
+# cleanlab==2.9.0

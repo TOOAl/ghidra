@@ -1,0 +1,10 @@
+# ai-brain 프로젝트 직접 의존성 패키지
+# 버전 고정으로 재현 가능한 배포 환경 보장
+
+torch==2.15.0
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+pytest==9.2.0
+numpy==2.4.6
+huggingface_hub==2.5.0

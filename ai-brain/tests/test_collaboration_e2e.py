@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 인간-컴퓨터 협업 E2E 검증 테스트
 
@@ -14,23 +13,21 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import tempfile
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-import sys
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from api_server import app, _get_orchestrator, _load_model
-from brain_engine.auth import auth_store, generate_api_key, ROLE_USER, ROLE_ADMIN
-from brain_engine.config_loader import ConfigLoader
-from brain_engine.model import HybridConfig, HybridRuleNeuralModel
+from api_server import app
+from brain_engine.auth import ROLE_ADMIN, ROLE_USER, auth_store
 from brain_engine.brain_orchestrator import BrainOrchestrator
 from brain_engine.cognitive_cycle import create_cognitive_cycle_engine
-
+from brain_engine.config_loader import ConfigLoader
+from brain_engine.model import HybridConfig, HybridRuleNeuralModel
 
 # ---------------------------------------------------------------------------
 # 픽스처

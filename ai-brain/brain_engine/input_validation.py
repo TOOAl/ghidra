@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 입력값 검증 및 정제 유틸리티 (Input Validation & Sanitization)
 
@@ -13,8 +12,6 @@ from __future__ import annotations
 
 import html
 import re
-from typing import Optional
-
 
 # ---------------------------------------------------------------------------
 # 상수
@@ -89,7 +86,7 @@ def strip_html_tags(text: str) -> str:
 # ---------------------------------------------------------------------------
 
 
-def detect_sql_injection(text: str) -> Optional[str]:
+def detect_sql_injection(text: str) -> str | None:
     """SQL 인젝션 패턴을 탐지한다.
 
     Args:
@@ -105,7 +102,7 @@ def detect_sql_injection(text: str) -> Optional[str]:
     return None
 
 
-def detect_xss(text: str) -> Optional[str]:
+def detect_xss(text: str) -> str | None:
     """XSS 패턴을 탐지한다.
 
     Args:
@@ -121,7 +118,7 @@ def detect_xss(text: str) -> Optional[str]:
     return None
 
 
-def detect_path_traversal(text: str) -> Optional[str]:
+def detect_path_traversal(text: str) -> str | None:
     """경로 traversal 패턴을 탐지한다.
 
     Args:

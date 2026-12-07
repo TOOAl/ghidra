@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 OWASP Top 10 (2021) 보안 감사 스크립트
 
@@ -17,9 +16,8 @@ from __future__ import annotations
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Optional
 
 # ---------------------------------------------------------------------------
 # OWASP Top 10 (2021) 항목 정의
@@ -488,7 +486,7 @@ def run_owasp_audit(root: Path) -> dict:
     ]
 
     return {
-        "audit_date": datetime.now(timezone.utc).isoformat(),
+        "audit_date": datetime.now(UTC).isoformat(),
         "standard": "OWASP Top 10 (2021)",
         "total_items": len(results),
         "status_summary": status_counts,
@@ -525,7 +523,7 @@ def print_summary(audit: dict) -> None:
     print("=" * 70 + "\n")
 
 
-def main(argv: Optional[list[str]] = None) -> int:
+def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     root = Path(argv[0]) if len(argv) >= 1 else Path.cwd()
     output_path = Path(argv[1]) if len(argv) >= 2 else root / "owasp_audit_report.json"

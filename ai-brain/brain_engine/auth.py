@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 인증 및 인가 모듈 (Authentication & Authorization)
 
@@ -21,8 +20,7 @@ import json
 import secrets
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone, timedelta
-from typing import Optional
+from datetime import UTC, datetime, timedelta
 
 # ---------------------------------------------------------------------------
 # 설정
@@ -112,7 +110,7 @@ def create_access_token(
     헤더와 페이로드는 Base64URL 인코딩된 JSON이며,
     서명은 HMAC-SHA256이다.
     """
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     exp = now + timedelta(seconds=expire_seconds)
 
     header = {"alg": "HS256", "typ": "JWT"}
@@ -183,7 +181,7 @@ class AuthUser:
 
     username: str
     role: str
-    api_key_hash: Optional[str] = None
+    api_key_hash: str | None = None
     is_active: bool = True
     created_at: float = field(default_factory=time.time)
 
@@ -206,8 +204,8 @@ class AuthStore:
         self,
         username: str,
         role: str = ROLE_USER,
-        api_key: Optional[str] = None,
-    ) -> Optional[str]:
+        api_key: str | None = None,
+    ) -> str | None:
         """사용자를 등록한다. api_key가 주어지지 않으면 자동 생성하여 반환한다."""
         if username in self._users:
             return None
@@ -222,10 +220,10 @@ class AuthStore:
 
         return api_key
 
-    def get_user(self, username: str) -> Optional[AuthUser]:
+    def get_user(self, username: str) -> AuthUser | None:
         return self._users.get(username)
 
-    def authenticate_api_key(self, api_key: str) -> Optional[AuthUser]:
+    def authenticate_api_key(self, api_key: str) -> AuthUser | None:
         """API 키로 사용자를 인증한다."""
         key_hash = hash_api_key(api_key)
         username = self._api_keys.get(key_hash)
@@ -241,7 +239,7 @@ class AuthStore:
     def issue_token(
         self,
         username: str,
-        role: Optional[str] = None,
+        role: str | None = None,
         expire_seconds: int = DEFAULT_TOKEN_EXPIRE_SECONDS,
     ) -> str:
         """사용자名으로 액세스 토큰을 발급한다."""

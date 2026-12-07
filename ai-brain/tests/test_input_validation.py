@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 입력값 검증 유틸리티 테스트
 
@@ -20,7 +19,6 @@ from brain_engine.input_validation import (
     strip_html_tags,
     validate_text_input,
 )
-
 
 # ---------------------------------------------------------------------------
 # 길이 검증

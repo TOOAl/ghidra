@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 OWASP Top 10 감사 스크립트 테스트
 """
@@ -9,8 +8,6 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
-
-import pytest
 
 from scripts.owasp_audit import (
     check_a01_access_control,

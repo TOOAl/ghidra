@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 의존성 취약점 스캔 스크립트 (Dependency Audit Script)
 
@@ -16,7 +15,6 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-
 
 REQUIREMENTS_PATH = Path(__file__).resolve().parent.parent / "requirements.txt"
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 한국어 두뇌 추론 API 서버 (FastAPI)
 
@@ -23,51 +22,46 @@ from __future__ import annotations
 import sys
 import time
 from pathlib import Path
-from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 try:
-    from fastapi import FastAPI, HTTPException, Depends, status
-    from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-    from fastapi.middleware.cors import CORSMiddleware
-    from pydantic import BaseModel, field_validator
     import uvicorn
+    from fastapi import Depends, FastAPI, HTTPException, status
+    from fastapi.middleware.cors import CORSMiddleware
+    from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+    from pydantic import BaseModel, field_validator
 except ImportError:
     print("FastAPI/uvicorn이 설치되지 않았습니다. pip install fastapi uvicorn을 실행하세요.")
     sys.exit(1)
 
 import torch
+from pydantic import BaseModel, field_validator
 
+from brain_engine.auth import (
+    ROLE_ADMIN,
+    AuthenticationError,
+    auth_store,
+    verify_access_token,
+)
+from brain_engine.brain_orchestrator import BrainOrchestrator
 from brain_engine.config_loader import ConfigLoader
 from brain_engine.input_validation import (
     MAX_PROBLEM_TEXT_LENGTH,
     MAX_TEXT_LENGTH,
     validate_text_input,
 )
-from brain_engine.auth import (
-    auth_store,
-    verify_access_token,
-    AuthenticationError,
-    AuthorizationError,
-    ROLE_ADMIN,
-    ROLE_USER,
-    ENDPOINT_ROLES,
-)
-from pydantic import BaseModel, field_validator
-from brain_engine.model import HybridConfig, HybridRuleNeuralModel
 from brain_engine.logical_reasoner import LogicalReasoner
-from brain_engine.brain_orchestrator import BrainOrchestrator
-
+from brain_engine.model import HybridConfig, HybridRuleNeuralModel
 
 # ---------------------------------------------------------------------------
 # 전역 모델 및 오케스트레이터 (싱글톤)
 # ---------------------------------------------------------------------------
 
-_model: Optional[HybridRuleNeuralModel] = None
-_orchestrator: Optional[BrainOrchestrator] = None
-_reasoner: Optional[LogicalReasoner] = None
-_model_loaded_at: Optional[float] = None
+_model: HybridRuleNeuralModel | None = None
+_orchestrator: BrainOrchestrator | None = None
+_reasoner: LogicalReasoner | None = None
+_model_loaded_at: float | None = None
 
 
 def _simple_tokenize(text: str, vocab_size: int = 8000) -> list[int]:
@@ -193,8 +187,8 @@ security = HTTPBearer(auto_error=False)
 
 
 def get_current_user(
-    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
-) -> Optional[dict]:
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> dict | None:
     """요청의 Bearer 토큰을 검증하고 사용자 페이로드를 반환한다.
 
     토큰이 없거나 유효하지 않으면 None을 반환한다.
@@ -209,7 +203,7 @@ def get_current_user(
         return None
 
 
-def require_auth(current_user: Optional[dict] = Depends(get_current_user)) -> dict:
+def require_auth(current_user: dict | None = Depends(get_current_user)) -> dict:
     """인증이 필요한 엔드포인트에서 사용한다. 인증 실패 시 401."""
     if current_user is None:
         raise HTTPException(
@@ -327,21 +321,21 @@ class PipelineResponse(BaseModel):
     causal_count: int
     contradiction_count: int
     metacognition_confidence: float
-    neural_confidence: Optional[float] = None
+    neural_confidence: float | None = None
 
 
 class FeedbackRequest(BaseModel):
     output_id: str
     rating: float
-    user_id: Optional[str] = None
-    accuracy_rating: Optional[float] = None
-    usefulness_rating: Optional[float] = None
-    comment: Optional[str] = None
-    context: Optional[str] = None
+    user_id: str | None = None
+    accuracy_rating: float | None = None
+    usefulness_rating: float | None = None
+    comment: str | None = None
+    context: str | None = None
 
     @field_validator("output_id", "user_id", "comment", "context")
     @classmethod
-    def _validate_feedback_text_fields(cls, v: Optional[str]) -> Optional[str]:
+    def _validate_feedback_text_fields(cls, v: str | None) -> str | None:
         if v is None:
             return v
         max_len = MAX_PROBLEM_TEXT_LENGTH if v == v else MAX_TEXT_LENGTH
@@ -349,7 +343,7 @@ class FeedbackRequest(BaseModel):
 
     @field_validator("rating", "accuracy_rating", "usefulness_rating")
     @classmethod
-    def _validate_ratings(cls, v: Optional[float]) -> Optional[float]:
+    def _validate_ratings(cls, v: float | None) -> float | None:
         if v is None:
             return v
         if not (1.0 <= v <= 5.0):
@@ -366,7 +360,7 @@ class FeedbackResponse(BaseModel):
 class HealthResponse(BaseModel):
     status: str
     model_loaded: bool
-    model_loaded_at: Optional[float]
+    model_loaded_at: float | None
     uptime_seconds: float
 
 
@@ -406,9 +400,9 @@ class CollaborateRequest(BaseModel):
 
     problem_text: str
     lang: str = "ko"
-    human_correction: Optional[str] = None  # 인간이 수정한 결과
-    previous_output_id: Optional[str] = None  # 이전 협업 세션의 출력 ID
-    user_id: Optional[str] = None
+    human_correction: str | None = None  # 인간이 수정한 결과
+    previous_output_id: str | None = None  # 이전 협업 세션의 출력 ID
+    user_id: str | None = None
 
     @field_validator("problem_text")
     @classmethod
@@ -421,7 +415,7 @@ class CollaborateRequest(BaseModel):
 
     @field_validator("human_correction", "previous_output_id", "user_id")
     @classmethod
-    def _validate_collaborate_optional_text(cls, v: Optional[str]) -> Optional[str]:
+    def _validate_collaborate_optional_text(cls, v: str | None) -> str | None:
         if v is None:
             return v
         return validate_text_input(v, field_name="협업 선택 필드", max_length=MAX_TEXT_LENGTH)
@@ -449,7 +443,7 @@ class CollaborateResponse(BaseModel):
     uncertainty_areas: list[dict]  # 두뇌가 확신하지 못하는 영역
     contradictions: list[dict]  # 탐지된 모순
     human_correction_applied: bool
-    feedback_id: Optional[str] = None
+    feedback_id: str | None = None
     retrain_needed: bool
     adaptation_signal: dict
 
@@ -495,7 +489,6 @@ class AutoRetrainResponse(BaseModel):
 def health():
     import time as _time
 
-    model = _get_model() if _model is not None else None
     return HealthResponse(
         status="ok",
         model_loaded=_model is not None,

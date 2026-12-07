@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 인증 및 인가 모듈 테스트
 """
@@ -11,15 +10,14 @@ import time
 import pytest
 
 from brain_engine.auth import (
-    AuthenticationError,
-    AuthorizationError,
-    AuthStore,
-    create_access_token,
-    verify_access_token,
-    generate_api_key,
-    hash_api_key,
     ROLE_ADMIN,
     ROLE_USER,
+    AuthenticationError,
+    AuthStore,
+    create_access_token,
+    generate_api_key,
+    hash_api_key,
+    verify_access_token,
 )
 
 

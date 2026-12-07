@@ -327,8 +327,8 @@ python -m ruff check --fix api_server.py brain_engine/ scripts/ tests/
 | 우선순위 | 항목 | 상태 |
 |---------|------|------|
 | 1 | 문서 정비: AGENTS.md/CLAUDE.md Phase 4 현황 업데이트 | ✅ 완료 |
-| 2 | .sbrain 포맷 표준화 | ⏳ 대기 |
-| 3 | quantized 모델 → .sbrain 변환 파이프라인 | ⏳ 대기 |
+| 2 | .sbrain 포맷 표준화 | ✅ 완료 |
+| 3 | quantized 모델 → .sbrain 변환 파이프라인 | 🔄 진행 중 |
 | 4 | .sbrain 기반 추론 엔진 통합 | ⏳ 대기 |
 | 5 | API 서버에 .sbrain 추론 엔드포인트 추가 | ⏳ 대기 |
 | 6 | Wiki 지식베이스 연동 | ⏳ 대기 |

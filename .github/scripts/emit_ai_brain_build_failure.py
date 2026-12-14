@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from collections import deque
 from pathlib import Path
 
@@ -40,7 +41,18 @@ def summarize(log_path: Path, *, line_count: int = 24) -> str:
     return "Last native build log lines (tokens redacted):\n" + "\n".join(cleaned)
 
 
+def _configure_action_output() -> None:
+    """Write GitHub workflow commands as UTF-8 on legacy Windows consoles."""
+    reconfigure = getattr(sys.stdout, "reconfigure", None)
+    if callable(reconfigure):
+        try:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+        except (OSError, ValueError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _configure_action_output()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "log", type=Path, help="temporary log from the native build step"

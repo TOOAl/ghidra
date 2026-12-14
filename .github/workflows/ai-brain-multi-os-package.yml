@@ -47,20 +47,25 @@ jobs:
           --destination ai-brain-build
 
       - name: Build this machine's native app and Ghidra runtime
+        id: native_build_windows
         if: runner.os == 'Windows'
         shell: pwsh
         working-directory: ai-brain-build
         run: |
           $cleanData = Join-Path $env:RUNNER_TEMP 'ai-brain-clean-data'
           $partial = Join-Path $env:RUNNER_TEMP 'ai-brain-native-partial'
+          $buildLog = Join-Path $env:RUNNER_TEMP 'ai-brain-native-build.log'
           New-Item -ItemType Directory -Path $cleanData | Out-Null
           python tools\build_external_drive_package.py `
             --shared-data "$cleanData" `
             --work-parent "$env:RUNNER_TEMP" `
             --output "$partial" `
-            --allow-partial
+            --allow-partial 2>&1 | Tee-Object -FilePath $buildLog
+          $buildExitCode = $LASTEXITCODE
+          if ($buildExitCode -ne 0) { exit $buildExitCode }
 
       - name: Build this machine's native app and Ghidra runtime
+        id: native_build_unix
         if: runner.os != 'Windows'
         shell: bash
         working-directory: ai-brain-build
@@ -72,7 +77,21 @@ jobs:
             --shared-data "$clean_data" \
             --work-parent "$RUNNER_TEMP" \
             --output "$partial" \
-            --allow-partial
+            --allow-partial 2>&1 | tee "$RUNNER_TEMP/ai-brain-native-build.log"
+
+      - name: Publish sanitized native-build failure details (Windows)
+        if: failure() && steps.native_build_windows.outcome == 'failure'
+        shell: pwsh
+        run: >-
+          python .github\scripts\emit_ai_brain_build_failure.py
+          "$env:RUNNER_TEMP\ai-brain-native-build.log"
+
+      - name: Publish sanitized native-build failure details (Linux and macOS)
+        if: failure() && steps.native_build_unix.outcome == 'failure'
+        shell: bash
+        run: >-
+          python .github/scripts/emit_ai_brain_build_failure.py
+          "$RUNNER_TEMP/ai-brain-native-build.log"
 
       - name: Recheck the native package and export only the tested app/runtime
         if: runner.os == 'Windows'

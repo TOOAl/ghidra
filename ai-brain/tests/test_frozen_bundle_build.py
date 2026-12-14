@@ -57,6 +57,58 @@ def test_app_asset_staging_omits_user_data_and_models(tmp_path, monkeypatch):
     assert not (bundle / "models").exists()
 
 
+def test_pyinstaller_output_staging_preserves_framework_directory_symlinks(tmp_path):
+    source = tmp_path / "dist" / "AI_Brain"
+    framework = source / "_internal" / "Python.framework"
+    resources = framework / "Resources"
+    resources.mkdir(parents=True)
+    (resources / "fixture.txt").write_text("framework resources", encoding="utf-8")
+    version = framework / "Versions" / "3.11"
+    version.mkdir(parents=True)
+    link = version / "Resources"
+    try:
+        link.symlink_to("../../Resources", target_is_directory=True)
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"directory symlinks are unavailable: {exc}")
+
+    destination = tmp_path / "staging" / "AI_Brain"
+    destination.parent.mkdir()
+    builder._stage_pyinstaller_output(source, destination)
+
+    copied_link = (
+        destination
+        / "_internal"
+        / "Python.framework"
+        / "Versions"
+        / "3.11"
+        / "Resources"
+    )
+    assert not source.exists()
+    assert copied_link.is_symlink()
+    assert copied_link.readlink().as_posix() == "../../Resources"
+    assert (
+        (copied_link / "fixture.txt").read_text(encoding="utf-8")
+        == "framework resources"
+    )
+
+
+def test_pyinstaller_output_staging_refuses_to_overwrite(tmp_path):
+    source = tmp_path / "dist" / "AI_Brain"
+    source.mkdir(parents=True)
+    destination = tmp_path / "staging" / "AI_Brain"
+    destination.mkdir(parents=True)
+    marker = destination / "preserve.txt"
+    marker.write_text("keep", encoding="utf-8")
+
+    with pytest.raises(
+        FileExistsError, match="refusing to overwrite staged app output"
+    ):
+        builder._stage_pyinstaller_output(source, destination)
+
+    assert source.is_dir()
+    assert marker.read_text(encoding="utf-8") == "keep"
+
+
 def test_code_asset_copy_rejects_symbolic_links(tmp_path):
     source = tmp_path / "source"
     source.mkdir()

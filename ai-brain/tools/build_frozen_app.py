@@ -140,6 +140,26 @@ def _copy_tree_without_links(
     return copied
 
 
+def _stage_pyinstaller_output(source: Path, destination: Path) -> None:
+    """Move a native onedir tree without rewriting framework symlinks.
+
+    On macOS, PyInstaller's bundled Python.framework contains directory links
+    such as ``Versions/3.11/Resources``. A recursive copy can fail while
+    traversing those links (EISDIR); the build workspace and staging directory
+    share a filesystem, so an atomic rename preserves the tree byte-for-byte.
+    """
+    if source.is_symlink() or not source.is_dir():
+        raise BundleBuildError(f"PyInstaller output is not a real directory: {source}")
+    if destination.exists() or destination.is_symlink():
+        raise FileExistsError(f"refusing to overwrite staged app output: {destination}")
+    try:
+        os.replace(source, destination)
+    except OSError as exc:
+        raise BundleBuildError(
+            f"could not move PyInstaller output into staging: {exc}"
+        ) from exc
+
+
 def _copy_assets(bundle_root: Path) -> None:
     for name in APP_ASSETS:
         source = ROOT / name
@@ -611,7 +631,7 @@ def build_bundle(
         executable = dist_app / (APP_NAME + ".exe" if os.name == "nt" else APP_NAME)
         if not dist_app.is_dir() or not executable.is_file():
             raise BundleBuildError(f"PyInstaller output is incomplete: {dist_app}")
-        shutil.copytree(dist_app, payload_root, symlinks=True)
+        _stage_pyinstaller_output(dist_app, payload_root)
         _copy_assets(payload_root)
         (payload_root / "runtime" / "tmp").mkdir(parents=True, exist_ok=True)
         # Keep models and user state out of each OS app. The frozen executable

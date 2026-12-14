@@ -139,6 +139,33 @@ class LocalInferenceTests(unittest.TestCase):
         self.assertEqual("memory_below_model_floor", status["reason"])
         loader.assert_not_called()
 
+    def test_unknown_memory_reports_the_host_observation_reason(self):
+        loader = unittest.mock.Mock()
+        memory = {
+            "status": "unknown",
+            "reason": "vm_stat_fields_missing",
+            "method": "sysctl_vm_stat",
+            "availability_basis": None,
+            "available_gb": None,
+        }
+        runtime = LocalTransformersRuntime(
+            self.models, memory_reader=lambda: memory, model_loader=loader
+        )
+
+        status = runtime.inspect()
+
+        self.assertEqual("memory_unknown", status["reason"])
+        self.assertEqual(
+            {
+                "status": "unknown",
+                "reason": "vm_stat_fields_missing",
+                "method": "sysctl_vm_stat",
+                "availability_basis": None,
+            },
+            status["memory_observation"],
+        )
+        loader.assert_not_called()
+
     def test_generation_is_direct_and_reports_only_observed_response(self):
         model = FakeModel()
         tokenizer = FakeTokenizer()

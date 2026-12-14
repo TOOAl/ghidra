@@ -125,20 +125,37 @@ class HostObservationTests(unittest.TestCase):
         self.assertIn('reclaimable-page estimate', result['limitation'])
         self.assertFalse(result['runtime_verified'])
 
+    def test_darwin_sysctl_page_counts_fallback(self):
+        page_counts = {
+            'hw.pagesize': 16384,
+            'vm.page_free_count': 100,
+            'vm.page_inactive_count': 300,
+            'vm.page_speculative_count': 50,
+        }
+        with patch.object(host.platform, 'system', return_value='Darwin'), \
+             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296', b'new vm_stat layout']), \
+             patch.object(host, '_darwin_sysctl_integer', side_effect=page_counts.get):
+            result = host._detect_memory_gb()
+        self.assertEqual('measured', result['status'])
+        self.assertEqual((100 + 300 + 50) * 16384, result['available_bytes'])
+        self.assertEqual('sysctl_vm_page_counts', result['availability_basis'])
+
     def test_darwin_missing_inactive_pages_is_unknown(self):
         vm_stat = (
             b'Mach Virtual Memory Statistics: (page size of 16384 bytes)\n'
             b'Pages free: 100.\n'
         )
         with patch.object(host.platform, 'system', return_value='Darwin'), \
-             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296\n', vm_stat]):
+             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296\n', vm_stat]), \
+             patch.object(host, '_darwin_sysctl_integer', return_value=None):
             result = host._detect_memory_gb()
         self.assertEqual('unknown', result['status'])
         self.assertIsNone(result['available_bytes'])
 
     def test_darwin_unknown_page_size_not_assumed(self):
         with patch.object(host.platform, 'system', return_value='Darwin'), \
-             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296', b'Pages free: 100.\nPages inactive: 200.']):
+             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296', b'Pages free: 100.\nPages inactive: 200.']), \
+             patch.object(host, '_darwin_sysctl_integer', return_value=None):
             self.assertEqual('unknown', host._detect_memory_gb()['status'])
 
     def test_windows_api_failure_checked(self):

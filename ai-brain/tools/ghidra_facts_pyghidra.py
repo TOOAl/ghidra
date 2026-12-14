@@ -146,6 +146,7 @@ def main() -> int:
     else:
         pyghidra.start()
     from ghidra.app.decompiler import DecompInterface
+    from ghidra.util.task import TaskMonitor
 
     # ⚠ 결함 수정(live 검증에서 발견): 프로젝트 캐시 위치가 **고정**이었어요
     #   (`gettempdir()/ghidra_pyproj`). 그러면 내용이 바뀐 바이너리를 **같은 경로**로
@@ -167,6 +168,7 @@ def main() -> int:
         "project_key": "ghidra_pyproj_" + _digest[:16],
         "insn_cap": _INSN_CAP,
         "dec_line_cap": _DEC_LINE_CAP,
+        "decompile_errors": [],
         "functions": [],
     }
     project_root = (
@@ -184,6 +186,14 @@ def main() -> int:
         symtab = program.getSymbolTable()
         decomp = DecompInterface()
         if not decomp.openProgram(program):
+            try:
+                detail = " ".join(str(decomp.getLastMessage() or "").split())[:400]
+            except Exception as exc:
+                detail = f"could not read decompiler status ({type(exc).__name__})"
+            facts["decompile_errors"].append(
+                {"function": "<program>", "reason": detail or "openProgram returned false"}
+            )
+            decomp.dispose()
             decomp = None
         for f in fm.getFunctions(True):
             if len(facts["functions"]) >= cap:
@@ -232,19 +242,37 @@ def main() -> int:
             dec_trunc = False
             if decomp is not None:
                 try:
-                    dr = decomp.decompileFunction(f, 20, None)
-                    if (
-                        dr is not None
-                        and dr.decompileCompleted()
-                        and dr.getDecompiledFunction() is not None
-                    ):
-                        c = dr.getDecompiledFunction().getC()
-                        if c:
-                            dlines = c.split("\n")
-                            dec_trunc = len(dlines) > _DEC_LINE_CAP
-                            dec = "\n".join(dlines[:_DEC_LINE_CAP])
-                except Exception:
-                    dec = ""
+                    dr = decomp.decompileFunction(f, 20, TaskMonitor.DUMMY)
+                    reason = ""
+                    if dr is None:
+                        reason = "decompiler returned no result"
+                    elif not dr.decompileCompleted():
+                        reason = dr.getErrorMessage() or decomp.getLastMessage() or "decompile did not complete"
+                    else:
+                        decompiled = dr.getDecompiledFunction()
+                        if decompiled is None:
+                            reason = dr.getErrorMessage() or "decompiler returned no function"
+                        else:
+                            c = decompiled.getC()
+                            if c:
+                                dlines = c.split("\n")
+                                dec_trunc = len(dlines) > _DEC_LINE_CAP
+                                dec = "\n".join(dlines[:_DEC_LINE_CAP])
+                            else:
+                                reason = "decompiler returned empty C"
+                    if reason:
+                        detail = " ".join(str(reason).split())[:400]
+                        facts["decompile_errors"].append(
+                            {"function": f.getName(), "reason": detail}
+                        )
+                except Exception as exc:
+                    detail = " ".join(str(exc).split())[:400]
+                    facts["decompile_errors"].append(
+                        {
+                            "function": f.getName(),
+                            "reason": f"{type(exc).__name__}: {detail or 'decompile exception'}",
+                        }
+                    )
             facts["functions"].append(
                 {
                     "name": f.getName(),
@@ -264,6 +292,12 @@ def main() -> int:
             decomp.dispose()
     with open(out, "w", encoding="utf-8") as fh:
         json.dump(facts, fh, ensure_ascii=False)
+    if facts["decompile_errors"]:
+        print(
+            "⚠ PyGhidra decompiler diagnostics: "
+            + json.dumps(facts["decompile_errors"][:8], ensure_ascii=False),
+            file=sys.stderr,
+        )
     print("✅ PyGhidra facts: %d functions -> %s" % (len(facts["functions"]), out))
     return 0
 

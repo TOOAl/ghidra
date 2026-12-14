@@ -344,8 +344,15 @@ def _run_runtime_smoke(
         for function in functions
     )
     if decompiled == 0:
+        errors = facts.get("decompile_errors", [])
+        details = "; ".join(
+            f"{item.get('function', '<unknown>')}: {item.get('reason', 'no details')}"
+            for item in errors[:5]
+            if isinstance(item, dict)
+        ) if isinstance(errors, list) else ""
         raise GhidraPackageError(
             "Ghidra smoke analysis produced no decompiled C functions"
+            + (f": {details[:1200]}" if details else "")
         )
     return {
         "ok": True,

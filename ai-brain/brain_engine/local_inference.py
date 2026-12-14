@@ -188,6 +188,14 @@ class LocalTransformersRuntime:
             )
         required = _required_memory_gib(size)
         memory = self.memory_reader()
+        memory_observation = (
+            {
+                name: memory.get(name)
+                for name in ("status", "reason", "method", "availability_basis")
+            }
+            if isinstance(memory, dict)
+            else {"status": "unknown", "reason": "invalid_memory_observation"}
+        )
         available = memory.get("available_gb") if isinstance(memory, dict) else None
         if (
             required is None
@@ -205,6 +213,7 @@ class LocalTransformersRuntime:
                 model_bytes=size,
                 required_available_gib=required,
                 available_gib=available,
+                memory_observation=memory_observation,
                 model_loaded=False,
                 inference_verified=False,
             )
@@ -219,6 +228,7 @@ class LocalTransformersRuntime:
                 model_bytes=size,
                 required_available_gib=required,
                 available_gib=available,
+                memory_observation=memory_observation,
                 model_loaded=False,
                 inference_verified=False,
             )
@@ -234,6 +244,7 @@ class LocalTransformersRuntime:
             model_bytes=size,
             required_available_gib=required,
             available_gib=available,
+            memory_observation=memory_observation,
             candidate_source=manifest.get("source_revision"),
             specialization="retrieval-grounded base model; experimental LoRA excluded",
             model_loaded=self._model is not None,

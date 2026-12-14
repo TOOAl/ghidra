@@ -118,7 +118,7 @@ Write-Host "  📂 $Root · $sizeMB MB"
 # than deleting it, then rebuild beside the portable dist on this host.
 $VenvReady = $false
 if (Test-Path $VenvPy -PathType Leaf) {
-  & $VenvPy -c "import pathlib,jdk4py,pyghidra; assert pathlib.Path(jdk4py.JAVA_HOME).is_dir()" *> $null
+  & $VenvPy -c "import importlib.metadata as m,pathlib,jdk4py,jpype,pyghidra; assert pathlib.Path(jdk4py.JAVA_HOME).is_dir(); assert m.version('jdk4py') == '25.0.2.1'; assert m.version('PyGhidra') == '3.2.0'; assert jpype.__version__ == '1.7.1'" *> $null
   if ($LASTEXITCODE -eq 0) {
     $VenvReady = $true
     Write-Host "  ☕ 기존 venv 재사용 (현재 호스트에서 검증됨): $Venv"
@@ -137,12 +137,13 @@ if (-not $VenvReady) {
   if (-not (Test-Path $VenvPip)) { Write-Host "  ❌ venv pip 생성 실패"; exit 9 }
 
   # 📦 먼저 우리 벤더 휠(win_amd64·cp311 + py3-none-any)로 — 네트워크 없이.
-  & $VenvPip install -q --no-index --find-links $Vendor jdk4py pyghidra jpype1 2>$null
+  & $VenvPip install -q --no-index --find-links $Vendor `
+    "jdk4py==25.0.2.1" "PyGhidra==3.2.0" "JPype1==1.7.1" 2>$null
   if ($LASTEXITCODE -eq 0) {
     Write-Host "  📦 벤더 휠로 설치 완료 (외부 연결 없음 — 오프라인)"
   } else {
     Write-Host "  📦 벤더 휠이 이 파이썬/플랫폼과 안 맞음 → PyPI 폴백 (무료)"
-    & $VenvPip install -q jdk4py pyghidra jpype1
+    & $VenvPip install -q "jdk4py==25.0.2.1" "PyGhidra==3.2.0" "JPype1==1.7.1"
     if ($LASTEXITCODE -ne 0) { Write-Host "  ❌ PyPI 폴백도 실패 — Python 3.11 x64 인지 확인하세요"; exit 8 }
   }
 }

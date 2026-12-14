@@ -270,6 +270,7 @@ def _run(
                         "runtime_reason": runtime.get("reason"),
                         "available_gib": runtime.get("available_gib"),
                         "required_available_gib": runtime.get("required_available_gib"),
+                        "memory_observation": runtime.get("memory_observation"),
                         "missing_dependencies": runtime.get("missing_dependencies"),
                     }
                     raise SmokeTestError(

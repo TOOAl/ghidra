@@ -70,6 +70,64 @@ def _validated_memory(total, available, method):
     return _memory_result("measured", method, total=total, available=available)
 
 
+def _darwin_sysctl_integer(name: str) -> int | None:
+    """Read one non-negative integer sysctl value without inventing defaults."""
+    try:
+        output = subprocess.check_output(["sysctl", "-n", name], timeout=2)
+        value = output.decode("ascii").strip()
+    except Exception:
+        return None
+    return int(value) if value.isdigit() else None
+
+
+def _darwin_page_observation(vm_out: str) -> tuple[int, int, str] | None:
+    """Read reclaimable page counts from vm_stat, with sysctl fallback."""
+    page_size_match = re.search(
+        r"page size of\s*([\d,]+)\s*bytes", vm_out, re.IGNORECASE
+    )
+    page_size = (
+        int(page_size_match.group(1).replace(",", ""))
+        if page_size_match
+        else None
+    )
+    page_counts = {
+        name.lower(): int(count.replace(",", ""))
+        for name, count in re.findall(
+            r"^\s*Pages\s+(free|inactive|speculative)\s*:\s*([\d,]+)\s*\.?\s*$",
+            vm_out,
+            re.IGNORECASE | re.MULTILINE,
+        )
+    }
+    if page_size and "free" in page_counts and "inactive" in page_counts:
+        available_pages = sum(
+            page_counts.get(name, 0) for name in ("free", "inactive", "speculative")
+        )
+        return (
+            page_size,
+            available_pages,
+            "sysctl_vm_stat_free_inactive_speculative_pages",
+        )
+
+    # Some macOS vm_stat variants omit fields or change their presentation.
+    # sysctl exposes the same counters directly; only report measured values.
+    page_size = page_size or _darwin_sysctl_integer("hw.pagesize")
+    for name, sysctl_name in (
+        ("free", "vm.page_free_count"),
+        ("inactive", "vm.page_inactive_count"),
+        ("speculative", "vm.page_speculative_count"),
+    ):
+        if name not in page_counts:
+            count = _darwin_sysctl_integer(sysctl_name)
+            if count is not None:
+                page_counts[name] = count
+    if page_size is None or "free" not in page_counts or "inactive" not in page_counts:
+        return None
+    available_pages = sum(
+        page_counts.get(name, 0) for name in ("free", "inactive", "speculative")
+    )
+    return page_size, available_pages, "sysctl_vm_page_counts"
+
+
 def _cgroup_memory_observation(cgroup_root=Path("/sys/fs/cgroup"),
                                membership=Path("/proc/self/cgroup")):
     """Return the tightest visible Linux cgroup memory cap and headroom, if any."""
@@ -182,29 +240,21 @@ def _detect_memory_gb() -> Dict[str, Any]:
                 _validated_memory(info["MemTotal"], info["MemAvailable"], method)
             )
         if system == "Darwin":
-            total = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], timeout=2).decode().strip())
+            total = int(
+                subprocess.check_output(
+                    ["sysctl", "-n", "hw.memsize"], timeout=2
+                ).decode().strip()
+            )
             vm_out = subprocess.check_output(["vm_stat"], timeout=2).decode()
-            page_size_match = re.search(r"page size of (\d+) bytes", vm_out)
-            page_counts = {
-                name: int(count)
-                for name, count in re.findall(
-                    r"Pages (free|inactive|speculative):\s*(\d+)\.",
-                    vm_out,
-                )
-            }
-            if (
-                not page_size_match
-                or "free" not in page_counts
-                or "inactive" not in page_counts
-            ):
+            page_observation = _darwin_page_observation(vm_out)
+            if page_observation is None:
                 return _memory_result("unknown", method, "vm_stat_fields_missing")
+            page_size, available_pages, basis = page_observation
             # Inactive and speculative pages are reclaimable on demand. Counting
             # only free pages makes macOS report nearly no headroom on a healthy
             # build runner and blocks the pinned model before it can be tested.
-            available_pages = sum(page_counts.values())
-            page_size = int(page_size_match.group(1))
             result = _validated_memory(total, page_size * available_pages, method)
-            result["availability_basis"] = "sysctl_vm_stat_free_inactive_speculative_pages"
+            result["availability_basis"] = basis
             result["limitation"] = (
                 "Free, inactive, and reported speculative pages; reclaimable-page "
                 "estimate, not runtime fit proof"

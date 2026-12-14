@@ -68,7 +68,7 @@ echo "  📂 $ROOT · $(du -sh "$ROOT" | cut -f1)"
 VENV="$CACHE/jdkenv"
 VENV_OK=0
 if [ -x "$VENV/bin/python" ] && \
-   "$VENV/bin/python" -c 'import pathlib,jdk4py,pyghidra; assert pathlib.Path(jdk4py.JAVA_HOME).is_dir()' >/dev/null 2>&1; then
+   "$VENV/bin/python" -c 'import importlib.metadata as m,pathlib,jdk4py,jpype,pyghidra; assert pathlib.Path(jdk4py.JAVA_HOME).is_dir(); assert m.version("jdk4py") == "25.0.2.1"; assert m.version("PyGhidra") == "3.2.0"; assert jpype.__version__ == "1.7.1"' >/dev/null 2>&1; then
   VENV_OK=1
 fi
 if [ "$VENV_OK" -ne 1 ]; then
@@ -81,11 +81,12 @@ if [ "$VENV_OK" -ne 1 ]; then
   python3 -m venv "$VENV"
   # 📦 먼저 우리 자신의 벤더 휠(ai-brain/vendor, linux x86_64·cp311)로 설치 —
   #    네트워크 없이.  다른 플랫폼/파이썬이면 정직하게 PyPI 로 폴백.
-  if "$VENV/bin/pip" install -q --no-index --find-links "$SCRIPT_DIR/../vendor" jdk4py pyghidra 2>/dev/null; then
+  if "$VENV/bin/pip" install -q --no-index --find-links "$SCRIPT_DIR/../vendor" \
+      "jdk4py==25.0.2.1" "PyGhidra==3.2.0" "JPype1==1.7.1" 2>/dev/null; then
     echo "  📦 벤더 휠로 설치 완료 (외부 연결 없음)"
   else
     echo "  📦 벤더 휠이 이 플랫폼과 안 맞음 → PyPI 폴백"
-    "$VENV/bin/pip" install -q jdk4py pyghidra
+    "$VENV/bin/pip" install -q "jdk4py==25.0.2.1" "PyGhidra==3.2.0" "JPype1==1.7.1"
   fi
 fi
 export JAVA_HOME="$("$VENV/bin/python" -c 'import jdk4py;print(jdk4py.JAVA_HOME)')"

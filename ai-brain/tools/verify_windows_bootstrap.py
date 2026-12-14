@@ -303,8 +303,14 @@ def audit_ps1_structure() -> None:
         "",
     )
     check(
-        ".stale." in low and "import pathlib,jdk4py,pyghidra" in low,
-        "이전 호스트 venv 를 검증하고 실패 시 보존·재구성",
+        ".stale." in low
+        and "importlib.metadata as m,pathlib,jdk4py,jpype,pyghidra" in low,
+        "이전 호스트 venv 의 정확한 bridge/JDK 버전을 검증하고 실패 시 보존·재구성",
+        "",
+    )
+    check(
+        all(version in low for version in ("jdk4py==25.0.2.1", "pyghidra==3.2.0", "jpype1==1.7.1")),
+        "PyGhidra 설치와 PyPI 폴백 모두 검증된 버전으로 고정",
         "",
     )
     check("/tmp" not in code, "코드에 하드코딩 /tmp 0 (주석 제외)", "")
@@ -402,6 +408,7 @@ def audit_parity() -> None:
         ("dist 전개(tar)", ["tar "]),
         ("jdkenv venv", ["jdkenv"]),
         ("오프라인 설치", ["--no-index", "--find-links"]),
+        ("고정된 Java bridge/JDK 버전", ["jdk4py==25.0.2.1", "PyGhidra==3.2.0", "JPype1==1.7.1"]),
         ("PyPI 폴백", ["PyPI", "폴백"]),
         ("JAVA_HOME(jdk4py)", ["JAVA_HOME", "jdk4py.JAVA_HOME"]),
         ("GHIDRA_INSTALL_DIR", ["GHIDRA_INSTALL_DIR"]),

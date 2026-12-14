@@ -228,6 +228,12 @@ def main() -> int:
     dec = [f for f in funcs if (f.get("decompile") or "").strip()]
     print("── 2) 디컴파일러(objdump는 결코 못 주는 것) ──")
     check("디컴파일된 C 존재", len(dec) > 0, f"= {len(dec)}개 함수")
+    if not dec:
+        diagnostics = raw.get("decompile_errors")
+        if isinstance(diagnostics, list):
+            for diagnostic in diagnostics[:5]:
+                if isinstance(diagnostic, dict):
+                    print("     decompiler:", json.dumps(diagnostic, ensure_ascii=False))
     if dec:
         first = dec[0]["decompile"].strip().splitlines()
         print("     예:", first[0][:80] if first else "-")

@@ -8,6 +8,7 @@ import stat
 import tarfile
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -300,6 +301,40 @@ def test_runtime_packaging_failure_does_not_publish_partial_output(
 
     assert not output.exists()
     assert list(output.parent.glob("ghidra-runtime-package-*")) == []
+
+
+def test_smoke_failure_includes_per_function_decompiler_diagnostics(
+    tmp_path, monkeypatch
+):
+    sample = package.ROOT / "tests" / "fixtures" / "ghidra_smoke.elf"
+    worker = tmp_path / "ghidra_facts_pyghidra"
+    worker.touch()
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    ghidra_root = tmp_path / "ghidra_dist" / "ghidra_12.3_PUBLIC"
+    ghidra_root.mkdir(parents=True)
+
+    def fake_run(command, **_kwargs):
+        facts = {
+            "backend": "analyzeHeadless",
+            "binary": sample.name,
+            "source_sha256": package._sha256(sample),
+            "source_size": sample.stat().st_size,
+            "functions": [{"name": "main", "decompile": ""}],
+            "decompile_errors": [
+                {"function": "main", "reason": "Java slot is null"}
+            ],
+        }
+        Path(command[2]).write_text(json.dumps(facts), encoding="utf-8")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(package.subprocess, "run", fake_run)
+
+    with pytest.raises(
+        package.GhidraPackageError,
+        match=r"no decompiled C functions: main: Java slot is null",
+    ):
+        package._run_runtime_smoke(staging, ghidra_root, worker)
 
 
 def test_smoke_environment_removes_host_python_java_and_profile_paths(

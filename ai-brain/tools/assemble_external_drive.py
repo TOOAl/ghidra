@@ -187,15 +187,26 @@ def _verify_inventory(
                 resolved_root = root.resolve(strict=True)
                 resolved = path.resolve(strict=True)
                 resolved.relative_to(resolved_root)
-            except (OSError, ValueError) as exc:
+            except (OSError, RuntimeError, ValueError) as exc:
                 raise DriveAssemblyError(f"broken or escaping symlink: {key}") from exc
-            if not resolved.is_file():
+            entry_type = entry.get("entry_type")
+            if resolved.is_dir():
+                if entry_type != "directory_symlink":
+                    raise DriveAssemblyError(
+                        f"directory symlink is not declared in inventory: {key}"
+                    )
+                if any(name in entry for name in size_keys) or "sha256" in entry:
+                    raise DriveAssemblyError(
+                        f"directory symlink must not claim file content hashes: {key}"
+                    )
+                continue
+            if not resolved.is_file() or entry_type is not None:
                 raise DriveAssemblyError(
-                    f"inventory symlink does not point to a file: {key}"
+                    f"inventory symlink does not point to a regular file: {key}"
                 )
             content = resolved
         elif stat.S_ISREG(info.st_mode):
-            if "symlink_target" in entry:
+            if "symlink_target" in entry or "entry_type" in entry:
                 raise DriveAssemblyError(
                     f"expected a symlink but found a regular file: {key}"
                 )

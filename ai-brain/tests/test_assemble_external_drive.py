@@ -286,6 +286,38 @@ def test_full_release_requires_windows_macos_and_linux_targets(
         )
 
 
+def test_frozen_app_inventory_accepts_framework_directory_symlinks(tmp_path):
+    app = tmp_path / "app"
+    framework = app / "_internal" / "Python.framework"
+    resources = framework / "Resources"
+    resources.mkdir(parents=True)
+    (resources / "fixture.txt").write_text("framework", encoding="utf-8")
+    version = framework / "Versions" / "3.11"
+    version.mkdir(parents=True)
+    link = version / "Resources"
+    try:
+        link.symlink_to("../../Resources", target_is_directory=True)
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"directory symlinks are unavailable: {exc}")
+
+    inventory = builder._file_inventory(app)
+    link_entry = next(
+        entry for entry in inventory if entry["path"].endswith("/3.11/Resources")
+    )
+    assert link_entry == {
+        "path": "_internal/Python.framework/Versions/3.11/Resources",
+        "entry_type": "directory_symlink",
+        "symlink_target": "../../Resources",
+    }
+
+    assembler._verify_inventory(
+        app,
+        inventory,
+        manifest_name="PORTABLE_BUILD_MANIFEST.json",
+        size_keys=("size_bytes",),
+    )
+
+
 def test_assembly_requires_the_platform_specific_app_launcher(prepared_inputs):
     fixture = prepared_inputs
     launcher = fixture["app"] / "start_brain.bat"

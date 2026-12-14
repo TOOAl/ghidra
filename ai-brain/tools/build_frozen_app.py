@@ -191,15 +191,28 @@ def _file_inventory(bundle_root: Path) -> list[dict[str, Any]]:
         if relative == "PORTABLE_BUILD_MANIFEST.json":
             continue
         if path.is_symlink():
-            resolved = path.resolve(strict=True)
             try:
+                resolved = path.resolve(strict=True)
                 resolved.relative_to(root_resolved)
-            except ValueError as exc:
+            except (OSError, RuntimeError, ValueError) as exc:
                 raise BundleBuildError(
-                    f"bundle contains an escaping symlink: {path}"
+                    f"bundle contains a broken or escaping symlink: {path}"
                 ) from exc
-            content_path = resolved
             link_target = os.readlink(path)
+            if resolved.is_dir():
+                inventory.append(
+                    {
+                        "path": relative,
+                        "entry_type": "directory_symlink",
+                        "symlink_target": link_target,
+                    }
+                )
+                continue
+            if not resolved.is_file():
+                raise BundleBuildError(
+                    f"bundle symlink does not point to a file or directory: {path}"
+                )
+            content_path = resolved
         elif path.is_file():
             content_path = path
             link_target = None

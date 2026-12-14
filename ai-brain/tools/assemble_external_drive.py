@@ -637,23 +637,35 @@ def _category(relative: str) -> str:
 
 def _drive_inventory(root: Path) -> list[dict[str, Any]]:
     inventory = []
+    resolved_root = root.resolve(strict=True)
     for relative, path in sorted(
         _tree_entries(root, exclude={"EXTERNAL_DRIVE_MANIFEST.json"}).items()
     ):
+        category = _category(relative)
         if path.is_symlink():
             try:
                 target = path.resolve(strict=True)
-                target.relative_to(root.resolve(strict=True))
-            except (OSError, ValueError) as exc:
+                target.relative_to(resolved_root)
+            except (OSError, RuntimeError, ValueError) as exc:
                 raise DriveAssemblyError(
                     f"drive contains a broken/escaping symlink: {relative}"
                 ) from exc
+            link_target = os.readlink(path)
+            if target.is_dir():
+                inventory.append(
+                    {
+                        "path": relative,
+                        "category": category,
+                        "entry_type": "directory_symlink",
+                        "symlink_target": link_target,
+                    }
+                )
+                continue
             if not target.is_file():
                 raise DriveAssemblyError(
-                    f"drive symlink must point to a file: {relative}"
+                    f"drive symlink must point to a file or directory: {relative}"
                 )
             payload = target
-            link_target = os.readlink(path)
         elif path.is_file():
             payload = path
             link_target = None
@@ -662,7 +674,7 @@ def _drive_inventory(root: Path) -> list[dict[str, Any]]:
         inventory.append(
             {
                 "path": relative,
-                "category": _category(relative),
+                "category": category,
                 "bytes": payload.stat().st_size,
                 "sha256": _sha256(payload),
                 **({"symlink_target": link_target} if link_target is not None else {}),
@@ -692,39 +704,60 @@ def _verify_drive_manifest(
             )
         expected[rel] = entry
 
+    resolved_root = root.resolve(strict=True)
     for relative, entry in expected.items():
-        if entry.get("category") == "shared_data" and not verify_shared_data:
-            path = root / relative
-            if path.is_symlink() != ("symlink_target" in entry):
-                raise DriveAssemblyError(f"shared-data link type changed: {relative}")
-            if path.is_symlink() and os.readlink(path) != entry.get("symlink_target"):
-                raise DriveAssemblyError(
-                    f"shared-data symlink target changed: {relative}"
-                )
-            continue
         path = root / relative
+        skip_content = (
+            entry.get("category") == "shared_data" and not verify_shared_data
+        )
+        if skip_content and path.is_symlink() != ("symlink_target" in entry):
+            raise DriveAssemblyError(f"shared-data link type changed: {relative}")
         try:
             info = path.lstat()
         except OSError as exc:
-            if entry.get("category") == "shared_data" and not verify_shared_data:
+            if skip_content and "symlink_target" not in entry:
                 continue
             raise DriveAssemblyError(f"drive file is missing: {relative}") from exc
+
         if stat.S_ISLNK(info.st_mode):
             if entry.get("symlink_target") != os.readlink(path):
-                raise DriveAssemblyError(f"drive symlink changed: {relative}")
+                message = (
+                    "shared-data symlink target changed: "
+                    if skip_content
+                    else "drive symlink changed: "
+                )
+                raise DriveAssemblyError(f"{message}{relative}")
             try:
                 payload = path.resolve(strict=True)
-                payload.relative_to(root.resolve(strict=True))
-            except (OSError, ValueError) as exc:
+                payload.relative_to(resolved_root)
+            except (OSError, RuntimeError, ValueError) as exc:
                 raise DriveAssemblyError(
                     f"drive symlink is broken or escaping: {relative}"
                 ) from exc
+            entry_type = entry.get("entry_type")
+            if payload.is_dir():
+                if entry_type != "directory_symlink":
+                    raise DriveAssemblyError(
+                        f"drive directory symlink is not declared: {relative}"
+                    )
+                if "bytes" in entry or "sha256" in entry:
+                    raise DriveAssemblyError(
+                        f"drive directory symlink claims file hashes: {relative}"
+                    )
+                continue
+            if not payload.is_file() or entry_type is not None:
+                raise DriveAssemblyError(
+                    f"drive symlink does not target an inventoried file: {relative}"
+                )
         elif stat.S_ISREG(info.st_mode):
-            if "symlink_target" in entry:
+            if "symlink_target" in entry or "entry_type" in entry:
                 raise DriveAssemblyError(f"drive symlink was replaced: {relative}")
             payload = path
         else:
             raise DriveAssemblyError(f"drive contains a special file: {relative}")
+
+        if skip_content:
+            continue
         if payload.stat().st_size != entry.get("bytes") or _sha256(
             payload
         ) != entry.get("sha256"):

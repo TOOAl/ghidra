@@ -105,6 +105,40 @@ def test_runtime_manifests_hash_symlink_targets_and_validate_their_sizes(tmp_pat
     assert source_bytes == target.stat().st_size
 
 
+def test_runtime_manifests_accept_framework_directory_symlinks(tmp_path):
+    root = tmp_path / "worker"
+    framework = root / "_internal" / "Python.framework"
+    resources = framework / "Resources"
+    resources.mkdir(parents=True)
+    (resources / "fixture.txt").write_text("framework", encoding="utf-8")
+    version = framework / "Versions" / "3.11"
+    version.mkdir(parents=True)
+    link = version / "Resources"
+    try:
+        link.symlink_to("../../Resources", target_is_directory=True)
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"directory symlinks are unavailable: {exc}")
+
+    runtime_files = package._inventory_files(root)
+    worker_files = worker_builder._inventory_files(root)
+    expected = {
+        "path": "_internal/Python.framework/Versions/3.11/Resources",
+        "entry_type": "directory_symlink",
+        "symlink_target": "../../Resources",
+    }
+    for inventory in (runtime_files, worker_files):
+        assert expected in inventory
+
+    drive_assembly._verify_inventory(
+        root,
+        runtime_files,
+        manifest_name="GHIDRA_RUNTIME_MANIFEST.json",
+        size_keys=("bytes",),
+    )
+    _digest, source_bytes = package._source_distribution_digest(root)
+    assert source_bytes == len(b"framework")
+
+
 def test_safe_extract_rejects_traversal_and_windows_absolute_paths(tmp_path):
     for unsafe_name in ("../escape.txt", "C:/escape.txt", "folder\\escape.txt"):
         archive_path = tmp_path / "unsafe.zip"

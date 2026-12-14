@@ -77,6 +77,55 @@ def _resolve_link(parent: PurePosixPath, raw_target: str) -> PurePosixPath:
     return PurePosixPath(*parts)
 
 
+def _verify_native_manifest_entry(
+    root: Path, entry: dict[str, object], *, label: str
+) -> None:
+    relative = _validate_member_name(entry.get("path", ""))
+    path = root.joinpath(*relative.parts)
+    entry_type = entry.get("entry_type")
+    if entry_type == "directory_symlink":
+        if not path.is_symlink() or os.readlink(path) != entry.get("symlink_target"):
+            raise ValueError(f"{label} directory symlink changed: {relative}")
+        try:
+            payload = path.resolve(strict=True)
+            payload.relative_to(root.resolve(strict=True))
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise ValueError(
+                f"{label} directory symlink is broken or escaping: {relative}"
+            ) from exc
+        if not payload.is_dir():
+            raise ValueError(
+                f"{label} directory symlink target is not a directory: {relative}"
+            )
+        if "bytes" in entry or "sha256" in entry:
+            raise ValueError(
+                f"{label} directory symlink claims file hashes: {relative}"
+            )
+        return
+    if entry_type is not None:
+        raise ValueError(f"{label} has an unsupported entry type: {relative}")
+    if path.is_symlink():
+        if os.readlink(path) != entry.get("symlink_target"):
+            raise ValueError(f"{label} symlink changed: {relative}")
+        try:
+            payload = path.resolve(strict=True)
+            payload.relative_to(root.resolve(strict=True))
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise ValueError(
+                f"{label} symlink is broken or escaping: {relative}"
+            ) from exc
+    else:
+        if "symlink_target" in entry:
+            raise ValueError(f"{label} symlink was replaced: {relative}")
+        payload = path
+    if not payload.is_file():
+        raise ValueError(f"{label} file is missing: {relative}")
+    if payload.stat().st_size != entry.get("bytes"):
+        raise ValueError(f"{label} size changed: {relative}")
+    if _sha256_path(payload) != entry.get("sha256"):
+        raise ValueError(f"{label} SHA-256 changed: {relative}")
+
+
 def _extract_native_tar(archive_path: Path, destination: Path) -> dict[str, object]:
     total_bytes = archive_path.stat().st_size
     if total_bytes > MAX_ARTIFACT_BYTES:
@@ -187,20 +236,9 @@ def _extract_native_tar(archive_path: Path, destination: Path) -> dict[str, obje
         category = entry.get("category")
         if category not in {"native_app", "ghidra_runtime"}:
             continue
-        relative = _validate_member_name(entry.get("path", ""))
-        path = destination.joinpath(*relative.parts)
-        if path.is_symlink():
-            payload = path.resolve(strict=True)
-            payload.relative_to(destination.resolve(strict=True))
-        else:
-            payload = path
-        if not payload.is_file():
-            raise ValueError(f"native artifact manifest file is missing: {relative}")
-        if payload.stat().st_size != entry.get("bytes"):
-            raise ValueError(f"native artifact size changed: {relative}")
-        digest = _sha256_path(payload)
-        if digest != entry.get("sha256"):
-            raise ValueError(f"native artifact SHA-256 changed: {relative}")
+        _verify_native_manifest_entry(
+            destination, entry, label="native artifact"
+        )
 
     source_root = Path(__file__).resolve().parents[2] / "ai-brain-build"
     sys.path.insert(0, str(source_root))
@@ -253,6 +291,8 @@ def _verify_package_tar(
         raise ValueError("external-drive manifest omits the Korean beginner guide")
 
     seen: set[str] = set()
+    directory_members: set[str] = set()
+    directory_links: list[tuple[str, str]] = []
     with tarfile.open(archive_path, mode="r|gz") as archive:
         for member in archive:
             relative = _validate_member_name(member.name)
@@ -266,6 +306,7 @@ def _verify_package_tar(
                     f"non-canonical path in download archive: {member.name}"
                 )
             if member.isdir():
+                directory_members.add(name)
                 continue
             if member.islnk() or not (member.isfile() or member.issym()):
                 raise ValueError(f"unsupported entry in download archive: {name}")
@@ -287,6 +328,33 @@ def _verify_package_tar(
                 raise ValueError(f"duplicate file in download archive: {name}")
             seen.add(name)
             link_target = entry.get("symlink_target")
+            entry_type = entry.get("entry_type")
+            if entry_type == "directory_symlink":
+                if (
+                    link_target is None
+                    or not member.issym()
+                    or member.linkname != link_target
+                ):
+                    raise ValueError(
+                        f"download archive directory symlink changed: {name}"
+                    )
+                if "bytes" in entry or "sha256" in entry:
+                    raise ValueError(
+                        f"download archive directory symlink claims file hashes: {name}"
+                    )
+                resolved = _resolve_link(relative.parent, str(link_target))
+                if not (
+                    _inside("AI_Brain_Portable/apps", resolved)
+                    or _inside("AI_Brain_Portable/runtime/ghidra", resolved)
+                ):
+                    raise ValueError(
+                        "download archive directory symlink escapes app/runtime: "
+                        f"{name}"
+                    )
+                directory_links.append((name, resolved.as_posix()))
+                continue
+            if entry_type is not None:
+                raise ValueError(f"unsupported download archive entry type: {name}")
             if link_target is not None:
                 if not member.issym() or member.linkname != link_target:
                     raise ValueError(f"download archive symlink changed: {name}")
@@ -314,6 +382,11 @@ def _verify_package_tar(
                 size, digest = _sha256_stream(source)
             if size != entry.get("bytes") or digest != entry.get("sha256"):
                 raise ValueError(f"download archive SHA-256 mismatch: {name}")
+    for link_name, target_name in directory_links:
+        if target_name not in directory_members:
+            raise ValueError(
+                f"download archive directory symlink target is missing: {link_name}"
+            )
     if seen != set(expected):
         missing = sorted(set(expected) - seen)
         raise ValueError(f"download archive is missing manifest files: {missing[:5]}")

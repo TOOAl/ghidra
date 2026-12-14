@@ -377,19 +377,30 @@ def _inventory_files(root: Path) -> list[dict[str, Any]]:
             try:
                 resolved_target = path.resolve(strict=True)
                 resolved_target.relative_to(resolved_root)
-            except (OSError, ValueError) as exc:
+            except (OSError, RuntimeError, ValueError) as exc:
                 raise GhidraPackageError(
                     "runtime package contains a missing or escaping symlink: "
                     f"{relative}"
                 ) from exc
+            link_target = os.readlink(path)
+            if resolved_target.is_dir():
+                inventory.append(
+                    {
+                        "path": relative,
+                        "entry_type": "directory_symlink",
+                        "symlink_target": link_target,
+                    }
+                )
+                continue
             if not resolved_target.is_file():
                 raise GhidraPackageError(
-                    f"runtime package symlink must target a file: {relative}"
+                    "runtime package symlink must target a file or directory: "
+                    f"{relative}"
                 )
             inventory.append(
                 {
                     "path": relative,
-                    "symlink_target": os.readlink(path),
+                    "symlink_target": link_target,
                     "bytes": resolved_target.stat().st_size,
                     "sha256": _sha256(resolved_target),
                 }

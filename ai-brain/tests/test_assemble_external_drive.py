@@ -318,6 +318,48 @@ def test_frozen_app_inventory_accepts_framework_directory_symlinks(tmp_path):
     )
 
 
+def test_drive_inventory_verifies_framework_directory_symlinks(tmp_path):
+    drive = tmp_path / "drive"
+    framework = (
+        drive
+        / "apps"
+        / "macos-x86_64"
+        / "AI_Brain"
+        / "_internal"
+        / "Python.framework"
+    )
+    resources = framework / "Resources"
+    resources.mkdir(parents=True)
+    (resources / "fixture.txt").write_text("framework", encoding="utf-8")
+    version = framework / "Versions" / "3.11"
+    version.mkdir(parents=True)
+    link = version / "Resources"
+    try:
+        link.symlink_to("../../Resources", target_is_directory=True)
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"directory symlinks are unavailable: {exc}")
+
+    inventory = assembler._drive_inventory(drive)
+    link_entry = next(
+        entry for entry in inventory if entry["path"].endswith("/3.11/Resources")
+    )
+    assert link_entry == {
+        "path": (
+            "apps/macos-x86_64/AI_Brain/_internal/Python.framework/"
+            "Versions/3.11/Resources"
+        ),
+        "category": "native_app",
+        "entry_type": "directory_symlink",
+        "symlink_target": "../../Resources",
+    }
+    assembler._verify_drive_manifest(
+        drive,
+        {"files": inventory},
+        verify_shared_data=True,
+        exact_tree=True,
+    )
+
+
 def test_assembly_requires_the_platform_specific_app_launcher(prepared_inputs):
     fixture = prepared_inputs
     launcher = fixture["app"] / "start_brain.bat"

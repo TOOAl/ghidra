@@ -1,0 +1,29 @@
+name: AI Brain public model pin probe
+
+on:
+  push:
+    branches:
+      - 'arena/b72e98e3-ghidra'
+    paths:
+      - '.github/workflows/ai-brain-model-pin-probe.yml'
+      - '.github/scripts/probe_ai_brain_model_pin.py'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Resolve public Qwen3 revision and file hashes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out this branch
+        uses: actions/checkout@v4
+
+      - name: Set up probe Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Read the current public model metadata and compute small-file hashes
+        run: python .github/scripts/probe_ai_brain_model_pin.py

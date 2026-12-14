@@ -77,6 +77,57 @@ def _resolve_link(parent: PurePosixPath, raw_target: str) -> PurePosixPath:
     return PurePosixPath(*parts)
 
 
+def _verify_archive_directory_target(
+    link_name: str,
+    target: PurePosixPath,
+    directory_members: set[str],
+    symlink_members: dict[str, tuple[str, bool]],
+) -> None:
+    """Resolve directory links in an archive, including links in target paths."""
+    visited: set[tuple[str, str]] = set()
+    for _ in range(64):
+        candidate = target.as_posix()
+        for length in range(1, len(target.parts) + 1):
+            prefix = PurePosixPath(*target.parts[:length])
+            link = symlink_members.get(prefix.as_posix())
+            if link is None:
+                continue
+            raw_target, is_directory = link
+            if not is_directory:
+                raise ValueError(
+                    "download archive directory symlink traverses a file symlink: "
+                    f"{link_name}"
+                )
+            state = (prefix.as_posix(), candidate)
+            if state in visited:
+                raise ValueError(
+                    f"download archive directory symlink target cycles: {link_name}"
+                )
+            visited.add(state)
+            resolved_prefix = _resolve_link(prefix.parent, raw_target)
+            target = PurePosixPath(
+                *resolved_prefix.parts, *target.parts[length:]
+            )
+            if not (
+                _inside("AI_Brain_Portable/apps", target)
+                or _inside("AI_Brain_Portable/runtime/ghidra", target)
+            ):
+                raise ValueError(
+                    "download archive directory symlink target escapes app/runtime: "
+                    f"{link_name}"
+                )
+            break
+        else:
+            if candidate in directory_members:
+                return
+            raise ValueError(
+                f"download archive directory symlink target is missing: {link_name}"
+            )
+    raise ValueError(
+        f"download archive directory symlink target has too many links: {link_name}"
+    )
+
+
 def _verify_native_manifest_entry(
     root: Path, entry: dict[str, object], *, label: str
 ) -> None:
@@ -292,7 +343,8 @@ def _verify_package_tar(
 
     seen: set[str] = set()
     directory_members: set[str] = set()
-    directory_links: list[tuple[str, str]] = []
+    directory_links: list[tuple[str, PurePosixPath]] = []
+    symlink_members: dict[str, tuple[str, bool]] = {}
     with tarfile.open(archive_path, mode="r|gz") as archive:
         for member in archive:
             relative = _validate_member_name(member.name)
@@ -351,7 +403,8 @@ def _verify_package_tar(
                         "download archive directory symlink escapes app/runtime: "
                         f"{name}"
                     )
-                directory_links.append((name, resolved.as_posix()))
+                directory_links.append((name, resolved))
+                symlink_members[name] = (str(link_target), True)
                 continue
             if entry_type is not None:
                 raise ValueError(f"unsupported download archive entry type: {name}")
@@ -370,6 +423,7 @@ def _verify_package_tar(
                     raise ValueError(
                         f"download archive symlink content receipt changed: {name}"
                     )
+                symlink_members[name] = (str(link_target), False)
                 continue
             if not member.isfile() or member.size != entry.get("bytes"):
                 raise ValueError(
@@ -382,11 +436,10 @@ def _verify_package_tar(
                 size, digest = _sha256_stream(source)
             if size != entry.get("bytes") or digest != entry.get("sha256"):
                 raise ValueError(f"download archive SHA-256 mismatch: {name}")
-    for link_name, target_name in directory_links:
-        if target_name not in directory_members:
-            raise ValueError(
-                f"download archive directory symlink target is missing: {link_name}"
-            )
+    for link_name, target in directory_links:
+        _verify_archive_directory_target(
+            link_name, target, directory_members, symlink_members
+        )
     if seen != set(expected):
         missing = sorted(set(expected) - seen)
         raise ValueError(f"download archive is missing manifest files: {missing[:5]}")

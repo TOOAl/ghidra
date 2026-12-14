@@ -117,3 +117,60 @@ def test_finished_tar_verifier_accepts_directory_symlink(tmp_path):
         output.add(deliverable, arcname="AI_Brain_Portable", recursive=True)
 
     assert assembler._verify_package_tar(archive, deliverable, manifest) == len(files)
+
+
+def test_finished_tar_verifier_resolves_chained_directory_symlinks(tmp_path):
+    deliverable = tmp_path / "deliverable"
+    app = deliverable / "apps" / "macos-x86_64" / "AI_Brain"
+    framework = app / "_internal" / "Python.framework"
+    resources = framework / "Versions" / "3.11" / "Resources"
+    resources.mkdir(parents=True)
+    (resources / "fixture.txt").write_text("framework", encoding="utf-8")
+    current = framework / "Versions" / "Current"
+    top_level_resources = framework / "Resources"
+    try:
+        current.symlink_to("3.11", target_is_directory=True)
+        top_level_resources.symlink_to(
+            "Versions/Current/Resources", target_is_directory=True
+        )
+    except (NotImplementedError, OSError) as exc:
+        pytest.skip(f"directory symlinks are unavailable: {exc}")
+
+    guide = deliverable / "PORTABLE_BEGINNER_GUIDE.md"
+    guide.write_text("Korean guide fixture", encoding="utf-8")
+    files = [
+        _file_entry(
+            deliverable,
+            "apps/macos-x86_64/AI_Brain/_internal/Python.framework/"
+            "Versions/3.11/Resources/fixture.txt",
+            "native_app",
+        ),
+        {
+            "path": (
+                "apps/macos-x86_64/AI_Brain/_internal/Python.framework/"
+                "Versions/Current"
+            ),
+            "category": "native_app",
+            "entry_type": "directory_symlink",
+            "symlink_target": "3.11",
+        },
+        {
+            "path": (
+                "apps/macos-x86_64/AI_Brain/_internal/Python.framework/Resources"
+            ),
+            "category": "native_app",
+            "entry_type": "directory_symlink",
+            "symlink_target": "Versions/Current/Resources",
+        },
+        _file_entry(deliverable, "PORTABLE_BEGINNER_GUIDE.md", "drive_launcher"),
+    ]
+    manifest = {"files": files}
+    (deliverable / "EXTERNAL_DRIVE_MANIFEST.json").write_text(
+        json.dumps(manifest, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+    archive = tmp_path / "AI_Brain_Portable.tar.gz"
+    with tarfile.open(archive, mode="w:gz", format=tarfile.PAX_FORMAT) as output:
+        output.add(deliverable, arcname="AI_Brain_Portable", recursive=True)
+
+    assert assembler._verify_package_tar(archive, deliverable, manifest) == len(files)

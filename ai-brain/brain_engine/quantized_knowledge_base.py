@@ -11,23 +11,22 @@
   Layer 3: 추론 및 설계 (인지 사이클 단계별 지식 유형)
   Layer 4: 인지 메타 제어 (문제 인식, 모순 분석, 해결 전략 결정)
 
-순수 Python 구현, 외부 라이브러리 미사용, CPU 전용.
+태그·키워드 저장/검색은 표준 라이브러리만 사용합니다. 의미 벡터 검색은 선택적
+PyTorch 기능이며, PyTorch가 없으면 자동으로 비활성화됩니다.
 """
 
 from __future__ import annotations
 
 import json
-import math
 import time
 import uuid
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
-import torch
-
+from brain_engine.optional_torch import require_torch, torch
 from brain_engine.subword_tokenizer import SubwordTokenizer
-
 
 # ---------------------------------------------------------------------------
 # Layer 1: 경량 지식 저장 — KnowledgeFragment
@@ -135,6 +134,7 @@ class TernaryVectorIndex:
     """
 
     def __init__(self, dim: int) -> None:
+        require_torch()
         self.dim = dim
         self.vectors: Dict[str, torch.Tensor] = {}  # key → 삼진법 벡터 (int8)
         self._built = False
@@ -264,14 +264,17 @@ class CognitiveKnowledgeBase:
     ) -> None:
         self.tokenizer = tokenizer
         self.d_model = d_model
-        self.enable_ternary = enable_ternary
+        # Pure-Python keyword search remains available without optional PyTorch.
+        self.enable_ternary = bool(enable_ternary and torch is not None)
 
         # Layer 1: 지식 조각 저장소
         self.fragments: Dict[str, KnowledgeFragment] = {}
 
         # Layer 2: 검색 인덱스
         self.inverted_index = InvertedIndex()
-        self.vector_index = TernaryVectorIndex(dim=d_model) if enable_ternary else None
+        self.vector_index = (
+            TernaryVectorIndex(dim=d_model) if self.enable_ternary else None
+        )
 
         # 키 → fragment_id 맵 (하위 호환성)
         self.key_to_fragment: Dict[str, str] = {}
@@ -815,11 +818,6 @@ class CognitiveKnowledgeBase:
 #   4. 스토리지 예산 관리 + LRU 추출: 예산 초과 시 오래된 항목 자동 정리
 # ---------------------------------------------------------------------------
 
-import struct
-import zlib
-from collections import OrderedDict
-
-
 class CompactKnowledgeIndex:
     """
     경량 지식 저장소 및 빠른 검색 인덱스.
@@ -896,6 +894,7 @@ class CompactKnowledgeIndex:
         """
         if len(vectors) == 0:
             return
+        require_torch()
 
         # 모든 벡터를 [n, dim] 텐서로 스택
         V = torch.stack(vectors)  # [n, dim]
@@ -937,6 +936,7 @@ class CompactKnowledgeIndex:
 
     def _encode_vector(self, vector: torch.Tensor) -> torch.Tensor:
         """벡터를 PQ 코드북 인덱스로 인코딩 [m_subvectors] (uint8)."""
+        require_torch()
         if self.codebooks is None or not self._codebook_trained:
             # 코드북이 없으면 원본 반환 (폴백)
             return vector
@@ -963,6 +963,7 @@ class CompactKnowledgeIndex:
 
     def _decode_vector(self, codes: torch.Tensor) -> torch.Tensor:
         """PQ 코드를 원래 차원의 벡터로 디코딩 (근사)."""
+        require_torch()
         if self.codebooks is None or not self._codebook_trained:
             return torch.zeros(self.dim)
 
@@ -986,12 +987,14 @@ class CompactKnowledgeIndex:
 
     def _init_lsh(self, seed: int = 42) -> None:
         """LSH 랜덤 투영 행렬 초기화."""
+        require_torch()
         torch.manual_seed(seed)
         self.lsh_projection = torch.randn(self.lsh_bits, self.dim)
         self._lsh_initialized = True
 
     def _lsh_hash(self, vector: torch.Tensor) -> int:
         """벡터를 LSH 해시 값으로 변환."""
+        require_torch()
         if not self._lsh_initialized:
             self._init_lsh()
         projections = torch.matmul(self.lsh_projection, vector)  # [lsh_bits]
@@ -1004,6 +1007,7 @@ class CompactKnowledgeIndex:
 
     def _lsh_candidates(self, vector: torch.Tensor, num_neighbors: int = 5) -> set[str]:
         """LSH로 후보 키 집합을 반환 (해시와 인접 해시)."""
+        require_torch()
         if not self._lsh_initialized:
             self._init_lsh()
 
@@ -1097,6 +1101,7 @@ class CompactKnowledgeIndex:
             source_text: 원본 텍스트
             keywords: 역색인용 키워드 목록 (None이면 키에서 추출)
         """
+        require_torch()
         # 벡터 차원 검증
         if vector.dim() != 1 or vector.size(0) != self.dim:
             raise ValueError(
@@ -1162,6 +1167,7 @@ class CompactKnowledgeIndex:
 
         if not self.entries:
             return []
+        require_torch()
 
         # LSH 초기화 보장 (최초 add 시 초기화되지 않았을 경우 대비)
         if not self._lsh_initialized:
@@ -1320,6 +1326,14 @@ class CompactKnowledgeIndex:
             max_storage_bytes=data.get("max_storage_bytes", 1_000_000),
         )
 
+        has_vector_payload = bool(
+            data.get("codebooks") is not None
+            or data.get("lsh_projection") is not None
+            or data.get("compressed_vectors")
+        )
+        if has_vector_payload:
+            require_torch()
+
         if data.get("codebooks") is not None:
             idx.codebooks = torch.tensor(data["codebooks"], dtype=torch.float32)
             idx._codebook_trained = data.get("codebook_trained", False)
@@ -1347,6 +1361,7 @@ class CompactKnowledgeIndex:
 
     @staticmethod
     def _cosine_similarity(a: torch.Tensor, b: torch.Tensor) -> float:
+        require_torch()
         na = a.norm()
         nb = b.norm()
         if na == 0 or nb == 0:
@@ -1428,7 +1443,7 @@ def run_demo() -> None:
     kb.add_contradiction(sol_id, contra_id, resolution_frag_id=None)
 
     # 모순 해결 (resolution)
-    res_id = kb.resolve_contradiction(
+    kb.resolve_contradiction(
         contra_id,
         "저소득층 보조금으로 혼잡세 부담 완화",
         resolution_confidence=0.85,

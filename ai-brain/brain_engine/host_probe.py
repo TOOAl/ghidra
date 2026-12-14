@@ -16,7 +16,6 @@ import subprocess
 from pathlib import Path
 from typing import Any, Dict, List
 
-
 DONOR_BLUEPRINTS: List[Dict[str, Any]] = [
     {
         "id": "donor-qwen-0.8b",
@@ -58,7 +57,7 @@ def _memory_result(status, method, reason=None, total=None, available=None):
             "available_gb": round(available / (1024**3), 3) if available is not None else None,
             "unit": "GiB", "runtime_verified": False,
             "availability_basis": ({"proc_meminfo": "MemAvailable",
-                                    "sysctl_vm_stat": "free_pages_only",
+                                    "sysctl_vm_stat": "free_inactive_speculative_pages",
                                     "GlobalMemoryStatusEx": "ullAvailPhys"}.get(method)
                                    if status == "measured" else None),
             "limitation": "OS-reported snapshot; container limits and runtime fit are not verified"}
@@ -69,6 +68,95 @@ def _validated_memory(total, available, method):
             total <= 0 or available < 0 or available > total):
         return _memory_result("error", method, "invalid_memory_values")
     return _memory_result("measured", method, total=total, available=available)
+
+
+def _cgroup_memory_observation(cgroup_root=Path("/sys/fs/cgroup"),
+                               membership=Path("/proc/self/cgroup")):
+    """Return the tightest visible Linux cgroup memory cap and headroom, if any."""
+    root = Path(cgroup_root)
+    try:
+        lines = Path(membership).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        lines = []
+    paths = []
+    v1_paths = []
+    for line in lines:
+        parts = line.split(":", 2)
+        if len(parts) != 3:
+            continue
+        hierarchy, controllers, relative = parts
+        relative = relative.lstrip("/")
+        if ".." in Path(relative).parts:
+            continue
+        if hierarchy == "0" and not controllers:
+            current = root / relative
+            while True:
+                paths.append(current)
+                if current == root:
+                    break
+                current = current.parent
+        if "memory" in controllers.split(","):
+            memory_root = root / "memory"
+            current = memory_root / relative
+            while True:
+                v1_paths.append(current)
+                if current == memory_root:
+                    break
+                current = current.parent
+    paths.append(root)
+    v1_paths.append(root / "memory")
+
+    cgroup_files = [
+        (path, "memory.max", "memory.current", "cgroup_v2") for path in paths
+    ] + [
+        (path, "memory.limit_in_bytes", "memory.usage_in_bytes", "cgroup_v1")
+        for path in v1_paths
+    ]
+    limits = []
+    for path, limit_name, current_name, source in cgroup_files:
+        try:
+            raw_limit = (path / limit_name).read_text(encoding="ascii").strip()
+            raw_current = (path / current_name).read_text(encoding="ascii").strip()
+        except OSError:
+            continue
+        if not raw_limit.isdigit() or not raw_current.isdigit():
+            continue
+        limit, used = int(raw_limit), int(raw_current)
+        # Linux cgroup v1 commonly uses a huge sentinel for "unlimited".
+        if limit <= 0 or limit >= 1 << 60 or used < 0:
+            continue
+        limits.append((limit, max(0, limit - used), source))
+    if not limits:
+        return {"memory_limit_bytes": None, "memory_headroom_bytes": None,
+                "source": "unobserved_or_unlimited"}
+    return {"memory_limit_bytes": min(item[0] for item in limits),
+            "memory_headroom_bytes": min(item[1] for item in limits),
+            "source": "+".join(sorted({item[2] for item in limits}))}
+
+
+def _apply_linux_cgroup_memory(memory):
+    """Clamp host RAM to visible container limits when those limits are readable."""
+    if memory.get("status") != "measured":
+        return memory
+    cgroup = _cgroup_memory_observation()
+    limit = cgroup.get("memory_limit_bytes")
+    headroom = cgroup.get("memory_headroom_bytes")
+    if limit is None:
+        memory["cgroup_memory_limit_bytes"] = None
+        memory["cgroup_memory_headroom_bytes"] = None
+        memory["cgroup_observation"] = cgroup.get("source")
+        return memory
+    if type(headroom) is not int:
+        return _memory_result("unknown", "proc_meminfo", "cgroup_headroom_unknown")
+    total = min(memory["total_bytes"], limit)
+    available = min(memory["available_bytes"], headroom, total)
+    result = _validated_memory(total, available, "proc_meminfo")
+    result["availability_basis"] = "proc_meminfo_and_cgroup_limit"
+    result["cgroup_memory_limit_bytes"] = limit
+    result["cgroup_memory_headroom_bytes"] = headroom
+    result["cgroup_observation"] = cgroup.get("source")
+    result["limitation"] = "OS snapshot capped by visible cgroup RAM; not a runtime fit guarantee"
+    return result
 
 
 def _detect_memory_gb() -> Dict[str, Any]:
@@ -90,16 +178,37 @@ def _detect_memory_gb() -> Dict[str, Any]:
             # MemFree is not equivalent to MemAvailable; do not silently substitute.
             if "MemTotal" not in info or "MemAvailable" not in info:
                 return _memory_result("unknown", method, "memory_fields_missing")
-            return _validated_memory(info["MemTotal"], info["MemAvailable"], method)
+            return _apply_linux_cgroup_memory(
+                _validated_memory(info["MemTotal"], info["MemAvailable"], method)
+            )
         if system == "Darwin":
             total = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], timeout=2).decode().strip())
             vm_out = subprocess.check_output(["vm_stat"], timeout=2).decode()
-            match = re.search(r"page size of (\d+) bytes", vm_out)
-            pages = re.search(r"Pages free:\s*(\d+)\.", vm_out)
-            if not match or not pages:
+            page_size_match = re.search(r"page size of (\d+) bytes", vm_out)
+            page_counts = {
+                name: int(count)
+                for name, count in re.findall(
+                    r"Pages (free|inactive|speculative):\s*(\d+)\.",
+                    vm_out,
+                )
+            }
+            if (
+                not page_size_match
+                or "free" not in page_counts
+                or "inactive" not in page_counts
+            ):
                 return _memory_result("unknown", method, "vm_stat_fields_missing")
-            result = _validated_memory(total, int(match.group(1)) * int(pages.group(1)), method)
-            result["limitation"] = "Free pages only; excludes reclaimable pages; not runtime fit proof"
+            # Inactive and speculative pages are reclaimable on demand. Counting
+            # only free pages makes macOS report nearly no headroom on a healthy
+            # build runner and blocks the pinned model before it can be tested.
+            available_pages = sum(page_counts.values())
+            page_size = int(page_size_match.group(1))
+            result = _validated_memory(total, page_size * available_pages, method)
+            result["availability_basis"] = "sysctl_vm_stat_free_inactive_speculative_pages"
+            result["limitation"] = (
+                "Free, inactive, and reported speculative pages; reclaimable-page "
+                "estimate, not runtime fit proof"
+            )
             return result
         class MEMORYSTATUSEX(ctypes.Structure):
             _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),

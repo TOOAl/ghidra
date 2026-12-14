@@ -16,7 +16,7 @@
      Linux/cp311 도 함께(양 플랫폼 오프라인).  ← 부채① 의 핵심 주장.
   2) 이진 청크 재조립 알고리즘 — .ps1 가 쓰는 "이름순 정렬 + 바이너리 연결 +
      SHA256" 을 합성 픽스처(0바이트 포함)로 실제 실행해 비트복원·체크섬 일치 증명.
-  3) .ps1 구조 불변식 — $env:TEMP(하드코딩 /tmp 0·홈경로 리터럴 0)·venv
+  3) .ps1 구조 불변식 — 드라이브 로컬 .toolchain/BRAIN_TOOLCHAIN_DIR·$env:TEMP scratch
      Scripts\\python.exe·analyzeHeadless.bat·--no-index 오프라인+PyPI 정직 폴백·
      Get-FileHash SHA256 체크섬·FileStream 이진 재조립(Get-Content -Raw 아님)·
      facts+verify 호출·$ErrorActionPreference=Stop·$LASTEXITCODE 검사+exit(조용한
@@ -24,8 +24,9 @@
   4) .ps1 ↔ .sh 단계 패리티 — Windows 미러가 증명된 Linux 원본의 모든 논리 단계를
      빠짐없이 덮음(배달→재조립→체크섬→전개→venv→오프라인설치→폴백→JAVA_HOME→
      GHIDRA_INSTALL_DIR→facts→verify).
-  5) .bat 래퍼 + start_windows.bat 일관성 — Bypass 로 .ps1 호출·exitcode 전파·CRLF·
-     사전점검이 .ps1 와 같은 venv 경로(%TEMP%\\jdkenv\\Scripts\\python.exe).
+  5) .bat 래퍼 + start_windows.bat 일관성 — Bypass 호출·exitcode 전파·CRLF·
+     사전점검이 .ps1 와 같은 venv 경로:
+     .toolchain\\jdkenv\\Scripts\\python.exe 또는 BRAIN_TOOLCHAIN_DIR.
 
 정직하게 증명하지 못하는 것 (부채원장 잔여로 기록):
   · 실제 Windows 호스트에서 .ps1 end-to-end 실행 — 호스트 없음·pwsh 불가.
@@ -105,10 +106,14 @@ def parse_wheel(fn: str) -> Tuple[str, str, str, str, str]:
     return _norm(parts[0]), parts[1], parts[-3], parts[-2], parts[-1]
 
 
-def tag_compatible(pytag: str, abitag: str, plattag: str, target: Dict[str, Set[str]]) -> bool:
-    return bool((set(pytag.split(".")) & target["py"])
-                and (set(abitag.split(".")) & target["abi"])
-                and (set(plattag.split(".")) & target["plat"]))
+def tag_compatible(
+    pytag: str, abitag: str, plattag: str, target: Dict[str, Set[str]]
+) -> bool:
+    return bool(
+        (set(pytag.split(".")) & target["py"])
+        and (set(abitag.split(".")) & target["abi"])
+        and (set(plattag.split(".")) & target["plat"])
+    )
 
 
 def _vt(v: str) -> Tuple[int, ...]:
@@ -223,12 +228,29 @@ def audit_offline_install() -> None:
                     need.append(dn)
         specfail = []
         for pkg, splist in specs.items():
-            comp = [c for c in idx.get(pkg, []) if tag_compatible(c[1], c[2], c[3], target)]
-            if not comp or not any(all(_spec_ok(c[0], s) for s in splist) for c in comp):
-                vers = [c[0] for c in comp]
+            comp = [
+                candidate
+                for candidate in idx.get(pkg, [])
+                if tag_compatible(
+                    candidate[1], candidate[2], candidate[3], target
+                )
+            ]
+            if not comp or not any(
+                all(_spec_ok(candidate[0], spec) for spec in splist)
+                for candidate in comp
+            ):
+                vers = [candidate[0] for candidate in comp]
                 specfail.append(f"{pkg}{splist} (후보 {vers})")
-        check(not missing, f"[{tname}] 의존 폐포에 빠진 패키지 0 (오프라인 완전해결)", str(missing))
-        check(not incompatible, f"[{tname}] 모든 의존이 호환 휠로 만족", str(incompatible))
+        check(
+            not missing,
+            f"[{tname}] 의존 폐포에 빠진 패키지 0 (오프라인 완전해결)",
+            str(missing),
+        )
+        check(
+            not incompatible,
+            f"[{tname}] 모든 의존이 호환 휠로 만족",
+            str(incompatible),
+        )
         check(not specfail, f"[{tname}] 버전 제약(>=,!=,~=) 만족", str(specfail))
 
 
@@ -237,16 +259,22 @@ def audit_reassembly() -> None:
     print("── 2) 이진 청크 재조립 알고리즘 (.ps1 방식 실제 실행) ──")
     tmp = Path(tempfile.mkdtemp(prefix="wbtest_"))
     try:
-        orig = bytes(random.getrandbits(8) for _ in range(300_000))  # 0바이트 포함 바이너리
+        # Test data includes embedded zero bytes.
+        orig = bytes(random.getrandbits(8) for _ in range(300_000))
         n = 7
         size = (len(orig) + n - 1) // n
         for i in range(n):
-            (tmp / f"ghidra_headless.tgz.part{i:02d}").write_bytes(orig[i * size:(i + 1) * size])
-        # .ps1: Get-ChildItem ... | Sort-Object Name  +  FileStream 바이너리 연결
+            chunk = orig[i * size : (i + 1) * size]
+            part = tmp / f"ghidra_headless.tgz.part{i:02d}"
+            part.write_bytes(chunk)
+        # .ps1: Get-ChildItem ... | Sort-Object Name + FileStream binary concat.
         full = tmp / "ghidra_headless.tgz"
+        parts = sorted(
+            tmp.glob("ghidra_headless.tgz.part*"), key=lambda part: part.name
+        )
         with open(full, "wb") as out:
-            for p in sorted(tmp.glob("ghidra_headless.tgz.part*"), key=lambda q: q.name):
-                out.write(p.read_bytes())
+            for part in parts:
+                out.write(part.read_bytes())
         got = full.read_bytes()
         check(got == orig, "이진 재조립 비트일치 (0바이트 보존 — 텍스트모드 아님)",
               f"{len(got)} vs {len(orig)}")
@@ -268,37 +296,98 @@ def audit_ps1_structure() -> None:
     code = _strip_ps(t)          # 주석·문자열 접은 코드 뼈대
     low_code = code.lower()
     # 이식성 (경로 검사는 코드 기준 — 주석의 '/tmp 대신 $env:TEMP' 설명은 문서일 뿐)
-    check("$env:temp" in low, "$env:TEMP 사용 (Windows temp)", "")
+    check("$env:temp" in low, "$env:TEMP 사용 (scratch temp)", "")
+    check(
+        "$env:brain_toolchain_dir" in low_code and ".toolchain" in low,
+        "배달·venv 기본 cache 가 드라이브 로컬 또는 BRAIN_TOOLCHAIN_DIR",
+        "",
+    )
+    check(
+        ".stale." in low and "import pathlib,jdk4py,pyghidra" in low,
+        "이전 호스트 venv 를 검증하고 실패 시 보존·재구성",
+        "",
+    )
     check("/tmp" not in code, "코드에 하드코딩 /tmp 0 (주석 제외)", "")
     check("c:\\users" not in low, "Windows 홈경로 리터럴 0 (주석 포함 엄격)", "")
-    check("scripts\\python.exe" in low, "venv Scripts\\python.exe (Windows 인터프리터)", "")
+    check(
+        "scripts\\python.exe" in low,
+        "venv Scripts\\python.exe (Windows 인터프리터)",
+        "",
+    )
     check("analyzeheadless.bat" in low, "analyzeHeadless.bat (Windows 런처)", "")
+    smoke_fixture = BRAIN / "tests" / "fixtures" / "ghidra_smoke.elf"
+    check(
+        smoke_fixture.is_file() and smoke_fixture.read_bytes()[:4] == bytes((0x7F, 0x45, 0x4C, 0x46)),
+        "이식본 내부에 실제 ELF Ghidra smoke 표본 포함",
+        str(smoke_fixture),
+    )
+    check(
+        "ghidra_smoke.elf" in low,
+        "Windows bootstrap 이 저장소 바깥 GhidraDocs 에 의존하지 않음",
+        "",
+    )
     # 오프라인 우선 + 정직 폴백
-    check("--no-index" in code and "--find-links" in code, "vendor 오프라인 설치(--no-index --find-links)", "")
-    check(all(pkg in low for pkg in ("jdk4py", "pyghidra", "jpype1")), "세 최상위 패키지 설치", "")
-    check("pypi" in low and "$lastexitcode" in low, "오프라인 실패 시 PyPI 정직 폴백($LASTEXITCODE 분기)", "")
+    check(
+        "--no-index" in code and "--find-links" in code,
+        "vendor 오프라인 설치(--no-index --find-links)",
+        "",
+    )
+    check(
+        all(pkg in low for pkg in ("jdk4py", "pyghidra", "jpype1")),
+        "세 최상위 패키지 설치",
+        "",
+    )
+    check(
+        "pypi" in low and "$lastexitcode" in low,
+        "오프라인 실패 시 PyPI 정직 폴백($LASTEXITCODE 분기)",
+        "",
+    )
     # 무결성
     check("get-filehash" in low and "sha256" in low, "Get-FileHash SHA256 체크섬", "")
     check("sha256sums.txt" in low, "SHA256SUMS.txt 와 대조", "")
     check("[system.io.file]" in low, "FileStream 이진 재조립", "")
-    check("get-content -raw" not in low_code, "코드에 바이너리 깨는 Get-Content -Raw 미사용", "")
-    check("ghidra_facts_pyghidra.py" in t and "verify_ghidra_facts.py" in t, "facts 추출 + verify 호출", "")
+    check(
+        "get-content -raw" not in low_code,
+        "코드에 바이너리 깨는 Get-Content -Raw 미사용",
+        "",
+    )
+    check(
+        "ghidra_facts_pyghidra.py" in t and "verify_ghidra_facts.py" in t,
+        "facts 추출 + verify 호출",
+        "",
+    )
     # 조용한 통과 없음
-    check("$erroractionpreference" in low and '"stop"' in low, "$ErrorActionPreference = Stop", "")
+    check(
+        "$erroractionpreference" in low and '"stop"' in low,
+        "$ErrorActionPreference = Stop",
+        "",
+    )
     exits = re.findall(r"\bexit\s+\d+", code)
-    check("$lastexitcode" in low and len(exits) >= 4,
-          f"$LASTEXITCODE 검사 + nonzero exit (조용한 통과 없음, exit {len(exits)}곳)", "")
+    check(
+        "$lastexitcode" in low and len(exits) >= 4,
+        f"$LASTEXITCODE 검사 + nonzero exit (조용한 통과 없음, exit {len(exits)}곳)",
+        "",
+    )
     # 구조 균형 (코드 기준 — 문자열/주석 안 괄호는 PowerShell 문법과 무관)
-    check(code.count("{") == code.count("}"), "코드 중괄호 균형",
-          f"{{={code.count('{')} }}={code.count('}')}")
-    check(code.count("(") == code.count(")"), "코드 괄호 균형",
-          f"(={code.count('(')} )={code.count(')')}")
+    check(
+        code.count("{") == code.count("}"),
+        "코드 중괄호 균형",
+        f"{{={code.count('{')} }}={code.count('}')}",
+    )
+    check(
+        code.count("(") == code.count(")"),
+        "코드 괄호 균형",
+        f"(={code.count('(')} )={code.count(')')}",
+    )
     check(re.search(r"(?m)^param\(", t) is not None, "param() 블록", "")
     # 외부 URL = allow-list 무료 호스트뿐 (스킴 리터럴 없이 :// 뒤 호스트만 추출)
     hosts = set(re.findall(r"://([A-Za-z0-9._-]+)", t))
     allowed = {"codeload.github.com", "github.com"}
-    check(hosts and hosts <= allowed, f"외부 호스트 = 무료 allow-list 뿐 {sorted(hosts)}",
-          str(sorted(hosts - allowed)))
+    check(
+        hosts and hosts <= allowed,
+        f"외부 호스트 = 무료 allow-list 뿐 {sorted(hosts)}",
+        str(sorted(hosts - allowed)),
+    )
 
 
 # ── 4) .ps1 ↔ .sh 단계 패리티 ───────────────────────────────────────────────
@@ -332,16 +421,51 @@ def audit_bat_consistency() -> None:
     wb = _read(BAT)
     check(BAT.exists() and bool(wb), ".bat 래퍼 존재", str(BAT))
     wbl = wb.lower()
-    check("executionpolicy" in wbl and "bypass" in wbl, "ExecutionPolicy Bypass 로 .ps1 호출", "")
+    check(
+        "executionpolicy" in wbl and "bypass" in wbl,
+        "ExecutionPolicy Bypass 로 .ps1 호출",
+        "",
+    )
     check("fetch_ghidra_dist.ps1" in wbl, ".ps1 을 -File 로 지목", "")
-    check("errorlevel" in wbl and "exit /b" in wbl, "exitcode 전파(%ERRORLEVEL% → exit /b)", "")
+    check(
+        "errorlevel" in wbl and "exit /b" in wbl,
+        "exitcode 전파(%ERRORLEVEL% → exit /b)",
+        "",
+    )
     raw = BAT.read_bytes()
-    check(b"\r\n" in raw and raw.count(b"\n") == raw.count(b"\r\n"),
-          ".bat CRLF 정규화(Windows 배치 canon)", "")
+    check(
+        b"\r\n" in raw and raw.count(b"\n") == raw.count(b"\r\n"),
+        ".bat CRLF 정규화(Windows 배치 canon)",
+        "",
+    )
     sb = _read(START_BAT)
-    check("%temp%\\jdkenv\\scripts\\python.exe" in sb.lower(),
-          "start_windows.bat 사전점검이 .ps1 와 같은 venv 경로(%TEMP%\\jdkenv) 사용", "")
-    check("fetch_ghidra_dist.bat" in sb.lower(), "start_windows.bat 이 부트스트랩 힌트 안내", "")
+    start_lower = sb.lower()
+    bundled_python = "runtime\\python\\python.exe"
+    host_python_search = "where py"
+    check(
+        bundled_python in start_lower,
+        "start_windows.bat 이 드라이브에 포함된 Python 런타임을 확인",
+        "",
+    )
+    check(
+        bundled_python in start_lower
+        and host_python_search in start_lower
+        and start_lower.index(bundled_python)
+        < start_lower.index(host_python_search),
+        "start_windows.bat 이 번들 Python 을 호스트 검색보다 우선",
+        "",
+    )
+    check(
+        ".toolchain\\jdkenv\\scripts\\python.exe" in start_lower
+        and "brain_toolchain_dir" in start_lower,
+        "start_windows.bat 이 드라이브 로컬/사용자 지정 Ghidra venv 경로를 사용",
+        "",
+    )
+    check(
+        "fetch_ghidra_dist.bat" in start_lower,
+        "start_windows.bat 이 부트스트랩 힌트 안내",
+        "",
+    )
 
 
 def audit_shell_pipe_hazard() -> None:
@@ -357,7 +481,10 @@ def audit_shell_pipe_hazard() -> None:
     import re as _re
     offenders: List[str] = []
     scanned = 0
-    for sh in sorted((BRAIN / "tools").glob("*.sh")) + sorted((BRAIN / "scripts").glob("*.sh")):
+    shell_scripts = sorted((BRAIN / "tools").glob("*.sh")) + sorted(
+        (BRAIN / "scripts").glob("*.sh")
+    )
+    for sh in shell_scripts:
         txt = _read(sh)
         if not txt:
             continue

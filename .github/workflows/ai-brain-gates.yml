@@ -198,7 +198,9 @@ jobs:
         run: python tools/test_quest_resilience.py
 
       - name: Gate — Windows offline bootstrap
-        run: python tools/verify_windows_bootstrap.py
+        run: |
+          python tools/verify_windows_bootstrap.py
+          python tests/test_console_encoding.py
 
       - name: Gate — brain self audit (4 criteria)
         run: python tools/audit_brain.py

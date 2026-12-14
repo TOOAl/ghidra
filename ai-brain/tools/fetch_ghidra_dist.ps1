@@ -31,23 +31,35 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# 경로 해석 — tools\ 의 부모 = ai-brain, 그 부모 = 저장소 루트.
-# 이식성: /tmp 하드코딩 대신 $env:TEMP(Windows temp). 사용자 홈경로 리터럴 금지.
+# Python subprocesses print Korean diagnostics and status glyphs. Do not inherit
+# legacy CP1252 output when this script is launched from Windows PowerShell.
+$env:PYTHONUTF8 = "1"
+$env:PYTHONIOENCODING = "utf-8"
+
+# 경로 해석 — tools\ 의 부모 = ai-brain. Ghidra smoke 표본도 이 폴더 안에 있어요.
+# 배달 cache 는 드라이브 로컬 .toolchain (또는 BRAIN_TOOLCHAIN_DIR); TEMP 는 scratch 전용.
 $ScriptDir = $PSScriptRoot
 $BrainDir  = (Resolve-Path (Join-Path $ScriptDir "..")).Path
-$RepoRoot  = (Resolve-Path (Join-Path $ScriptDir "..\..")).Path
 $Vendor    = Join-Path $BrainDir "vendor"
 $Temp      = $env:TEMP
-$Work      = Join-Path $Temp "ghidra_dl"
-$Dest      = Join-Path $Temp "ghidra_dist"
-$Venv      = Join-Path $Temp "jdkenv"
+$Cache     = if (-not [string]::IsNullOrWhiteSpace($env:BRAIN_TOOLCHAIN_DIR)) {
+  [System.IO.Path]::GetFullPath($env:BRAIN_TOOLCHAIN_DIR)
+} else {
+  Join-Path $BrainDir ".toolchain"
+}
+New-Item -ItemType Directory -Force -Path $Cache | Out-Null
+$env:BRAIN_TOOLCHAIN_DIR = $Cache
+$Work      = Join-Path $Cache "ghidra_dl"
+$Dest      = Join-Path $Cache "ghidra_dist"
+$Venv      = Join-Path $Cache "jdkenv"
 $VenvPy    = Join-Path $Venv "Scripts\python.exe"
 $VenvPip   = Join-Path $Venv "Scripts\pip.exe"
 
 Write-Host "── 🚚 Ghidra headless dist 배달 (Windows) ──"
 Write-Host "  저장소 : $Repo"
 Write-Host "  브랜치 : $Branch (orphan, disposable)"
-Write-Host "  temp   : $Temp"
+Write-Host "  cache  : $Cache"
+Write-Host "  temp   : $Temp (scratch only)"
 
 # ── 1) dist 받아 재조립 · 체크섬 검증 ────────────────────────────────────────
 $Tgz = "$Work.tgz"
@@ -79,14 +91,16 @@ try {
 } finally { $fs.Close() }
 
 $sumsFile = Join-Path $Work "SHA256SUMS.txt"
-if (Test-Path $sumsFile) {
-  $want = (Get-Content $sumsFile -Raw).Trim().ToLower()
-  $got  = (Get-FileHash -Algorithm SHA256 -Path $Full).Hash.ToLower()
-  if ($want -ne $got) { Write-Host "  ❌ checksum 불일치 (기대 $want / 실제 $got)"; exit 4 }
-  Write-Host "  ✅ sha256 일치: $got"
-} else {
-  Write-Host "  ⚠ SHA256SUMS.txt 없음 — 체크섬 검증 건너뜀 (정직 고지)"
+if (-not (Test-Path $sumsFile -PathType Leaf)) {
+  Write-Host "  ❌ SHA256SUMS.txt 가 없어요 — 검증 없는 배달은 거부합니다."; exit 4
 }
+$want = (Get-Content $sumsFile -Raw).Trim().ToLower()
+if ($want -notmatch '^[0-9a-f]{64}$') {
+  Write-Host "  ❌ SHA256SUMS.txt 형식이 올바르지 않아요."; exit 4
+}
+$got = (Get-FileHash -Algorithm SHA256 -Path $Full).Hash.ToLower()
+if ($want -ne $got) { Write-Host "  ❌ checksum 불일치 (기대 $want / 실제 $got)"; exit 4 }
+Write-Host "  ✅ sha256 일치: $got"
 
 if (Test-Path $Dest) { Remove-Item -Recurse -Force $Dest }
 New-Item -ItemType Directory -Force -Path $Dest | Out-Null
@@ -99,7 +113,23 @@ $sizeMB = [math]::Round(((Get-ChildItem -Recurse -Path $Root | Measure-Object Le
 Write-Host "  📂 $Root · $sizeMB MB"
 
 # ── 2) venv + 저장소 소유 휠로 오프라인 설치 (안 되면 정직 PyPI 폴백) ──────────
-if (-not (Test-Path $VenvPy)) {
+# A copied Windows venv can retain its former host's Python path. Reuse only
+# after the interpreter and bridge actually import; preserve a stale venv rather
+# than deleting it, then rebuild beside the portable dist on this host.
+$VenvReady = $false
+if (Test-Path $VenvPy -PathType Leaf) {
+  & $VenvPy -c "import pathlib,jdk4py,pyghidra; assert pathlib.Path(jdk4py.JAVA_HOME).is_dir()" *> $null
+  if ($LASTEXITCODE -eq 0) {
+    $VenvReady = $true
+    Write-Host "  ☕ 기존 venv 재사용 (현재 호스트에서 검증됨): $Venv"
+  }
+}
+if (-not $VenvReady) {
+  if (Test-Path $Venv) {
+    $StaleVenv = "$Venv.stale.$([guid]::NewGuid().ToString('N'))"
+    Move-Item -Path $Venv -Destination $StaleVenv
+    Write-Host "  ℹ 이전 호스트의 venv 보존: $StaleVenv"
+  }
   Write-Host "  ☕ venv + JDK 설치 중 (jdk4py → Temurin 25) …"
   if (Get-Command python -ErrorAction SilentlyContinue) { python -m venv $Venv }
   elseif (Get-Command py -ErrorAction SilentlyContinue) { py -3 -m venv $Venv }
@@ -115,8 +145,6 @@ if (-not (Test-Path $VenvPy)) {
     & $VenvPip install -q jdk4py pyghidra jpype1
     if ($LASTEXITCODE -ne 0) { Write-Host "  ❌ PyPI 폴백도 실패 — Python 3.11 x64 인지 확인하세요"; exit 8 }
   }
-} else {
-  Write-Host "  ☕ 기존 venv 재사용: $Venv"
 }
 
 $JavaHome = (& $VenvPy -c "import jdk4py;print(jdk4py.JAVA_HOME)").Trim()
@@ -132,14 +160,20 @@ $Headless = Join-Path $Root "support\analyzeHeadless.bat"
 if (-not (Test-Path $Headless)) { Write-Host "  ❌ analyzeHeadless.bat 없음: $Headless"; exit 5 }
 $env:GHIDRA_INSTALL_DIR = $Root
 
-$Sample = Join-Path $RepoRoot "GhidraDocs\GhidraClass\ExerciseFiles\Advanced\globalRegVars.so"
-if (-not (Test-Path $Sample)) { Write-Host "  ❌ 샘플 바이너리 없음: $Sample"; exit 5 }
-$Facts = Join-Path $Temp "brain_facts.json"
-if (Test-Path $Facts) { Remove-Item -Force $Facts }
+$Sample = Join-Path $BrainDir "tests\fixtures\ghidra_smoke.elf"
+if (-not (Test-Path $Sample -PathType Leaf)) { Write-Host "  ❌ 휴대용 Ghidra 검증 표본이 없어요: $Sample"; exit 5 }
+$Facts = Join-Path $Temp ("brain_facts_{0}.json" -f [guid]::NewGuid().ToString("N"))
+$SmokeProject = Join-Path $Temp ("ghidra_projects_{0}" -f [guid]::NewGuid().ToString("N"))
+$PreviousProjectDir = $env:AI_BRAIN_GHIDRA_PROJECT_DIR
+$env:AI_BRAIN_GHIDRA_PROJECT_DIR = $SmokeProject
 
 Write-Host "  🔬 PyGhidra 사실 추출 (실패하면 여기서 멈춰요 — 조용한 통과 없음)"
 & $VenvPy (Join-Path $ScriptDir "ghidra_facts_pyghidra.py") $Sample $Facts 400
-if ($LASTEXITCODE -ne 0) { Write-Host "  ❌ PyGhidra 팩트 추출 실패 — 배달을 신뢰할 수 없어요"; exit 6 }
+$FactsExit = $LASTEXITCODE
+if (Test-Path $SmokeProject) { Remove-Item -Recurse -Force $SmokeProject }
+$env:AI_BRAIN_GHIDRA_PROJECT_DIR = $PreviousProjectDir
+if (Test-Path $Facts) { Remove-Item -Force $Facts }
+if ($FactsExit -ne 0) { Write-Host "  ❌ PyGhidra 팩트 추출 실패 — 배달을 신뢰할 수 없어요"; exit 6 }
 
 # 🚚 숫자로 증명: 진짜 Ghidra 출력인지, 디컴파일된 C 가 있는지, 산문 채널이
 #    그대로인지.  verify 가 0 이 아니면 배달을 믿지 않아요.

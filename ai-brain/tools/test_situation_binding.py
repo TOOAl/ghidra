@@ -6,13 +6,13 @@ SituationVariableExtractor의 bind_variables, extract_with_binding 메서드가
 순수 Python 구현, 외부 라이브러리 미사용.
 """
 import sys
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from brain_engine.unsupervised_evaluation_infrastructure import (
-    SituationVariableExtractor,
     SituationBinding,
+    SituationVariableExtractor,
 )
 
 
@@ -75,7 +75,8 @@ class SituationBindingTests(unittest.TestCase):
         binding = self.extractor.bind_variables(
             '버스로 학교에 갔다.', language='ko'
         )
-        self.assertIn('버스', binding.수단)
+        # Bindings preserve the surface particle (bus + 로).
+        self.assertIn('버스로', binding.수단)
 
     def test_bind_korean_result(self):
         """한국어 결과 바인딩."""
@@ -132,7 +133,8 @@ class SituationBindingTests(unittest.TestCase):
         binding = self.extractor.bind_variables(
             'I go to school by bus.', language='en'
         )
-        self.assertIn('bus', binding.수단)
+        # English bindings preserve the preposition with its noun phrase.
+        self.assertIn('by bus', binding.수단)
 
     def test_bind_zh_agent(self):
         """중국어 행위자 바인딩."""

@@ -27,6 +27,10 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+TOOLS_DIR = Path(__file__).resolve().parent
+if str(TOOLS_DIR) not in sys.path:
+    sys.path.insert(0, str(TOOLS_DIR))
+from console_encoding import configure_console_encoding  # noqa: E402
 
 _VERIFY_TMP = tempfile.TemporaryDirectory(prefix="ai-brain-verify-ghidra-")
 # A unique scratch root avoids deleting artifacts from another verification run.
@@ -176,6 +180,7 @@ def check(label: str, cond: bool, detail: str = "") -> None:
 def main() -> int:
     import subprocess
 
+    configure_console_encoding()
     headless = re_analyzer.ghidra_headless()
     if not headless or not SAMPLE.exists():
         print("❌ dist 또는 표본이 없어요 — fetch_ghidra_dist.sh 를 먼저.")

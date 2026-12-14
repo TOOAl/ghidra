@@ -1,12 +1,13 @@
-# ai-brain 프로젝트 직접 의존성 패키지
-# 버전 고정으로 재현 가능한 배포 환경 보장
+# Legacy/general project dependency list; it is not a CPU-only installer contract.
+# Portable CPU setup uses requirements-cpu.txt and verifies the installed Torch build.
+# This file remains for existing development workflows; do not install it as the G: CPU setup.
 
-torch==2.15.0
+torch==2.2.2
 fastapi==0.165.2
 uvicorn==0.55.0
 pydantic==2.14.4
 pytest==9.2.0
-numpy==2.4.6
+numpy==1.26.4
 huggingface_hub==2.5.0
 mypy==1.15.0
 ruff==0.17.6

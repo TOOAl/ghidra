@@ -1,0 +1,11 @@
+# Optional CPU-compatible Python features; the core UI uses only the standard library.
+# The local GGUF inference path is a bundled llama-server started with --n-gpu-layers 0.
+# Linux/Windows CPU wheels must come from the CPU index or the offline wheelhouse.
+numpy==1.26.4
+torch==2.2.2+cpu; platform_system == "Linux"
+torch==2.2.2+cpu; platform_system == "Windows"
+torch==2.2.2; platform_system == "Darwin"
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
+huggingface_hub==2.5.0

@@ -33,42 +33,43 @@
 from __future__ import annotations
 
 from dataclasses import field
+from threading import Lock
 from typing import Optional
 
-from brain_engine.ekg_integration import EKGIntegration, EKGNode, EKGEdge, get_ekg
-from brain_engine.long_range_context import (
-    LongRangeContextTracker,
-    CoreferenceLink,
-    CausalChain,
-    DiscourseSegment,
-    get_long_range_tracker,
-)
-from brain_engine.unsupervised_evaluation_infrastructure import (
-    SituationVariableExtractor,
-    SituationBinding,
-    get_unsupervised_evaluation_infrastructure,
-)
 from brain_engine.causal_extractor import (
     CausalExtractor,
     extract_causal_relations,
 )
 from brain_engine.confidence_calibration import (
-    PlattScaling,
     CalibrationResult,
+    PlattScaling,
 )
-from brain_engine.pure_python_neural_coref import (
-    get_neural_coref_resolver,
-    CorefPrediction,
-)
+from brain_engine.confidence_gating import ConfidenceGating
 from brain_engine.confidence_threshold_manager import (
-    ConfidenceThresholdManager,
     ConfidenceAssessment,
+    ConfidenceThresholdManager,
 )
 from brain_engine.context_frame import (
     ContextFrame,
     WholeContextAssessment,
 )
-from brain_engine.confidence_gating import ConfidenceGating
+from brain_engine.ekg_integration import EKGEdge, EKGIntegration, EKGNode, get_ekg
+from brain_engine.long_range_context import (
+    CausalChain,
+    CoreferenceLink,
+    DiscourseSegment,
+    LongRangeContextTracker,
+    get_long_range_tracker,
+)
+from brain_engine.pure_python_neural_coref import (
+    CorefPrediction,
+    get_neural_coref_resolver,
+)
+from brain_engine.unsupervised_evaluation_infrastructure import (
+    SituationBinding,
+    SituationVariableExtractor,
+    get_unsupervised_evaluation_infrastructure,
+)
 
 
 class WholeContextIntegrator:
@@ -738,3 +739,17 @@ class WholeContextIntegrator:
             + min(1.0, num_causal_relations / 5.0) * 0.02
         )
         return min(1.0, max(0.0, completeness))
+
+
+_default_integrator: WholeContextIntegrator | None = None
+_default_integrator_lock = Lock()
+
+
+def get_whole_context_integrator() -> WholeContextIntegrator:
+    """Return the lazily created shared integrator used by legacy callers."""
+    global _default_integrator
+    if _default_integrator is None:
+        with _default_integrator_lock:
+            if _default_integrator is None:
+                _default_integrator = WholeContextIntegrator()
+    return _default_integrator

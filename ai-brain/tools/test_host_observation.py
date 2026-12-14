@@ -5,17 +5,18 @@ Node evaluates only the telemetry helper/render block against a minimal DOM stub
 not the complete browser application. No runtime or model inference is tested.
 """
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import types
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from brain_engine import host_probe as host
+from brain_engine import host_probe as host  # noqa: E402
 
 
 class HostObservationTests(unittest.TestCase):
@@ -38,6 +39,44 @@ class HostObservationTests(unittest.TestCase):
         self.assertEqual(4, r['total_gb'])
         self.assertEqual(2, r['available_gb'])
         self.assertFalse(r['runtime_verified'])
+
+    def test_cgroup_headroom_caps_host_memory_for_model_selection(self):
+        observed = host._validated_memory(8 * 1024**3, 6 * 1024**3, 'proc_meminfo')
+        with patch.object(host, '_cgroup_memory_observation', return_value={
+                'memory_limit_bytes': 4 * 1024**3,
+                'memory_headroom_bytes': 1 * 1024**3,
+                'source': 'cgroup_v2'}):
+            result = host._apply_linux_cgroup_memory(observed)
+        self.assertEqual(4, result['total_gb'])
+        self.assertEqual(1, result['available_gb'])
+        self.assertEqual('proc_meminfo_and_cgroup_limit', result['availability_basis'])
+        self.assertFalse(result['runtime_verified'])
+
+    def test_cgroup_limit_without_usage_makes_ram_unknown(self):
+        observed = host._validated_memory(8 * 1024**3, 6 * 1024**3, 'proc_meminfo')
+        with patch.object(host, '_cgroup_memory_observation', return_value={
+                'memory_limit_bytes': 4 * 1024**3,
+                'memory_headroom_bytes': None,
+                'source': 'cgroup_v2'}):
+            result = host._apply_linux_cgroup_memory(observed)
+        self.assertEqual('unknown', result['status'])
+        self.assertIsNone(result['available_gb'])
+
+    def test_cgroup_reader_uses_tightest_visible_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / 'cgroup'
+            child = root / 'nested'
+            child.mkdir(parents=True)
+            (root / 'memory.max').write_text('1000')
+            (root / 'memory.current').write_text('400')
+            (child / 'memory.max').write_text('800')
+            (child / 'memory.current').write_text('700')
+            membership = Path(tmp) / 'membership'
+            membership.write_text('0::/nested')
+            result = host._cgroup_memory_observation(root, membership)
+        self.assertEqual(800, result['memory_limit_bytes'])
+        self.assertEqual(100, result['memory_headroom_bytes'])
+        self.assertEqual('cgroup_v2', result['source'])
 
     def test_zero_available_is_not_missing(self):
         r = self.linux('MemTotal: 4194304 kB\nMemAvailable: 0 kB\n')
@@ -71,17 +110,35 @@ class HostObservationTests(unittest.TestCase):
         self.assertEqual('PermissionError', r['reason'])
         self.assertIsNone(r['total_gb'])
 
-    def test_darwin_free_pages_explicit_method_limit(self):
+    def test_darwin_counts_free_and_reclaimable_pages(self):
+        vm_stat = (
+            b'Mach Virtual Memory Statistics: (page size of 16384 bytes)\n'
+            b'Pages free: 100.\n'
+            b'Pages inactive: 300.\n'
+            b'Pages speculative: 50.\n'
+        )
         with patch.object(host.platform, 'system', return_value='Darwin'), \
-             patch.object(host.subprocess, 'check_output', side_effect=[
-                 b'4294967296\n', b'Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 100.\n']):
-            r = host._detect_memory_gb()
-        self.assertEqual(1638400, r['available_bytes'])
-        self.assertIn('Free pages only', r['limitation'])
+             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296\n', vm_stat]):
+            result = host._detect_memory_gb()
+        self.assertEqual((100 + 300 + 50) * 16384, result['available_bytes'])
+        self.assertEqual('sysctl_vm_stat_free_inactive_speculative_pages', result['availability_basis'])
+        self.assertIn('reclaimable-page estimate', result['limitation'])
+        self.assertFalse(result['runtime_verified'])
+
+    def test_darwin_missing_inactive_pages_is_unknown(self):
+        vm_stat = (
+            b'Mach Virtual Memory Statistics: (page size of 16384 bytes)\n'
+            b'Pages free: 100.\n'
+        )
+        with patch.object(host.platform, 'system', return_value='Darwin'), \
+             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296\n', vm_stat]):
+            result = host._detect_memory_gb()
+        self.assertEqual('unknown', result['status'])
+        self.assertIsNone(result['available_bytes'])
 
     def test_darwin_unknown_page_size_not_assumed(self):
         with patch.object(host.platform, 'system', return_value='Darwin'), \
-             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296', b'Pages free: 100.']):
+             patch.object(host.subprocess, 'check_output', side_effect=[b'4294967296', b'Pages free: 100.\nPages inactive: 200.']):
             self.assertEqual('unknown', host._detect_memory_gb()['status'])
 
     def test_windows_api_failure_checked(self):

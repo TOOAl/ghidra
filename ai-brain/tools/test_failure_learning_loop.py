@@ -5,13 +5,14 @@
 """
 
 import sys
-from pathlib import Path
+import tempfile
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from brain_engine.failure_learning_loop import (
-    FailureLearningLoop,
     FailureCategory,
+    FailureLearningLoop,
     FailureRecord,
     LearningCycle,
 )
@@ -70,7 +71,9 @@ class FailureLearningLoopTests(unittest.TestCase):
     """FailureLearningLoop 클래스 테스트"""
 
     def setUp(self):
-        self.loop = FailureLearningLoop()
+        self._log_dir = tempfile.TemporaryDirectory(prefix='failure-learning-test-')
+        self.addCleanup(self._log_dir.cleanup)
+        self.loop = FailureLearningLoop(log_dir=self._log_dir.name)
         self.initial_failure_count = len(self.loop.failures)
         self.initial_warning_count = self.loop.severity_stats.get('warning', 0)
 

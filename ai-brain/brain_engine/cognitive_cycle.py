@@ -24,18 +24,14 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-import torch
-
 from brain_engine.config_loader import ConfigLoader
-from brain_engine.extractor import RuleBasedExtractor, NeuralRuleGeneralizer
-from brain_engine.kb_manager import KnowledgeBaseManager
+from brain_engine.extractor import NeuralRuleGeneralizer, RuleBasedExtractor
 from brain_engine.quantized_knowledge_base import (
     CognitiveKnowledgeBase,
     KnowledgeFragment,
     SearchResult,
 )
 from brain_engine.static_verifier import StaticVerificationLayer, verify_extraction
-
 
 # ---------------------------------------------------------------------------
 # 단계별 결과 데이터 클래스
@@ -131,7 +127,7 @@ class CycleStage:
             resolved_by=resolved_by,
             delegated_to=delegated_to,
         )
-        self.kb.add_fragment(fragment, source_text=source_text or input_text)
+        self.kb.add_fragment(fragment, source_text=source_text or content)
         return frag_id
 
 
@@ -211,9 +207,6 @@ class SolutionAnalysisStage(CycleStage):
         )
 
     def run(self, input_text: str, context: dict[str, Any]) -> StageResult:
-        prev_stage = context.get("previous_stage_result")
-        entities = prev_stage.extracted_entities if prev_stage else {}
-
         # KB에서 유사한 문제/해결책 검색
         search_results: list[SearchResult] = []
         if self.kb is not None:
@@ -1240,3 +1233,8 @@ def create_cognitive_cycle_engine(
         brain_state=brain_state,
         config_loader=config_loader,
     )
+
+
+# Separate lifecycle contract: this does not replace the Torch-backed legacy
+# eight-stage CognitiveCycleEngine above.
+from brain_engine.cognitive_cycle_contract import CognitiveCycle  # noqa: E402,F401

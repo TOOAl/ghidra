@@ -17,11 +17,12 @@
 from __future__ import annotations
 
 import json
-import os
 import threading
 import time
 from pathlib import Path
 from typing import Any, Optional
+
+from .portable_paths import application_root
 
 
 class ConfigLoader:
@@ -271,7 +272,7 @@ class ConfigLoader:
         """
         if config_path is None:
             # 기본 경로: ai-brain/config/brain_config.json
-            config_path = Path(__file__).resolve().parent.parent / "config" / "brain_config.json"
+            config_path = application_root(__file__) / "config" / "brain_config.json"
         self.config_path = Path(config_path)
         self.auto_reload = auto_reload
         self.reload_interval_seconds = reload_interval_seconds

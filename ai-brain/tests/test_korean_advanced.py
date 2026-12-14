@@ -17,7 +17,6 @@
 from __future__ import annotations
 
 import json
-import math
 import os
 import tempfile
 from pathlib import Path
@@ -29,17 +28,15 @@ from brain_engine.calibration import expected_calibration_error
 from brain_engine.config_loader import ConfigLoader
 from brain_engine.hybrid_strategy import HybridStrategy
 from brain_engine.klue_schema_mapping import (
-    KLUE_NER_TO_MODEL_VAR,
     KLUE_NER_TYPES,
+    MODEL_VAR_TO_KLUE_NER_TYPES,
     KLUENERMapper,
     MappedKLUENEREntity,
     map_klue_ner_type,
-    MODEL_VAR_TO_KLUE_NER_TYPES,
 )
 from brain_engine.logical_reasoner import LogicalReasoner
 from brain_engine.model import HybridConfig, HybridRuleNeuralModel
 from tests.evaluation.korean_benchmark import KoreanBenchmarkHarness
-
 
 # ---------------------------------------------------------------------------
 # 픽스처 (tests/test_model.py와 동일 구조)
@@ -466,8 +463,12 @@ def test_mini_korquad_qa_evaluation(config_loader):
 # ---------------------------------------------------------------------------
 
 
+@torch.random.fork_rng(devices=[])
 def test_platt_calibrator_generalization(config_loader):
     """Platt 보정기: train으로 학습, validation으로 일반화 성능 측정."""
+    # The tiny model has random initial weights; fix and restore the CPU RNG so
+    # the two-example validation assertion is repeatable and order-independent.
+    torch.manual_seed(0)
     config = HybridConfig(config_loader=config_loader)
     model = HybridRuleNeuralModel(config=config, config_loader=config_loader)
     reasoner = LogicalReasoner()

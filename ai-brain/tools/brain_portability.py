@@ -80,25 +80,22 @@ OFFLINE_GATES = [
 # ── tier 계약 ─────────────────────────────────────────────────────────────
 # B = **되돌릴 수 없는 사본**. git 밖에 있고 다시 만들 수 없어요.
 TIER_B_PATTERNS = [
-    "models/*.gguf", "models/*.sbrain", "models/*.bin", "models/*.safetensors",
-    "models/forged_brains.json", "models/*",
-    "runtime/*", "specimens/*", "skills/*", "vault/00_Raw/*",
-    "state/*.json", "state/*.db", "state/*.db-journal", "state/*.db-wal",
-    "skills/skill_*.py",
-    "vault/00_Raw/*.md",
+    # Accumulated/private state and local assets must survive even when git-ignored.
+    ".cache/*", "ai-brain/*", "data/*", "evaluation/*", "models/*",
+    "research/alternative_datasets/*", "runtime/*", "specimens/*", "skills/*",
+    "state/*", "vault/*", "vendor/*", "brain_knowledge/*", "brain_snapshots/*",
 ]
-# C = 재생성 가능 (없어도 두뇌가 다시 만들 수 있음을 [6] 에서 확인해요)
+# C = reproducible caches or transient files. These are still inventoried, but a
+# transfer may rebuild them if needed.
 TIER_C_PATTERNS = [
-    "__pycache__/*", "*.pyc",
-    
+    "__pycache__/*", "*.pyc", ".mypy_cache/*", ".pytest_cache/*", ".ruff_cache/*",
+    "build/*", "dist/*", "dist_onedir/*",
 ]
 # B 안에서도 "다시 만들 수 있는" 것 → C 로 정정 (근거를 명시해요)
-TIER_C_OVERRIDES = ["state/wiki_index.db"]      # vault/*.md 에서 재구성된다고 .gitignore 가 밝힘
-# git 이 **추적하는** 자리표시자·초기값 → A. (패턴만 보면 models/.gitkeep 같은
-# 추적 파일이 B 로 오분류돼요. tier 는 git 유무와 무관하게 결정적이어야 하므로
-# 예외를 명시적으로 선언해요.)
+TIER_C_OVERRIDES = ["state/wiki_index.db", "state/brain.lock"]
+# Git-tracked placeholders/configuration remain A; accumulated soul state is B.
 TIER_A_OVERRIDES = ["models/.gitkeep", "runtime/.gitkeep", "skills/.gitkeep",
-                    "specimens/.gitkeep", "state/.gitignore", "state/soul.json"]
+                    "specimens/.gitkeep", "state/.gitignore"]
 
 PASS = 0
 FAIL = 0
@@ -129,15 +126,38 @@ def _match_any(rel: str, pats: Iterable[str]) -> bool:
 
 
 def walk_files(root: Path) -> List[Path]:
+    """Return transferable files; nested repository metadata is user data too.
+
+    Ignore only a repository's own top-level .git directory. A .git directory nested
+    under a model/data checkout is part of that stored checkout and must be inventoried.
+    Symlinked directories are returned as entries (not traversed) so the audit can reject
+    them instead of silently omitting them.
+    """
+    root = root.resolve()
     out: List[Path] = []
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__", ".toolchain")]
+        base = Path(dirpath)
+        symlink_dirs = [name for name in dirnames if (base / name).is_symlink()]
+        out.extend(base / name for name in symlink_dirs)
+        dirnames[:] = [
+            name
+            for name in dirnames
+            if name not in ("__pycache__", ".toolchain")
+            and not (base == root and name == ".git")
+            and name not in symlink_dirs
+        ]
         for fn in filenames:
-            p = Path(dirpath) / fn
-            if p.is_symlink():
-                out.append(p)          # 링크는 **파일로서** 검사 대상이에요
+            p = base / fn
+            rel_parts = p.relative_to(root).parts
+            is_git_secret = (
+                p.name in {".netrc", ".git-credentials"}
+                or (".git" in rel_parts[:-1] and p.name in {"config", "credentials"})
+            )
+            if is_git_secret:
                 continue
-            if p.is_file():
+            if p.is_symlink():
+                out.append(p)          # links are entries to inspect, never followed
+            elif p.is_file():
                 out.append(p)
     return sorted(out)
 
@@ -223,7 +243,10 @@ def verify_against_manifest(dest: Path, man: Dict[str, object],
                     missing_b += 1
                 problems.append(f"빠짐[{tier}] {rel}")
             continue
-        if not e["symlink"] and e["sha256"] and sha256_of(got) != e["sha256"]:
+        if got.is_symlink() != bool(e.get("symlink")):
+            problems.append(f"링크 형태 불일치[{tier}] {rel}")
+            continue
+        if not got.is_symlink() and e["sha256"] and sha256_of(got) != e["sha256"]:
             corrupt += 1
             problems.append(f"손상[{tier}] {rel}")
         if bool(got.lstat().st_mode & 0o111) != bool(e["exec"]):
@@ -241,13 +264,70 @@ def verify_against_manifest(dest: Path, man: Dict[str, object],
 
 
 # ── 복사 유틸 ─────────────────────────────────────────────────────────────
+def estimate_copy_bytes(root: Path) -> int:
+    """Conservative payload estimate for copytree (hardlinks become full copies)."""
+    total = 0
+    for path in walk_files(root):
+        if path.name == "brain.lock" or path.suffix == ".pyc":
+            continue
+        total += path.lstat().st_size
+    return total
+
+
+def required_free_bytes(payload_bytes: int) -> int:
+    """Reserve 10% or 256 MiB, whichever is larger, for metadata and growth."""
+    reserve = max(256 << 20, (payload_bytes + 9) // 10)
+    return payload_bytes + reserve
+
+
+def _space_preflight(parent: Path, payload_bytes: int, purpose: str) -> bool:
+    """Refuse a transfer before writing if the nearest existing volume is too full."""
+    probe = parent.resolve()
+    while not probe.is_dir() and probe != probe.parent:
+        probe = probe.parent
+    try:
+        free_bytes = shutil.disk_usage(probe).free
+    except OSError as exc:
+        print(f"❌ {purpose}: 대상 볼륨의 여유 공간을 확인할 수 없어요: {exc}")
+        return False
+
+    required = required_free_bytes(payload_bytes)
+    print(
+        f"   공간 사전점검: payload {payload_bytes:,} B + reserve "
+        f"{required - payload_bytes:,} B = {required:,} B 필요 · "
+        f"{probe} 여유 {free_bytes:,} B"
+    )
+    if free_bytes < required:
+        print(f"❌ 공간 부족 — 복사 전에 중단합니다 ({purpose})")
+        return False
+    return True
+
+
+def _copy_ignore(directory: str, names: List[str]) -> Set[str]:
+    """Ignore only disposable caches/locks and the project's own root .git.
+
+    A nested .git directory belongs to an embedded model/dataset checkout and is
+    preserved together with its files.
+    """
+    current = Path(directory).resolve()
+    ignored = {
+        name for name in names
+        if name in {"__pycache__", ".toolchain", "brain.lock", ".netrc", ".git-credentials"}
+        or name.endswith(".pyc")
+    }
+    if current == BRAIN.resolve() and ".git" in names:
+        ignored.add(".git")
+    if current.name == ".git":
+        ignored.update(name for name in ("config", "credentials") if name in names)
+    return ignored
+
+
 def copy_brain(dest: Path) -> None:
-    """__pycache__ 를 빼고 복사해요(오래된 바이트코드가 이식되면 안 되므로)."""
+    """Copy without bytecode/toolchain/lock files; preserve nested repository data."""
     if any(p.is_symlink() for p in BRAIN.rglob("*")):
         raise ValueError("심볼릭링크가 있는 원본은 이식하지 않습니다")
     dest.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(BRAIN, dest, symlinks=False,
-                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".toolchain"))
+    shutil.copytree(BRAIN, dest, symlinks=False, ignore=_copy_ignore)
 
 
 def run_gates_at(root: Path, gates: Optional[List[str]] = None) -> List[str]:
@@ -289,6 +369,7 @@ def audit_census() -> Dict[str, object]:
 
     # git 이 있는 자리에서는 "추적도 아니고 무시도 아닌" 파일 = 이식 사각지대
     orphan: List[str] = []
+    ignored: List[str] = []
     in_git = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"],
                             capture_output=True, text=True, cwd=str(BRAIN)).stdout.strip() == "true"
     if in_git:
@@ -296,9 +377,14 @@ def audit_census() -> Dict[str, object]:
                             capture_output=True, text=True, cwd=str(BRAIN))
         orphan = [ln for ln in cp.stdout.splitlines() if ln.strip()
                   and ln != "tools/brain_portability.py" and not ln.startswith("tools/test_portability")]
+        ignored_cp = subprocess.run(
+            ["git", "ls-files", "--others", "--ignored", "--exclude-standard", "."],
+            capture_output=True, text=True, cwd=str(BRAIN))
+        ignored = [ln for ln in ignored_cp.stdout.splitlines() if ln.strip()]
     else:
         print("     (git 밖에서 실행 — 추적 여부 대신 tier 선언만으로 검사해요)")
     print(f"     git 미추적 작업 파일 {len(orphan)}개 — git clone 대신 전체 파일 복사로 보존")
+    print(f"     .gitignore 에 가려진 파일/디렉터리 경로 {len(ignored)}개 — 실제 파일은 manifest 에 포함")
     check(bool(man["files"]), "이식 목록이 비어있지 않음")
 
     b_files = [str(e["path"]) for e in man["files"] if e["tier"] == "B"]
@@ -348,9 +434,21 @@ def audit_host_traces() -> None:
 
 # ── [3] 파일시스템 능력 한계 ──────────────────────────────────────────────
 WIN_ILLEGAL = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
-WIN_RESERVED = {"CON", "PRN", "AUX", "NUL"} | {f"COM{i}" for i in range(1, 10)} \
+WIN_RESERVED = (
+    {"CON", "PRN", "AUX", "NUL"}
+    | {f"COM{i}" for i in range(1, 10)}
     | {f"LPT{i}" for i in range(1, 10)}
-DRIVE_PREFIX_LEN = len("D:\\외장하드\\ai-brain\\")     # 현실적인 최악의 마운트 접두
+    | {f"COM{digit}" for digit in "¹²³"}
+    | {f"LPT{digit}" for digit in "¹²³"}
+)
+
+
+def _win_units(value: str) -> int:
+    """Windows path limits count UTF-16 code units, not Python code points."""
+    return len(value.encode("utf-16-le", errors="surrogatepass")) // 2
+
+
+DRIVE_PREFIX_LEN = _win_units("D:\\외장하드\\ai-brain\\")  # 현실적인 최악의 마운트 접두
 
 
 def audit_fs_limits() -> None:
@@ -378,16 +476,16 @@ def audit_fs_limits() -> None:
                    f"{max((p.stat().st_size for p in files if not p.is_symlink()), default=0) >> 20}MB",
           ", ".join(_rel(p) for p in big[:3]))
 
-    longest_comp = max((max((len(c) for c in _rel(p).split("/")), default=0), p)
+    longest_comp = max((max((_win_units(c) for c in _rel(p).split("/")), default=0), p)
                        for p in files) if files else (0, BRAIN)
     check(longest_comp[0] <= 255,
-          f"파일명 컴포넌트 ≤ 255자 (NTFS·exFAT 한계) — 최대 {longest_comp[0]}자",
+          f"파일명 컴포넌트 ≤ 255 UTF-16 units (NTFS·exFAT 한계) — 최대 {longest_comp[0]}",
           _rel(longest_comp[1]))
 
-    longest_path = max(((DRIVE_PREFIX_LEN + len(_rel(p).replace("/", "\\")), p) for p in files),
+    longest_path = max(((DRIVE_PREFIX_LEN + _win_units(_rel(p).replace("/", "\\")), p) for p in files),
                        default=(0, BRAIN))
     over260 = [p for n, p in
-               ((DRIVE_PREFIX_LEN + len(_rel(p).replace("/", "\\")), p) for p in files) if n > 260]
+               ((DRIVE_PREFIX_LEN + _win_units(_rel(p).replace("/", "\\")), p) for p in files) if n > 260]
     check(not over260,
           f"Windows 전체경로 ≤ 260자 (드라이브 접두 {DRIVE_PREFIX_LEN}자 포함 가정) — "
           f"최대 {longest_path[0]}자",
@@ -413,7 +511,7 @@ def audit_fs_limits() -> None:
                 nfd.append(rel)
             if any(ord(c) > 127 for c in comp):
                 nonascii.append(rel)
-        case_coll.setdefault(rel.lower(), []).append(rel)
+        case_coll.setdefault(rel.casefold(), []).append(rel)
     dupes = [v for v in case_coll.values() if len(v) > 1]
     check(not illegal, f"Windows 불법 파일명 문자 0 — 실측 {len(illegal)}건",
           ", ".join(illegal[:4]))
@@ -436,7 +534,21 @@ def audit_relocation(man: Dict[str, object]) -> None:
     # 일부러 험한 경로: 공백, 한글, 깊은 중첩 — realpath 도 오래 걸리게
     dest = base / "외장 드라이브 시뮬" / "a b" / "깊은" / "중첩" / "ai-brain"
     try:
-        copy_brain(dest)
+        payload_bytes = estimate_copy_bytes(BRAIN)
+        if not _space_preflight(base, payload_bytes, "격리 재배치 시험"):
+            check(False, "격리 재배치에 필요한 임시 공간이 확보됨")
+            return
+        check(True, "격리 재배치에 필요한 임시 공간이 확보됨")
+
+        # Snapshot the source manifest before copying; later verification detects
+        # missing/corrupt files or a source that changed during the copy.
+        mpath = base / "manifest.json"
+        mpath.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+        try:
+            copy_brain(dest)
+        except (OSError, ValueError) as exc:
+            check(False, "격리 재배치 복사 성공", str(exc))
+            return
         print(f"     복사 완료: {len(list(dest.rglob('*')))}개 항목 "
               f"→ …/{dest.parent.name}/{dest.name}")
 
@@ -444,10 +556,7 @@ def audit_relocation(man: Dict[str, object]) -> None:
         # 생기고 [5][6] 은 일부러 파일을 지우므로, 그 뒤에 대조하면 "빠짐·초과"가
         # 실제 이식 결함이 아니라 제 시험 흔적이 되어 검사가 무의미해져요.
         print("\n[8] manifest 왕복 — 목록으로 복사본을 대조(빠짐·손상·초과)")
-        mpath = base / "manifest.json"
-        write_manifest(mpath, BRAIN)
-        problems = verify_against_manifest(
-            dest, json.loads(mpath.read_text(encoding="utf-8")))
+        problems = verify_against_manifest(dest, man)
         check(not problems,
               "manifest 대조: A·B tier 빠짐 0 · 손상 0 · 실행비트 차이 0 · 초과 0",
               "; ".join(problems[:5]))
@@ -548,14 +657,14 @@ def audit_launchers() -> None:
         check("SCRIPT_DIR=" in t and 'dirname' in t,
               "start_mac_linux.sh 가 $SCRIPT_DIR 을 자기 위치에서 파생")
         check('OLLAMA_MODELS="$SCRIPT_DIR/models"' in t,
-              "start_mac_linux.sh 가 모델을 **드라이브 안** models/ 로 고정(호스트 오염 0)")
+              "start_mac_linux.sh 가 미설정 OLLAMA_MODELS 를 드라이브 내부 models/ 로 기본값 설정")
         check(not re.search(r"(?<![\w/])/tmp(?![\w])|/home/[a-z_]", t),
               "start_mac_linux.sh 에 호스트 절대경로 없음")
     if bat.exists():
         t = bat.read_text(encoding="utf-8", errors="ignore")
         check("%~dp0" in t, "start_windows.bat 가 %~dp0(자기 자리) 기준")
         check('OLLAMA_MODELS=%~dp0models' in t,
-              "start_windows.bat 가 모델을 드라이브 안 models\\ 로 고정")
+              "start_windows.bat 가 미설정 OLLAMA_MODELS 를 드라이브 내부 models\\ 로 기본값 설정")
         check(not re.search(r"[A-Za-z]:\\+Users", t), "start_windows.bat 에 C:\\Users 류 없음")
     if py.exists():
         t = py.read_text(encoding="utf-8", errors="ignore")
@@ -570,6 +679,27 @@ def audit_launchers() -> None:
 
 # ── CLI: ship / verify / smoke ────────────────────────────────────────────
 def cmd_manifest(out: Path) -> int:
+    if out.is_symlink():
+        print(f"❌ manifest 대상이 심볼릭링크예요(쓰기 거부): {out}")
+        return 1
+    out = out.resolve()
+    if out == BRAIN or BRAIN in out.parents:
+        print("❌ 원본 폴더 안에는 manifest 를 쓰지 않습니다")
+        return 1
+    repo_probe = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+        cwd=str(BRAIN),
+    )
+    if repo_probe.returncode == 0:
+        repo_root = Path(repo_probe.stdout.strip()).resolve()
+        if out == repo_root or repo_root in out.parents:
+            print("❌ Git 저장소 안에는 개인 manifest 를 쓰지 않습니다")
+            return 1
+    if out.exists():
+        print(f"❌ manifest 대상이 이미 있어요(덮어쓰지 않음): {out}")
+        return 1
     man = write_manifest(out)
     tc = man["tier_count"]
     print(f"✅ manifest 기록: {out}")
@@ -585,8 +715,8 @@ def cmd_verify(dest: Path, man_path: Optional[Path]) -> int:
     if man_path is None:
         man_path = dest / "brain_manifest.json"
         if not man_path.exists():
-            print(f"  (대상에 manifest 가 없어요 — "
-                  f"\"원본과 같은가\"는 검증할 수 없고 \"자기 일관성\"만 봐요)")
+            print("  (대상에 manifest 가 없어요 — "
+                  "\"원본과 같은가\"는 검증할 수 없고 \"자기 일관성\"만 봐요)")
             print("❌ 원본 manifest 없이는 이식 무결성을 증명할 수 없어요")
             return 1
         else:
@@ -623,19 +753,36 @@ def cmd_smoke(dest: Path) -> int:
 
 def cmd_ship(dest: Path) -> int:
     print(f"🚚 이식: {BRAIN} → {dest}")
+    if dest.is_symlink():
+        print("❌ 대상 경로가 심볼릭링크예요(쓰기 거부)")
+        return 1
     dest = dest.resolve()
     if dest == BRAIN or BRAIN in dest.parents or dest in BRAIN.parents:
-        print("❌ 대상이 원본과 같아요")
+        print("❌ 대상이 원본과 같거나 원본을 포함해요")
         return 1
     if dest.exists():
-        print(f"❌ 대상이 비어있지 않아요(덮어쓰지 않음): {dest}")
+        print(f"❌ 대상이 이미 있어요(덮어쓰지 않음): {dest}")
         return 1
-    dest.parent.mkdir(parents=True, exist_ok=True)
+    if (BRAIN / "brain_manifest.json").exists():
+        print("❌ 원본에 brain_manifest.json 이 있어요; 자동 덮어쓰기를 거부합니다")
+        return 1
+
+    payload_bytes = estimate_copy_bytes(BRAIN)
+    if not _space_preflight(dest.parent, payload_bytes, "이식 대상"):
+        return 1
+
+    # Hash the source before copying so verification checks a fixed snapshot.
     man = build_manifest(BRAIN)
-    copy_brain(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        copy_brain(dest)
+    except (OSError, ValueError) as exc:
+        print(f"❌ 복사 실패. 부분 대상은 보존했어요: {dest} ({exc})")
+        return 1
+
     man_path = dest / "brain_manifest.json"
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"   목록 기록: {man_path.name} ({man['count']}개)")
+    print(f"   복사 전 원본 스냅샷 목록 기록: {man_path.name} ({man['count']}개)")
     rc = cmd_verify(dest, man_path)
     if rc:
         return rc

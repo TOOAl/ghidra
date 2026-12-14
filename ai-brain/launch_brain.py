@@ -10,16 +10,33 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 import re
 import sys
+import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict
 from urllib.parse import parse_qs, urlparse
 
-BRAIN_ROOT = Path(__file__).resolve().parent
+from brain_engine.portable_paths import (  # noqa: E402
+    PortablePathError,
+    application_package_root,
+    application_root,
+    configure_portable_temp,
+)
+
+try:
+    BRAIN_ROOT = application_root(__file__)
+except PortablePathError as exc:
+    raise SystemExit(f"[AI Brain] Portable data root is unavailable: {exc}") from exc
 sys.path.insert(0, str(BRAIN_ROOT))
+
+try:
+    configure_portable_temp(BRAIN_ROOT)
+except PortablePathError as exc:
+    raise SystemExit(f"[AI Brain] Portable drive is not writable: {exc}") from exc
 
 from brain_engine.core_ability_engine import ABILITY_ORDER as ABILITY_ROTATION  # noqa: E402
 from brain_engine.core_ability_engine import CoreAbilityEngine, context_experience_case  # noqa: E402
@@ -48,18 +65,43 @@ GAP_COS_MIN = 0.45
 
 
 class BrainState:
-    def __init__(self, root: Path) -> None:
+    def __init__(
+        self,
+        root: Path,
+        runtime_profile_path=None,
+        cpu_runtime_status=None,
+        cpu_runtime_manager=None,
+    ) -> None:
         self.root = root
+        self.cpu_runtime_manager = cpu_runtime_manager
+        self._cpu_runtime_lock = threading.Lock()
+        self.cpu_runtime_status = dict(cpu_runtime_status or {
+            "status": "not_started",
+            "reason": "cpu_runtime_not_requested",
+            "native_engine_started": False,
+            "model_request_sent": False,
+            "inference_verified": False,
+        })
         from brain_engine.runtime_audit import RuntimeAudit
         self.runtime_audit = RuntimeAudit(root / "state")
         from brain_engine.evidence_monitor import scan_documents
-        self.web_dir = root / "web"
+        self.web_dir = application_package_root(__file__) / "web"
         self.gardener = WikiGardener(root / "vault", root / "state" / "wiki_index.db")
         from brain_engine import quest_runners  # noqa: F401  러너 등록(기동 전!)
         from brain_engine.quest_ledger import QuestLedger
         self.ledger = QuestLedger(root / "state")
         self.soul = TamagotchiSoul(root / "state" / "soul.json")
-        self.slm = PortableSLMBridge(root / "models")
+        on_runtime_blocked = (
+            self._stop_managed_cpu_runtime
+            if self.cpu_runtime_manager is not None and runtime_profile_path is not None
+            else None
+        )
+        self.slm = PortableSLMBridge(
+            root / "models", runtime_profile_path, on_runtime_blocked=on_runtime_blocked
+        )
+        self.local_model_runtime = self.slm.local_runtime
+        if cpu_runtime_status is None:
+            self.cpu_runtime_status = dict(self.local_model_runtime.status())
         self.forge = CustomBrainForge(root / "models")
         self.rl_gym = PortableRLGym(root / "state", root / "models")
         self.pantheon = GeniusPantheon(root / "state", root / "models")
@@ -104,6 +146,7 @@ class BrainState:
 
     def full_status(self) -> Dict[str, Any]:
         self.host_info = probe_host(self.root)
+        self.cpu_runtime_status = dict(self.local_model_runtime.status())
         notes = self.gardener.list_notes()
         graph = self.gardener.get_graph()
         forged = self.forge.list_forged_brains()
@@ -127,6 +170,7 @@ class BrainState:
             "hallucination": hallucination,
             "host": self.host_info,
             "engine": self.slm.detect_active_engine(),
+            "cpu_runtime": dict(self.cpu_runtime_status),
             "forged_brains": forged,
             "rl": rl_snap,
             "pantheon": self.pantheon.snapshot(),
@@ -138,6 +182,24 @@ class BrainState:
                 "stage_c": {"status": "active", "title": "C단계: 6단계 자가 진화 역공학·코딩 공방"},
             },
         }
+
+    def _stop_managed_cpu_runtime(self, reason: str) -> None:
+        """Release only the launcher-owned model after its policy is blocked."""
+        with self._cpu_runtime_lock:
+            manager = self.cpu_runtime_manager
+            if manager is None:
+                return
+            manager.stop()
+            self.cpu_runtime_manager = None
+            self.slm.profile_path = self.root / "state" / "runtime_profile.json"
+            self.cpu_runtime_status = {
+                **manager.status,
+                "status": "memory_fallback",
+                "reason": f"managed_cpu_runtime_blocked:{reason}",
+                "native_engine_started": False,
+                "model_request_sent": False,
+                "inference_verified": False,
+            }
 
 
 def _decode_workshop_confirmation(raw):
@@ -213,7 +275,10 @@ def make_handler(state: BrainState):
                 self._send_json(state.language_workshop.status())
                 return
             if route == "/api/evo/language-acceptance":
-                from brain_engine.language_forge_acceptance import load_contract, assess_receipt
+                from brain_engine.language_forge_acceptance import (
+                    assess_receipt,
+                    load_contract,
+                )
                 contract = load_contract(state.root / "evaluation" / "language_forge_acceptance_v2.json")
                 self._send_json({"contract": contract, "assessment": assess_receipt(contract, {}),
                                  "status": "guidance_only_no_weight_installation"})
@@ -474,7 +539,9 @@ def make_handler(state: BrainState):
                 # question is answered twice on the same vault: once with the
                 # muscle's meaning trust forced to zero (the old keyword brain)
                 # and once with the trust it has actually learned.
-                from brain_engine.core_ability_engine import field_context_semantic_trust
+                from brain_engine.core_ability_engine import (
+                    field_context_semantic_trust,
+                )
 
                 query = str(body.get("query") or "").strip()
                 if not query:
@@ -1225,19 +1292,20 @@ def make_handler(state: BrainState):
     return BrainHTTPHandler
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Portable Tamagotchi AI Brain Server")
-    parser.add_argument("--host", default="0.0.0.0", help="Bind host (default: 0.0.0.0)")
+def main(argv=None) -> None:
+    parser = argparse.ArgumentParser(description="Portable AI Brain local UI")
+    parser.add_argument("--host", default="127.0.0.1", help="Loopback-only UI host by default")
     parser.add_argument("--port", type=int, default=8765, help="Bind port (default: 8765)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     (BRAIN_ROOT / "models" / ".gitkeep").parent.mkdir(parents=True, exist_ok=True)
     (BRAIN_ROOT / "models" / ".gitkeep").touch(exist_ok=True)
     (BRAIN_ROOT / "runtime" / ".gitkeep").parent.mkdir(parents=True, exist_ok=True)
     (BRAIN_ROOT / "runtime" / ".gitkeep").touch(exist_ok=True)
 
-    from brain_engine.runtime_audit import ProcessLease, RuntimeAudit
     import signal
+
+    from brain_engine.runtime_audit import ProcessLease, RuntimeAudit
 
     def terminate(signum, frame):
         raise KeyboardInterrupt
@@ -1254,11 +1322,70 @@ def main() -> None:
             signal.signal(signal.SIGTERM, previous)
 
 
+def _prepare_cpu_runtime(root: Path):
+    """Start only an eligible bundled CPU runtime; return its temporary policy."""
+    from brain_engine.cpu_runtime import (
+        CpuModelRuntime,
+        has_explicit_runtime_profile,
+        plan_cpu_runtime,
+    )
+
+    if has_explicit_runtime_profile(root):
+        # Preserve user-authored policy and never stop an external engine.
+        return None, None, plan_cpu_runtime(root)
+    manager = None
+    try:
+        manager = CpuModelRuntime(root)
+        profile_path = manager.start_if_available()
+        return manager, profile_path, dict(manager.status)
+    except Exception as exc:
+        if manager is not None:
+            try:
+                manager.stop()
+            except Exception:
+                pass
+        return None, None, {
+            "status": "memory_fallback",
+            "reason": f"cpu_runtime_initialization_failed:{type(exc).__name__}",
+            "selected_model": None,
+            "native_engine_started": False,
+            "model_request_sent": False,
+            "inference_verified": False,
+        }
+
+
+def _prepare_local_model_status(root: Path) -> dict:
+    """Inspect the direct in-process model without spawning a model service."""
+    from brain_engine.local_inference import LocalTransformersRuntime
+
+    try:
+        return LocalTransformersRuntime(root / "models").status()
+    except Exception as exc:
+        return {
+            "status": "memory_fallback",
+            "reason": f"in_process_runtime_initialization_failed:{type(exc).__name__}",
+            "execution_mode": "in_process",
+            "separate_model_server_required": False,
+            "network_required": False,
+            "model_loaded": False,
+            "inference_verified": False,
+        }
+
+
 def _serve(args) -> None:
-    state = BrainState(BRAIN_ROOT)
-    env = state.host_info["environment"]
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(state))
-    server.daemon_threads = False  # server_close waits for active HTTP requests
+    cpu_runtime_status = _prepare_local_model_status(BRAIN_ROOT)
+
+    try:
+        state = BrainState(
+            BRAIN_ROOT,
+            cpu_runtime_status=cpu_runtime_status,
+        )
+        env = state.host_info["environment"]
+        server = ThreadingHTTPServer((args.host, args.port), make_handler(state))
+        server.daemon_threads = False  # server_close waits for active HTTP requests
+    except Exception:
+        raise
+
     print("============================================================")
     print(f" 🧠 Portable Living AI Brain awake at http://{args.host}:{args.port}")
     print(f" 📂 Habitat Root : {BRAIN_ROOT}")
@@ -1267,6 +1394,7 @@ def _serve(args) -> None:
     score_text = f"{env['score']}/100 (heuristic)" if env['score'] is not None else "unknown"
     print(f" 💻 Host Sensor  : {state.host_info['cpu_cores']} cores | Free RAM {ram_text}")
     print(f" 🌡️ Workspace    : {env['label']} ({score_text})")
+    print(f" 🧠 Local model  : {state.cpu_runtime_status['status']} ({state.cpu_runtime_status.get('reason') or 'in-process CPU inference; no model server'})")
     print("============================================================", flush=True)
     import threading as _threading
     resume_worker = _threading.Thread(
@@ -1281,15 +1409,18 @@ def _serve(args) -> None:
     except KeyboardInterrupt:
         pass
     finally:
-        state.language_workshop.stop()
-        monitor_stopped = state.evidence_monitor.stop(timeout=10)
-        stopped = state.heartbeat.stop(timeout=30)
-        server.server_close()
-        if resume_worker.ident is not None:
-            resume_worker.join(timeout=30)
-        drained = state.runtime_audit.drain(timeout=30)
-        if not monitor_stopped or not stopped or resume_worker.is_alive() or not drained:
-            raise RuntimeError("Learning worker still active; shutdown incomplete")
+        try:
+            state.language_workshop.stop()
+            monitor_stopped = state.evidence_monitor.stop(timeout=10)
+            stopped = state.heartbeat.stop(timeout=30)
+            server.server_close()
+            if resume_worker.ident is not None:
+                resume_worker.join(timeout=30)
+            drained = state.runtime_audit.drain(timeout=30)
+            if not monitor_stopped or not stopped or resume_worker.is_alive() or not drained:
+                raise RuntimeError("Learning worker still active; shutdown incomplete")
+        finally:
+            state.local_model_runtime.close()
 
 
 if __name__ == "__main__":

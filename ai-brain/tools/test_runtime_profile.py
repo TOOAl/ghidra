@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Mock endpoints and memory: no real model calls or hardware fit proof."""
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from pathlib import Path
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from brain_engine import slm_bridge as slm
@@ -78,6 +78,33 @@ class ProfileTests(unittest.TestCase):
             r = self.bridge.detect_active_engine()
         self.assertFalse(r['online'])
         self.assertEqual('memory_below_profile_floor', r['selection']['reason'])
+
+    def test_resource_block_notifies_only_the_managed_runtime_owner(self):
+        self.write()
+        callback = Mock()
+        bridge = slm.PortableSLMBridge(
+            Path(self.tmp.name) / 'models', self.path, on_runtime_blocked=callback
+        )
+        with patch('brain_engine.host_probe._detect_memory_gb',
+                   return_value={'status': 'measured', 'available_gb': 0}):
+            result = bridge.detect_active_engine()
+        self.assertFalse(result['online'])
+        callback.assert_called_once_with('memory_below_profile_floor')
+
+    def test_resource_block_notifies_owner_and_sends_no_model_post(self):
+        self.write()
+        callback = Mock()
+        bridge = slm.PortableSLMBridge(
+            Path(self.tmp.name) / 'models', self.path, on_runtime_blocked=callback
+        )
+        with patch('brain_engine.host_probe._detect_memory_gb',
+                   return_value={'status': 'measured', 'available_gb': 0}), \
+             patch.object(slm, '_http_post_json') as post:
+            result = bridge.answer_with_memories('fixture', {})
+        post.assert_not_called()
+        callback.assert_called_once_with('memory_below_profile_floor')
+        self.assertFalse(result['engine']['online'])
+        self.assertEqual('memory_below_profile_floor', result['fallback_reason'])
 
     def test_blocked_answer_does_not_post(self):
         with patch.object(slm, '_http_post_json') as post:

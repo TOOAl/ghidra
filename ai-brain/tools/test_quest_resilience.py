@@ -52,7 +52,7 @@ def _note(slug: str, title: str, links=None, tags=None) -> dict:
 
 
 # ── 1) 동시성 ─────────────────────────────────────────────────────────────
-def test_concurrency(tmp: Path) -> None:
+def _test_concurrency(tmp: Path) -> None:
     print("── 1) 동시 저장 (스레드 경주) ──")
     led = QuestLedger(tmp)
     n_threads, per = 12, 5
@@ -92,7 +92,7 @@ def test_concurrency(tmp: Path) -> None:
 
 
 # ── 2) 훼손 격리 ──────────────────────────────────────────────────────────
-def test_corrupt_quarantine(tmp: Path) -> None:
+def _test_corrupt_quarantine(tmp: Path) -> None:
     print("── 2) 훼손 원장 격리 ──")
     good = QuestLedger(tmp)
     qid = good.begin("markers", "keep", {"dir": str(tmp), "delay": 0}, ["s0"])
@@ -119,7 +119,7 @@ def test_corrupt_quarantine(tmp: Path) -> None:
 
 
 # ── 3) 디스크 가득 ────────────────────────────────────────────────────────
-def test_disk_full(tmp: Path) -> None:
+def _test_disk_full(tmp: Path) -> None:
     print("── 3) 디스크 가득 (저장 실패) ──")
     led = QuestLedger(tmp)
     qid = led.begin("markers", "d", {"dir": str(tmp), "delay": 0}, ["s0", "s1"])
@@ -150,7 +150,7 @@ def test_disk_full(tmp: Path) -> None:
 
 
 # ── 4) orphan tmp ─────────────────────────────────────────────────────────
-def test_orphan_tmp(tmp: Path) -> None:
+def _test_orphan_tmp(tmp: Path) -> None:
     print("── 4) 크래시 잔재 tmp 청소 ──")
     led = QuestLedger(tmp)
     qid = led.begin("markers", "o", {"dir": str(tmp), "delay": 0}, ["s0"])
@@ -166,7 +166,7 @@ def test_orphan_tmp(tmp: Path) -> None:
 
 
 # ── 5) 부분 사슬 ──────────────────────────────────────────────────────────
-def test_partial_chain() -> None:
+def _test_partial_chain() -> None:
     print("── 5) 부분 사슬 보고 (도달 불가) ──")
     # 두 단절 성분: alpha{uno,dos} 와 omega{trois,quatre} — 공유 토큰·간선 없음
     notes = [_note("a0", "alpha uno", links=["alpha dos"]),
@@ -184,7 +184,7 @@ def test_partial_chain() -> None:
 
 
 # ── 6) 깊은 다홉 ──────────────────────────────────────────────────────────
-def test_deep_hops() -> None:
+def _test_deep_hops() -> None:
     print("── 6) 깊은 다홉 (>3) ──")
     titles = [f"node {w}" for w in ("alpha", "beta", "gamma", "delta",
                                      "epsilon", "zeta")]
@@ -207,7 +207,7 @@ def test_deep_hops() -> None:
 
 
 # ── 7) garden 퀘스트 ──────────────────────────────────────────────────────
-def test_garden_quest(tmp: Path) -> None:
+def _test_garden_quest(tmp: Path) -> None:
     print("── 7) garden 퀘스트 end-to-end (임시 vault+db) ──")
     vault = tmp / "vault"
     for sub in ("00_Raw", "10_Wiki", "20_Skills", "30_Ghidra"):
@@ -235,8 +235,8 @@ def test_garden_quest(tmp: Path) -> None:
 
 def main() -> int:
     print("🧭🔗 Stage N 회복력 기계 증명 — quest_ledger + chain_reasoner\n")
-    for fn in (test_concurrency, test_corrupt_quarantine, test_disk_full,
-               test_orphan_tmp, test_garden_quest):
+    for fn in (_test_concurrency, _test_corrupt_quarantine, _test_disk_full,
+               _test_orphan_tmp, _test_garden_quest):
         d = Path(tempfile.mkdtemp(prefix="qtest_"))
         try:
             fn(d)
@@ -246,7 +246,7 @@ def main() -> int:
             print(f"  ❌ 예외:\n{traceback.format_exc()}")
         finally:
             shutil.rmtree(d, ignore_errors=True)
-    for fn in (test_partial_chain, test_deep_hops):
+    for fn in (_test_partial_chain, _test_deep_hops):
         try:
             fn()
         except Exception:  # noqa: BLE001

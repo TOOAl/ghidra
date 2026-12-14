@@ -1,11 +1,11 @@
-"""
-Portable Quantized SLM Bridge.
-Discovers local endpoints; requests require an explicit runtime_profile.json:
-  1. Portable llama.cpp (`llama-server`) at 127.0.0.1:8080  [Zero-install USB favorite!]
-  2. Ollama at 127.0.0.1:11434                              [OLLAMA_MODELS=./models]
-  3. LM Studio at 127.0.0.1:1234
-Also scans `ai-brain/models/*.gguf` on the external drive, and provides a deterministic
-Graph-Memory Synthesizer fallback when no local GGUF engine is currently running.
+"""Portable local-model bridge.
+
+The default model path is in-process Transformers/PyTorch CPU inference from a
+hash-manifested model under ``models/brain_model``. It needs no inference server,
+loopback model endpoint, model subprocess, download, or host installation. Legacy
+Ollama/LM Studio/llama.cpp endpoints remain an explicit-profile-only compatibility
+path; they are never discovered or required during normal startup. If no eligible
+local model is present, the grounded graph-memory fallback remains available.
 """
 
 from __future__ import annotations
@@ -13,13 +13,13 @@ from __future__ import annotations
 import ast
 import json
 import math
-import time
 import re
+import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-
 
 _CODE_FENCE = re.compile(r"```(?:python|py)?\s*\n(.*?)```", re.S)
 
@@ -97,10 +97,32 @@ def _http_post_json(url: str, payload: Dict[str, Any], timeout: float = 45.0) ->
 
 
 class PortableSLMBridge:
-    def __init__(self, models_dir: Path, profile_path: Optional[Path] = None) -> None:
+    def __init__(
+        self,
+        models_dir: Path,
+        profile_path: Optional[Path] = None,
+        on_runtime_blocked: Optional[Callable[[str], None]] = None,
+        local_runtime: Any = None,
+    ) -> None:
         self.profile_path = profile_path if profile_path is not None else models_dir.parent / "state" / "runtime_profile.json"
         self.models_dir = models_dir
         self.models_dir.mkdir(parents=True, exist_ok=True)
+        self._on_runtime_blocked = on_runtime_blocked
+        self.runtime_stop_error = None
+        if local_runtime is None:
+            from .local_inference import LocalTransformersRuntime
+
+            local_runtime = LocalTransformersRuntime(self.models_dir)
+        self.local_runtime = local_runtime
+
+    def _notify_runtime_blocked(self, reason: str) -> None:
+        """Let a launcher release only its owned runtime after a blocked contract."""
+        if self._on_runtime_blocked is None:
+            return
+        try:
+            self._on_runtime_blocked(reason)
+        except Exception as exc:
+            self.runtime_stop_error = type(exc).__name__
 
     def scan_local_gguf_files(self) -> List[Dict[str, Any]]:
         files: List[Dict[str, Any]] = []
@@ -139,12 +161,88 @@ class PortableSLMBridge:
             return {**contract, "status": "blocked", "reason": "memory_below_profile_floor"}
         return contract
 
+    def _detect_in_process_or_memory(self) -> Dict[str, Any]:
+        """Normal startup: inspect the bundled in-process model and never probe servers."""
+        ggufs = self.scan_local_gguf_files()
+        status = self.local_runtime.status()
+        ready = status.get("status") in {
+            "model_candidate_ready",
+            "model_loaded",
+            "inference_response_observed",
+        }
+        common = {
+            "engine_id": "transformers_in_process" if ready else "synapse_memory_fallback",
+            "engine_name": (
+                "내장 Qwen3 로컬 추론 (앱 프로세스 안에서 실행)"
+                if ready
+                else "내장 시냅스 기억 합성 모드 (모델 추론 아님)"
+            ),
+            "kind": "in_process" if ready else "fallback",
+            "base_url": None,
+            "execution_mode": "in_process" if ready else "memory_fallback",
+            "separate_model_server_required": False,
+            "network_required": False,
+            "local_model_runtime": status,
+            "gguf_on_drive": ggufs,
+            "probes": [],
+            "inference_verified": bool(status.get("inference_verified")),
+            "backend_verified": bool(status.get("model_loaded")),
+        }
+        if ready:
+            selected = status.get("selected_model") or "Qwen/Qwen3-0.6B"
+            return {
+                **common,
+                "online": True,
+                "active_model": selected,
+                "available_models": [selected],
+                "discovery_status": "local_model_manifest_and_memory_preflight",
+                "selection_basis": "in_process_local_files",
+                "selection": {
+                    "status": "eligible_for_in_process_inference",
+                    "reason": None,
+                    "resource_observation": {
+                        "status": "measured",
+                        "available_gb": status.get("available_gib"),
+                    },
+                    "runtime_verified": bool(status.get("model_loaded")),
+                    "execution_mode": "in_process",
+                },
+                "automatic_plan": {
+                    "status": "local_in_process_model_selected",
+                    "model": selected,
+                },
+            }
+        reason = status.get("reason") or "local_model_unavailable"
+        return {
+            **common,
+            "online": False,
+            "active_model": "Synapse-Graph-v1 (기억 검색·정리; 모델 추론 아님)",
+            "available_models": [],
+            "discovery_status": "no_eligible_in_process_model",
+            "selection_basis": "memory_fallback_not_model_inference",
+            "selection": {"status": "blocked", "reason": reason},
+            "automatic_plan": {
+                "status": "memory_fallback",
+                "reason": reason,
+                "separate_model_server_required": False,
+            },
+            "managed_runtime_stop_error": self.runtime_stop_error,
+        }
+
     def detect_active_engine(self) -> Dict[str, Any]:
+        # A server is never required or probed during ordinary startup. The
+        # legacy endpoint path is reachable only when the user explicitly wrote
+        # a runtime_profile.json themselves.
+        if not self.profile_path.exists() and not self.profile_path.is_symlink():
+            return self._detect_in_process_or_memory()
+
         ggufs = self.scan_local_gguf_files()
         probes = []
         candidates = []
         active = None
         selection = self._selection_contract()
+        if selection.get("status") == "blocked":
+            self._notify_runtime_blocked(selection.get("reason") or "selection_blocked")
         for ep in ENDPOINTS:
             started = time.monotonic()
             probe = {"engine_id": ep["id"], "status": "unavailable"}
@@ -181,9 +279,10 @@ class PortableSLMBridge:
                 probe["error_type"] = type(exc).__name__
             probe["latency_ms"] = round((time.monotonic() - started) * 1000, 2)
             probes.append(probe)
-        from .environment_plan import build_environment_plan
-        from .host_probe import _detect_memory_gb, _detect_accelerator
         import platform
+
+        from .environment_plan import build_environment_plan
+        from .host_probe import _detect_accelerator, _detect_memory_gb
         observation = {"os": platform.system(), "arch": platform.machine(),
                        "memory": selection.get("resource_observation") or _detect_memory_gb(),
                        "accelerator": _detect_accelerator()}
@@ -195,6 +294,7 @@ class PortableSLMBridge:
             return active
         if selection["status"] == "eligible_for_request":
             selection = {**selection, "status": "blocked", "reason": "selected_model_or_endpoint_unavailable"}
+            self._notify_runtime_blocked(selection["reason"])
         return {
             "automatic_plan": automatic_plan,
             "selection": selection,
@@ -211,10 +311,11 @@ class PortableSLMBridge:
             "available_models": [],
             "gguf_on_drive": ggufs,
             "probes": probes,
+            "managed_runtime_stop_error": self.runtime_stop_error,
         }
 
     def answer_with_memories(self, question: str, recall_bundle: Dict[str, Any]) -> Dict[str, Any]:
-        from .availability_guard import input_clarification, guard_response
+        from .availability_guard import guard_response, input_clarification
         clarification = input_clarification(question)
         if clarification is not None:
             return clarification
@@ -232,7 +333,43 @@ class PortableSLMBridge:
             )
         context_text = "\n\n".join(context_blocks) if context_blocks else "(관련 기억 카드 없음)"
 
-        if engine["online"]:
+        if engine.get("kind") == "in_process":
+            sys_prompt = (
+                "당신은 사용자의 외장 드라이브에 있는 AI Brain입니다. "
+                "인출된 위키 기억을 우선 근거로 삼고, 기억에 없는 사실은 모른다고 밝히며 "
+                "친절하고 명확한 한국어로 답하세요. 실험용 LoRA는 적용되지 않았습니다.\n\n"
+                f"[인출된 기억 카드]\n{context_text}"
+            )
+            try:
+                result = self.local_runtime.generate_chat(
+                    [
+                        {"role": "system", "content": sys_prompt},
+                        {"role": "user", "content": question},
+                    ],
+                    max_new_tokens=384,
+                    temperature=0.2,
+                )
+                reply = str(result.get("text", "")).strip()
+                if reply:
+                    runtime_status = self.local_runtime.status()
+                    engine = {
+                        **engine,
+                        "local_model_runtime": runtime_status,
+                        "inference_verified": bool(result.get("inference_verified")),
+                        "backend_verified": True,
+                        "request_observation": {
+                            "status": "nonempty_response_received_in_process",
+                            "execution_mode": "in_process",
+                            "separate_model_server_required": False,
+                            "network_required": False,
+                            "semantic_correctness_verified": False,
+                        },
+                    }
+                    return {"answer": reply, "engine": engine}
+                fallback_reason = "in_process_model_returned_empty_response"
+            except Exception as exc:  # noqa: BLE001 — model failures remain grounded
+                fallback_reason = f"in_process_model_call_failed:{type(exc).__name__}"
+        elif engine["online"]:
             sys_prompt = (
                 "당신은 사용자의 외장하드에 서식하는 살아있는 다마고치형 개인 AI 두뇌입니다. "
                 "아래 [인출된 마크다운 위키 기억카드]를 최우선 근거로 삼아 친절하고 명확하게 한국어로 답하세요.\n\n"
@@ -298,7 +435,7 @@ class PortableSLMBridge:
                     if lk not in connected and all(r["title"] != lk for r in recalled):
                         connected.append(lk)
             if connected:
-                lines.append(f"\n🔗 **연결된 시냅스 고리**: " + ", ".join(f"`[[{c}]]`" for c in connected[:4]))
+                lines.append("\n🔗 **연결된 시냅스 고리**: " + ", ".join(f"`[[{c}]]`" for c in connected[:4]))
             answer = "\n".join(lines)
 
         return {"answer": answer, "engine": engine, "fallback_reason": fallback_reason}
@@ -330,7 +467,17 @@ class PortableSLMBridge:
             + "Decompiled C:\n" + (c_text or "").strip()
         )
         try:
-            if engine["kind"] == "ollama":
+            if engine.get("kind") == "in_process":
+                result = self.local_runtime.generate_chat(
+                    [
+                        {"role": "system", "content": sys_prompt},
+                        {"role": "user", "content": user_prompt},
+                    ],
+                    max_new_tokens=384,
+                    temperature=0.0,
+                )
+                reply = result.get("text", "")
+            elif engine["kind"] == "ollama":
                 resp = _http_post_json(
                     f"{engine['base_url']}/api/chat",
                     {"model": engine["active_model"], "stream": False,

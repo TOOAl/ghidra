@@ -25,7 +25,9 @@ mkdir -p "$CACHE"
 CACHE="$(cd "$CACHE" && pwd)"
 WORK="$CACHE/ghidra_dl"
 DEST="$CACHE/ghidra_dist"
-export TMPDIR="$CACHE"
+# Ghidra rejects project paths with hidden components, so keep scratch/project
+# files in the host temp root; only the distribution and venv live in CACHE.
+export TMPDIR="/tmp"
 
 echo "── 🚚 Ghidra headless dist 배달 ──"
 echo "  저장소 : $REPO"
@@ -45,14 +47,15 @@ echo "  청크 $(ls "$WORK"/ghidra_headless.tgz.part* 2>/dev/null | wc -l)개 �
 
 cd "$WORK"
 cat ghidra_headless.tgz.part* > ghidra_headless.tgz
-if [ -f SHA256SUMS.txt ]; then
-  want="$(cat SHA256SUMS.txt | tr -d '[:space:]')"
-  got="$(sha256sum ghidra_headless.tgz | awk '{print $1}')"
-  if [ "$want" != "$got" ]; then
-    echo "  ❌ checksum 불일치 (기대 $want / 실제 $got)"; exit 4
-  fi
-  echo "  ✅ sha256 일치: $got"
+if [ ! -f SHA256SUMS.txt ]; then
+  echo "  ❌ SHA256SUMS.txt 가 없어요 — 검증 없는 배달은 거부합니다."; exit 4
 fi
+want="$(tr -d '[:space:]' < SHA256SUMS.txt)"
+got="$(sha256sum ghidra_headless.tgz | awk '{print $1}')"
+if [ "$want" != "$got" ]; then
+  echo "  ❌ checksum 불일치 (기대 $want / 실제 $got)"; exit 4
+fi
+echo "  ✅ sha256 일치: $got"
 
 rm -rf "$DEST" && mkdir -p "$DEST"
 tar xzf ghidra_headless.tgz -C "$DEST"
@@ -63,7 +66,17 @@ echo "  📂 $ROOT · $(du -sh "$ROOT" | cut -f1)"
 #    application.java.min=25).  PyPI's jdk4py ships Temurin 25, and
 #    files.pythonhosted.org is on the allow-list.
 VENV="$CACHE/jdkenv"
-if [ ! -x "$VENV/bin/python" ]; then
+VENV_OK=0
+if [ -x "$VENV/bin/python" ] && \
+   "$VENV/bin/python" -c 'import pathlib,jdk4py,pyghidra; assert pathlib.Path(jdk4py.JAVA_HOME).is_dir()' >/dev/null 2>&1; then
+  VENV_OK=1
+fi
+if [ "$VENV_OK" -ne 1 ]; then
+  if [ -e "$VENV" ] || [ -L "$VENV" ]; then
+    STALE_VENV="${VENV}.stale.$(date +%s).$$"
+    mv "$VENV" "$STALE_VENV"
+    echo "  ℹ 이전 호스트의 venv 보존: $STALE_VENV"
+  fi
   echo "  ☕ JDK 설치 중 (jdk4py → Temurin 25) …"
   python3 -m venv "$VENV"
   # 📦 먼저 우리 자신의 벤더 휠(ai-brain/vendor, linux x86_64·cp311)로 설치 —
@@ -123,10 +136,26 @@ if [ "$_NEEDS_REBUILD" = 1 ]; then
   fi
 fi
 
-SAMPLE="$(cd "$SCRIPT_DIR/../.." && pwd)/GhidraDocs/GhidraClass/ExerciseFiles/Advanced/globalRegVars.so"
+SAMPLE="$SCRIPT_DIR/../tests/fixtures/ghidra_smoke.elf"
+if [ ! -f "$SAMPLE" ]; then
+  echo "  ❌ 휴대용 Ghidra 검증 표본이 없어요: $SAMPLE"; exit 5
+fi
+FACTS=""
+PROJECTS=""
+cleanup_smoke_files() {
+  if [ -n "$FACTS" ] && [ -f "$FACTS" ]; then
+    rm -f -- "$FACTS"
+  fi
+  if [ -n "$PROJECTS" ] && [ -d "$PROJECTS" ]; then
+    rm -rf -- "$PROJECTS"
+  fi
+  return 0
+}
+trap cleanup_smoke_files EXIT
+FACTS="$(mktemp "$TMPDIR/brain_facts.XXXXXX")"
+PROJECTS="$(mktemp -d "$TMPDIR/ghidra_projects.XXXXXX")"
 echo "  🔬 PyGhidra 사실 추출 (실패하면 여기서 멈춰요 — 조용한 통과 없음)"
-rm -f "$CACHE/brain_facts.json"
-GHIDRA_INSTALL_DIR="$ROOT" "$VENV/bin/python" "$SCRIPT_DIR/ghidra_facts_pyghidra.py" "$SAMPLE" "$CACHE/brain_facts.json" 400 || {
+GHIDRA_INSTALL_DIR="$ROOT" AI_BRAIN_GHIDRA_PROJECT_DIR="$PROJECTS" "$VENV/bin/python" "$SCRIPT_DIR/ghidra_facts_pyghidra.py" "$SAMPLE" "$FACTS" 400 || {
   echo "  ❌ PyGhidra 팩트 추출 실패 — 배달을 신뢰할 수 없어요"; exit 6;
 }
 

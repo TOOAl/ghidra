@@ -1,0 +1,6 @@
+# Build-time only: install on the native OS/architecture runner.
+# The generated worker carries Python, JPype, PyGhidra, and jdk4py's JRE.
+PyInstaller==6.22.3
+PyGhidra==3.2.0
+JPype1==1.7.1
+jdk4py==25.0.2.1

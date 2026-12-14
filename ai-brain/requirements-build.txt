@@ -1,0 +1,4 @@
+# Build-time only. These packages are bundled into the OS-specific onedir app;
+# the destination host does not install or run PyInstaller.
+PyInstaller==6.22.3
+-r requirements-portable-inference.txt

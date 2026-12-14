@@ -1,0 +1,9 @@
+# Native CPU inference packaged inside the application; target PCs install none of these.
+# PyInstaller is built separately on each native OS/architecture runner.
+# Qwen3 support starts with Transformers 4.51; the base model is loaded offline.
+numpy==1.26.4
+torch==2.2.2
+transformers==4.51.3
+huggingface-hub==0.30.2
+tokenizers==0.21.4
+safetensors==0.8.0

@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from brain_engine.cognitive_cycle import CognitiveCycle
+from brain_engine.cognitive_cycle import CognitiveCycle, CycleStage
 
 
 class CycleTests(unittest.TestCase):
@@ -69,6 +69,29 @@ class CycleTests(unittest.TestCase):
         s['state'] = 'reviewed'
         self.assertEqual('awaiting_review', c.snapshot()['state'])
         self.assertEqual(2, len(c.snapshot()['plan']))
+
+    def test_malformed_unhashable_review_values_fail_closed(self):
+        c = self.received()
+        with self.assertRaises(ValueError):
+            c.review([], ['satisfied', 'satisfied'], ['fixture'], 'review')
+        with self.assertRaises(ValueError):
+            c.review('accept', [['satisfied'], 'satisfied'], ['fixture'], 'review')
+        self.assertEqual('awaiting_review', c.snapshot()['state'])
+
+    def test_fragment_without_source_uses_content_not_undefined_name(self):
+        class RecordingKnowledgeBase:
+            fragment = None
+            source_text = None
+
+            def add_fragment(self, fragment, *, source_text):
+                self.fragment = fragment
+                self.source_text = source_text
+
+        kb = RecordingKnowledgeBase()
+        stage = CycleStage(kb, stage_type='problem')
+        fragment_id = stage._add_fragment('generated fallback source')
+        self.assertTrue(fragment_id.startswith('frag_'))
+        self.assertEqual('generated fallback source', kb.source_text)
 
 
 if __name__ == '__main__':

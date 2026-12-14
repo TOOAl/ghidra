@@ -126,10 +126,21 @@ class LanguageWorkshop:
                            'restored_receipt':True}
 
     def _python(self):
-        # Prefer the isolated optional text environment. Never install packages
-        # or download weights on a UI request.
-        candidate=self.root.parent/'.venv/bin/python'
-        return candidate if candidate.is_file() else Path(sys.executable)
+        # Prefer a prepared per-platform CPU environment (which includes NumPy),
+        # then a bundled runtime and sibling venv. Windows uses Scripts/python.exe;
+        # POSIX uses bin/python. Never install packages or download weights on a UI request.
+        from .cpu_dependencies import cpu_environment_python
+        prepared_cpu=cpu_environment_python(self.root)
+        bundled=self.root/'runtime'/'python'
+        sibling_venv=self.root.parent/'.venv'
+        if sys.platform == 'win32':
+            candidates=((prepared_cpu,) if prepared_cpu else ()) + (
+                bundled/'python.exe',sibling_venv/'Scripts'/'python.exe')
+        else:
+            candidates=((prepared_cpu,) if prepared_cpu else ()) + (
+                bundled/'bin'/'python3',bundled/'bin'/'python',sibling_venv/'bin'/'python')
+        return next((candidate for candidate in candidates if candidate.is_file()),
+                    Path(sys.executable))
 
     def start(self):
         with self._lock:

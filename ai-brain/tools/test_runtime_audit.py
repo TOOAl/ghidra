@@ -4,21 +4,21 @@ import json
 import os
 import shutil
 import socket
-import time
-import urllib.request
 import sqlite3
 import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
+import urllib.request
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from brain_engine.runtime_audit import RuntimeAudit, ProcessLease
 from brain_engine.evolution_heartbeat import EvolutionHeartbeat
+from brain_engine.runtime_audit import ProcessLease, RuntimeAudit
 from brain_engine.slm_bridge import PortableSLMBridge
 
 
@@ -192,8 +192,12 @@ class RuntimeTests(unittest.TestCase):
     def test_real_server_api_and_sigterm(self):
         source = Path(__file__).resolve().parent.parent
         habitat = self.root / 'portable brain'
+        # Exercise the source checkout without copying developer caches, nested
+        # dataset repositories, or model artifacts into the constrained temp volume.
         shutil.copytree(source, habitat, ignore=shutil.ignore_patterns(
-            '__pycache__', '.toolchain', 'vendor', 'state', 'models', 'runtime', 'specimens'))
+            '__pycache__', '.git', '.toolchain', '.cache', '.mypy_cache', '.ruff_cache',
+            '.pytest_cache', 'vendor', 'alternative_datasets', 'state', 'models',
+            'runtime', 'specimens'))
         (habitat / 'vault' / 'observer_fixture.md').write_text(
             'Model supports GPU.\nModel does not support GPU.\n', encoding='utf-8')
         with socket.socket() as sock:

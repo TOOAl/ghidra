@@ -22,12 +22,19 @@ on:
       - 'settings.gradle'
       - 'build.gradle'
   workflow_dispatch:
+    inputs:
+      native_run_id:
+        description: Reuse three successful native artifacts from a prior run of this workflow.
+        required: false
+        type: string
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
   native-build:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.native_run_id == '' }}
     name: Native app and Ghidra · ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 300
@@ -190,6 +197,9 @@ jobs:
 
   assemble-package:
     name: Assemble and verify the clean three-OS package
+    if: >-
+      ${{ always() && (needs.native-build.result == 'success' ||
+      (github.event_name == 'workflow_dispatch' && inputs.native_run_id != '')) }}
     runs-on: ubuntu-24.04
     needs: native-build
     timeout-minutes: 240
@@ -202,9 +212,65 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Download only the native app/runtime artifacts
+      - name: Validate the native build run selected for reuse
+        if: ${{ inputs.native_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_RUN_ID: ${{ inputs.native_run_id }}
+          REF_NAME: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$NATIVE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::native_run_id must be a numeric Actions run ID"
+            exit 1
+          fi
+          workflow_path="$(gh api "repos/$REPOSITORY/actions/runs/$NATIVE_RUN_ID" --jq '.path')"
+          head_branch="$(gh api "repos/$REPOSITORY/actions/runs/$NATIVE_RUN_ID" --jq '.head_branch')"
+          if [[ "$workflow_path" != ".github/workflows/ai-brain-multi-os-package.yml" || "$head_branch" != "$REF_NAME" ]]; then
+            echo "::error::native_run_id must refer to this workflow on the selected branch"
+            exit 1
+          fi
+          jobs_json="$(gh api "repos/$REPOSITORY/actions/runs/$NATIVE_RUN_ID/jobs?per_page=100&filter=latest")"
+          printf '%s' "$jobs_json" | python -c '
+          import json, sys
+          jobs = json.load(sys.stdin)["jobs"]
+          expected = {f"Native app and Ghidra · {platform}" for platform in ("linux", "macos", "windows")}
+          outcomes = {job["name"]: job.get("conclusion") for job in jobs if job["name"] in expected}
+          failures = sorted(name for name in expected if outcomes.get(name) != "success")
+          if failures:
+              print("Native artifact source run has missing or unsuccessful targets: " + ", ".join(failures), file=sys.stderr)
+              raise SystemExit(1)
+          '
+          artifacts_json="$(gh api "repos/$REPOSITORY/actions/runs/$NATIVE_RUN_ID/artifacts")"
+          printf '%s' "$artifacts_json" | python -c '
+          import json, sys
+          artifacts = json.load(sys.stdin)["artifacts"]
+          expected = {f"ai-brain-native-{platform}" for platform in ("linux", "macos", "windows")}
+          usable = {artifact["name"] for artifact in artifacts if not artifact.get("expired", True)}
+          missing = sorted(expected - usable)
+          if missing:
+              print("Native artifact source run is missing usable artifacts: " + ", ".join(missing), file=sys.stderr)
+              raise SystemExit(1)
+          '
+          echo "Validated three successful native builds from run $NATIVE_RUN_ID."
+
+      - name: Download native artifacts from this run
+        if: ${{ inputs.native_run_id == '' }}
         uses: actions/download-artifact@v4
         with:
+          pattern: ai-brain-native-*
+          path: ${{ runner.temp }}/native-incoming
+          merge-multiple: false
+
+      - name: Download native artifacts from the selected run
+        if: ${{ inputs.native_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.native_run_id }}
           pattern: ai-brain-native-*
           path: ${{ runner.temp }}/native-incoming
           merge-multiple: false
@@ -219,12 +285,57 @@ jobs:
         run: python -c "from pathlib import Path; import os; Path(os.environ['RUNNER_TEMP'], 'ai-brain-final-work').mkdir()"
 
       - name: Assemble all targets, fetch the pinned public model, and verify
-        run: >-
-          python .github/scripts/assemble_ai_brain_multi_os.py
-          --artifact-root "${{ runner.temp }}/native-incoming"
-          --work-root "${{ runner.temp }}/ai-brain-final-work"
-          --source-root "${{ github.workspace }}/ai-brain-build"
-          --deliverable-root "${{ runner.temp }}/AI_Brain_Portable"
+        id: assemble
+        shell: bash
+        run: |
+          set -o pipefail
+          python .github/scripts/assemble_ai_brain_multi_os.py \
+            --artifact-root "${{ runner.temp }}/native-incoming" \
+            --work-root "${{ runner.temp }}/ai-brain-final-work" \
+            --source-root "${{ github.workspace }}/ai-brain-build" \
+            --deliverable-root "${{ runner.temp }}/AI_Brain_Portable" \
+            2>&1 | tee "$RUNNER_TEMP/ai-brain-final-assembly.log"
+
+      - name: Publish sanitized assembly failure details
+        if: ${{ failure() && steps.assemble.outcome == 'failure' }}
+        shell: bash
+        env:
+          ASSEMBLY_LOG: ${{ runner.temp }}/ai-brain-final-assembly.log
+        run: |
+          python - "$ASSEMBLY_LOG" <<'PY'
+          import os
+          import re
+          import sys
+          from collections import deque
+          from pathlib import Path
+
+          patterns = (
+              re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})"),
+              re.compile(r"hf_[A-Za-z0-9]{20,}"),
+              re.compile(r"AKIA[0-9A-Z]{16}"),
+              re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+          )
+          log_path = Path(sys.argv[1])
+          lines = deque(maxlen=24)
+          if log_path.is_file() and not log_path.is_symlink():
+              with log_path.open("r", encoding="utf-8", errors="replace") as stream:
+                  lines.extend(stream)
+          cleaned = []
+          for line in lines:
+              line = line.rstrip("\r\n")
+              for pattern in patterns:
+                  line = pattern.sub("[REDACTED]", line)
+              cleaned.append(line[:1200])
+          message = "Last final-assembly log lines (tokens redacted):\n" + "\n".join(cleaned)
+          if not cleaned:
+              message = "Final assembly failed; its diagnostic log was unavailable or empty."
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as summary:
+              summary.write("### Final assembly diagnostics\n\n```text\n")
+              summary.write("\n".join(cleaned) if cleaned else message)
+              summary.write("\n```\n")
+          escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print(f"::error title=AI Brain final assembly failure::{escaped}")
+          PY
 
       - name: Upload the finished package, checksum, report, and Korean guide
         uses: actions/upload-artifact@v4

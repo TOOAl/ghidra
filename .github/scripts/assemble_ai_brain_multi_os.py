@@ -105,9 +105,7 @@ def _verify_archive_directory_target(
                 )
             visited.add(state)
             resolved_prefix = _resolve_link(prefix.parent, raw_target)
-            target = PurePosixPath(
-                *resolved_prefix.parts, *target.parts[length:]
-            )
+            target = PurePosixPath(*resolved_prefix.parts, *target.parts[length:])
             if not (
                 _inside("AI_Brain_Portable/apps", target)
                 or _inside("AI_Brain_Portable/runtime/ghidra", target)
@@ -125,6 +123,43 @@ def _verify_archive_directory_target(
             )
     raise ValueError(
         f"download archive directory symlink target has too many links: {link_name}"
+    )
+
+
+def _resolve_archive_file_target(
+    link_name: str,
+    target: PurePosixPath,
+    symlink_members: dict[str, tuple[str, bool]],
+) -> PurePosixPath:
+    """Resolve directory symlinks in a file link's parent path."""
+    visited: set[tuple[str, str]] = set()
+    for _ in range(64):
+        candidate = target.as_posix()
+        # Keep a final symlink as the inventory target; only resolve parent dirs.
+        for length in range(1, len(target.parts)):
+            prefix = PurePosixPath(*target.parts[:length])
+            link = symlink_members.get(prefix.as_posix())
+            if link is None:
+                continue
+            raw_target, is_directory = link
+            if not is_directory:
+                raise ValueError(
+                    "download archive file symlink traverses a file symlink: "
+                    f"{link_name}"
+                )
+            state = (prefix.as_posix(), candidate)
+            if state in visited:
+                raise ValueError(
+                    f"download archive file symlink target cycles: {link_name}"
+                )
+            visited.add(state)
+            resolved_prefix = _resolve_link(prefix.parent, raw_target)
+            target = PurePosixPath(*resolved_prefix.parts, *target.parts[length:])
+            break
+        else:
+            return target
+    raise ValueError(
+        f"download archive file symlink target has too many links: {link_name}"
     )
 
 
@@ -344,6 +379,7 @@ def _verify_package_tar(
     seen: set[str] = set()
     directory_members: set[str] = set()
     directory_links: list[tuple[str, PurePosixPath]] = []
+    file_links: list[tuple[str, PurePosixPath, dict[str, object]]] = []
     symlink_members: dict[str, tuple[str, bool]] = {}
     with tarfile.open(archive_path, mode="r|gz") as archive:
         for member in archive:
@@ -411,18 +447,8 @@ def _verify_package_tar(
             if link_target is not None:
                 if not member.issym() or member.linkname != link_target:
                     raise ValueError(f"download archive symlink changed: {name}")
-                resolved = _resolve_link(relative.parent, str(link_target)).as_posix()
-                target_entry = expected.get(resolved)
-                if target_entry is None:
-                    raise ValueError(
-                        f"download archive symlink escapes inventory: {name}"
-                    )
-                if target_entry.get("bytes") != entry.get("bytes") or target_entry.get(
-                    "sha256"
-                ) != entry.get("sha256"):
-                    raise ValueError(
-                        f"download archive symlink content receipt changed: {name}"
-                    )
+                resolved = _resolve_link(relative.parent, str(link_target))
+                file_links.append((name, resolved, entry))
                 symlink_members[name] = (str(link_target), False)
                 continue
             if not member.isfile() or member.size != entry.get("bytes"):
@@ -440,6 +466,19 @@ def _verify_package_tar(
         _verify_archive_directory_target(
             link_name, target, directory_members, symlink_members
         )
+    for link_name, target, entry in file_links:
+        resolved = _resolve_archive_file_target(
+            link_name, target, symlink_members
+        ).as_posix()
+        target_entry = expected.get(resolved)
+        if target_entry is None:
+            raise ValueError(f"download archive symlink escapes inventory: {link_name}")
+        if target_entry.get("bytes") != entry.get("bytes") or target_entry.get(
+            "sha256"
+        ) != entry.get("sha256"):
+            raise ValueError(
+                f"download archive symlink content receipt changed: {link_name}"
+            )
     if seen != set(expected):
         missing = sorted(set(expected) - seen)
         raise ValueError(f"download archive is missing manifest files: {missing[:5]}")

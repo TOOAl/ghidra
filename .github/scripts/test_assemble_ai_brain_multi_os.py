@@ -126,18 +126,33 @@ def test_finished_tar_verifier_resolves_chained_directory_symlinks(tmp_path):
     resources = framework / "Versions" / "3.11" / "Resources"
     resources.mkdir(parents=True)
     (resources / "fixture.txt").write_text("framework", encoding="utf-8")
+    python_binary = framework / "Versions" / "3.11" / "Python"
+    python_binary.write_bytes(b"framework python binary")
     current = framework / "Versions" / "Current"
     top_level_resources = framework / "Resources"
+    python_link = framework / "Python"
     try:
         current.symlink_to("3.11", target_is_directory=True)
         top_level_resources.symlink_to(
             "Versions/Current/Resources", target_is_directory=True
         )
+        python_link.symlink_to("Versions/Current/Python")
     except (NotImplementedError, OSError) as exc:
-        pytest.skip(f"directory symlinks are unavailable: {exc}")
+        pytest.skip(f"symlinks are unavailable: {exc}")
 
     guide = deliverable / "PORTABLE_BEGINNER_GUIDE.md"
     guide.write_text("Korean guide fixture", encoding="utf-8")
+    python_file_entry = _file_entry(
+        deliverable,
+        "apps/macos-x86_64/AI_Brain/_internal/Python.framework/"
+        "Versions/3.11/Python",
+        "native_app",
+    )
+    python_symlink_entry = {
+        **python_file_entry,
+        "path": "apps/macos-x86_64/AI_Brain/_internal/Python.framework/Python",
+        "symlink_target": "Versions/Current/Python",
+    }
     files = [
         _file_entry(
             deliverable,
@@ -145,6 +160,8 @@ def test_finished_tar_verifier_resolves_chained_directory_symlinks(tmp_path):
             "Versions/3.11/Resources/fixture.txt",
             "native_app",
         ),
+        python_file_entry,
+        python_symlink_entry,
         {
             "path": (
                 "apps/macos-x86_64/AI_Brain/_internal/Python.framework/"

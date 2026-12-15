@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -273,6 +275,153 @@ esac
                 (root / "args.txt").read_text(encoding="utf-8").splitlines(),
             )
             self.assertFalse(host_marker.exists())
+
+    @unittest.skipUnless(os.name != "nt" and shutil.which("sh"), "POSIX shell required")
+    def test_exfat_posix_payload_missing_archive_fails_closed(self):
+        with tempfile.TemporaryDirectory(prefix="brain exfat missing ") as tmp:
+            root = Path(tmp) / "external drive"
+            (root / "native_payloads").mkdir(parents=True)
+            shutil.copyfile(ROOT / "start_mac_linux.sh", root / "start_mac_linux.sh")
+            uname_dir = Path(tmp) / "fake-bin"
+            uname_dir.mkdir()
+            fake_uname = uname_dir / "uname"
+            fake_uname.write_text(
+                """#!/bin/sh
+case "$1" in
+    -s) echo Linux ;;
+    -m) echo x86_64 ;;
+esac
+""",
+                encoding="utf-8",
+            )
+            fake_uname.chmod(0o755)
+            result = subprocess.run(
+                ["sh", str(root / "start_mac_linux.sh")],
+                env={**os.environ, "PATH": str(uname_dir) + os.pathsep + os.environ["PATH"]},
+                cwd="/",
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            self.assertEqual(2, result.returncode)
+            self.assertIn("no native payload", result.stderr)
+
+    @unittest.skipUnless(os.name != "nt" and shutil.which("sh"), "POSIX shell required")
+    def test_exfat_posix_payload_is_verified_and_extracted_to_local_cache(self):
+        with tempfile.TemporaryDirectory(prefix="brain exfat ") as tmp:
+            root = Path(tmp) / "external drive"
+            payload_root = root / "native_payloads"
+            payload_root.mkdir(parents=True)
+            staging = Path(tmp) / "staging"
+            target = "linux-x86_64"
+            app = staging / "apps" / target / "AI_Brain"
+            runtime = staging / "runtime" / "ghidra" / target
+            app.mkdir(parents=True)
+            runtime.mkdir(parents=True)
+            executable = app / "AI_Brain"
+            executable.write_text("""#!/bin/sh
+exit 0
+""", encoding="utf-8")
+            executable.chmod(0o755)
+            launcher = app / "start_brain.sh"
+            launcher.write_text(
+                """printf '%s|' "$AI_BRAIN_DATA_ROOT" "$BRAIN_TOOLCHAIN_DIR" \\
+    "$JAVA_HOME" "$@" > "$LAUNCHER_LOG"
+exit 17
+""",
+                encoding="utf-8",
+            )
+            launcher.chmod(0o755)
+            (runtime / "GHIDRA_RUNTIME_MANIFEST.json").write_text(
+                json.dumps({"target": target}), encoding="utf-8"
+            )
+            worker = runtime / "worker"
+            worker.write_text("worker", encoding="utf-8")
+            worker.chmod(0o755)
+            try:
+                (runtime / "worker-alias").symlink_to("worker")
+            except (NotImplementedError, OSError) as exc:
+                self.skipTest(f"symlinks are unavailable: {exc}")
+
+            archive_path = payload_root / f"{target}.tar.gz"
+            with tarfile.open(archive_path, mode="w:gz") as archive:
+                archive.add(app, arcname=f"apps/{target}/AI_Brain", recursive=True)
+                archive.add(runtime, arcname=f"runtime/ghidra/{target}", recursive=True)
+            digest = hashlib.sha256(archive_path.read_bytes()).hexdigest()
+            Path(str(archive_path) + ".sha256").write_text(
+                f"{digest}  {archive_path.name}" + chr(10), encoding="ascii"
+            )
+            shutil.copyfile(ROOT / "start_mac_linux.sh", root / "start_mac_linux.sh")
+
+            uname_dir = Path(tmp) / "fake-bin"
+            uname_dir.mkdir()
+            fake_uname = uname_dir / "uname"
+            fake_uname.write_text(
+                """#!/bin/sh
+case "$1" in
+    -s) echo Linux ;;
+    -m) echo x86_64 ;;
+esac
+""",
+                encoding="utf-8",
+            )
+            fake_uname.chmod(0o755)
+            cache = Path(tmp) / "computer-local-cache"
+            log = Path(tmp) / "launcher.log"
+            env = {
+                **os.environ,
+                "PATH": str(uname_dir) + os.pathsep + os.environ["PATH"],
+                "AI_BRAIN_DATA_ROOT": str(root),
+                "AI_BRAIN_NATIVE_CACHE": str(cache),
+                "BRAIN_TOOLCHAIN_DIR": "",
+                "LAUNCHER_LOG": str(log),
+                "JAVA_HOME": "/host/java",
+            }
+            result = subprocess.run(
+                [
+                    "sh",
+                    str(root / "start_mac_linux.sh"),
+                    "--check-runtime",
+                    "two words",
+                ],
+                env=env,
+                cwd="/",
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+
+            cache_root = cache / "AI_Brain_Portable" / target / digest
+            self.assertEqual(17, result.returncode, result.stderr)
+            self.assertEqual(
+                "|".join(
+                    [
+                        str(root),
+                        str(cache_root / "runtime" / "ghidra" / target),
+                        "",
+                        "--check-runtime",
+                        "two words",
+                        "",
+                    ]
+                ),
+                log.read_text(encoding="utf-8"),
+            )
+            self.assertEqual(
+                digest,
+                (cache_root / ".ai-brain-payload-sha256")
+                .read_text(encoding="ascii")
+                .strip(),
+            )
+            self.assertTrue(
+                (cache_root / "runtime" / "ghidra" / target / "worker-alias")
+                .is_symlink()
+            )
+            self.assertTrue(
+                os.access(
+                    cache_root / "apps" / target / "AI_Brain" / "AI_Brain",
+                    os.X_OK,
+                )
+            )
 
 
 if __name__ == "__main__":

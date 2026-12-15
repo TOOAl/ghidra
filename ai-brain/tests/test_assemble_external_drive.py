@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import shutil
+import tarfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -216,9 +217,91 @@ def test_assembly_preserves_hidden_data_links_git_and_excludes_failed_lora(
     )
 
 
+def test_exfat_layout_archives_posix_symlinks_and_verifies_without_outer_links(
+    prepared_inputs, monkeypatch
+):
+    fixture = prepared_inputs
+    monkeypatch.setattr(
+        assembler.shutil, "disk_usage", lambda _path: SimpleNamespace(free=20 << 30)
+    )
+    shared_link = fixture["shared"] / "vault" / "latest.md"
+    if shared_link.is_symlink():
+        shared_link.unlink()
+
+    apps = {fixture["target"]: fixture["app"]}
+    runtimes = {fixture["target"]: fixture["ghidra"]}
+    for target in ("macos-x86_64", "linux-x86_64"):
+        app = _write_app(
+            fixture["tmp_path"] / f"app-{target}", target, fixture["model_root"]
+        )
+        runtime = _write_ghidra(
+            fixture["tmp_path"] / f"ghidra-{target}", target
+        )
+        (runtime / "empty-runtime-dir").mkdir()
+        try:
+            (app / "README_ALIAS.txt").symlink_to("README_PORTABLE.txt")
+            runtime_manifest = json.loads(
+                (runtime / "GHIDRA_RUNTIME_MANIFEST.json").read_text(encoding="utf-8")
+            )
+            worker = runtime / runtime_manifest["worker_executable"]
+            worker.with_name("worker-alias").symlink_to(worker.name)
+        except (NotImplementedError, OSError) as exc:
+            pytest.skip(f"native payload symlinks are unavailable: {exc}")
+
+        app_manifest_path = app / "PORTABLE_BUILD_MANIFEST.json"
+        app_manifest = json.loads(app_manifest_path.read_text(encoding="utf-8"))
+        app_manifest["files"] = builder._file_inventory(app)
+        app_manifest_path.write_text(json.dumps(app_manifest), encoding="utf-8")
+        runtime_manifest["files"] = [
+            entry
+            for entry in ghidra._inventory_files(runtime)
+            if entry["path"] != "GHIDRA_RUNTIME_MANIFEST.json"
+        ]
+        (runtime / "GHIDRA_RUNTIME_MANIFEST.json").write_text(
+            json.dumps(runtime_manifest), encoding="utf-8"
+        )
+        apps[target] = app
+        runtimes[target] = runtime
+
+    output = fixture["tmp_path"] / "exfat-drive"
+    assembler.assemble_external_drive(
+        apps=apps,
+        ghidra=runtimes,
+        shared_data=fixture["shared"],
+        output=output,
+        exfat_compatible=True,
+    )
+
+    manifest = json.loads(
+        (output / "EXTERNAL_DRIVE_MANIFEST.json").read_text(encoding="utf-8")
+    )
+    assert manifest["storage_layout"] == assembler.EXFAT_STORAGE_LAYOUT
+    assert set(manifest["native_payloads"]) == {"macos-x86_64", "linux-x86_64"}
+    assert not (output / "apps" / "macos-x86_64").exists()
+    assert not (output / "apps" / "linux-x86_64").exists()
+    assert not any(
+        path.is_symlink() for path in assembler._tree_entries(output).values()
+    )
+    for target in manifest["native_payloads"]:
+        payload = output / manifest["native_payloads"][target]["archive"]
+        with tarfile.open(payload, mode="r:gz") as archive:
+            members = archive.getmembers()
+            assert any(member.issym() for member in members)
+            if target == "macos-x86_64":
+                assert any(
+                    member.isdir() and member.name.endswith("empty-runtime-dir")
+                    for member in members
+                )
+        assert Path(str(payload) + ".sha256").is_file()
+    assert (
+        assembler.verify_external_drive(output, verify_shared_data=True)["ok"] is True
+    )
+
+
 def test_separate_pinned_model_source_replaces_local_model_without_mutating_source(
     prepared_inputs, monkeypatch
 ):
+
     fixture = prepared_inputs
     monkeypatch.setattr(
         assembler.shutil, "disk_usage", lambda _path: SimpleNamespace(free=20 << 30)

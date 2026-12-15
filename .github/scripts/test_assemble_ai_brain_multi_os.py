@@ -119,6 +119,87 @@ def test_finished_tar_verifier_accepts_directory_symlink(tmp_path):
     assert assembler._verify_package_tar(archive, deliverable, manifest) == len(files)
 
 
+def test_exfat_outer_package_keeps_posix_archive_as_regular_files(tmp_path):
+    deliverable = tmp_path / "deliverable"
+    payload = deliverable / "native_payloads" / "linux-x86_64.tar.gz"
+    payload.parent.mkdir(parents=True)
+    payload.write_bytes(b"verified nested native archive")
+    sidecar = Path(str(payload) + ".sha256")
+    digest = hashlib.sha256(payload.read_bytes()).hexdigest()
+    sidecar.write_text(f"{digest}  {payload.name}" + chr(10), encoding="ascii")
+    guide = deliverable / "PORTABLE_BEGINNER_GUIDE.md"
+    guide.write_text("Korean guide fixture", encoding="utf-8")
+    files = [
+        _file_entry(
+            deliverable,
+            "native_payloads/linux-x86_64.tar.gz",
+            "native_payload_archive",
+        ),
+        _file_entry(
+            deliverable,
+            "native_payloads/linux-x86_64.tar.gz.sha256",
+            "native_payload_archive",
+        ),
+        _file_entry(deliverable, "PORTABLE_BEGINNER_GUIDE.md", "drive_launcher"),
+    ]
+    manifest = {
+        "storage_layout": "exfat-local-cache-v1",
+        "native_payloads": {
+            "linux-x86_64": {
+                "archive": "native_payloads/linux-x86_64.tar.gz",
+                "sha256_file": "native_payloads/linux-x86_64.tar.gz.sha256",
+                "bytes": payload.stat().st_size,
+                "sha256": digest,
+            }
+        },
+        "files": files,
+    }
+    (deliverable / "EXTERNAL_DRIVE_MANIFEST.json").write_text(
+        json.dumps(manifest, sort_keys=True) + chr(10), encoding="utf-8"
+    )
+
+    archive = tmp_path / "AI_Brain_Portable.tar.gz"
+    with tarfile.open(archive, mode="w:gz", format=tarfile.PAX_FORMAT) as output:
+        output.add(deliverable, arcname="AI_Brain_Portable", recursive=True)
+
+    assert assembler._verify_package_tar(archive, deliverable, manifest) == len(files)
+
+
+def test_exfat_outer_manifest_rejects_a_symlink_entry(tmp_path):
+    deliverable = tmp_path / "deliverable"
+    deliverable.mkdir()
+    target = deliverable / "target.txt"
+    target.write_text("payload", encoding="utf-8")
+    link = deliverable / "link.txt"
+    try:
+        link.symlink_to("target.txt")
+    except (OSError, NotImplementedError) as exc:
+        pytest.skip(f"symlinks are unavailable: {exc}")
+    guide = deliverable / "PORTABLE_BEGINNER_GUIDE.md"
+    guide.write_text("Korean guide fixture", encoding="utf-8")
+    files = [
+        _file_entry(deliverable, "target.txt", "drive_launcher"),
+        {
+            "path": "link.txt",
+            "category": "drive_launcher",
+            "symlink_target": "target.txt",
+            "bytes": target.stat().st_size,
+            "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+        },
+        _file_entry(deliverable, "PORTABLE_BEGINNER_GUIDE.md", "drive_launcher"),
+    ]
+    manifest = {"storage_layout": "exfat-local-cache-v1", "files": files}
+    (deliverable / "EXTERNAL_DRIVE_MANIFEST.json").write_text(
+        json.dumps(manifest, sort_keys=True) + chr(10), encoding="utf-8"
+    )
+    archive = tmp_path / "AI_Brain_Portable.tar.gz"
+    with tarfile.open(archive, mode="w:gz", format=tarfile.PAX_FORMAT) as output:
+        output.add(deliverable, arcname="AI_Brain_Portable", recursive=True)
+
+    with pytest.raises(ValueError, match="exFAT outer package cannot contain symlink"):
+        assembler._verify_package_tar(archive, deliverable, manifest)
+
+
 def test_finished_tar_verifier_resolves_chained_directory_symlinks(tmp_path):
     deliverable = tmp_path / "deliverable"
     app = deliverable / "apps" / "macos-x86_64" / "AI_Brain"

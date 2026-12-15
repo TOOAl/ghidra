@@ -432,6 +432,7 @@ def build_external_drive_package(
     confirm_data_quiesced: bool = False,
     work_parent: Path | None = None,
     keep_work: bool = False,
+    exfat_compatible: bool = False,
 ) -> Path:
     """Build missing native artifacts and assemble a new private drive tree."""
     source_requested = shared_data.expanduser()
@@ -611,6 +612,7 @@ def build_external_drive_package(
             model_source=model_root,
             output=output_path,
             allow_partial=allow_partial,
+            exfat_compatible=exfat_compatible,
         )
         verification = assembler.verify_external_drive(result, verify_shared_data=True)
         if verification.get("ok") is not True:
@@ -698,6 +700,14 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--exfat-compatible",
+        action="store_true",
+        help=(
+            "store POSIX native bundles in archives and extract them to a local "
+            "cache at launch so the external drive can use exFAT"
+        ),
+    )
+    parser.add_argument(
         "--confirm-data-quiesced",
         action="store_true",
         help="confirm writers are stopped before private state/vault/data are copied",
@@ -727,6 +737,7 @@ def main(argv: list[str] | None = None) -> int:
             confirm_data_quiesced=args.confirm_data_quiesced,
             work_parent=args.work_parent,
             keep_work=args.keep_work,
+            exfat_compatible=args.exfat_compatible,
         )
     except (
         LocalPackageBuildError,

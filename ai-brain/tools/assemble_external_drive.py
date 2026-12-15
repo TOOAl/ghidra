@@ -31,6 +31,7 @@ import os
 import shutil
 import stat
 import sys
+import tarfile
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath, PureWindowsPath
@@ -77,9 +78,11 @@ DATA_DIRECTORIES = (
     "research/alternative_datasets",
 )
 SKIP_MODEL_DIRECTORY = "models/brain_specialist"
+EXFAT_STORAGE_LAYOUT = "exfat-local-cache-v1"
 RESERVED_ROOT_NAMES = {
     "apps",
     "runtime",
+    "native_payloads",
     "start_windows.bat",
     "start_mac_linux.sh",
     "start_brain.bat",
@@ -557,7 +560,12 @@ def _write_root_launchers(source_root: Path, package_root: Path) -> None:
 
 
 def _write_readme(
-    package_root: Path, apps: list[str], runtimes: list[str], *, include_git: bool
+    package_root: Path,
+    apps: list[str],
+    runtimes: list[str],
+    *,
+    include_git: bool,
+    exfat_compatible: bool = False,
 ) -> None:
     app_lines = "\n".join(f"- `{tag}`" for tag in apps)
     runtime_lines = "\n".join(f"- `{tag}`" for tag in runtimes)
@@ -570,6 +578,45 @@ def _write_readme(
             "directories inside selected data folders are preserved."
         )
     )
+    if exfat_compatible:
+        start_text = (
+            "- Windows x64 runs directly from this drive: double-click "
+            "`start_windows.bat`.\n"
+            "- macOS/Linux: run `sh ./start_mac_linux.sh`. The launcher checks "
+            "and unpacks that OS's native app/runtime into a local user cache."
+        )
+        link_text = (
+            "The visible drive tree contains no symlinks. macOS/Linux native "
+            "apps and Ghidra runtimes are preserved inside per-target tar.gz "
+            "payloads under `native_payloads/`; their symlinks and executable "
+            "bits are restored in the local cache when launched. Shared-data "
+            "symlinks are not supported in this exFAT layout."
+        )
+        filesystem_text = (
+            "The external drive can use exFAT. Windows runs directly from it. "
+            "macOS/Linux need writable local cache space and the host `tar` "
+            "plus `sha256sum` or `shasum`; those launchers extract native "
+            "binaries to the user's cache while models and shared data remain "
+            "on the external drive. Do not delete the cache while the app is "
+            "running."
+        )
+    else:
+        start_text = (
+            "- Windows x64: double-click `start_windows.bat`.\n"
+            "- macOS/Linux: run `sh ./start_mac_linux.sh` from this drive's root."
+        )
+        link_text = (
+            "Hidden entries under the selected shared-data directories are "
+            "preserved. Relative symlinks are retained only when they resolve "
+            "within the shared-data source; an unsupported or broken link "
+            "aborts the copy instead of silently dereferencing it."
+        )
+        filesystem_text = (
+            "Keep the drive writable and use a filesystem that permits the "
+            "required executable permissions and symlinks; if a POSIX "
+            "executable bit is lost, the launcher reports that instead of "
+            "falling back to a host Python."
+        )
     text = f"""# AI Brain multi-OS external-drive package
 
 This directory is an application/data drive, not boot media. It does not install
@@ -584,8 +631,7 @@ Ghidra's native decompiler and standalone worker are included for:
 
 ## Start
 
-- Windows x64: double-click `start_windows.bat`.
-- macOS/Linux: run `sh ./start_mac_linux.sh` from this drive's root.
+{start_text}
 
 No host Python, Java, pip, Ollama, llama-server, or hosted inference service is
 required by these frozen apps. Inference uses the pinned Qwen3-0.6B base model
@@ -595,22 +641,18 @@ local response on each packaged target; it did not certify semantic correctness.
 
 ## Shared data and transfer scope
 
-Hidden entries under the selected shared-data directories are preserved. Relative
-symlinks are retained only when they resolve within the shared-data source; an
-unsupported or broken link aborts the copy instead of silently dereferencing it.
+{link_text}
 {git_line}
 The known failed adapter folder `models/brain_specialist/` is excluded. The
 external-drive manifest records SHA-256 hashes and the copy-time verification.
 
 ## Requirements and limitations
 
-Run only the app matching the host OS/CPU. Keep the drive writable and use a
-filesystem that permits the required executable permissions and symlinks; if a
-POSIX executable bit is lost, the launcher reports that instead of falling back
-to a host Python. A compatible OS system runtime and sufficient free RAM on the
-actual PC are still required. Memory checks happen on that PC before model load.
-macOS may apply Gatekeeper checks to unsigned locally built binaries. No
-Windows/macOS physical-device test or physical-drive copy is implied by this file.
+Run only the app matching the host OS/CPU. {filesystem_text} A compatible OS
+system runtime and sufficient free RAM on the actual PC are still required.
+Memory checks happen on that PC before model load. macOS may apply Gatekeeper
+checks to unsigned locally built binaries. No Windows/macOS physical-device test
+or physical-drive copy is implied by this file.
 """
     (package_root / "README_EXTERNAL_DRIVE.txt").write_text(text, encoding="utf-8")
     guide_source = ROOT / "PORTABLE_BEGINNER_GUIDE.md"
@@ -621,7 +663,204 @@ Windows/macOS physical-device test or physical-drive copy is implied by this fil
     shutil.copy2(guide_source, package_root / guide_source.name)
 
 
+def _pack_exfat_native_payloads(
+    root: Path, targets: list[str]
+) -> dict[str, dict[str, Any]]:
+    """Move POSIX bundles into verified tar archives for exFAT storage.
+
+    exFAT cannot represent POSIX symlinks or executable mode bits. The native
+    macOS/Linux trees therefore remain intact inside ordinary archive files on
+    the external drive and are unpacked to the host's native cache at launch.
+    """
+    posix_targets = [
+        target for target in sorted(targets) if not target.startswith("windows-")
+    ]
+    if not posix_targets:
+        return {}
+
+    payload_root = root / "native_payloads"
+    payload_root.mkdir(parents=True, exist_ok=False)
+    payloads: dict[str, dict[str, Any]] = {}
+    for target in posix_targets:
+        app_root = root / "apps" / target / "AI_Brain"
+        runtime_root = root / "runtime" / "ghidra" / target
+        if (
+            not app_root.is_dir()
+            or app_root.is_symlink()
+            or not runtime_root.is_dir()
+            or runtime_root.is_symlink()
+        ):
+            raise DriveAssemblyError(
+                f"cannot create exFAT native archive for incomplete target {target}"
+            )
+        archive_path = payload_root / f"{target}.tar.gz"
+        with tarfile.open(
+            archive_path, mode="w:gz", compresslevel=1, format=tarfile.PAX_FORMAT
+        ) as archive:
+            archive.add(app_root, arcname=f"apps/{target}/AI_Brain", recursive=True)
+            archive.add(
+                runtime_root,
+                arcname=f"runtime/ghidra/{target}",
+                recursive=True,
+            )
+        _verify_native_payload_archive(archive_path, root, target)
+        digest = _sha256(archive_path)
+        sidecar_path = Path(str(archive_path) + ".sha256")
+        sidecar_path.write_text(
+            f"{digest}  {archive_path.name}\n", encoding="ascii"
+        )
+        payloads[target] = {
+            "archive": archive_path.relative_to(root).as_posix(),
+            "sha256_file": sidecar_path.relative_to(root).as_posix(),
+            "bytes": archive_path.stat().st_size,
+            "sha256": digest,
+        }
+        shutil.rmtree(app_root)
+        shutil.rmtree(runtime_root)
+        for parent in (app_root.parent, runtime_root.parent):
+            try:
+                parent.rmdir()
+            except OSError:
+                pass
+
+    remaining_links = sorted(
+        relative
+        for relative, path in _tree_entries(root).items()
+        if path.is_symlink()
+    )
+    if remaining_links:
+        raise DriveAssemblyError(
+            "exFAT package cannot contain symlinks outside its native archives: "
+            + ", ".join(remaining_links[:5])
+        )
+    return payloads
+
+
+def _verify_native_payload_archive(
+    archive_path: Path, source_root: Path, target: str
+) -> None:
+    """Prove a native archive faithfully preserves its verified source trees."""
+    expected_roots = {
+        f"apps/{target}/AI_Brain": source_root / "apps" / target / "AI_Brain",
+        f"runtime/ghidra/{target}": source_root / "runtime" / "ghidra" / target,
+    }
+    expected_files: dict[str, Path] = {}
+    expected_directories: set[str] = set()
+    for archive_root, tree_root in expected_roots.items():
+        expected_directories.add(archive_root)
+        for relative, path in _tree_entries(tree_root).items():
+            expected_files[f"{archive_root}/{relative}"] = path
+        for current, directory_names, _filenames in os.walk(
+            tree_root, followlinks=False
+        ):
+            current_path = Path(current)
+            for name in directory_names:
+                directory = current_path / name
+                if directory.is_symlink():
+                    continue
+                relative = directory.relative_to(tree_root).as_posix()
+                expected_directories.add(f"{archive_root}/{relative}")
+
+    seen_directories: set[str] = set()
+    seen_files: set[str] = set()
+    seen_members: set[str] = set()
+    try:
+        with tarfile.open(archive_path, mode="r:gz") as archive:
+            for member in archive:
+                raw_name = member.name.rstrip("/") if member.isdir() else member.name
+                relative = _safe_relative(raw_name, "native payload archive")
+                name = relative.as_posix()
+                if name != raw_name or name in seen_members:
+                    raise DriveAssemblyError(
+                        f"duplicate or non-canonical native payload member: {raw_name}"
+                    )
+                seen_members.add(name)
+                allowed_root = next(
+                    (
+                        root
+                        for root in expected_roots
+                        if name == root or name.startswith(root + "/")
+                    ),
+                    None,
+                )
+                if allowed_root is None:
+                    raise DriveAssemblyError(
+                        f"native payload contains an out-of-scope member: {name}"
+                    )
+                source_path = expected_roots[allowed_root]
+                suffix = name[len(allowed_root) :].lstrip("/")
+                if suffix:
+                    source_path = source_path.joinpath(*PurePosixPath(suffix).parts)
+
+                if member.isdir():
+                    if (
+                        name not in expected_directories
+                        or source_path.is_symlink()
+                        or not source_path.is_dir()
+                    ):
+                        raise DriveAssemblyError(
+                            f"native payload directory changed: {name}"
+                        )
+                    seen_directories.add(name)
+                    continue
+                expected = expected_files.get(name)
+                if expected is None:
+                    raise DriveAssemblyError(
+                        f"native payload has an unlisted file: {name}"
+                    )
+                seen_files.add(name)
+                if expected.is_symlink():
+                    if not member.issym() or member.linkname != os.readlink(expected):
+                        raise DriveAssemblyError(
+                            f"native payload symlink changed: {name}"
+                        )
+                    continue
+                if not member.isfile() or not expected.is_file():
+                    raise DriveAssemblyError(
+                        f"native payload file type changed: {name}"
+                    )
+                info = expected.stat()
+                if member.size != info.st_size:
+                    raise DriveAssemblyError(f"native payload size changed: {name}")
+                if (member.mode & 0o777) != (info.st_mode & 0o777):
+                    raise DriveAssemblyError(
+                        f"native payload permissions changed: {name}"
+                    )
+                stream = archive.extractfile(member)
+                if stream is None:
+                    raise DriveAssemblyError(
+                        f"native payload file is unreadable: {name}"
+                    )
+                with stream:
+                    size = 0
+                    digest = hashlib.sha256()
+                    for block in iter(lambda: stream.read(1 << 20), b""):
+                        size += len(block)
+                        digest.update(block)
+                if size != info.st_size or digest.hexdigest() != _sha256(expected):
+                    raise DriveAssemblyError(
+                        f"native payload content changed: {name}"
+                    )
+    except (OSError, tarfile.TarError) as exc:
+        raise DriveAssemblyError(
+            f"native payload archive cannot be verified: {archive_path}"
+        ) from exc
+    if seen_directories != expected_directories:
+        missing_directories = sorted(expected_directories - seen_directories)
+        raise DriveAssemblyError(
+            "native payload archive is missing source directories: "
+            + ", ".join(missing_directories[:5])
+        )
+    if seen_files != set(expected_files):
+        missing = sorted(set(expected_files) - seen_files)
+        raise DriveAssemblyError(
+            "native payload archive is missing source files: " + ", ".join(missing[:5])
+        )
+
+
 def _category(relative: str) -> str:
+    if relative.startswith("native_payloads/"):
+        return "native_payload_archive"
     if relative.startswith("apps/"):
         return "native_app"
     if relative.startswith("runtime/ghidra/"):
@@ -778,6 +1017,194 @@ def _verify_drive_manifest(
             )
 
 
+def _verify_exfat_native_payload_receipts(
+    root: Path,
+    manifest: dict[str, Any],
+    targets: list[str],
+    expected_model_files: set[str],
+) -> None:
+    payloads = manifest.get("native_payloads")
+    expected_targets = {
+        target for target in targets if not target.startswith("windows-")
+    }
+    if not isinstance(payloads, dict) or set(payloads) != expected_targets:
+        raise DriveAssemblyError("exFAT native payload target inventory is invalid")
+
+    inventory = {
+        entry.get("path"): entry
+        for entry in manifest.get("files", [])
+        if isinstance(entry, dict)
+    }
+    for target in sorted(expected_targets):
+        details = payloads.get(target)
+        if not isinstance(details, dict):
+            raise DriveAssemblyError(f"exFAT payload receipt is invalid: {target}")
+        archive_relative = f"native_payloads/{target}.tar.gz"
+        sidecar_relative = archive_relative + ".sha256"
+        if (
+            details.get("archive") != archive_relative
+            or details.get("sha256_file") != sidecar_relative
+        ):
+            raise DriveAssemblyError(f"exFAT payload paths are invalid: {target}")
+        archive_path = root / archive_relative
+        sidecar_path = root / sidecar_relative
+        archive_entry = inventory.get(archive_relative)
+        sidecar_entry = inventory.get(sidecar_relative)
+        if (
+            not isinstance(archive_entry, dict)
+            or not isinstance(sidecar_entry, dict)
+            or archive_entry.get("bytes") != details.get("bytes")
+            or archive_entry.get("sha256") != details.get("sha256")
+            or not archive_path.is_file()
+            or archive_path.is_symlink()
+            or archive_path.stat().st_size != details.get("bytes")
+            or _sha256(archive_path) != details.get("sha256")
+        ):
+            raise DriveAssemblyError(f"exFAT native payload hash mismatch: {target}")
+        if not sidecar_path.is_file() or sidecar_path.is_symlink():
+            raise DriveAssemblyError(
+                f"exFAT native payload checksum is missing: {target}"
+            )
+        try:
+            sidecar_digest = sidecar_path.read_text(encoding="ascii").split()[0]
+        except (OSError, UnicodeError, IndexError) as exc:
+            raise DriveAssemblyError(
+                f"exFAT native payload checksum is invalid: {target}"
+            ) from exc
+        if sidecar_digest != details.get("sha256"):
+            raise DriveAssemblyError(
+                f"exFAT native payload checksum disagrees with manifest: {target}"
+            )
+
+        app_manifest_name = f"apps/{target}/AI_Brain/PORTABLE_BUILD_MANIFEST.json"
+        ghidra_manifest_name = f"runtime/ghidra/{target}/GHIDRA_RUNTIME_MANIFEST.json"
+        expected_roots = (
+            f"apps/{target}/AI_Brain",
+            f"runtime/ghidra/{target}",
+        )
+        seen: set[str] = set()
+        symlinks: set[str] = set()
+        try:
+            with tarfile.open(archive_path, mode="r:gz") as archive:
+                members = archive.getmembers()
+                member_by_name: dict[str, tarfile.TarInfo] = {}
+                for member in members:
+                    raw_name = (
+                        member.name.rstrip("/") if member.isdir() else member.name
+                    )
+                    relative = _safe_relative(raw_name, "exFAT native payload")
+                    name = relative.as_posix()
+                    if name != raw_name or name in member_by_name:
+                        raise DriveAssemblyError(
+                            f"duplicate or non-canonical exFAT payload path: {raw_name}"
+                        )
+                    if not any(
+                        name == prefix or name.startswith(prefix + "/")
+                        for prefix in expected_roots
+                    ):
+                        raise DriveAssemblyError(
+                            f"exFAT payload contains an out-of-scope path: {name}"
+                        )
+                    if member.islnk() or not (
+                        member.isdir() or member.isfile() or member.issym()
+                    ):
+                        raise DriveAssemblyError(
+                            f"unsupported entry in exFAT payload: {name}"
+                        )
+                    member_by_name[name] = member
+                    seen.add(name)
+                    if member.issym():
+                        raw_target = member.linkname
+                        target_path = PurePosixPath(raw_target)
+                        windows_target = PureWindowsPath(raw_target)
+                        if (
+                            not raw_target
+                            or "\x00" in raw_target
+                            or "\\" in raw_target
+                            or target_path.is_absolute()
+                            or windows_target.is_absolute()
+                            or windows_target.drive
+                        ):
+                            raise DriveAssemblyError(
+                                f"unsafe symlink in exFAT payload: {name}"
+                            )
+                        parts: list[str] = []
+                        for part in (*relative.parent.parts, *target_path.parts):
+                            if part in {"", "."}:
+                                continue
+                            if part == "..":
+                                if not parts:
+                                    raise DriveAssemblyError(
+                                        f"escaping symlink in exFAT payload: {name}"
+                                    )
+                                parts.pop()
+                            else:
+                                parts.append(part)
+                        resolved = PurePosixPath(*parts)
+                        if not any(
+                            resolved == prefix or prefix in resolved.parents
+                            for prefix in map(PurePosixPath, expected_roots)
+                        ):
+                            raise DriveAssemblyError(
+                                f"symlink escapes its exFAT payload root: {name}"
+                            )
+                        symlinks.add(name)
+
+                for name in seen:
+                    parts = PurePosixPath(name).parts
+                    if any(
+                        PurePosixPath(*parts[:length]).as_posix() in symlinks
+                        for length in range(1, len(parts))
+                    ):
+                        raise DriveAssemblyError(
+                            f"exFAT payload traverses a symlink: {name}"
+                        )
+
+                def read_json_member(name: str) -> dict[str, Any]:
+                    member = member_by_name.get(name)
+                    if member is None or not member.isfile():
+                        raise DriveAssemblyError(
+                            f"exFAT payload is missing required manifest: {name}"
+                        )
+                    source = archive.extractfile(member)
+                    if source is None:
+                        raise DriveAssemblyError(
+                            f"cannot read exFAT payload manifest: {name}"
+                        )
+                    try:
+                        payload = json.loads(source.read().decode("utf-8"))
+                    except (UnicodeError, json.JSONDecodeError) as exc:
+                        raise DriveAssemblyError(
+                            f"invalid exFAT payload manifest: {name}"
+                        ) from exc
+                    if not isinstance(payload, dict):
+                        raise DriveAssemblyError(
+                            f"invalid exFAT payload manifest: {name}"
+                        )
+                    return payload
+
+                app_manifest = read_json_member(app_manifest_name)
+                ghidra_manifest = read_json_member(ghidra_manifest_name)
+        except (OSError, tarfile.TarError) as exc:
+            raise DriveAssemblyError(
+                f"cannot inspect exFAT native payload archive: {archive_path}"
+            ) from exc
+
+        target_info = APP_TARGETS.get(target)
+        app_target = app_manifest.get("target", {})
+        inference = app_manifest.get("local_cpu_inference", {})
+        if (
+            target_info is None
+            or app_target.get("os") != target_info["os"]
+            or app_target.get("architecture") != target_info["architecture"]
+            or set(inference.get("model_files", [])) != expected_model_files
+            or ghidra_manifest.get("target") != target
+        ):
+            raise DriveAssemblyError(
+                f"exFAT native payload manifests do not match target {target}"
+            )
+
+
 def verify_external_drive(
     path: str | os.PathLike[str], *, verify_shared_data: bool = False
 ) -> dict[str, Any]:
@@ -804,6 +1231,13 @@ def verify_external_drive(
         raise DriveAssemblyError("external-drive target inventory is invalid")
     if set(app_targets) != set(ghidra_targets):
         raise DriveAssemblyError("app and Ghidra target sets differ")
+    storage_layout = manifest.get("storage_layout", "direct")
+    if storage_layout not in {"direct", EXFAT_STORAGE_LAYOUT}:
+        raise DriveAssemblyError("unsupported external-drive storage layout")
+    if storage_layout == EXFAT_STORAGE_LAYOUT and any(
+        item.is_symlink() for item in _tree_entries(root).values()
+    ):
+        raise DriveAssemblyError("exFAT storage layout contains an unsupported symlink")
     model_summary = _model_package_summary(
         root / "models" / "brain_model", verify_hashes=True
     )
@@ -812,7 +1246,18 @@ def verify_external_drive(
             "pinned model verification failed: " + str(model_summary.get("reason"))
         )
     expected_model_files = set(model_summary["model_files"])
+    if storage_layout == EXFAT_STORAGE_LAYOUT:
+        _verify_exfat_native_payload_receipts(
+            root, manifest, app_targets, expected_model_files
+        )
+    elif "native_payloads" in manifest:
+        raise DriveAssemblyError(
+            "direct storage layout unexpectedly lists payload archives"
+        )
+
     for target in app_targets:
+        if storage_layout == EXFAT_STORAGE_LAYOUT and not target.startswith("windows-"):
+            continue
         app = _verify_app(root / "apps" / target / "AI_Brain", target)
         if (
             set(app["local_cpu_inference"].get("model_files", []))
@@ -835,6 +1280,7 @@ def verify_external_drive(
         "root": str(root),
         "app_targets": app_targets,
         "ghidra_targets": ghidra_targets,
+        "storage_layout": storage_layout,
         "model_id": MODEL_ID,
         "shared_data_hashes_checked": verify_shared_data,
         "file_count": len(manifest.get("files", [])),
@@ -872,6 +1318,7 @@ def assemble_external_drive(
     model_source: Path | None = None,
     include_git: bool = False,
     allow_partial: bool = False,
+    exfat_compatible: bool = False,
 ) -> Path:
     if not apps or set(apps) - set(APP_TARGETS):
         raise DriveAssemblyError("at least one supported native app target is required")
@@ -974,6 +1421,14 @@ def assemble_external_drive(
     if include_git and (source_root / ".git").is_dir():
         estimate += _estimate_tree_bytes(source_root / ".git")
     reserve = max(256 << 20, (estimate + 9) // 10)
+    if exfat_compatible:
+        archive_scratch = sum(
+            _estimate_tree_bytes(apps[target].expanduser().resolve(strict=True))
+            + _estimate_tree_bytes(ghidra[target].expanduser().resolve(strict=True))
+            for target in apps
+            if not target.startswith("windows-")
+        )
+        reserve += archive_scratch
     free = shutil.disk_usage(output_path.parent).free
     if free < estimate + reserve:
         raise DriveAssemblyError(
@@ -1011,7 +1466,18 @@ def assemble_external_drive(
         _copy_pinned_model(source_model, stage_root / "models" / "brain_model")
         _verify_model_at_drive_root(stage_root, model_files)
         _write_root_launchers(ROOT, stage_root)
-        _write_readme(stage_root, sorted(apps), sorted(ghidra), include_git=include_git)
+        _write_readme(
+            stage_root,
+            sorted(apps),
+            sorted(ghidra),
+            include_git=include_git,
+            exfat_compatible=exfat_compatible,
+        )
+        native_payloads = (
+            _pack_exfat_native_payloads(stage_root, sorted(apps))
+            if exfat_compatible
+            else {}
+        )
 
         inventory = _drive_inventory(stage_root)
         manifest: dict[str, Any] = {
@@ -1019,6 +1485,14 @@ def assemble_external_drive(
             "created_at_utc": datetime.now(timezone.utc).isoformat(),
             "package": "AI Brain external-drive package",
             "application_drive_only_not_boot_media": True,
+            **(
+                {
+                    "storage_layout": EXFAT_STORAGE_LAYOUT,
+                    "native_payloads": native_payloads,
+                }
+                if exfat_compatible
+                else {}
+            ),
             "app_targets": sorted(apps),
             "ghidra_targets": sorted(ghidra),
             "shared_model": {
@@ -1033,7 +1507,7 @@ def assemble_external_drive(
             "shared_data": {
                 "selected_directories": list(DATA_DIRECTORIES),
                 "hidden_entries_preserved": True,
-                "in_scope_symlinks_preserved": True,
+                "in_scope_symlinks_preserved": not exfat_compatible,
                 "top_level_git_included": include_git,
                 "excluded_failed_adapter_directory": SKIP_MODEL_DIRECTORY,
                 "skipped_entries": skipped,
@@ -1115,6 +1589,14 @@ def main(argv: list[str] | None = None) -> int:
         help="testing only: permit an incomplete OS target set",
     )
     parser.add_argument(
+        "--exfat-compatible",
+        action="store_true",
+        help=(
+            "store macOS/Linux native bundles in tar payloads and extract them "
+            "to a local cache at launch, avoiding symlinks on exFAT"
+        ),
+    )
+    parser.add_argument(
         "--verify",
         type=Path,
         help="verify an existing assembled drive package without modifying it",
@@ -1142,6 +1624,7 @@ def main(argv: list[str] | None = None) -> int:
             model_source=args.model_source,
             include_git=args.include_git,
             allow_partial=args.allow_partial,
+            exfat_compatible=args.exfat_compatible,
         )
     except (DriveAssemblyError, FileExistsError, OSError) as exc:
         print(f"[AI Brain] External-drive assembly failed: {exc}", file=sys.stderr)

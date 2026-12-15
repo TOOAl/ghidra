@@ -356,6 +356,7 @@ def _verify_package_tar(
 ) -> int:
     manifest_path = deliverable_root / "EXTERNAL_DRIVE_MANIFEST.json"
     manifest_bytes = manifest_path.read_bytes()
+    exfat_layout = manifest.get("storage_layout") == "exfat-local-cache-v1"
     expected: dict[str, dict[str, object]] = {}
     for entry in manifest.get("files", []):
         if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
@@ -363,6 +364,12 @@ def _verify_package_tar(
                 "final external-drive manifest contains an invalid file entry"
             )
         relative = _validate_member_name(entry["path"]).as_posix()
+        if exfat_layout and (
+            "symlink_target" in entry or "entry_type" in entry
+        ):
+            raise ValueError(
+                f"exFAT outer package cannot contain symlink entries: {relative}"
+            )
         key = f"AI_Brain_Portable/{relative}"
         if key in expected:
             raise ValueError(f"duplicate final package manifest path: {relative}")
@@ -396,6 +403,8 @@ def _verify_package_tar(
             if member.isdir():
                 directory_members.add(name)
                 continue
+            if exfat_layout and member.issym():
+                raise ValueError(f"exFAT outer archive contains a symlink: {name}")
             if member.islnk() or not (member.isfile() or member.issym()):
                 raise ValueError(f"unsupported entry in download archive: {name}")
             parts = relative.parts
@@ -567,6 +576,7 @@ def assemble(
         str(work_root),
         "--output",
         str(deliverable_root),
+        "--exfat-compatible",
     ]
     for target in sorted(apps):
         command.extend(["--app", f"{target}={apps[target]}"])
@@ -580,6 +590,8 @@ def assemble(
 
     manifest_path = deliverable_root / "EXTERNAL_DRIVE_MANIFEST.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("storage_layout") != "exfat-local-cache-v1":
+        raise ValueError("final package is not using the exFAT-safe storage layout")
     expected_targets = sorted(apps)
     if (
         manifest.get("app_targets") != expected_targets
@@ -599,7 +611,7 @@ def assemble(
     shutil.rmtree(artifact_root)
     shutil.rmtree(clean_shared)
 
-    archive_path = work_root / "AI_Brain_Portable_MULTI_OS.tar.gz"
+    archive_path = work_root / "AI_Brain_Portable_MULTI_OS_EXFAT.tar.gz"
     if archive_path.exists() or archive_path.is_symlink():
         raise FileExistsError(f"refusing to overwrite package archive: {archive_path}")
     with tarfile.open(
@@ -621,7 +633,7 @@ def assemble(
         for slot, receipt in native.items()
     }
     report = {
-        "package": "AI Brain portable multi-OS external-drive package",
+        "package": "AI Brain exFAT-compatible multi-OS external-drive package",
         "archive": archive_path.name,
         "archive_bytes": archive_path.stat().st_size,
         "sha256": digest,
@@ -632,10 +644,13 @@ def assemble(
         "archive_file_count_verified": archived_file_count,
         "korean_beginner_guide_included": True,
         "personal_data_included": False,
+        "storage_layout": manifest.get("storage_layout"),
+        "exfat_compatible_outer_tree": True,
+        "posix_payloads_extracted_to_host_cache": True,
         "external_drive_physical_tested": False,
         "native_runner_smokes": native_summary,
     }
-    report_path = work_root / "AI_Brain_Portable_BUILD_REPORT.json"
+    report_path = work_root / "AI_Brain_Portable_EXFAT_BUILD_REPORT.json"
     report_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

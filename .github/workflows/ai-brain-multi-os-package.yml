@@ -5,8 +5,8 @@ on:
     branches:
       - 'arena/b72e98e3-ghidra'
     paths:
-      - 'AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI10.zip'
-      - 'AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI10.zip.sha256'
+      - 'AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI11.zip'
+      - 'AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI11.zip.sha256'
       - '.github/workflows/ai-brain-multi-os-package.yml'
       - '.github/scripts/prepare_ai_brain_buildkit.py'
       - '.github/scripts/export_ai_brain_native_artifact.py'
@@ -65,7 +65,7 @@ jobs:
       - name: Verify the source kit and extract it without private data
         run: >-
           python .github/scripts/prepare_ai_brain_buildkit.py
-          --archive AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI10.zip
+          --archive AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI11.zip
           --destination ai-brain-build
 
       - name: Read Ghidra JDK version
@@ -283,7 +283,7 @@ jobs:
       - name: Verify the source kit and prepare clean assembly source
         run: >-
           python .github/scripts/prepare_ai_brain_buildkit.py
-          --archive AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI10.zip
+          --archive AI_Brain_Portable_BUILD_KIT_MULTI_OS_2026-11-08_CI11.zip
           --destination ai-brain-build
 
       - name: Create an empty, private-data-free build area

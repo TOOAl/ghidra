@@ -70,7 +70,7 @@ tar -xzf AI_Brain_Portable_MULTI_OS_EXFAT.tar.gz -C "/실제로-확인한/외장
 
 운영체제와 프로세서가 맞는 컴퓨터에서 각각 확인해야 합니다. Windows에서 성공해도 macOS나 Linux에서 성공했다는 뜻은 아닙니다.
 
-- **Windows:** `AI_Brain_Portable` 폴더의 `start_windows.bat`를 더블클릭합니다. Windows 앱은 외장 디스크에서 실행됩니다.
+- **Windows:** `AI_Brain_Portable` 폴더의 `start_windows.bat`를 더블클릭합니다. Windows 앱은 외장 디스크에서 실행되고, 서버가 준비되면 같은 컴퓨터의 웹브라우저가 자동으로 열립니다. 검은 실행 창은 앱을 쓰는 동안 닫지 마세요. 브라우저가 자동으로 열리지 않으면 같은 컴퓨터에서 `http://127.0.0.1:8765`를 직접 열어 보세요.
 - **macOS/Linux:** 외장 디스크의 `AI_Brain_Portable` 폴더에서 터미널을 열고 `sh ./start_mac_linux.sh`를 실행합니다. 처음 시작할 때 해당 운영체제용 앱과 Ghidra 파일을 컴퓨터의 로컬 캐시로 풀기 때문에, 컴퓨터에도 충분한 여유 공간이 필요합니다. 모델과 공유 데이터는 계속 외장 디스크를 사용합니다.
 
 처음에는 개인정보가 없는 간단한 질문으로 앱을 확인하세요. 심볼릭 링크, 체크섬, 모델 또는 Ghidra 오류가 나오면 멈추고 오류 화면을 보존하세요. 보안 기능을 끄거나 포맷하거나, 모르는 파일을 실행하지 마세요.

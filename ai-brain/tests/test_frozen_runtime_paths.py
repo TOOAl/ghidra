@@ -57,6 +57,7 @@ def test_root_launchers_use_tagged_python_runtime_fallbacks():
         "\n:try_cpu_environment\n", 1
     )[0]
     assert 'set "PYTHONHOME="' in frozen_branch
+    assert "call :start_browser_monitor" in frozen_branch
     assert 'set "JAVA_HOME="' in frozen_branch
     assert 'set "GHIDRA_INSTALL_DIR="' in frozen_branch
     assert 'set "GHIDRA_PYTHON="' in frozen_branch

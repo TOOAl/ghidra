@@ -111,6 +111,8 @@ echo [AI Brain] Root:        %~dp0
 echo [AI Brain] UI:          http://127.0.0.1:8765
 echo [AI Brain] Model mode:  bundled CPU model if RAM preflight passes; otherwise memory
 
+call :start_browser_monitor
+
 echo.
 if defined PY_ARGS (
     "%PY_EXE%" %PY_ARGS% "%~dp0run_brain.py" --host 127.0.0.1 --port 8765 %*
@@ -151,6 +153,7 @@ set "PYTHONSTARTUP="
 set "VIRTUAL_ENV="
 set "CONDA_PREFIX="
 echo [AI Brain] Starting bundled Windows x64 app from the external drive...
+call :start_browser_monitor
 call "%OFFLINE_APP_DIR%\start_brain.bat" %*
 exit /b %errorlevel%
 
@@ -163,4 +166,11 @@ set "PY_EXE=%~1\Scripts\python.exe"
 set "PY_ARGS="
 if "%PYTHONHOME%"=="%BUNDLED_PY_HOME%" set "PYTHONHOME="
 set "CPU_ENV_FOUND=1"
+exit /b 0
+
+:start_browser_monitor
+:: Wait for the local UI API before opening it; works for frozen and Python starts.
+:: Set AI_BRAIN_DISABLE_AUTO_BROWSER=1 to suppress automatic browser launch.
+if /I "%AI_BRAIN_DISABLE_AUTO_BROWSER%"=="1" exit /b 0
+start "" /b powershell.exe -NoLogo -NoProfile -NonInteractive -Command "$health = 'http://127.0.0.1:8765/api/evo/heartbeat'; $url = 'http://127.0.0.1:8765/'; $deadline = [DateTime]::UtcNow.AddMinutes(5); while ([DateTime]::UtcNow -lt $deadline) { try { $ready = Invoke-RestMethod -Uri $health -TimeoutSec 2; if ($null -ne $ready -and $null -ne $ready.pool_size -and $null -ne $ready.stop_requested) { Start-Process $url; exit 0 } } catch { }; Start-Sleep -Milliseconds 500 }; exit 1" >nul 2>&1
 exit /b 0

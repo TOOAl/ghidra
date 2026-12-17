@@ -47,6 +47,7 @@ def test_batch_launcher_forwards_args_model_path_and_child_exit_code(tmp_path):
         env = os.environ.copy()
         env["PATH"] = str(fixture) + os.pathsep + env.get("PATH", "")
         env["ARG_LOG"] = str(arg_log)
+        env["AI_BRAIN_DISABLE_AUTO_BROWSER"] = "1"
         if model_path is None:
             env.pop("OLLAMA_MODELS", None)
         else:
@@ -101,6 +102,7 @@ def test_external_drive_launcher_calls_frozen_app_wrapper(tmp_path):
     assert " " not in str(invoker), "cmd.exe smoke runner path must be unquoted"
     invoker.write_bytes(
         b"@echo off\r\n"
+        + b'set "AI_BRAIN_DISABLE_AUTO_BROWSER=1"\r\n'
         + f'set "ARG_LOG={arg_log}"\r\n'.encode("ascii")
         + f'set "AI_BRAIN_DATA_ROOT={shared_root}"\r\n'.encode("ascii")
         + b'set "JAVA_HOME=C:\\host\\jdk"\r\n'

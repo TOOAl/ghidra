@@ -121,6 +121,28 @@ class StartupTests(unittest.TestCase):
         self.assertLess(posix.index("OFFLINE_APP="), posix.index("PY_EXE=\"\""))
         self.assertIn('set "OFFLINE_APP_DIR=%~dp0apps\\windows-x86_64\\AI_Brain"', windows)
         self.assertIn('set "OFFLINE_APP=%OFFLINE_APP_DIR%\\AI_Brain.exe"', windows)
+        self.assertEqual(2, windows.count("call :start_browser_monitor"))
+        self.assertIn(":start_browser_monitor", windows)
+        browser_monitor = windows.split(":start_browser_monitor", 1)[1]
+        self.assertIn('start "" /b powershell.exe', browser_monitor)
+        self.assertIn("$health = 'http://127.0.0.1:8765/api/evo/heartbeat'", browser_monitor)
+        self.assertIn("$url = 'http://127.0.0.1:8765/'", browser_monitor)
+        self.assertNotIn("https://", browser_monitor)
+        self.assertIn("Invoke-RestMethod -Uri $health", browser_monitor)
+        self.assertIn("$ready.pool_size", browser_monitor)
+        self.assertIn("$ready.stop_requested", browser_monitor)
+        self.assertLess(browser_monitor.index("Invoke-RestMethod"), browser_monitor.index("Start-Process $url"))
+        self.assertIn("Start-Sleep -Milliseconds 500", browser_monitor)
+        self.assertIn("AI_BRAIN_DISABLE_AUTO_BROWSER", browser_monitor)
+        frozen_launch = windows.split("\n:run_frozen_app\n", 1)[1].split(
+            "\n:try_cpu_environment\n", 1
+        )[0]
+        self.assertIn("call :start_browser_monitor", frozen_launch)
+        source_launch = windows.split("\n:source_runtime\n", 1)[1]
+        self.assertLess(
+            source_launch.index("call :start_browser_monitor"),
+            source_launch.index('"%PY_EXE%"'),
+        )
         self.assertIn(":run_frozen_app", windows)
         self.assertLess(windows.index("OFFLINE_APP="), windows.index(":source_runtime"))
         self.assertNotIn("OLLAMA_MODELS", posix)
